@@ -123,11 +123,12 @@ def publish_reel(ig, d, caption, feed=False):
     video = os.path.join(d, "reel.mp4")
     data = open(video, "rb").read()
     last = ""
-    for attempt, ctype in enumerate(["application/octet-stream", None, "application/octet-stream"]):
+    for attempt, ctype in enumerate([None, None, "application/octet-stream"]):
         if attempt:
             time.sleep(45)
         r = call("POST", f"{ig['id']}/media", {"media_type": "REELS", "upload_type": "resumable",
                                                 "caption": caption, "share_to_feed": "true" if feed else "false"})
+        time.sleep(15)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
         ok, msg = upload_video(r["uri"], data, ctype)
         print(f"reel upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
         if not ok:
