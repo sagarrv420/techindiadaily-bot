@@ -14,6 +14,7 @@ import glob, json, os, random, re, subprocess, sys, time, urllib.parse, urllib.r
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOICE = os.environ.get("REEL_VOICE", "en-IN-NeerjaNeural")
+RATE = os.environ.get("REEL_RATE", "+18%")  # brisk news-reader pace: fits ~65-75 words in under 30 s
 FPS = 30
 STYLE_PRE = "Wide angle documentary photo shot at f/11 in bright natural light, everything sharp and in focus: "
 STYLE = (". Deep depth of field, crisp fine detail, realistic, rich colours, vertical 9:16. No bokeh, no blur. "
@@ -37,15 +38,29 @@ def tts(text, out):
     for voice in [VOICE, VOICE, VOICE, "en-IN-NeerjaExpressiveNeural", "en-IN-NeerjaNeural"]:
         if os.path.exists(out):
             os.remove(out)
-        r = subprocess.run(["edge-tts", *proxy, "--voice", voice, "--rate", "+10%", "--text", text, "--write-media", out],
+        r = subprocess.run(["edge-tts", *proxy, "--voice", voice, "--rate", RATE, "--text", text, "--write-media", out],
                            capture_output=True, text=True)
         try:
             if r.returncode == 0 and duration(out) > 0.3:
+                trim_silence(out)
                 return
         except Exception:
             pass
         time.sleep(3)
     raise RuntimeError("voice failed: " + r.stderr[-300:])
+
+
+def trim_silence(path):
+    """Cut the dead air edge-tts leaves at both ends (~0.2-0.4 s per line), so more facts fit in 30 s."""
+    tmp = path + ".trim.mp3"
+    try:
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
+            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=60:all=1", tmp])
+        if duration(tmp) > 0.3:
+            os.replace(tmp, path)
+    except Exception as e:
+        print("  trim skipped:", e)
 
 
 def ai_image(prompt, out, tries=8):
@@ -110,8 +125,49 @@ ENDCARD = os.path.join(HERE, "..", "brand", "endcard.png")
 TRANSITIONS = ["slideleft", "zoomin", "smoothup", "circleopen", "wiperight", "slideup", "radial", "fadeblack"]
 
 
+def ass_esc(t):
+    return t.replace("{", "(").replace("}", ")").replace("\\", "/").replace("\n", " ").strip()
+
+
+def highlight(txt):
+    """Upper-case fact line; numbers / ₹ / % words in the highlight colour (or the second half if there are none)."""
+    words = ass_esc(txt).upper().split()
+    hot = [bool(re.search(r"[0-9₹%$]", w)) for w in words]
+    if not any(hot):
+        hot = [i >= (len(words) + 1) // 2 for i in range(len(words))] if len(words) > 2 else [False] * len(words)
+    return " ".join(("{\\c" + HL + "&}" + w + "{\\c&H00FFFFFF&}") if h else w for w, h in zip(words, hot))
+
+
+def cards(scenes, hook):
+    """On-screen fact card per scene (top third, under the logo): ALL-CAPS kicker pill + big fact line (numbers
+    highlighted) + one detail line that adds information the voice doesn't say. Scene 1 shows the hook from frame 1."""
+    ev, t0 = [], 0.0
+    n = len(scenes)
+    mid = [i for i in range(1, n - 1) if scenes[i].get("fact")]  # numbered fact scenes ("2/5 INDIA PRICE")
+    for i, s in enumerate(scenes):
+        fact = hook if (i == 0 and hook) else s.get("fact", "")  # the hook always opens the reel
+        if fact:
+            kick = ass_esc(s.get("kicker") or ("BREAKING" if i == 0 else "")).upper()
+            if i in mid and len(mid) > 2:
+                kick = f"{mid.index(i) + 1}/{len(mid)}  {kick}".strip()
+            start = t0 if i == 0 else t0 + 0.12
+            end = t0 + s["dur"]
+            big = i == 0
+            # the hook is fully on screen from frame 1 (no fade or zoom-in); later cards pop in
+            pop = "" if big else "{\\fad(160,0)\\fscx90\\fscy90\\t(0,160,\\fscx100\\fscy100)}"
+            if kick:
+                ev.append(f"Dialogue: 2,{ass_time(start)},{ass_time(end)},Kick,,0,0,0,,{{\\pos(540,305)\\fad({0 if big else 160},0)}}{kick}")
+            txt = highlight(fact)
+            det = ass_esc(s.get("detail", ""))
+            if det:
+                txt += "\\N{\\fs24}\\N{\\fnMontserrat ExtraBold\\fs60\\bord6\\shad3\\fsp0\\c&H00FFFFFF&}" + det
+            ev.append(f"Dialogue: 1,{ass_time(start)},{ass_time(end)},{'Hook' if big else 'Fact'},,0,0,0,,{{\\pos(540,390)}}{pop}{txt}")
+        t0 += s["dur"]
+    return ev
+
+
 def captions(scenes, path, hook=""):
-    """Word-by-word 'karaoke' captions: 3-word chunks, spoken word highlighted + pop; Anton hook title on scene 1."""
+    """Fact cards (top) + word-by-word 'karaoke' captions (lower middle): 3-word chunks, spoken word highlighted + pop."""
     head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -120,39 +176,57 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Montserrat Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,9,5,5,70,70,0,1
-Style: Hook,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,2,0,1,10,6,8,60,60,250,1
+Style: Cap,Montserrat Black,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,8,4,5,90,90,0,1
+Style: Kick,Montserrat Black,44,&H00101010,&H00101010,&H0033D2FF,&H0033D2FF,0,0,0,0,100,100,3,0,3,14,0,8,80,80,0,1
+Style: Hook,Anton,156,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,9,6,8,60,60,0,1
+Style: Fact,Anton,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,8,5,8,70,70,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    ev, t0 = [], 0.0
-    if hook:
-        words = hook.upper().split()
-        mid = (len(words) + 1) // 2
-        txt = " ".join(words[:mid]) + "\\N{\\c" + HL + "&}" + " ".join(words[mid:])
-        ev.append(f"Dialogue: 1,{ass_time(0)},{ass_time(min(2.6, scenes[0]['dur']))},Hook,,0,0,0,,"
-                  "{\\fad(0,200)\\fscx60\\fscy60\\t(0,180,\\fscx108\\fscy108)\\t(180,300,\\fscx100\\fscy100)}" + txt)
+    ev, t0 = cards(scenes, hook), 0.0
     for i, s in enumerate(scenes):
         parts = chunks(s["line"])
         total_chars = sum(len(p) for p in parts) or 1
-        t = t0 + 0.08
-        speak = s["dur"] - 0.3
+        t = t0 + 0.06
+        speak = s.get("voice", s["dur"] - 0.2) - 0.06
         for p in parts:
             cd = speak * len(p) / total_chars
-            words = p.upper().split()
+            words = ass_esc(p).upper().split()
             wl = sum(len(w) for w in words) or 1
             wt = t
             for k, w in enumerate(words):
                 wd = cd * len(w) / wl
                 shown = " ".join(("{\\c" + HL + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
-                pop = "{\\pos(540,1240)\\fscx88\\fscy88\\t(0,90,\\fscx104\\fscy104)\\t(90,160,\\fscx100\\fscy100)}" if k == 0 \
-                    else "{\\pos(540,1240)}"
+                pop = "{\\pos(540,1300)\\fscx88\\fscy88\\t(0,90,\\fscx104\\fscy104)\\t(90,160,\\fscx100\\fscy100)}" if k == 0 \
+                    else "{\\pos(540,1300)}"
                 ev.append(f"Dialogue: 0,{ass_time(wt)},{ass_time(wt + wd)},Cap,,0,0,0,,{pop}{shown}")
                 wt += wd
             t += cd
         t0 += s["dur"]
     open(path, "w").write(head + "\n".join(ev) + "\n")
+
+
+def shade(path):
+    """Full-frame dark gradient (top third for the fact card, soft band behind the captions) so the text
+    stays readable over bright footage. Returns False if Pillow is missing."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    col = []
+    for y in range(1920):
+        a = 0.0
+        if y < 1000:
+            a = 175 * (1 - max(0, y - 250) / 750) ** 1.6 if y >= 250 else 175
+        a = max(a, 95 * max(0.0, 1 - abs(y - 1300) / 230))
+        col.append(int(a))
+    alpha = Image.new("L", (1, 1920))
+    alpha.putdata(col)
+    img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 255))
+    img.putalpha(alpha.resize((1080, 1920)))
+    img.save(path)
+    return True
 
 
 HOOK = ""
@@ -190,7 +264,7 @@ def main():
     if end_len and sum(raw) + pad * len(scenes) + end_len > MAX_LEN:
         end_len = max(1.0, MAX_LEN - sum(raw) - pad * len(scenes))
     for i, s in enumerate(scenes):
-        s["dur"] = round(raw[i] + pad, 2)
+        s["dur"], s["voice"] = round(raw[i] + pad, 2), raw[i]
     # 2. visual per scene: stock HD video clip -> stock HD photo -> AI image -> slide (stock = Pixabay/Pexels)
     sys.path.insert(0, HERE)
     import stock
@@ -253,6 +327,11 @@ def main():
         cmd += ["-i", os.path.join(work, f"s{i}.mp4")]
     cmd += ["-i", os.path.join(work, "voice.wav"), "-i", logo]
     vi, li = N, N + 1
+    shade_png = os.path.join(work, "shade.png")
+    has_shade = shade(shade_png)
+    if has_shade:
+        cmd += ["-loop", "1", "-i", shade_png]
+    mi = N + 2 + (1 if has_shade else 0)  # music input index
     fc, last, off = [], "0:v", 0.0
     for i in range(1, N):
         off += vids[i - 1]["dur"]
@@ -260,12 +339,15 @@ def main():
         fc.append(f"[{last}][{i}:v]xfade=transition={tr}:duration={T}:offset={off:.2f}[x{i}]")
         last = f"x{i}"
     # small logo top-left (Instagram's buttons and caption cover the bottom-right), hidden on the closing card
+    if has_shade:  # darken behind the text while it is on screen (not on the closing card)
+        fc.append(f"[{N + 2}:v]format=rgba[sh];[{last}][sh]overlay=0:0:shortest=1:enable='lt(t,{spoken:.2f})'[xs]")
+        last = "xs"
     fc.append(f"[{li}:v]scale=120:-1,format=rgba,colorchannelmixer=aa=0.9[lg];[{last}][lg]overlay=40:60:enable='lt(t,{spoken:.2f})'[vl]")
     fc.append(f"color=c=0xFFD233:s=1080x14:r={FPS}[bar];[vl][bar]overlay=x='-W+W*t/{total:.2f}':y=H-14:shortest=1[vb]")
     fc.append(f"[vb]subtitles='{ass}':fontsdir='{FONTS}'[v]")
     if music:
         cmd += ["-stream_loop", "-1", "-i", random.choice(music)]
-        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{N + 2}:a]volume=0.10,afade=t=out:st={total - 0.8:.2f}:d=0.8[m];"
+        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{mi}:a]volume=0.10,afade=t=out:st={total - 0.8:.2f}:d=0.8[m];"
                   "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:
         fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[a]")
@@ -273,7 +355,7 @@ def main():
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", os.path.join(d, "reel.mp4")]
     sh(cmd)
-    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock")} for s in scenes], open(os.path.join(d, "scenes.json"), "w"), indent=1)
+    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice")} for s in scenes], open(os.path.join(d, "scenes.json"), "w"), indent=1)
     print(f"short: {os.path.join(d, 'reel.mp4')} {total:.1f}s, {len(scenes)} scenes + closing card")
 
 

@@ -1,0 +1,57 @@
+name: Test reel (no posting)
+# Writes and renders a reel from an existing draft's research notes and uploads it as a build artifact.
+# Sends nothing to Telegram or Instagram and commits nothing. Runs on pushes to claude/* branches or by hand.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/make_short.py", "bot/draft.py", "bot/free_llm.py", ".github/workflows/test-reel.yml"]
+  workflow_dispatch:
+    inputs:
+      draft: { description: "draft folder with notes.md", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
+      - name: Write + render the reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          IMAGE_PROVIDER: pollinations
+          DRAFT: ${{ inputs.draft || '2026-12-04-1-starlink-india-launch-security' }}
+        run: |
+          python - <<'PY'
+          import json, os, shutil, sys
+          sys.path.insert(0, "bot")
+          import draft
+          src = os.path.join("drafts", os.environ["DRAFT"])
+          d = "test-out"
+          os.makedirs(d, exist_ok=True)
+          for f in os.listdir(src):
+              if f.startswith(("bg-", "slide-")):
+                  shutil.copy(os.path.join(src, f), d)
+          notes = open(os.path.join(src, "notes.md")).read()
+          post = draft.write(notes)
+          json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)
+          scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
+          json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
+          open(os.path.join(d, "hook.txt"), "w").write(draft.reel_hook(post) + "\n")
+          print(json.dumps({"hook": post.get("reel_hook"), "scenes": scenes}, indent=1, ensure_ascii=False))
+          print("words:", sum(len(s["line"].split()) for s in scenes))
+          PY
+          python pipeline/make_short.py test-out
+          mkdir -p test-out/frames
+          for t in 0 1 4 8 12 16 20 24 27; do ffmpeg -loglevel error -y -ss $t -i test-out/reel.mp4 -frames:v 1 test-out/frames/t$t.png; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-reel
+          path: |
+            test-out/reel.mp4
+            test-out/scenes.json
+            test-out/post.json
+            test-out/frames/

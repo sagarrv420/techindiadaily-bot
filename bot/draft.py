@@ -33,14 +33,20 @@ SPEC_SCHEMA = {
             "required": ["cover", "theme", "tag", "big", "mid", "small", "foot", "icon", "prompt", "search"],
             "additionalProperties": False}},
         "caption": {"type": "string"},
-        "scenes": {"type": "array", "description": "faceless short under 30 seconds: 5-7 scenes, one narration sentence each", "items": {
+        "reel_hook": {"type": "string", "description": "on-screen hook for the first 2 seconds of the reel, 3-7 words, "
+                      "with the most shocking number, ₹ amount or a sharp question"},
+        "scenes": {"type": "array", "description": "faceless short under 30 seconds: 7-8 scenes, one fact-packed sentence each", "items": {
             "type": "object",
-            "properties": {"line": {"type": "string"}, "prompt": {"type": "string"},
+            "properties": {"line": {"type": "string", "description": "spoken sentence, 7-12 words, one new fact"},
+                           "kicker": {"type": "string", "description": "1-2 word ALL-CAPS label, e.g. INDIA PRICE, LAUNCH DATE, WHY IT MATTERS"},
+                           "fact": {"type": "string", "description": "on-screen headline, 2-5 words, lead with the number/₹/date"},
+                           "detail": {"type": "string", "description": "on-screen extra fact the voice does NOT say, under 45 characters"},
+                           "prompt": {"type": "string"},
                            "search": {"type": "string", "description": "2-4 plain words for a stock video search"}},
-            "required": ["line", "prompt", "search"], "additionalProperties": False}},
+            "required": ["line", "kicker", "fact", "detail", "prompt", "search"], "additionalProperties": False}},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "scenes", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "scenes", "sources"],
     "additionalProperties": False,
 }
 
@@ -64,7 +70,12 @@ Format: ONE story per post, a 5-slide carousel (3-5 allowed):
 5. cover=true closing slide: big = a question to the reader, mid = "Yes or no? Comment below 👇" style line, small = "Follow @techindiadaily for India's tech news, simplified.", foot = "Save this post 🔖".
 tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
 Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags mixing broad (#technews) and topic tags (Instagram allows at most 5).
-Scenes: a faceless short UNDER 30 SECONDS (55-65 words in total, aim for 25-28 seconds) of 5-7 scenes, read by an Indian-English news presenter. Each scene = one short spoken sentence (line, 6-14 words) + a photo prompt (prompt) showing that sentence. Order: hook in scene 1 (under 8 words, e.g. "Apple just cut the iPhone price in India!") -> what happened -> why it matters for India -> last scene asks a short question and ends "Follow Techiee India Daily for more." Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"). No emojis, hashtags or URLs in lines. Photo prompts: real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
+Reel (reel_hook + scenes): a faceless short UNDER 30 SECONDS that must be PACKED with information: a viewer who watches it should learn 6-8 concrete facts, never one idea stretched out. Read by an Indian-English news presenter at a brisk pace.
+- reel_hook: the on-screen text for the first 2 seconds (3-7 words). Lead with the most shocking number, ₹ amount, date or a sharp question (style examples only, never copy their numbers: "30 officials. 1 security test.", "iPhone price CUT by ₹10,000?"). No vague hooks like "Big news!" or "X moves closer".
+- scenes: 7-8 scenes, 65-75 spoken words in total. Each line is ONE sentence of 7-12 words that adds a NEW concrete fact (who, what, how much, when, how many, which cities, what changes for Indian users). No filler, no repeating, no "Let's find out". Order: 1 hook sentence that states the news with its biggest number (under 10 words) -> what exactly happened -> key numbers/specs -> India price in ₹ / India launch date / who in India gets it (say "price not announced yet" only once if unknown) -> what changes for Indian users -> what happens next (date or next step) -> last scene: a 5-8 word question to the viewer + "Follow Techiee India Daily." (keep it short).
+- Every scene also has on-screen text that is read in 2 seconds: kicker = 1-2 word ALL-CAPS label (THE NEWS, INDIA PRICE, LAUNCH DATE, DATA RULES, WHAT'S NEXT, YOUR TAKE), fact = 2-5 word headline that leads with the number/₹/date ("30+ OFFICIALS", "DATA STAYS IN INDIA", "₹8,000 KIT?"), detail = a short line under 45 characters with an EXTRA fact the voice does not say (a second number, a date, a name, a comparison). Scene 1 fact = reel_hook. Last scene: kicker "YOUR TAKE", fact = the question, detail = "Comment below 👇" style line without emoji.
+- Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"); on-screen text uses digits and ₹. No emojis, hashtags or URLs in lines or on-screen text.
+- Photo prompts (prompt): real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
 Stock search (search, on every scene and slide): 2-4 plain English words to find a matching real stock video/photo, generic and visual, with no brand, product or person names (e.g. "person paying smartphone", "data center servers", "mumbai street traffic", "rocket launch", "electric car charging", "office team laptop").
 Tone: human, conversational, Indian-English friendly. Use ONLY facts from the research notes; mark company claims as company figures. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, don't guess it."""
 
@@ -203,6 +214,12 @@ def label_leak(d):
     open(c, "w").write(cap.strip() + "\n")
 
 
+def reel_hook(post):
+    """On-screen hook for the reel's first 2 seconds: the written reel_hook, else the cover headline."""
+    hook = (post.get("reel_hook") or "").strip() or post["slides"][0].get("big", "")
+    return " ".join(hook.split()[:8])
+
+
 def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
@@ -224,8 +241,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     if leak:
         label_leak(d)
     if kind == "main":
-        cover = post["slides"][0].get("big", "")
-        open(os.path.join(d, "hook.txt"), "w").write(" ".join(cover.split()[:7]) + "\n")
+        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
     render(d, reel=(kind == "main"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
@@ -292,7 +308,7 @@ def edit_draft(state, chat, draft_id, request):
     if info.get("leak"):
         label_leak(d)
     if not single:
-        open(os.path.join(d, "hook.txt"), "w").write(" ".join(post["slides"][0].get("big", "").split()[:7]) + "\n")
+        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
     render(d, reel=not single)
     info.update(status="pending", title=post["title"])
     save_state(state)
