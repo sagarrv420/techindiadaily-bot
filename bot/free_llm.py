@@ -141,6 +141,11 @@ SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "i
     "required": ["index", "also", "big_name", "india", "visual", "rumour", "why"]}}}, "required": ["stories"]}
 
 
+# Headline words that mean "not confirmed yet" (Gemini sometimes misses them); the framework says no rumours.
+RUMOUR_WORDS = re.compile(r"\b(leak(s|ed)?|rumou?r(s|ed)?|reportedly|seemingly|tipped|allegedly|unconfirmed|geekbench|renders?|"
+                          r"spotted|sources say|could launch|may launch|expected to launch|set to launch)\b", re.I)
+
+
 def shortlist(avoid, today, n=5):
     """Framework step 2: score ~10 stories, keep the top n that pass the trust rule."""
     items = headlines()
@@ -162,6 +167,8 @@ Headlines:
         if not idx or idx[0] in used or s.get("rumour"):
             continue
         group = [items[i] for i in idx]
+        if any(RUMOUR_WORDS.search(g["title"]) for g in group):
+            continue
         official = any(g["official"] for g in group)
         outlets = {g["source"] for g in group}
         if not official and len(outlets) < 2:  # trust rule: official source or 2+ trusted outlets
