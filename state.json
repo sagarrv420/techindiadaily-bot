@@ -3,7 +3,7 @@
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
-      "status": "approved",
+      "status": "published",
       "title": "Starlink Prepares for India Launch After Security Compliance",
       "kind": "main",
       "rank": 1,
@@ -11,7 +11,8 @@
       "created": "2026-12-04T22:30:27.025493+05:30",
       "msg_id": 13,
       "links": {
-        "carousel": "https://www.instagram.com/p/DgiOSr1nElO/"
+        "carousel": "https://www.instagram.com/p/DgiOSr1nElO/",
+        "reel": "https://www.instagram.com/reel/DgiOv6xJAKC/"
       }
     },
     "2026-12-04-2-google-pillowfort-ai-game-creator": {
@@ -64,12 +65,6 @@
       }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-04-1-starlink-india-launch-security",
-      "what": "reel",
-      "at": "2026-12-04T22:48:38+05:30"
-    }
-  ],
-  "last_publish": "2026-12-04T22:47:54.034688+05:30"
+  "queue": [],
+  "last_publish": "2026-12-04T22:50:59.712239+05:30"
 }
