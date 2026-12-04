@@ -33,14 +33,22 @@ SPEC_SCHEMA = {
             "required": ["cover", "theme", "tag", "big", "mid", "small", "foot", "icon", "prompt", "search"],
             "additionalProperties": False}},
         "caption": {"type": "string"},
-        "scenes": {"type": "array", "description": "faceless short under 30 seconds: 5-7 scenes, one narration sentence each", "items": {
+        "reel_hook": {"type": "string", "description": "on-screen hook for the first 2 seconds of the reel, 3-7 words, "
+                      "with the most shocking number, ₹ amount or a sharp question"},
+        "scenes": {"type": "array", "description": "explainer reel of about 50 seconds told as a story in 4-5 chapters: 9-11 lines, each leads into the next and carries a fact", "items": {
             "type": "object",
-            "properties": {"line": {"type": "string"}, "prompt": {"type": "string"},
-                           "search": {"type": "string", "description": "2-4 plain words for a stock video search"}},
-            "required": ["line", "prompt", "search"], "additionalProperties": False}},
+            "properties": {"line": {"type": "string", "description": "spoken story line, 8-14 words, carries a fact and flows from the previous line"},
+                           "kicker": {"type": "string", "description": "chapter label, 1-3 word ALL-CAPS (HOOK, THE NEWS, THE PRICE, WHAT'S NEXT, OUR TAKE); consecutive lines of one chapter share it"},
+                           "fact": {"type": "string", "description": "chapter headline, 3-6 words, lead with the number/₹/date; the same for every line of a chapter"},
+                           "detail": {"type": "string", "description": "small extra fact under the headline that the voice does NOT say, under 45 characters; the same for every line of a chapter"},
+                           "card": {"type": "string", "description": "fact card shown on this line instead of the headline: 1-2 plain sentences, 80-150 characters, paraphrasing the source; empty string for most lines"},
+                           "card_source": {"type": "string", "description": "publication or body behind the card, e.g. 'Livemint' or 'Telecom ministry'; empty when card is empty"},
+                           "prompt": {"type": "string"},
+                           "search": {"type": "string", "description": "2-4 plain words for a stock video search of the physical thing in THIS line"}},
+            "required": ["line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"], "additionalProperties": False}},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "scenes", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "scenes", "sources"],
     "additionalProperties": False,
 }
 
@@ -64,8 +72,21 @@ Format: ONE story per post, a 5-slide carousel (3-5 allowed):
 5. cover=true closing slide: big = a question to the reader, mid = "Yes or no? Comment below 👇" style line, small = "Follow @techindiadaily for India's tech news, simplified.", foot = "Save this post 🔖".
 tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
 Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags mixing broad (#technews) and topic tags (Instagram allows at most 5).
-Scenes: a faceless short UNDER 30 SECONDS (55-65 words in total, aim for 25-28 seconds) of 5-7 scenes, read by an Indian-English news presenter. Each scene = one short spoken sentence (line, 6-14 words) + a photo prompt (prompt) showing that sentence. Order: hook in scene 1 (under 8 words, e.g. "Apple just cut the iPhone price in India!") -> what happened -> why it matters for India -> last scene asks a short question and ends "Follow Techiee India Daily for more." Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"). No emojis, hashtags or URLs in lines. Photo prompts: real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
-Stock search (search, on every scene and slide): 2-4 plain English words to find a matching real stock video/photo, generic and visual, with no brand, product or person names (e.g. "person paying smartphone", "data center servers", "mumbai street traffic", "rocket launch", "electric car charging", "office team laptop").
+Reel (reel_hook + scenes): a faceless explainer of about 50 seconds (45-55 s) told as a STORY in 4-5 chapters, read aloud by a calm Indian-English news presenter (style: a "tech news in 60 seconds" explainer). Not a list of bullet points: the narration flows like a friend telling you what happened, each line leading into the next ("But first...", "So...", "Then...", "Here's the catch...", "That's why..."). Yet it must be packed with information: by the end the viewer has learned 6-8 concrete facts (numbers, ₹, dates, names, places), never one idea stretched out.
+- reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). Lead with the most striking number, ₹ amount, date or a sharp question (style examples from other stories, never copy them: "iPhone price CUT by ₹10,000?", "1 crore users. 1 bad update."). No vague hooks like "Big news!" or "X moves closer".
+- scenes: 9-11 lines, 100-120 spoken words in total (more will not fit in a minute); each line is one or two short spoken sentences of 8-14 words. Group them into 4-5 chapters with kicker = chapter label, 2-3 lines each:
+  1. HOOK: open with tension or surprise and the biggest number, then set up the story (what happened, who, when).
+  2-3. Middle chapters, labelled by what they explain (e.g. THE CONDITION, THE PRICE, THE SPECS, THE DEAL): the key details and numbers as a chain of cause and effect, including the India angle: India price in ₹ / launch date / what changes for Indian users (say "not announced yet" only once if unknown).
+  4. WHAT'S NEXT: the next step or date, and rivals if relevant.
+  5. OUR TAKE: one line of honest opinion on what it means for Indians, then a short question to the viewer, then the last line is exactly "Follow Techiee India Daily for more."
+  No filler that adds no fact ("Let's find out", "Stay tuned"), no repeating.
+  Flow example (an INVENTED story, only to show how lines connect; never reuse its facts): "Apple just cut iPhone prices in India this morning." / "But why now? The answer is in Chennai." / "Apple now builds the iPhone there, skipping a 20 percent import tax." / "So the base model drops to 69,900 rupees." / "Here's the catch: only the 128 GB version is cheaper." ...
+  Bad (bullet style, don't do this): "SpaceX showed compliance to officials." / "It accepted all DoT conditions." / "Hundreds of antennas are installed." (each line stands alone, no story).
+- On-screen text, read in 2 seconds: kicker = chapter label (ALL-CAPS, 1-3 words; same value on every line of that chapter; first chapter HOOK, last OUR TAKE); fact = chapter headline of 3-6 words, sentence case, leading with the number/₹/date ("₹8,600 a month?", "Launch date: not yet", "Your data stays in India"), the same on every line of the chapter; the first chapter's fact = reel_hook, the last chapter's fact = the question; detail = a short line under 45 characters with an EXTRA fact the voice does NOT say (same on every line of the chapter; empty for OUR TAKE).
+- Fact cards: on 2-3 lines (never the first or last line, never two in a row), card = 1-2 plain sentences (80-150 characters) stating the key fact behind that line, written like a quote from the source but in your own words, and card_source = the publication or body it comes from ("Livemint", "Telecom ministry", "Company statement"). All other lines: card = "" and card_source = "". Never put emojis in on-screen text.
+- Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"); on-screen text uses digits and ₹. No emojis, hashtags or URLs in lines or on-screen text.
+- Photo prompts (prompt): real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
+Stock search (search, on every scene and slide): 2-4 plain English words naming the PHYSICAL thing to show for that line (the object, place or action, e.g. "satellite dish roof", "server room", "rocket launch"), never abstract words like "security", "news", "compliance" or "future", which return random footage. Each scene's search must match THAT scene and the story's topic (a phone story shows phones, a space story shows rockets and satellites, a payments story shows people paying in shops), prefer bright daytime scenes, and vary the searches across scenes; generic, with no brand, product or person names (e.g. "person paying smartphone", "data center servers", "mumbai street traffic", "rocket launch", "electric car charging", "office team laptop").
 Tone: human, conversational, Indian-English friendly. Use ONLY facts from the research notes; mark company claims as company figures. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, don't guess it."""
 
 SINGLE_STYLE = """You write single-image posts for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India.
@@ -203,6 +224,12 @@ def label_leak(d):
     open(c, "w").write(cap.strip() + "\n")
 
 
+def reel_hook(post):
+    """On-screen hook for the reel's first 2 seconds: the written reel_hook, else the cover headline."""
+    hook = (post.get("reel_hook") or "").strip() or post["slides"][0].get("big", "")
+    return " ".join(hook.split()[:8])
+
+
 def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
@@ -224,8 +251,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     if leak:
         label_leak(d)
     if kind == "main":
-        cover = post["slides"][0].get("big", "")
-        open(os.path.join(d, "hook.txt"), "w").write(" ".join(cover.split()[:7]) + "\n")
+        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
     render(d, reel=(kind == "main"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
@@ -292,7 +318,7 @@ def edit_draft(state, chat, draft_id, request):
     if info.get("leak"):
         label_leak(d)
     if not single:
-        open(os.path.join(d, "hook.txt"), "w").write(" ".join(post["slides"][0].get("big", "").split()[:7]) + "\n")
+        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
     render(d, reel=not single)
     info.update(status="pending", title=post["title"])
     save_state(state)

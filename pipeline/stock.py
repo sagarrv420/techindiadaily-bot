@@ -31,6 +31,22 @@ def _download(url, out):
     return os.path.getsize(out) > 20000
 
 
+STOP = {"a", "an", "the", "of", "in", "on", "with", "and", "at", "for", "to", "people", "person", "view", "close", "up"}
+
+
+def relevance(query, tags):
+    """How many of the query's words appear in the result's tags (prefix match, so 'antennas' ~ 'antenna').
+    Pixabay's search is loose ('satellite dish' returned a salad), so results whose tags miss the topic are dropped."""
+    words = [w for w in query.lower().replace(",", " ").split() if w not in STOP]
+    tagw = tags.lower().replace(",", " ").split()
+    return sum(any(t[:5] == w[:5] for t in tagw) for w in words), len(words)
+
+
+def _relevant(query, tags):
+    hit, n = relevance(query, tags)
+    return hit >= max(1, (n + 1) // 2)
+
+
 def _candidates_video(query, min_dur, used):
     """[(id, url, w, h, duration)] best first: vertical before horizontal, long enough, sharpest."""
     out = []
@@ -41,7 +57,7 @@ def _candidates_video(query, min_dur, used):
             files = [f for f in h.get("videos", {}).values() if f.get("url") and (f.get("size") or 0) < MAX_BYTES]
             files = [f for f in files if min(f.get("width", 0), f.get("height", 0)) >= 1080] or \
                     [f for f in files if min(f.get("width", 0), f.get("height", 0)) >= 720]
-            if files:
+            if files and _relevant(query, h.get("tags", "")):
                 f = min(files, key=lambda f: f.get("size") or 0)
                 out.append(("pb" + str(h["id"]), f["url"], f["width"], f["height"], h.get("duration", 0)))
     elif PEXELS:
@@ -83,7 +99,8 @@ def photo(query, out, used, w=1080, h=1920):
             data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
                 {"key": PIXABAY, "q": query[:100], "image_type": "photo", "orientation": "vertical",
                  "min_height": 1200, "safesearch": "true", "per_page": 30}))
-            cands = [("pb" + str(p["id"]), p.get("fullHDURL") or p["largeImageURL"]) for p in data.get("hits", [])]
+            cands = [("pb" + str(p["id"]), p.get("fullHDURL") or p["largeImageURL"]) for p in data.get("hits", [])
+                     if _relevant(query, p.get("tags", ""))]
         else:
             data = _get("https://api.pexels.com/v1/search?" + urllib.parse.urlencode(
                 {"query": query, "orientation": "portrait", "size": "large", "per_page": 20}), {"Authorization": PEXELS})
