@@ -95,6 +95,52 @@ Caption: 2-3 short lines (first line = headline with searchable keywords and one
 Use ONLY facts from the research notes. Never invent numbers, prices or dates. If the notes start with "LEAK:", the headline must say it is a leak (e.g. "Xiaomi 18 leaks on Geekbench") and the facts must read as leaked or reported, not confirmed."""
 
 
+# Image posts (stories 2-5). Sagar asked for more complete information in them (2026-12-05):
+#   "slides3" = 3-slide mini carousel (cover, the details, what it means for India)   <- default
+#   "dense"   = one image with a headline and 5-6 facts
+#   "short"   = one image with a headline and 3 short facts (the first version)
+SINGLE_FORMAT = os.environ.get("SINGLE_FORMAT", "slides3")
+
+SINGLE3_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "slug": {"type": "string"}, "title": {"type": "string"},
+        "slides": {"type": "array", "description": "exactly 3 slides: cover, details, India", "items": SPEC_SCHEMA["properties"]["slides"]["items"]},
+        "caption": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["slug", "title", "slides", "caption", "sources"],
+    "additionalProperties": False,
+}
+
+_COMMON_SINGLE = """Caption: 2-3 short lines (first line = headline with searchable keywords and one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags (Instagram allows at most 5).
+Use ONLY facts from the research notes. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, say it is not announced yet. If the notes start with "LEAK:", the headline must say it is a leak (e.g. "Xiaomi 18 leaks on Geekbench") and the facts must read as leaked or reported, not confirmed."""
+
+SINGLE3_STYLE = """You write 3-slide image posts (a mini carousel) for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India. The reader must get the COMPLETE story from the 3 slides: what it is, the key details with numbers, and what it means for India.
+All slides: cover=true, mid may be "", foot = "Source: <publication names>", theme = closest of space|agri|ai|fintech|ev|default (same on all 3). Bullet lines start with "• ", one per line, each UNDER 48 characters, each a concrete fact (numbers, specs, dates, names), no filler.
+Slide 1 (cover): tag = short ALL-CAPS topic ("AI", "SMARTPHONES", "SPACE"), big = the headline (under 45 characters, the news itself, e.g. "Google's new AI makes games for you"), mid = one short line with the key hook and one emoji (under 35 characters), small = a teaser "Swipe for ..." (under 50 characters), icon = "" or one emoji, prompt = a photo prompt for the background (wide or medium shot, sharp, daylight, no text, no money, no screens with text), search = 2-4 plain words for a matching stock photo, generic, no brand or person names.
+Slide 2 (details): tag = "WHAT'S NEW", "HOW IT WORKS", "THE SPECS" or "THE DETAILS" (whichever fits), big = a punchy summary under 30 characters (e.g. "Type it. Sketch it. Play it."), mid = "", small = 4-5 bullet facts: who, what, how, key numbers or specs, when. icon = "", prompt = "", search = "".
+Slide 3 (India): tag = "FOR INDIA" (or "WHY IT MATTERS" when the notes have no India detail), big = the India price, launch date or impact in under 30 characters (e.g. "Free till 14 December", "₹79,999 from 10 Dec"), mid = a short question to readers ending with 👇 (under 40 characters), small = 3-4 bullet facts: India price in ₹, launch/sale date, availability, what changes for Indian users. icon = "", prompt = "", search = "".
+""" + _COMMON_SINGLE
+
+DENSE_STYLE = SINGLE_STYLE.replace(
+    "big = the headline (UNDER 8 words), mid = \"\" , small = 2-3 key facts, each on its own line starting with \"• \" (each under 45 characters;",
+    "big = the headline (under 40 characters), mid = \"\" , small = 5-6 key facts (who, what, how, numbers, when, India), each on its own line starting with \"• \" (each under 50 characters;")
+
+
+def shape_single(post):
+    """Fixed layout for image posts: 3-slide posts get a photo on the cover only (text slides stay clean)."""
+    if post.get("slides"):
+        post["slides"] = post["slides"][:3]
+        for i, s in enumerate(post["slides"]):
+            s["cover"] = True
+            if i:
+                s.update(icon="", prompt="", search="", image="none.png")
+    elif post.get("slide") and SINGLE_FORMAT == "dense":
+        post["slide"]["dense"] = True
+    return post
+
+
 def ask_claude(**kw):
     """Streaming call with server-side refusal fallback; resumes pause_turn for server tools."""
     c = claude()
@@ -166,8 +212,9 @@ def write(notes, extra="", single=False):
         prompt = f"""Research notes for this post:
 {notes}
 {extra}
-Write the single-image post as JSON. Put every source URL from the notes in "sources"."""
-        system, schema = SINGLE_STYLE, SINGLE_SCHEMA
+Write the image post as JSON. Put every source URL from the notes in "sources"."""
+        system, schema = {"slides3": (SINGLE3_STYLE, SINGLE3_SCHEMA), "dense": (DENSE_STYLE, SINGLE_SCHEMA)}.get(
+            SINGLE_FORMAT, (SINGLE_STYLE, SINGLE_SCHEMA))
     else:
         ex_spec = open(os.path.join(os.path.dirname(__file__), "example_spec.json")).read()
         ex_cap = open(os.path.join(os.path.dirname(__file__), "example_caption.txt")).read()
@@ -182,11 +229,13 @@ Write the post as JSON. Put every source URL from the notes in "sources"."""
         system, schema = STYLE, SPEC_SCHEMA
     if not USE_CLAUDE:
         import free_llm
-        return free_llm.write(system, prompt, strip_ap(schema))
-    m = ask_claude(
-        max_tokens=16000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
-        system=system, messages=[{"role": "user", "content": prompt}])
-    return json.loads(text_of(m))
+        post = free_llm.write(system, prompt, strip_ap(schema))
+    else:
+        m = ask_claude(
+            max_tokens=16000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
+            system=system, messages=[{"role": "user", "content": prompt}])
+        post = json.loads(text_of(m))
+    return shape_single(post) if single else post
 
 
 def save(post, d):

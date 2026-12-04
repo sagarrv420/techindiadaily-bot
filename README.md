@@ -10,7 +10,7 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
    2. Shortlist: score ~10 stories (big name, India impact, fresh, visual); trust rule = official source or 2+ outlets;
       keep the top 5. Leaks are allowed but labelled (red LEAKED tag, NOT CONFIRMED badge, LEAK line in the caption)
       and never become the reel while a confirmed story exists
-   3. Write: story 1 -> reel script (under 30 s) + 5-slide carousel; stories 2-5 -> single-image posts; captions with
+   3. Write: story 1 -> reel script (under 30 s) + 5-slide carousel; stories 2-5 -> 3-slide image posts (cover, the details, what it means for India; `SINGLE_FORMAT` in bot/draft.py); captions with
       source, a question and 3-5 hashtags. Facts only from the articles.
    4. Create: AI images (upscaled), branded slides (Byte T logo), reel with the Neerja voice, word-by-word captions,
       transitions, progress bar, music and the same closing card every day

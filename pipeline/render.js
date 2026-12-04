@@ -4,6 +4,7 @@
 //   "tag":"01 · SPACE TECH", "big":"$75M", "mid":"headline", "small":"detail", "foot":"Source: ...",
 //   "cover":true|false, "icon":"🚀", "theme":"space|agri|ai|fintech|ev|default|leak",
 //   "leak":true -> red "NOT CONFIRMED" badge top-right (leaked / unconfirmed stories),
+//   "dense":true -> smaller headline and fact text so a slide can hold 5-6 facts,
 //   "prompt":"AI image prompt (used by gen_images.py)", "image":"bg-2.png (optional, relative to OUT_DIR)"}]}
 // If OUT_DIR/bg-N.png exists (made by gen_images.py) it is used as the slide's photo background.
 const { chromium } = require('playwright');
@@ -42,7 +43,7 @@ function slideHtml(s, i, n) {
        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)"></div>
        ${s.icon ? `<div style="position:absolute;top:170px;right:90px;font-size:280px;transform:rotate(-10deg);filter:drop-shadow(0 40px 80px ${a})">${s.icon}</div>` : ''}`;
   const stat = s.cover
-    ? `<div style="font-size:${s.big.length > 28 ? 104 : 124}px;font-weight:900;line-height:1.0;letter-spacing:-3px;text-shadow:0 8px 40px rgba(0,0,0,.5)">${esc(s.big)}</div>`
+    ? `<div style="font-size:${s.dense ? (s.big.length > 28 ? 84 : 96) : s.big.length > 28 ? 104 : 124}px;font-weight:900;line-height:1.0;letter-spacing:-3px;text-shadow:0 8px 40px rgba(0,0,0,.5)">${esc(s.big)}</div>`
     : `<div style="font-size:${s.big.length > 8 ? 140 : s.big.length > 6 ? 170 : 220}px;font-weight:900;line-height:.95;letter-spacing:-6px;background:linear-gradient(90deg,${a},#fff 55%,${b});-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))">${esc(s.big)}</div>`;
   return `<html><head><style>*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;font-family:Inter,'Noto Sans',sans-serif;color:#fff;position:relative;overflow:hidden}</style></head><body>
 ${backdrop}
@@ -56,7 +57,7 @@ ${backdrop}
   <div style="margin-top:auto;margin-bottom:56px">
     ${stat}
     ${s.mid ? `<div style="font-size:62px;font-weight:800;margin-top:28px;line-height:1.12;text-shadow:0 4px 24px rgba(0,0,0,.5)">${esc(s.mid)}</div>` : ''}
-    ${s.small ? `<div style="margin-top:40px;padding:34px 40px;border-radius:32px;background:rgba(10,10,25,.55);border:1.5px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);font-size:38px;line-height:1.42;color:#e6e6f5;white-space:pre-line;border-left:8px solid ${a}">${esc(s.small)}</div>` : ''}
+    ${s.small ? `<div style="margin-top:${s.dense ? 30 : 40}px;padding:${s.dense ? '28px 34px' : '34px 40px'};border-radius:32px;background:rgba(10,10,25,${s.dense ? .7 : .55});border:1.5px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);font-size:${s.dense ? 33 : 38}px;line-height:${s.dense ? 1.38 : 1.42};color:#e6e6f5;white-space:pre-line;border-left:8px solid ${a}">${esc(s.small)}</div>` : ''}
   </div>
   <div>
     ${n > 1 ? `<div style="display:flex;gap:10px;margin-bottom:30px">${dots}</div>` : ''}
