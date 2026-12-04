@@ -3,7 +3,7 @@
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
-      "status": "pending",
+      "status": "approved",
       "title": "Starlink Prepares for India Launch After Security Compliance",
       "kind": "main",
       "rank": 1,
@@ -12,7 +12,7 @@
       "msg_id": 13
     },
     "2026-12-04-2-google-pillowfort-ai-game-creator": {
-      "status": "pending",
+      "status": "approved",
       "title": "Google Launches Pillowfort AI Game Creation Tool",
       "kind": "single",
       "rank": 2,
@@ -30,7 +30,7 @@
       "msg_id": 17
     },
     "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
-      "status": "pending",
+      "status": "approved",
       "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
       "kind": "single",
       "rank": 4,
@@ -39,7 +39,7 @@
       "msg_id": 19
     },
     "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
-      "status": "pending",
+      "status": "approved",
       "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
       "kind": "single",
       "rank": 5,
@@ -47,5 +47,32 @@
       "created": "2026-12-04T22:31:22.504620+05:30",
       "msg_id": 21
     }
-  }
+  },
+  "queue": [
+    {
+      "draft": "2026-12-04-1-starlink-india-launch-security",
+      "what": "reel",
+      "at": "2026-12-04T22:32:25+05:30"
+    },
+    {
+      "draft": "2026-12-04-2-google-pillowfort-ai-game-creator",
+      "what": "image",
+      "at": "2026-12-04T22:32:26+05:30"
+    },
+    {
+      "draft": "2026-12-04-4-qualcomm-dedicated-ai-coprocessor",
+      "what": "image",
+      "at": "2026-12-04T22:32:27+05:30"
+    },
+    {
+      "draft": "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing",
+      "what": "image",
+      "at": "2026-12-04T22:32:28+05:30"
+    },
+    {
+      "draft": "2026-12-04-1-starlink-india-launch-security",
+      "what": "carousel",
+      "at": "2026-12-04T22:32:29+05:30"
+    }
+  ]
 }

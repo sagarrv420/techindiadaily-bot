@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "0,30 1-18 * * *"   # :00/:30 UTC = :30/:00 IST, so the 9:00, 11:00, 13:00, 15:30, 18:00, 20:00 IST slots line up
   workflow_dispatch:
+    inputs:
+      now:
+        description: "Post every approved item right away (ignore the time slots)"
+        type: boolean
+        default: false
 concurrency: { group: bot, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -25,7 +30,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           IMAGE_PROVIDER: pollinations
-        run: python bot/poll.py
+        run: python bot/poll.py ${{ inputs.now && '--now' || '' }}
       - name: Save state
         if: always()
         run: bash bot/commit.sh "poll"

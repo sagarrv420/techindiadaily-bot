@@ -9,10 +9,11 @@ Commands from the owner chat:
   /batch   -> make a full morning batch now (5 stories)
   /draft   -> make one extra reel + carousel draft now
   /status  -> pending drafts and the publishing queue
+  /postnow -> post everything already approved right away (ignores the time slots)
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
 """
-import datetime, os, re, subprocess, sys
+import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, IST, SLOTS, MIN_GAP_MIN, fmt_slot, load_state, save_state, owner, tg, say, run
@@ -74,17 +75,10 @@ def spare_story(state, batch):
     return min(c)[1] if c else None
 
 
-def publish_due(state, chat):
-    """Publish at most one due item per run, and never within MIN_GAP_MIN of the last post."""
+def publish_item(state, chat, item):
     q = state.get("queue", [])
-    due = [x for x in q if datetime.datetime.fromisoformat(x["at"]) <= now()]
-    if not due:
-        return
-    last = state.get("last_publish")
-    if last and now() - datetime.datetime.fromisoformat(last) < datetime.timedelta(minutes=MIN_GAP_MIN):
-        return
-    item = due[0]
-    q.remove(item)
+    if item in q:
+        q.remove(item)
     state["last_publish"] = now().isoformat()
     save_state(state)
     draft_id, what = item["draft"], item["what"]
@@ -94,6 +88,7 @@ def publish_due(state, chat):
         cmd += ["--reel", "--feed"]
     r = run(cmd)
     out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
+    print(out[-1500:], flush=True)
     m = re.search(r"PUBLISHED: (\S+)", out)
     if m:
         info.setdefault("links", {})[what] = m.group(1)
@@ -104,6 +99,30 @@ def publish_due(state, chat):
         info["status"] = "failed"
         say(chat, f"❌ Publishing {draft_id} ({what}) failed:\n{out[-700:]}\n\nNothing was posted for it.")
     save_state(state)
+
+
+def publish_due(state, chat):
+    """Publish at most one due item per run, and never within MIN_GAP_MIN of the last post."""
+    q = state.get("queue", [])
+    due = [x for x in q if datetime.datetime.fromisoformat(x["at"]) <= now()]
+    if not due:
+        return
+    last = state.get("last_publish")
+    if last and now() - datetime.datetime.fromisoformat(last) < datetime.timedelta(minutes=MIN_GAP_MIN):
+        return
+    publish_item(state, chat, due[0])
+
+
+def publish_all_now(state, chat):
+    """/postnow (or poll.py --now): publish every approved post in the queue right away, ignoring the time slots."""
+    q = list(state.get("queue", []))
+    if not q:
+        say(chat, "Nothing approved is waiting to be posted."); return
+    say(chat, f"🚀 Posting {len(q)} approved item(s) now...")
+    for i, item in enumerate(q):
+        if i:
+            time.sleep(20)
+        publish_item(load_state(), chat, item)
 
 
 DEPS = ["anthropic", "pillow", "edge-tts", "opencv-contrib-python-headless==4.10.0.84"]
@@ -145,6 +164,8 @@ def main():
                 actions.append(("batch", "", chat))
             elif text.startswith("/draft"):
                 actions.append(("new", "", chat))
+            elif text.startswith("/postnow"):
+                actions.append(("postnow", "", chat))
             elif text.startswith("/status"):
                 pend = [f"• {k} ({v.get('kind', 'main')})" for k, v in state["drafts"].items() if v["status"] == "pending"]
                 queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
@@ -183,6 +204,8 @@ def main():
         elif act == "new":
             say(chat, "🛠 Making a new reel + carousel draft, give me a few minutes...")
             make_draft()
+        elif act == "postnow":
+            publish_all_now(state, chat)
         elif act == "edit":
             d, text = arg
             if not d or state["drafts"].get(d, {}).get("status") not in ("pending", "approved"):
@@ -193,7 +216,10 @@ def main():
 
     state = load_state()
     if owner(state):
-        publish_due(state, str(owner(state)))
+        if "--now" in sys.argv:
+            publish_all_now(state, str(owner(state)))
+        else:
+            publish_due(state, str(owner(state)))
 
 
 if __name__ == "__main__":
