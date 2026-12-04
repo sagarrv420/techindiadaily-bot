@@ -87,15 +87,30 @@ def publish_item(state, chat, item):
     cmd = [sys.executable, "pipeline/publish.py", "--dir", os.path.join("drafts", draft_id)]
     if what == "reel":
         cmd += ["--reel", "--feed"]
+    elif what == "story":
+        cmd += ["--story"]
     r = run(cmd)
     out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
     print(out[-1500:], flush=True)
     m = re.search(r"PUBLISHED: (\S+)", out)
+    if what == "story":  # extra share of the reel: a failure here never marks the post as failed
+        if m:
+            info.setdefault("links", {})["story"] = m.group(1)
+            say(chat, "📲 Reel added to the Story too.")
+        else:
+            say(chat, f"⚠️ The reel is live, but adding it to the Story failed:\n{out[-400:]}")
+        save_state(state)
+        return
     if m:
         info.setdefault("links", {})[what] = m.group(1)
         if not any(x["draft"] == draft_id for x in q):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
+        if what == "reel":  # every reel also goes to the Story (Sagar, 2026-12-04)
+            save_state(state)
+            time.sleep(10)
+            publish_item(load_state(), chat, {"draft": draft_id, "what": "story", "at": now().isoformat()})
+            return
     else:
         info["status"] = "failed"
         say(chat, f"❌ Publishing {draft_id} ({what}) failed:\n{out[-700:]}\n\nNothing was posted for it.")

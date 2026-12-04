@@ -117,8 +117,18 @@ def container_status(cid):
 
 
 def publish_reel(ig, d, caption, feed=False):
-    """Upload DIR/reel.mp4 straight to Instagram (resumable upload, no public hosting needed).
-    feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only.
+    """Upload DIR/reel.mp4 straight to Instagram as a Reel (resumable upload, no public hosting needed).
+    feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only."""
+    return publish_video(ig, d, {"media_type": "REELS", "caption": caption, "share_to_feed": "true" if feed else "false"})
+
+
+def publish_story(ig, d):
+    """Post DIR/reel.mp4 as a Story too (Sagar, 2026-12-04). The API can't add a reel sticker, so the video itself is shared."""
+    return publish_video(ig, d, {"media_type": "STORIES"})
+
+
+def publish_video(ig, d, params):
+    """Resumable upload of DIR/reel.mp4 with the given container params, then publish.
     The upload is retried with a fresh container (Meta's upload server sometimes answers "Request processing failed")."""
     video = os.path.join(d, "reel.mp4")
     data = open(video, "rb").read()
@@ -126,11 +136,10 @@ def publish_reel(ig, d, caption, feed=False):
     for attempt, ctype in enumerate([None, None, "application/octet-stream"]):
         if attempt:
             time.sleep(45)
-        r = call("POST", f"{ig['id']}/media", {"media_type": "REELS", "upload_type": "resumable",
-                                                "caption": caption, "share_to_feed": "true" if feed else "false"})
+        r = call("POST", f"{ig['id']}/media", {**params, "upload_type": "resumable"})
         time.sleep(15)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
         ok, msg = upload_video(r["uri"], data, ctype)
-        print(f"reel upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
+        print(f"{params['media_type'].lower()} upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
         if not ok:
             st = container_status(r["id"])
             print("  container status:", json.dumps(st)[:400], flush=True)
@@ -140,14 +149,19 @@ def publish_reel(ig, d, caption, feed=False):
                 continue
         wait_ready(r["id"], tries=72)
         mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
-        return call("GET", mid, {"fields": "permalink"}).get("permalink")
-    sys.exit(f"Reel upload failed 3 times: {last}")
+        try:
+            link = call("GET", mid, {"fields": "permalink"}).get("permalink")
+        except SystemExit:
+            link = None
+        return link or f"https://www.instagram.com/stories/techindiadaily/ (media {mid})"
+    sys.exit(f"Video upload failed 3 times: {last}")
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--dir")
     ap.add_argument("--reel", action="store_true", help="publish DIR/reel.mp4 as a Reel instead of the carousel")
     ap.add_argument("--feed", action="store_true", help="with --reel: also show the Reel on the grid/feed")
+    ap.add_argument("--story", action="store_true", help="post DIR/reel.mp4 as a Story")
     a = ap.parse_args()
     if not TOKEN: sys.exit("IG_ACCESS_TOKEN is not set.")
     page = ids(); ig = page["instagram_business_account"]
@@ -156,8 +170,14 @@ def main():
     log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "posted.log")
     key = os.path.relpath(os.path.abspath(a.dir), os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     if a.reel: key += "#reel"
+    if a.story: key += "#story"
     if os.path.exists(log) and any(l.split()[1:2] == [key] for l in open(log)):
         sys.exit(f"Already published ({key} is in posted.log). Not posting again.")
+    if a.story:
+        link = publish_story(ig, a.dir)
+        with open(log, "a") as f:
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
+        print(f"PUBLISHED: {link}"); return
     if a.reel:
         caption = open(os.path.join(a.dir, "caption.txt")).read().strip()
         link = publish_reel(ig, a.dir, caption, feed=a.feed)

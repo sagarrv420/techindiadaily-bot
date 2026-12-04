@@ -19,7 +19,7 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
         ❌ Reject (use story 2)   -> (reel story) the next story becomes the reel + carousel
         ⏭ Skip                   -> (image post) dropped for the day
         reply to a post           -> edit request ("make the headline shorter"), redrafted and re-sent
-   6. Publish (IST): reel 9:00 AM · story 2 11:00 AM · story 3 1:00 PM · story 4 3:30 PM · story 5 6:00 PM · carousel 8:00 PM
+   6. Publish (IST): reel 9:00 AM (also added to the Story) · story 2 11:00 AM · story 3 1:00 PM · story 4 3:30 PM · story 5 6:00 PM · carousel 8:00 PM
       At most one post per check and never two within an hour, so late approvals don't go out in bulk.
 ```
 Telegram is checked every 30 minutes from 6:30 AM to midnight IST (GitHub's schedules can run a few minutes late).
