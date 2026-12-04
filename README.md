@@ -28,8 +28,8 @@ Commands: `/batch` (new batch now), `/draft` (one extra reel + carousel), `/stat
 "now" option when running the poll workflow by hand.
 Nothing is ever posted without your ✅. Times are in `bot/common.py` (`SLOTS`).
 
-Facebook: every Instagram post also goes to the Tech India Daily Facebook Page right after (`pipeline/publish_fb.py`:
-photo, multi-photo post for carousels, Facebook Reel). Switch: `AUTO_FACEBOOK` in `bot/poll.py`. Don't also turn on
+Facebook (off for now, Instagram only): set `AUTO_FACEBOOK = True` in `bot/poll.py` and every Instagram post also goes
+to the Tech India Daily Facebook Page right after (`pipeline/publish_fb.py`: photo, multi-photo post for carousels, Reel). Don't also turn on
 Instagram's "share to Facebook" in Accounts Center, or posts appear twice.
 
 GitHub minutes: a private repo gets 2,000 free minutes a month. This schedule uses roughly 1,700-1,900

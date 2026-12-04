@@ -77,7 +77,7 @@ def spare_story(state, batch):
 
 
 AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
-AUTO_FACEBOOK = True  # every Instagram post also goes to the Facebook Page right after (Sagar, 2026-12-04)
+AUTO_FACEBOOK = False  # True = every Instagram post also goes to the Facebook Page right after (Sagar: Instagram only for now, 2026-12-04)
 
 
 def publish_fb(chat, draft_id, what):
