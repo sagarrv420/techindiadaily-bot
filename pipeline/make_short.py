@@ -126,7 +126,9 @@ TRANSITIONS = ["slideleft", "zoomin", "smoothup", "circleopen", "wiperight", "sl
 
 
 def ass_esc(t):
-    return t.replace("{", "(").replace("}", ")").replace("\\", "/").replace("\n", " ").strip()
+    """Safe for ASS text; drops emojis/symbols the brand fonts can't draw (they show as boxes), keeps ₹."""
+    t = "".join(c for c in t if c == "₹" or ord(c) < 0x2000 or 0x2010 <= ord(c) <= 0x2027)
+    return " ".join(t.replace("{", "(").replace("}", ")").replace("\\", "/").replace("\n", " ").split())
 
 
 def highlight(txt):
@@ -158,6 +160,8 @@ def cards(scenes, hook):
             if kick:
                 ev.append(f"Dialogue: 2,{ass_time(start)},{ass_time(end)},Kick,,0,0,0,,{{\\pos(540,305)\\fad({0 if big else 160},0)}}{kick}")
             txt = highlight(fact)
+            if not big and len(fact) > 22:  # long fact lines: a bit smaller so they stay on 2 lines
+                txt = "{\\fs" + str(104 if len(fact) <= 32 else 92) + "}" + txt
             det = ass_esc(s.get("detail", ""))
             if det:
                 txt += "\\N{\\fs24}\\N{\\fnMontserrat ExtraBold\\fs60\\bord6\\shad3\\fsp0\\c&H00FFFFFF&}" + det
