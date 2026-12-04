@@ -7,8 +7,9 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
 ```
 6:00 AM IST (GitHub schedule)
    1. Collect: last-24h headlines from official newsrooms (Apple, Google, OpenAI, Samsung) + tech outlets + Indian tech sites
-   2. Shortlist: score ~10 stories (big name, India impact, fresh, visual); trust rule = official source or 2+ outlets,
-      rumours dropped; keep the top 5
+   2. Shortlist: score ~10 stories (big name, India impact, fresh, visual); trust rule = official source or 2+ outlets;
+      keep the top 5. Leaks are allowed but labelled (red LEAKED tag, NOT CONFIRMED badge, LEAK line in the caption)
+      and never become the reel while a confirmed story exists
    3. Write: story 1 -> reel script (under 30 s) + 5-slide carousel; stories 2-5 -> single-image posts; captions with
       source, a question and 3-5 hashtags. Facts only from the articles.
    4. Create: AI images (upscaled), branded slides (Byte T logo), reel with the Neerja voice, word-by-word captions,
@@ -22,7 +23,9 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
       At most one post per check and never two within an hour, so late approvals don't go out in bulk.
 ```
 Telegram is checked every 30 minutes from 6:30 AM to midnight IST (GitHub's schedules can run a few minutes late).
-Commands: `/batch` (new batch now), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule).
+Commands: `/batch` (new batch now), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule),
+`/postnow` (post everything already approved right away, ignoring the time slots). The same is available as the
+"now" option when running the poll workflow by hand.
 Nothing is ever posted without your ✅. Times are in `bot/common.py` (`SLOTS`).
 
 Facebook: turn on automatic sharing of posts and reels to the Facebook Page in Instagram's Accounts Center

@@ -12,7 +12,18 @@ Env: IG_ACCESS_TOKEN (system-user token). Never prints the token.
 import argparse, glob, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://graph.facebook.com/v21.0"
-TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip("'\"").strip()
+if TOKEN.upper().startswith("IG_ACCESS_TOKEN="):  # pasted as NAME=value
+    TOKEN = TOKEN.split("=", 1)[1].strip().strip("'\"")
+
+
+def token_shape():
+    """Describe the token without revealing it (for 'Malformed access token' errors)."""
+    odd = [n for n, bad in (("spaces or line breaks", any(c.isspace() for c in TOKEN)),
+                            ("quotes", any(c in "'\"" for c in TOKEN))) if bad]
+    return (f"The saved IG_ACCESS_TOKEN is {len(TOKEN)} characters, "
+            f"{'starts' if TOKEN.startswith('EAA') else 'does NOT start'} with EAA"
+            f"{', contains ' + ' and '.join(odd) if odd else ''}. A valid one is one line of about 200 characters starting with EAA.")
 
 def call(method, path, params=None, files=None):
     params = dict(params or {}); params["access_token"] = TOKEN
@@ -36,7 +47,8 @@ def call(method, path, params=None, files=None):
             return json.load(r)
     except urllib.error.HTTPError as e:
         msg = e.read().decode(errors="replace").replace(TOKEN, "***")
-        sys.exit(f"API error {e.code} on {path}: {msg}")
+        hint = "\n" + token_shape() if "Malformed access token" in msg or "Invalid OAuth" in msg else ""
+        sys.exit(f"API error {e.code} on {path}: {msg}{hint}")
 
 def ids():
     pages = call("GET", "me/accounts", {"fields": "id,name,access_token,instagram_business_account{id,username}"})["data"]

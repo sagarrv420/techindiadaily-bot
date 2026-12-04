@@ -3,7 +3,7 @@
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
-      "status": "failed",
+      "status": "approved",
       "title": "Starlink Prepares for India Launch After Security Compliance",
       "kind": "main",
       "rank": 1,
@@ -12,7 +12,7 @@
       "msg_id": 13
     },
     "2026-12-04-2-google-pillowfort-ai-game-creator": {
-      "status": "failed",
+      "status": "approved",
       "title": "Google Launches Pillowfort AI Game Creation Tool",
       "kind": "single",
       "rank": 2,
@@ -21,16 +21,17 @@
       "msg_id": 15
     },
     "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch": {
-      "status": "pending",
+      "status": "approved",
       "title": "Xiaomi 18 Leaks on Geekbench with Snapdragon 8 Elite Gen 6",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:30:51.328599+05:30",
-      "msg_id": 25
+      "msg_id": 25,
+      "leak": true
     },
     "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
-      "status": "failed",
+      "status": "approved",
       "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
       "kind": "single",
       "rank": 4,
@@ -39,7 +40,7 @@
       "msg_id": 19
     },
     "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
-      "status": "failed",
+      "status": "approved",
       "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
       "kind": "single",
       "rank": 5,
@@ -48,6 +49,37 @@
       "msg_id": 21
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-04-1-starlink-india-launch-security",
+      "what": "reel",
+      "at": "2026-12-04T22:39:20+05:30"
+    },
+    {
+      "draft": "2026-12-04-2-google-pillowfort-ai-game-creator",
+      "what": "image",
+      "at": "2026-12-04T22:39:21+05:30"
+    },
+    {
+      "draft": "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch",
+      "what": "image",
+      "at": "2026-12-04T22:39:22+05:30"
+    },
+    {
+      "draft": "2026-12-04-4-qualcomm-dedicated-ai-coprocessor",
+      "what": "image",
+      "at": "2026-12-04T22:39:23+05:30"
+    },
+    {
+      "draft": "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing",
+      "what": "image",
+      "at": "2026-12-04T22:39:24+05:30"
+    },
+    {
+      "draft": "2026-12-04-1-starlink-india-launch-security",
+      "what": "carousel",
+      "at": "2026-12-04T22:39:25+05:30"
+    }
+  ],
   "last_publish": "2026-12-04T22:42:37.734264+05:30"
 }

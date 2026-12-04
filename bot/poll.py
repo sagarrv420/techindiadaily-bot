@@ -9,7 +9,8 @@ Commands from the owner chat:
   /batch   -> make a full morning batch now (5 stories)
   /draft   -> make one extra reel + carousel draft now
   /status  -> pending drafts and the publishing queue
-  /postnow -> post everything already approved right away (ignores the time slots)
+  /postnow -> post everything already approved right away (ignores the time slots); also "post now"
+  /approveall -> approve every pending draft for its usual slot; also "approve all"
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
 """
@@ -164,8 +165,10 @@ def main():
                 actions.append(("batch", "", chat))
             elif text.startswith("/draft"):
                 actions.append(("new", "", chat))
-            elif text.startswith("/postnow"):
+            elif text.startswith("/postnow") or text.lower().strip(" !.") in ("post now", "post all", "post all now"):
                 actions.append(("postnow", "", chat))
+            elif text.startswith("/approveall") or text.lower().strip(" !.") in ("approve all", "approve all posts"):
+                actions.append(("approveall", "", chat))
             elif text.startswith("/status"):
                 pend = [f"• {k} ({v.get('kind', 'main')})" for k, v in state["drafts"].items() if v["status"] == "pending"]
                 queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
@@ -206,6 +209,12 @@ def main():
             make_draft()
         elif act == "postnow":
             publish_all_now(state, chat)
+        elif act == "approveall":
+            pend = [k for k, v in state["drafts"].items() if v["status"] == "pending"]
+            if not pend:
+                say(chat, "Nothing is waiting for approval.")
+            for k in pend:
+                approve(load_state(), chat, k)
         elif act == "edit":
             d, text = arg
             if not d or state["drafts"].get(d, {}).get("status") not in ("pending", "approved"):
