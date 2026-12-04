@@ -1,14 +1,14 @@
 """Free research + writing: news from public RSS feeds, writing with Google's Gemini API free tier.
 
 Needs env GEMINI_API_KEY (free key from aistudio.google.com, no card).
-Model: GEMINI_TEXT_MODEL (default gemini-2.5-flash).
+Model: GEMINI_TEXT_MODEL, else the first of MODELS that this key can use (older models get retired for new keys).
 """
 import datetime, email.utils, html, json, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 
 KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL = os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash")
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+MODELS = [m for m in [os.environ.get("GEMINI_TEXT_MODEL"), "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"] if m]
+API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 UA = {"User-Agent": "Mozilla/5.0 (techindiadaily-bot)"}
 
 # Global tech first (framework: global tech, explained for India), official newsrooms, then Indian outlets for ₹ prices/launch dates.
@@ -25,7 +25,6 @@ FEEDS = [
     ("Android Authority", "https://www.androidauthority.com/feed/", False),
     ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3", False),
     ("Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest", False),
-    ("91mobiles", "https://www.91mobiles.com/hub/feed/", False),
     ("Mint Tech", "https://www.livemint.com/rss/technology", False),
     ("ET Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", False),
     ("The Hindu Tech", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", False),
@@ -93,6 +92,8 @@ def article_text(url, limit=15000):
 
 
 def gemini(prompt, system=None, schema=None, tries=5):
+    """generateContent with retries; moves to the next model in MODELS if one is retired/unavailable (404/403)
+    or its free quota is used up (429 after retries)."""
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -101,21 +102,32 @@ def gemini(prompt, system=None, schema=None, tries=5):
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if schema:
         body["generationConfig"].update(responseMimeType="application/json", responseJsonSchema=schema)
-    for t in range(tries):
-        req = urllib.request.Request(URL, data=json.dumps(body).encode(),
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                data = json.load(r)
-            return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:300]
-            print(f"Gemini error {e.code}: {msg}")
-            if e.code in (429, 500, 503) and t < tries - 1:
-                time.sleep(30 * (t + 1)); continue
-            raise RuntimeError(f"Gemini error {e.code}: {msg}")
-        except (KeyError, IndexError):
-            raise RuntimeError("Gemini returned no text: " + json.dumps(data)[:300])
+    last = ""
+    while MODELS:
+        model = MODELS[0]
+        for t in range(tries):
+            req = urllib.request.Request(API.format(model), data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = json.load(r)
+                try:
+                    return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+                except (KeyError, IndexError):
+                    raise RuntimeError(f"Gemini ({model}) returned no text: " + json.dumps(data)[:300])
+            except urllib.error.HTTPError as e:
+                last = f"Gemini ({model}) error {e.code}: " + e.read().decode(errors="replace")[:300]
+                print(last)
+                if e.code in (404, 403):
+                    break  # model not available for this key: try the next one
+                if e.code in (429, 500, 503) and t < tries - 1:
+                    time.sleep(20 * (t + 1)); continue
+                if e.code == 429:
+                    break  # quota used up on this model: try the next one
+                raise RuntimeError(last)
+        MODELS.pop(0)
+        print("switching Gemini model ->", MODELS[0] if MODELS else "none left")
+    raise RuntimeError(last or "no Gemini model available")
 
 
 SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "items": {"type": "object", "properties": {
