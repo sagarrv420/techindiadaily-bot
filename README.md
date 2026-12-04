@@ -1,0 +1,49 @@
+# techindiadaily-bot
+
+Free daily Instagram posts for **@techindiadaily**, following the "Tech India Daily – Daily Auto News Framework": global tech news, explained for India, approved from Telegram on your phone. It runs fully in the cloud on GitHub Actions, with no laptop needed.
+
+## How it works
+
+```
+6:00 AM IST (GitHub schedule)
+   1. Collect: last-24h headlines from official newsrooms (Apple, Google, OpenAI, Samsung) + tech outlets + Indian tech sites
+   2. Shortlist: score ~10 stories (big name, India impact, fresh, visual); trust rule = official source or 2+ outlets,
+      rumours dropped; keep the top 5
+   3. Write: story 1 -> reel script (under 30 s) + 5-slide carousel; stories 2-5 -> single-image posts; captions with
+      source, a question and 3-5 hashtags. Facts only from the articles.
+   4. Create: AI images (upscaled), branded slides (Byte T logo), reel with the Neerja voice, word-by-word captions,
+      transitions, progress bar, music and the same closing card every day
+   5. Telegram: the whole batch, each post with its own buttons
+        ✅ Approve                -> queued for its time slot
+        ❌ Reject (use story 2)   -> (reel story) the next story becomes the reel + carousel
+        ⏭ Skip                   -> (image post) dropped for the day
+        reply to a post           -> edit request ("make the headline shorter"), redrafted and re-sent
+   6. Publish (IST): reel 9:00 AM · story 2 11:00 AM · story 3 1:00 PM · story 4 3:30 PM · story 5 6:00 PM · carousel 8:00 PM
+      At most one post per check and never two within an hour, so late approvals don't go out in bulk.
+```
+Telegram is checked every 30 minutes from 6:30 AM to midnight IST (GitHub's schedules can run a few minutes late).
+Commands: `/batch` (new batch now), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule).
+Nothing is ever posted without your ✅. Times are in `bot/common.py` (`SLOTS`).
+
+Facebook: turn on automatic sharing of posts and reels to the Facebook Page in Instagram's Accounts Center
+(the bot's Facebook token can't upload videos to the Page).
+
+GitHub minutes: a private repo gets 2,000 free minutes a month. This schedule uses roughly 1,700-1,900
+(36 quick checks a day plus the morning batch). If it runs short, check hourly instead of every 30 minutes, or make the repo public (secrets stay hidden).
+
+## Secrets (Settings -> Secrets and variables -> Actions)
+| Name | What |
+|---|---|
+| `GEMINI_API_KEY` | **free mode** (default): free key from aistudio.google.com. News comes from public RSS feeds and Gemini writes the post |
+| `ANTHROPIC_API_KEY` | optional **Claude mode**: if set, Claude (with web search) does research + writing instead (paid per use) |
+| `PIXABAY_API_KEY` | free key (shown at pixabay.com/api/docs after signing up): HD stock video clips for reels and photos for posts (AI images are the backup) |
+| `PEXELS_API_KEY` | optional alternative to Pixabay (Pexels has paused new keys) |
+| `TELEGRAM_BOT_TOKEN` | from @BotFather |
+| `IG_ACCESS_TOKEN` | Meta system-user token (Selfpost-bot) |
+| `TELEGRAM_CHAT_ID` | optional; otherwise the first chat that says "hi"/`/start` to the bot becomes the owner |
+
+## Files
+- `bot/draft.py`: research + write + render + send to Telegram (`--edit ID "change"` for edits)
+- `bot/poll.py`: handles button taps, replies and commands
+- `pipeline/`: `render.js` (slides), `gen_images.py` (AI backgrounds), `publish.py` (Instagram)
+- `state.json`, `drafts/`, `posted.log`: the bot's memory, committed by the workflows

@@ -1,0 +1,304 @@
+"""Make Instagram drafts and send them to Telegram for approval (Daily Auto News Framework).
+
+Usage:
+  python bot/draft.py --batch              # morning batch: top 5 stories -> #1 reel + carousel, #2-#5 single-image posts
+  python bot/draft.py                      # one extra reel + carousel draft (the /draft command)
+  python bot/draft.py --promote DRAFT_ID   # turn a single-image story into the reel + carousel (reel story was rejected)
+  python bot/draft.py --edit DRAFT_ID "change request"
+Env: GEMINI_API_KEY (free mode) or ANTHROPIC_API_KEY (Claude mode), TELEGRAM_BOT_TOKEN, (TELEGRAM_CHAT_ID optional), IMAGE_PROVIDER.
+"""
+import argparse, datetime, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from common import ROOT, MODEL, SLOTS, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+
+SPEC_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "slug": {"type": "string", "description": "short lowercase-hyphen id, e.g. farmart-series-c"},
+        "title": {"type": "string", "description": "one-line story title for the log"},
+        "slides": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "cover": {"type": "boolean"},
+                "theme": {"type": "string", "enum": ["space", "agri", "ai", "fintech", "ev", "default"]},
+                "tag": {"type": "string"}, "big": {"type": "string"}, "mid": {"type": "string"},
+                "small": {"type": "string"}, "foot": {"type": "string"}, "icon": {"type": "string"},
+                "prompt": {"type": "string"},
+                "search": {"type": "string", "description": "2-4 plain words for a stock photo search"},
+            },
+            "required": ["cover", "theme", "tag", "big", "mid", "small", "foot", "icon", "prompt", "search"],
+            "additionalProperties": False}},
+        "caption": {"type": "string"},
+        "scenes": {"type": "array", "description": "faceless short under 30 seconds: 5-7 scenes, one narration sentence each", "items": {
+            "type": "object",
+            "properties": {"line": {"type": "string"}, "prompt": {"type": "string"},
+                           "search": {"type": "string", "description": "2-4 plain words for a stock video search"}},
+            "required": ["line", "prompt", "search"], "additionalProperties": False}},
+        "sources": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["slug", "title", "slides", "caption", "scenes", "sources"],
+    "additionalProperties": False,
+}
+
+SINGLE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "slug": {"type": "string"}, "title": {"type": "string"},
+        "slide": SPEC_SCHEMA["properties"]["slides"]["items"],
+        "caption": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["slug", "title", "slide", "caption", "sources"],
+    "additionalProperties": False,
+}
+
+STYLE = """You write posts for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India. Every post gives the India angle when the notes have it: India price in ₹, India launch date, what it means for Indian users.
+
+Format: ONE story per post, a 5-slide carousel (3-5 allowed):
+1. cover (cover=true): big = the hook headline (under 45 characters), mid = a short punchy line with one emoji, small = "Swipe to see ...".
+2-4. one fact per slide: big = a number or very short figure (under 8 characters, e.g. "₹79,900", "4.2M", "-45%"), mid = what the number means (under 40 characters), small = 1-2 short sentences of context (under 200 characters), foot = "Source: <publication>". One of them should be the India angle (price, launch date or impact) when the notes have it.
+5. cover=true closing slide: big = a question to the reader, mid = "Yes or no? Comment below 👇" style line, small = "Follow @techindiadaily for India's tech news, simplified.", foot = "Save this post 🔖".
+tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
+Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags mixing broad (#technews) and topic tags (Instagram allows at most 5).
+Scenes: a faceless short UNDER 30 SECONDS (55-65 words in total, aim for 25-28 seconds) of 5-7 scenes, read by an Indian-English news presenter. Each scene = one short spoken sentence (line, 6-14 words) + a photo prompt (prompt) showing that sentence. Order: hook in scene 1 (under 8 words, e.g. "Apple just cut the iPhone price in India!") -> what happened -> why it matters for India -> last scene asks a short question and ends "Follow Techiee India Daily for more." Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"). No emojis, hashtags or URLs in lines. Photo prompts: real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
+Stock search (search, on every scene and slide): 2-4 plain English words to find a matching real stock video/photo, generic and visual, with no brand, product or person names (e.g. "person paying smartphone", "data center servers", "mumbai street traffic", "rocket launch", "electric car charging", "office team laptop").
+Tone: human, conversational, Indian-English friendly. Use ONLY facts from the research notes; mark company claims as company figures. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, don't guess it."""
+
+SINGLE_STYLE = """You write single-image posts for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India.
+One 1080x1350 image (slide) with: cover=true, tag = short ALL-CAPS topic label ("AI", "SMARTPHONES", "SPACE"), big = the headline (UNDER 8 words), mid = "" , small = 2-3 key facts, each on its own line starting with "• " (each under 45 characters; include the India price/launch/impact if the notes have it), foot = "Source: <publication>", icon = "" or one emoji, theme = closest of space|agri|ai|fintech|ev|default, prompt = a photo prompt for the background (wide or medium shot, sharp, daylight, no text, no money, no screens with text), search = 2-4 plain words for a matching stock photo, generic, no brand or person names (e.g. "smartphone in hand", "rocket launch").
+Caption: 2-3 short lines (first line = headline with searchable keywords and one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags (Instagram allows at most 5).
+Use ONLY facts from the research notes. Never invent numbers, prices or dates."""
+
+
+def ask_claude(**kw):
+    """Streaming call with server-side refusal fallback; resumes pause_turn for server tools."""
+    c = claude()
+    msgs = kw.pop("messages")
+    for _ in range(6):
+        with c.beta.messages.stream(model=MODEL, messages=msgs, **FALLBACK, **kw) as s:
+            m = s.get_final_message()
+        if m.stop_reason == "pause_turn":
+            msgs = msgs + [{"role": "assistant", "content": m.content}]
+            continue
+        if m.stop_reason == "refusal":
+            sys.exit("Claude declined this request.")
+        return m
+    return m
+
+
+def text_of(m):
+    return "".join(b.text for b in m.content if getattr(b, "type", "") == "text")
+
+
+def recent_titles(state):
+    titles = [d.get("title", "") for d in state["drafts"].values()][-40:]
+    log = os.path.join(ROOT, "posted.log")
+    if os.path.exists(log):
+        titles += [l.strip() for l in open(log)][-40:]
+    return "\n".join(t for t in titles if t)
+
+
+USE_CLAUDE = bool(os.environ.get("ANTHROPIC_API_KEY"))  # otherwise free: RSS feeds + Gemini free tier
+
+
+def strip_ap(x):
+    if isinstance(x, dict):
+        return {k: strip_ap(v) for k, v in x.items() if k != "additionalProperties"}
+    if isinstance(x, list):
+        return [strip_ap(v) for v in x]
+    return x
+
+
+BATCH_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "items": {"type": "object", "properties": {
+    "title": {"type": "string"}, "score": {"type": "integer"}, "why": {"type": "string"},
+    "notes": {"type": "string"}, "sources": {"type": "array", "items": {"type": "string"}}},
+    "required": ["title", "score", "why", "notes", "sources"], "additionalProperties": False}}},
+    "required": ["stories"], "additionalProperties": False}
+
+
+def research_batch(avoid, n=5):
+    """Framework steps 1-2: collect last-24h news, score, keep the top n (best first)."""
+    today = datetime.datetime.now(IST).strftime("%d %B %Y")
+    if not USE_CLAUDE:
+        import free_llm
+        return free_llm.research_batch(avoid, today, n)
+    m = ask_claude(
+        max_tokens=32000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": BATCH_SCHEMA}},
+        tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 15,
+                "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}],
+        messages=[{"role": "user", "content": f"""Today is {today} (India time). You are the ideation agent for @techindiadaily, an Instagram page that explains global tech news for India.
+1. Collect: search for technology news from the last 24 hours (official newsrooms such as Apple, Google, OpenAI, Samsung, ISRO, plus established tech outlets; Indian tech sites for India prices and launch dates).
+   Trust rule: keep a story only if it has an official source or at least 2 trusted outlets. Drop rumours, leaks and single-source claims.
+2. Score about 10 different stories out of 10: big name (0-3), India impact: India launch, price in rupees, Indian users affected (0-3), freshness: broke in the last 12 hours (0-2), visual: a product, gadget or demo to show (0-2).
+3. Return the top {n}, best first. Skip anything that repeats these already-covered stories:
+{avoid or '(none yet)'}
+For each: title, score, why (one line), notes = 6-10 concrete facts with numbers plus an "India angle" line (India price/launch/impact, or "not announced"), and the source URLs."""}])
+    return json.loads(text_of(m))["stories"][:n]
+
+
+def write(notes, extra="", single=False):
+    if single:
+        prompt = f"""Research notes for this post:
+{notes}
+{extra}
+Write the single-image post as JSON. Put every source URL from the notes in "sources"."""
+        system, schema = SINGLE_STYLE, SINGLE_SCHEMA
+    else:
+        ex_spec = open(os.path.join(os.path.dirname(__file__), "example_spec.json")).read()
+        ex_cap = open(os.path.join(os.path.dirname(__file__), "example_caption.txt")).read()
+        prompt = f"""Example post (style reference only):
+SPEC: {ex_spec}
+CAPTION: {ex_cap}
+
+Research notes for today's post:
+{notes}
+{extra}
+Write the post as JSON. Put every source URL from the notes in "sources"."""
+        system, schema = STYLE, SPEC_SCHEMA
+    if not USE_CLAUDE:
+        import free_llm
+        return free_llm.write(system, prompt, strip_ap(schema))
+    m = ask_claude(
+        max_tokens=16000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
+        system=system, messages=[{"role": "user", "content": prompt}])
+    return json.loads(text_of(m))
+
+
+def save(post, d):
+    os.makedirs(d, exist_ok=True)
+    spec = {"handle": "@techindiadaily", "slides": []}
+    slides = post["slides"] if "slides" in post else [dict(post["slide"], cover=True)]
+    for s in slides[:5]:
+        spec["slides"].append({k: v for k, v in s.items() if v not in ("", None) or k == "cover"})
+    json.dump(spec, open(os.path.join(d, "spec.json"), "w"), indent=1, ensure_ascii=False)
+    open(os.path.join(d, "caption.txt"), "w").write(post["caption"].strip() + "\n")
+    if "scenes" in post:
+        scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
+        json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
+        open(os.path.join(d, "narration.txt"), "w").write(" ".join(s["line"] for s in scenes) + "\n")
+    open(os.path.join(d, "sources.txt"), "w").write("\n".join(post["sources"]) + "\n")
+    open(os.path.join(d, "notes.md"), "w").write(post.get("_notes", ""))
+
+
+def clean(d):
+    import shutil
+    shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
+    for f in os.listdir(d):
+        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt"):
+            os.remove(os.path.join(d, f))
+
+
+def make_post(state, notes, kind, rank, batch, extra=""):
+    """Write + render one post. kind: main (reel + carousel) or single (one image)."""
+    post = write(notes, extra, single=(kind == "single"))
+    post["_notes"] = notes
+    slug = re.sub(r"[^a-z0-9]+", "-", post["slug"].lower()).strip("-")[:40] or "post"
+    draft_id = f"{batch}-{rank}-{slug}"
+    while draft_id in state["drafts"]:
+        draft_id += "x"
+    d = os.path.join(ROOT, "drafts", draft_id)
+    save(post, d)
+    if kind == "main":
+        cover = post["slides"][0].get("big", "")
+        open(os.path.join(d, "hook.txt"), "w").write(" ".join(cover.split()[:7]) + "\n")
+    render(d, reel=(kind == "main"))
+    state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
+                                 "batch": batch, "created": datetime.datetime.now(IST).isoformat()}
+    save_state(state)
+    return draft_id
+
+
+def new_batch(state, chat):
+    """Morning run: top 5 -> #1 reel + carousel, #2-#5 single-image posts, each sent with its own buttons."""
+    batch = datetime.datetime.now(IST).strftime("%Y-%m-%d")
+    stories = research_batch(recent_titles(state))
+    ids = []
+    for rank, st in enumerate(stories, 1):
+        try:
+            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch))
+        except Exception as e:
+            print(f"story {rank} failed: {e}")
+            if rank == 1:
+                raise
+    lines = [f"☀️ Today's batch: {len(ids)} stories. Approve the ones you like; approved posts go out at these times (IST):",
+             f"1️⃣ Reel {fmt_slot(SLOTS['reel'])} + carousel {fmt_slot(SLOTS['carousel'])}"]
+    lines += [f"{r}️⃣ {fmt_slot(SLOTS[r])}" for r in range(2, len(ids) + 1)]
+    lines.append("If you reject the reel story, story 2 becomes the reel.")
+    say(chat, "\n".join(lines))
+    for draft_id in ids:
+        send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+        save_state(state)
+    print("BATCH", ids)
+
+
+def new_draft(state, chat):
+    """/draft: one extra reel + carousel post from the best fresh story."""
+    st = research_batch(recent_titles(state), 1)[0]
+    draft_id = make_post(state, st["notes"], "main", 1, datetime.datetime.now(IST).strftime("%Y-%m-%d"))
+    send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+    save_state(state)
+    print("DRAFT", draft_id)
+
+
+def promote(state, chat, spare_id):
+    """The reel story was rejected: the given single-image story becomes the reel + carousel."""
+    info = state["drafts"][spare_id]
+    notes = open(os.path.join(ROOT, "drafts", spare_id, "notes.md")).read()
+    info["status"] = "promoted"
+    save_state(state)
+    draft_id = make_post(state, notes, "main", 1, info.get("batch") or datetime.datetime.now(IST).strftime("%Y-%m-%d"))
+    say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
+    send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+    save_state(state)
+
+
+def edit_draft(state, chat, draft_id, request):
+    d = os.path.join(ROOT, "drafts", draft_id)
+    info = state["drafts"][draft_id]
+    single = info.get("kind") == "single"
+    notes = open(os.path.join(d, "notes.md")).read() if os.path.exists(os.path.join(d, "notes.md")) else ""
+    current = {"spec": open(os.path.join(d, "spec.json")).read(), "caption": open(os.path.join(d, "caption.txt")).read()}
+    post = write(notes, f"\nCurrent draft:\n{json.dumps(current, ensure_ascii=False)}\n\nThe page owner asked for this change: {request}\n"
+                        "Apply the change and keep everything else the same unless the change requires it.", single=single)
+    post["_notes"] = notes
+    clean(d)
+    save(post, d)
+    if not single:
+        open(os.path.join(d, "hook.txt"), "w").write(" ".join(post["slides"][0].get("big", "").split()[:7]) + "\n")
+    render(d, reel=not single)
+    info.update(status="pending", title=post["title"])
+    save_state(state)
+    send_draft(chat, draft_id, d, info)
+    save_state(state)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch", action="store_true")
+    ap.add_argument("--promote", metavar="DRAFT_ID")
+    ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
+    a = ap.parse_args()
+    state = load_state()
+    chat = owner(state)
+    if not chat:
+        sys.exit("No Telegram chat linked yet: send /start to the bot first.")
+    try:
+        if a.edit:
+            edit_draft(state, chat, *a.edit)
+        elif a.promote:
+            promote(state, chat, a.promote)
+        elif a.batch:
+            new_batch(state, chat)
+        else:
+            new_draft(state, chat)
+    except Exception as e:
+        say(chat, f"⚠️ The draft run failed: {str(e)[:300]}\nSend /batch or /draft to try again.")
+        raise
+
+
+if __name__ == "__main__":
+    main()

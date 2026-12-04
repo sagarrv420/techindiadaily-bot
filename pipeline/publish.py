@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Publish an approved carousel (or single image) to Instagram.
+
+Images are hosted on catbox.moe (IMAGE_HOST=catbox; refuses uploads from the cloud as of 2026-12-04) or as unpublished
+Facebook Page photos (IMAGE_HOST=page, default; needs pages_manage_posts on the token), so Instagram can fetch them.
+
+Usage:
+  python3 publish.py --check                      # read-only token test
+  python3 publish.py --dir DRAFT_DIR              # publish DRAFT_DIR/slide-*.png + caption.txt
+Env: IG_ACCESS_TOKEN (system-user token). Never prints the token.
+"""
+import argparse, glob, json, os, sys, time, urllib.parse, urllib.request
+
+API = "https://graph.facebook.com/v21.0"
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+
+def call(method, path, params=None, files=None):
+    params = dict(params or {}); params["access_token"] = TOKEN
+    url = f"{API}/{path}"
+    if method == "GET":
+        req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params))
+    elif files:
+        boundary = "----selfpost" + str(time.time_ns())
+        body = b""
+        for k, v in params.items():
+            body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+        for k, p in files.items():
+            body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"; filename=\"{os.path.basename(p)}\"\r\n"
+                     "Content-Type: image/png\r\n\r\n").encode() + open(p, "rb").read() + b"\r\n"
+        body += f"--{boundary}--\r\n".encode()
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    else:
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace").replace(TOKEN, "***")
+        sys.exit(f"API error {e.code} on {path}: {msg}")
+
+def ids():
+    pages = call("GET", "me/accounts", {"fields": "id,name,access_token,instagram_business_account{id,username}"})["data"]
+    for p in pages:
+        if p.get("instagram_business_account"):
+            return p
+    sys.exit("No Page with a linked Instagram account found for this token.")
+
+def host_image(page, path):
+    ptoken = page["access_token"]
+    global TOKEN
+    saved, TOKEN = TOKEN, ptoken
+    r = call("POST", f"{page['id']}/photos", {"published": "false", "temporary": "true"}, files={"source": path})
+    url = call("GET", r["id"], {"fields": "images"})["images"][0]["source"]
+    TOKEN = saved
+    return url
+
+def host_catbox(path):
+    """Upload to catbox.moe (free, public) and return the direct file URL."""
+    boundary = "----selfpost" + str(time.time_ns())
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"reqtype\"\r\n\r\nfileupload\r\n"
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"fileToUpload\"; filename=\"{os.path.basename(path)}\"\r\n"
+            "Content-Type: image/png\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request("https://catbox.moe/user/api.php", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "selfpost"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        url = r.read().decode().strip()
+    if not url.startswith("https://"): sys.exit(f"catbox upload failed: {url[:200]}")
+    return url
+
+def to_jpeg(path):
+    """Instagram only accepts JPEG for images; convert PNG slides to high-quality JPEG."""
+    from PIL import Image
+    out = path.rsplit(".", 1)[0] + ".jpg"
+    Image.open(path).convert("RGB").save(out, "JPEG", quality=92)
+    return out
+
+def wait_ready(cid, tries=30):
+    for _ in range(tries):
+        s = call("GET", cid, {"fields": "status_code"}).get("status_code")
+        if s == "FINISHED": return
+        if s == "ERROR": sys.exit(f"Media container {cid} failed processing")
+        time.sleep(5)
+    sys.exit("Timed out waiting for media processing")
+
+def publish_reel(ig, d, caption, feed=False):
+    """Upload DIR/reel.mp4 straight to Instagram (resumable upload, no public hosting needed).
+    feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only."""
+    video = os.path.join(d, "reel.mp4")
+    r = call("POST", f"{ig['id']}/media", {"media_type": "REELS", "upload_type": "resumable",
+                                            "caption": caption, "share_to_feed": "true" if feed else "false"})
+    data = open(video, "rb").read()
+    req = urllib.request.Request(r["uri"], data=data, headers={
+        "Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            json.load(resp)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Reel upload failed {e.code}: {e.read().decode(errors='replace')[:300].replace(TOKEN, '***')}")
+    wait_ready(r["id"], tries=72)
+    mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
+    return call("GET", mid, {"fields": "permalink"}).get("permalink")
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--dir")
+    ap.add_argument("--reel", action="store_true", help="publish DIR/reel.mp4 as a Reel instead of the carousel")
+    ap.add_argument("--feed", action="store_true", help="with --reel: also show the Reel on the grid/feed")
+    a = ap.parse_args()
+    if not TOKEN: sys.exit("IG_ACCESS_TOKEN is not set.")
+    page = ids(); ig = page["instagram_business_account"]
+    if a.check:
+        print(f"OK: Page '{page['name']}' -> Instagram @{ig['username']} (id {ig['id']})"); return
+    log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "posted.log")
+    key = os.path.relpath(os.path.abspath(a.dir), os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    if a.reel: key += "#reel"
+    if os.path.exists(log) and any(l.split()[1:2] == [key] for l in open(log)):
+        sys.exit(f"Already published ({key} is in posted.log). Not posting again.")
+    if a.reel:
+        caption = open(os.path.join(a.dir, "caption.txt")).read().strip()
+        link = publish_reel(ig, a.dir, caption, feed=a.feed)
+        with open(log, "a") as f:
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
+        print(f"PUBLISHED: {link}"); return
+    slides = sorted(glob.glob(os.path.join(a.dir, "slide-*.png")))
+    caption = open(os.path.join(a.dir, "caption.txt")).read().strip()
+    if not slides: sys.exit("No slide-*.png in " + a.dir)
+    if os.environ.get("IMAGE_HOST", "page") == "catbox":
+        urls = [host_catbox(to_jpeg(s)) for s in slides]
+    else:
+        urls = [host_image(page, s) for s in slides]
+    print("hosted:", *urls, sep="\n  ")
+    if len(urls) == 1:
+        cid = call("POST", f"{ig['id']}/media", {"image_url": urls[0], "caption": caption})["id"]
+    else:
+        children = [call("POST", f"{ig['id']}/media", {"image_url": u, "is_carousel_item": "true"})["id"] for u in urls]
+        for c in children: wait_ready(c)
+        cid = call("POST", f"{ig['id']}/media", {"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})["id"]
+    wait_ready(cid)
+    mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
+    link = call("GET", mid, {"fields": "permalink"}).get("permalink")
+    with open(log, "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
+    print(f"PUBLISHED: {link}")
+
+if __name__ == "__main__":
+    main()

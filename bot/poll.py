@@ -1,0 +1,193 @@
+"""Read new Telegram messages/buttons, act on them, and publish approved posts when their time comes.
+Runs every ~30 minutes from GitHub Actions.
+
+Buttons:
+  ✅ Approve                 -> queue the post for its time slot (common.SLOTS, IST)
+  ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel + carousel
+  ⏭ Skip                    -> single-image post dropped for the day
+Commands from the owner chat:
+  /batch   -> make a full morning batch now (5 stories)
+  /draft   -> make one extra reel + carousel draft now
+  /status  -> pending drafts and the publishing queue
+  a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
+The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
+"""
+import datetime, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from common import ROOT, IST, SLOTS, MIN_GAP_MIN, fmt_slot, load_state, save_state, owner, tg, say, run
+
+
+def now():
+    return datetime.datetime.now(IST)
+
+
+def latest_pending(state):
+    p = [k for k, v in state["drafts"].items() if v["status"] == "pending"]
+    main = [k for k in p if state["drafts"][k].get("kind", "main") == "main"]
+    return (main or p or [None])[-1]
+
+
+def slot_time(hhmm):
+    h, m = map(int, hhmm.split(":"))
+    return now().replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def approve(state, chat, draft_id):
+    info = state["drafts"].get(draft_id)
+    if not info or info["status"] != "pending":
+        say(chat, f"{draft_id} is not waiting for approval (status: {info and info['status']})."); return
+    info["status"] = "approved"
+    q = state.setdefault("queue", [])
+    if info.get("kind", "main") == "main":
+        items = [("reel", SLOTS["reel"]), ("carousel", SLOTS["carousel"])]
+    else:
+        items = [("image", SLOTS.get(info.get("rank"), SLOTS[5]))]
+    msg = []
+    for what, hhmm in items:
+        at = slot_time(hhmm)
+        q.append({"draft": draft_id, "what": what, "at": at.isoformat()})
+        msg.append(f"{what} at {fmt_slot(hhmm)}" if at > now() else f"{what} in the next free slot (soon)")
+    q.sort(key=lambda x: x["at"])
+    save_state(state)
+    say(chat, f"✅ Approved {draft_id}: " + ", ".join(msg) + " IST.")
+
+
+def drop(state, draft_id, status):
+    if draft_id in state["drafts"] and state["drafts"][draft_id]["status"] in ("pending", "approved"):
+        state["drafts"][draft_id]["status"] = status
+    state["queue"] = [x for x in state.get("queue", []) if x["draft"] != draft_id]
+    save_state(state)
+
+
+def spare_story(state, batch):
+    """Best remaining single-image story of the same batch (not yet published)."""
+    c = [(v.get("rank", 9), k) for k, v in state["drafts"].items()
+         if v.get("batch") == batch and v.get("kind") == "single" and v["status"] in ("pending", "approved")]
+    return min(c)[1] if c else None
+
+
+def publish_due(state, chat):
+    """Publish at most one due item per run, and never within MIN_GAP_MIN of the last post."""
+    q = state.get("queue", [])
+    due = [x for x in q if datetime.datetime.fromisoformat(x["at"]) <= now()]
+    if not due:
+        return
+    last = state.get("last_publish")
+    if last and now() - datetime.datetime.fromisoformat(last) < datetime.timedelta(minutes=MIN_GAP_MIN):
+        return
+    item = due[0]
+    q.remove(item)
+    state["last_publish"] = now().isoformat()
+    save_state(state)
+    draft_id, what = item["draft"], item["what"]
+    info = state["drafts"].get(draft_id, {})
+    cmd = [sys.executable, "pipeline/publish.py", "--dir", os.path.join("drafts", draft_id)]
+    if what == "reel":
+        cmd += ["--reel", "--feed"]
+    r = run(cmd)
+    out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
+    m = re.search(r"PUBLISHED: (\S+)", out)
+    if m:
+        info.setdefault("links", {})[what] = m.group(1)
+        if not any(x["draft"] == draft_id for x in q):
+            info["status"] = "published"
+        say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
+    else:
+        info["status"] = "failed"
+        say(chat, f"❌ Publishing {draft_id} ({what}) failed:\n{out[-700:]}\n\nNothing was posted for it.")
+    save_state(state)
+
+
+DEPS = ["anthropic", "pillow", "edge-tts", "opencv-contrib-python-headless==4.10.0.84"]
+
+
+def make_draft(extra=None):
+    # Writing/rendering needs extra packages; installed only when needed so routine checks stay under a minute.
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *DEPS], cwd=ROOT)
+    cmd = [sys.executable, "bot/draft.py"] + (extra or [])
+    print("+", cmd, flush=True)
+    subprocess.run(cmd, cwd=ROOT)
+
+
+def main():
+    state = load_state()
+    updates = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": 0,
+                                "allowed_updates": ["message", "callback_query"]}) or []
+    actions = []
+    for u in updates:
+        state["offset"] = u["update_id"] + 1
+        if "callback_query" in u:
+            q = u["callback_query"]; chat = str(q["message"]["chat"]["id"])
+            tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": "Got it"})
+            if chat != str(owner(state)): continue
+            act, _, draft_id = q.get("data", "").partition(":")
+            actions.append((act, draft_id, chat))
+        elif "message" in u:
+            msg = u["message"]; chat = str(msg["chat"]["id"]); text = (msg.get("text") or "").strip()
+            if not owner(state) and text.lower().startswith(("/start", "hi")) and msg["chat"]["type"] == "private":
+                state["owner_chat_id"] = chat
+                say(chat, "✅ Linked! Each morning around 6 AM IST you'll get the day's batch here: story 1 as a reel + carousel, "
+                          "stories 2-5 as image posts. Approve what you like; approved posts go out from 9 AM.\n"
+                          "Commands: /batch (new batch now), /draft (one extra reel), /status.")
+                continue
+            if chat != str(owner(state)): continue
+            if text.startswith("/start"):
+                say(chat, "Already linked. Commands: /batch, /draft, /status.")
+            elif text.startswith("/batch"):
+                actions.append(("batch", "", chat))
+            elif text.startswith("/draft"):
+                actions.append(("new", "", chat))
+            elif text.startswith("/status"):
+                pend = [f"• {k} ({v.get('kind', 'main')})" for k, v in state["drafts"].items() if v["status"] == "pending"]
+                queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
+                         for x in state.get("queue", [])]
+                say(chat, "Waiting for approval:\n" + ("\n".join(pend) or "none") + "\n\nScheduled:\n" + ("\n".join(queue) or "none"))
+            elif text:
+                target = None
+                rid = (msg.get("reply_to_message") or {}).get("message_id")
+                if rid:
+                    target = next((k for k, v in state["drafts"].items() if v.get("msg_id") == rid), None)
+                actions.append(("edit", (target or latest_pending(state), text), chat))
+    save_state(state)  # save offset first so a crash never repeats an action
+
+    for act, arg, chat in actions:
+        state = load_state()
+        if act == "approve":
+            approve(state, chat, arg)
+        elif act in ("reject", "redo"):
+            info = state["drafts"].get(arg)
+            if not info or info["status"] not in ("pending", "approved"):
+                say(chat, f"{arg} can't be rejected now (status: {info and info['status']})."); continue
+            drop(state, arg, "rejected")
+            spare = spare_story(state, info.get("batch"))
+            if spare:
+                drop(state, spare, "promoted")
+                say(chat, "❌ Rejected. Making the next story into the reel + carousel, give me a few minutes...")
+                make_draft(["--promote", spare])
+            else:
+                say(chat, "❌ Rejected. No other story left in this batch; send /draft for a fresh one.")
+        elif act == "skip":
+            drop(state, arg, "skipped")
+            say(chat, f"⏭ Skipped {arg}.")
+        elif act == "batch":
+            say(chat, "🛠 Making a new batch of 5 stories, this takes 10-20 minutes...")
+            make_draft(["--batch"])
+        elif act == "new":
+            say(chat, "🛠 Making a new reel + carousel draft, give me a few minutes...")
+            make_draft()
+        elif act == "edit":
+            d, text = arg
+            if not d or state["drafts"].get(d, {}).get("status") not in ("pending", "approved"):
+                say(chat, "There's no draft waiting right now. Send /draft for a new one."); continue
+            drop(state, d, "pending")  # an edited draft needs approving again
+            say(chat, f"✏️ Updating {d}: \"{text[:200]}\"")
+            make_draft(["--edit", d, text])
+
+    state = load_state()
+    if owner(state):
+        publish_due(state, str(owner(state)))
+
+
+if __name__ == "__main__":
+    main()

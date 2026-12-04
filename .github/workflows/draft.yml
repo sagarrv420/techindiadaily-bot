@@ -1,0 +1,34 @@
+name: Morning batch (6:00 AM IST)
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 6:00 AM IST: collect, score, top 5, write, render, send for approval
+  workflow_dispatch:
+concurrency: { group: bot, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q anthropic pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
+      - name: Make the morning batch and send it to Telegram
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          IMAGE_PROVIDER: pollinations
+        run: |
+          python bot/poll.py   # pick up /start or pending button taps first
+          python bot/draft.py --batch
+      - name: Save state
+        if: always()
+        run: bash bot/commit.sh "draft"

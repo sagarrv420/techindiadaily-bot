@@ -1,0 +1,205 @@
+"""Free research + writing: news from public RSS feeds, writing with Google's Gemini API free tier.
+
+Needs env GEMINI_API_KEY (free key from aistudio.google.com, no card).
+Model: GEMINI_TEXT_MODEL (default gemini-2.5-flash).
+"""
+import datetime, email.utils, html, json, os, re, time, urllib.request
+import xml.etree.ElementTree as ET
+
+KEY = os.environ.get("GEMINI_API_KEY", "")
+MODEL = os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash")
+URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+UA = {"User-Agent": "Mozilla/5.0 (techindiadaily-bot)"}
+
+# Global tech first (framework: global tech, explained for India), official newsrooms, then Indian outlets for ₹ prices/launch dates.
+FEEDS = [
+    ("Apple Newsroom", "https://www.apple.com/newsroom/rss-feed.rss", True),
+    ("Google Blog", "https://blog.google/rss/", True),
+    ("OpenAI News", "https://openai.com/news/rss.xml", True),
+    ("Samsung Newsroom", "https://news.samsung.com/global/feed", True),
+    ("The Verge", "https://www.theverge.com/rss/index.xml", False),
+    ("TechCrunch", "https://techcrunch.com/feed/", False),
+    ("Engadget", "https://www.engadget.com/rss.xml", False),
+    ("9to5Google", "https://9to5google.com/feed/", False),
+    ("9to5Mac", "https://9to5mac.com/feed/", False),
+    ("Android Authority", "https://www.androidauthority.com/feed/", False),
+    ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3", False),
+    ("Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest", False),
+    ("91mobiles", "https://www.91mobiles.com/hub/feed/", False),
+    ("Mint Tech", "https://www.livemint.com/rss/technology", False),
+    ("ET Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", False),
+    ("The Hindu Tech", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", False),
+    ("Inc42", "https://inc42.com/feed/", False),
+]
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def fetch(url, timeout=30):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+def _when(txt):
+    if not txt:
+        return None
+    try:
+        w = email.utils.parsedate_to_datetime(txt)
+    except Exception:
+        try:
+            w = datetime.datetime.fromisoformat(txt.strip().replace("Z", "+00:00"))
+        except Exception:
+            return None
+    return w if w.tzinfo else w.replace(tzinfo=datetime.timezone.utc)
+
+
+def headlines(hours=24):
+    """Last-24h headlines from all feeds (RSS or Atom), newest first, with source name and age."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    items, seen = [], set()
+    for name, url, official in FEEDS:
+        try:
+            root = ET.fromstring(fetch(url))
+        except Exception as e:
+            print(f"feed failed {name}: {e}"); continue
+        entries = list(root.iter("item")) or list(root.iter(ATOM + "entry"))
+        for it in entries[:40]:
+            title = (it.findtext("title") or it.findtext(ATOM + "title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            if not link:
+                l = it.find(ATOM + "link")
+                link = l.get("href", "") if l is not None else ""
+            desc = it.findtext("description") or it.findtext(ATOM + "summary") or it.findtext(ATOM + "content") or ""
+            desc = " ".join(re.sub("<[^>]+>", " ", html.unescape(desc)).split())
+            when = _when(it.findtext("pubDate") or it.findtext(ATOM + "published") or it.findtext(ATOM + "updated"))
+            if not title or not link or link in seen or (when and when < now - datetime.timedelta(hours=hours)):
+                continue
+            seen.add(link)
+            age = round((now - when).total_seconds() / 3600, 1) if when else None
+            items.append({"title": html.unescape(title), "link": link, "source": name, "official": official,
+                          "age_h": age, "summary": desc[:300]})
+    items.sort(key=lambda x: x["age_h"] if x["age_h"] is not None else 99)
+    return items[:150]
+
+
+def article_text(url, limit=15000):
+    try:
+        raw = fetch(url).decode("utf-8", "replace")
+    except Exception as e:
+        return f"(could not fetch article: {e})"
+    raw = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form)[^>]*>.*?</\1>", " ", raw)
+    paras = re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)
+    text = "\n".join(" ".join(html.unescape(re.sub("<[^>]+>", " ", p)).split()) for p in paras)
+    return "\n".join(l for l in text.splitlines() if len(l) > 40)[:limit]
+
+
+def gemini(prompt, system=None, schema=None, tries=5):
+    if not KEY:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.7}}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    if schema:
+        body["generationConfig"].update(responseMimeType="application/json", responseJsonSchema=schema)
+    for t in range(tries):
+        req = urllib.request.Request(URL, data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                data = json.load(r)
+            return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace")[:300]
+            print(f"Gemini error {e.code}: {msg}")
+            if e.code in (429, 500, 503) and t < tries - 1:
+                time.sleep(30 * (t + 1)); continue
+            raise RuntimeError(f"Gemini error {e.code}: {msg}")
+        except (KeyError, IndexError):
+            raise RuntimeError("Gemini returned no text: " + json.dumps(data)[:300])
+
+
+SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "items": {"type": "object", "properties": {
+    "index": {"type": "integer", "description": "best headline for this story"},
+    "also": {"type": "array", "items": {"type": "integer"}, "description": "other headlines about the SAME story"},
+    "big_name": {"type": "integer", "description": "0-3: Apple, Google, OpenAI, Samsung, ISRO, Microsoft, Meta, Nvidia and similar = 3"},
+    "india": {"type": "integer", "description": "0-3: India launch, price in rupees, Indian users affected"},
+    "visual": {"type": "integer", "description": "0-2: has a product, gadget or demo to show"},
+    "rumour": {"type": "boolean", "description": "true if it is a leak, rumour or unconfirmed report"},
+    "why": {"type": "string"}},
+    "required": ["index", "also", "big_name", "india", "visual", "rumour", "why"]}}}, "required": ["stories"]}
+
+
+def shortlist(avoid, today, n=5):
+    """Framework step 2: score ~10 stories, keep the top n that pass the trust rule."""
+    items = headlines()
+    if not items:
+        raise RuntimeError("No fresh headlines from the news feeds")
+    listing = "\n".join(f"{i}. [{x['source']}{', official' if x['official'] else ''}, {x['age_h']}h ago] {x['title']} | {x['summary'][:140]}"
+                         for i, x in enumerate(items))
+    got = json.loads(gemini(f"""Today is {today} (India time). You choose stories for @techindiadaily, an Instagram page that explains
+global tech news for Indian readers (India price in rupees, India launch date, what it means for Indian users).
+From the headlines below, find the 10 most interesting DIFFERENT stories. For each, list every other headline about the same story in "also",
+and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip stories that repeat these already-covered ones:
+{avoid or '(none yet)'}
+
+Headlines:
+{listing}""", schema=SCORE_SCHEMA))["stories"]
+    ranked, used = [], set()
+    for s in got:
+        idx = [i for i in [s["index"]] + s.get("also", []) if 0 <= i < len(items)]
+        if not idx or idx[0] in used or s.get("rumour"):
+            continue
+        group = [items[i] for i in idx]
+        official = any(g["official"] for g in group)
+        outlets = {g["source"] for g in group}
+        if not official and len(outlets) < 2:  # trust rule: official source or 2+ trusted outlets
+            continue
+        age = min(g["age_h"] for g in group if g["age_h"] is not None) if any(g["age_h"] is not None for g in group) else 24
+        fresh = 2 if age <= 12 else 1
+        score = min(s["big_name"], 3) + min(s["india"], 3) + fresh + min(s["visual"], 2)  # out of 10
+        used.update(idx)
+        ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group})
+    ranked.sort(key=lambda r: -r["score"])
+    return ranked[:n]
+
+
+def notes_for(story):
+    """Research notes from the story's articles (main + corroborating), with sources."""
+    texts, links = [], []
+    for g in story["group"][:3]:
+        body = article_text(g["link"], limit=9000)
+        if len(body) >= 400:
+            texts.append(f"ARTICLE from {g['source']} ({g['title']}):\n{body}"); links.append(g["link"])
+    if not texts:
+        return None, []
+    notes = gemini(f"""Write research notes for an Instagram post from these articles. Give the story title, then 6-10 concrete facts with numbers
+(who, what, how much, when). Then an "India angle" section: India price in rupees, India launch date, and what it means for Indian users,
+ONLY if the articles say so; otherwise write "India price/launch: not announced". Only facts stated in the articles; mark company claims as
+company figures. End with one "Source: <url>" line per article.
+
+""" + "\n\n".join(texts) + "\n\nSources:\n" + "\n".join(links))
+    return notes, links
+
+
+def research_batch(avoid, today, n=5):
+    """Top n stories, best first: [{"title", "score", "why", "notes", "sources"}]."""
+    out = []
+    for st in shortlist(avoid, today, n + 3):
+        notes, links = notes_for(st)
+        if notes:
+            out.append({"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links})
+        if len(out) == n:
+            break
+    if not out:
+        raise RuntimeError("Could not read any of the shortlisted articles")
+    return out
+
+
+def research(avoid, today):
+    """One story (used by /draft): the best of the shortlist."""
+    b = research_batch(avoid, today, 1)[0]
+    return b["notes"], b["sources"]
+
+
+def write(system, prompt, schema):
+    return json.loads(gemini(prompt, system=system, schema=schema))
