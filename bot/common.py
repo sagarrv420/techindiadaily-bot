@@ -9,6 +9,7 @@ IST = __import__("datetime").timezone(__import__("datetime").timedelta(hours=5, 
 
 # Publishing times (IST) for an approved morning batch: story 1's reel and carousel, stories 2-5 as single images.
 SLOTS = {"reel": "09:00", 2: "11:00", 3: "13:00", 4: "15:30", 5: "18:00", "carousel": "20:00"}
+REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~50 s chapter explainer (Sagar, Dec 2026); short = <30 s
 MIN_GAP_MIN = 60  # never two posts within an hour (no bulk posting), even if approvals come in late
 
 
@@ -78,7 +79,7 @@ def send_draft(chat, draft_id, d, info=None):
             files[f"p{i}"] = os.path.join(d, f)
         tg("sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)}, files=files, timeout=180)
     if kind == "main" and os.path.exists(os.path.join(d, "reel.mp4")):
-        tg("sendVideo", {"chat_id": chat, "caption": "🎬 Reel (under 30 s) with voiceover"},
+        tg("sendVideo", {"chat_id": chat, "caption": "🎬 Reel with voiceover"},
            files={"video": os.path.join(d, "reel.mp4")}, timeout=300)
     caption = open(os.path.join(d, "caption.txt")).read().strip()
     sources = open(os.path.join(d, "sources.txt")).read().strip() if os.path.exists(os.path.join(d, "sources.txt")) else ""
@@ -122,8 +123,11 @@ def render(d, reel=True):
     if not reel:
         return
     r = None
-    if os.path.exists(os.path.join(d, "scenes.json")):
-        r = run([sys.executable, "pipeline/make_short.py", d])  # faceless short
+    if os.path.exists(os.path.join(d, "scenes.json")) and REEL_STYLE == "story":
+        r = run([sys.executable, "pipeline/make_story.py", d])  # ~50 s explainer in chapters
+        print(r.stdout[-500:], r.stderr[-1000:])
+    if os.path.exists(os.path.join(d, "scenes.json")) and (r is None or r.returncode != 0):
+        r = run([sys.executable, "pipeline/make_short.py", d])  # faceless short under 30 s
         print(r.stdout[-500:], r.stderr[-1000:])
     if r is None or r.returncode != 0:
         r = run([sys.executable, "pipeline/make_reel.py", d])  # fallback: slideshow Reel
