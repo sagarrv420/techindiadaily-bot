@@ -1,0 +1,11 @@
+Qualcomm is developing a dedicated AI coprocessor for smartphones and tablets to run massive AI models locally! 🤖
+
+Utilizing High Bandwidth Compute, the companion chip aims to run 100-billion-parameter models directly on mobile devices with all-day battery life by 2028.
+
+Source: GSM Arena, Android Authority
+
+Would you want to run 100B parameter AI models directly on your smartphone?
+
+Follow @techindiadaily for India's tech news, simplified.
+
+#Qualcomm #AI #Smartphones #TechNews #MobileTech

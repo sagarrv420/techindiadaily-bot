@@ -1,5 +1,51 @@
 {
   "offset": 578127228,
   "owner_chat_id": "6638698457",
-  "drafts": {}
+  "drafts": {
+    "2026-12-04-1-starlink-india-launch-security": {
+      "status": "pending",
+      "title": "Starlink Prepares for India Launch After Security Compliance",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:27.025493+05:30",
+      "msg_id": 13
+    },
+    "2026-12-04-2-google-pillowfort-ai-game-creator": {
+      "status": "pending",
+      "title": "Google Launches Pillowfort AI Game Creation Tool",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:40.963892+05:30",
+      "msg_id": 15
+    },
+    "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch": {
+      "status": "pending",
+      "title": "Xiaomi 18 Leaked on Geekbench, May Skip India Release",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:51.328599+05:30",
+      "msg_id": 17
+    },
+    "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
+      "status": "pending",
+      "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:31:06.922126+05:30",
+      "msg_id": 19
+    },
+    "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
+      "status": "pending",
+      "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:31:22.504620+05:30",
+      "msg_id": 21
+    }
+  }
 }

@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "STARLINK · INDIA",
+   "big": "Starlink moves closer to India launch",
+   "mid": "Security demo complete 📡",
+   "small": "Swipe to see what changes for Indian users.",
+   "foot": "Techiee India Daily",
+   "icon": "📡",
+   "prompt": "Wide shot of a satellite dish antenna in rural India pointing towards a clear morning sky",
+   "search": "satellite dish array"
+  },
+  {
+   "cover": false,
+   "theme": "space",
+   "tag": "SECURITY DEMO",
+   "big": "30 process",
+   "mid": "officials attended live security demo",
+   "small": "SpaceX demonstrated security compliance to Indian security and technical agencies, accepting all telecom license conditions.",
+   "foot": "Source: Livemint",
+   "prompt": "Engineers working inside a modern tech command room in India, wide shot",
+   "search": "server room technicians"
+  },
+  {
+   "cover": false,
+   "theme": "space",
+   "tag": "DATA PRIVACY",
+   "big": "100%",
+   "mid": "user data stored inside India",
+   "small": "Company figures state all Indian user data will stay in local data centres managed by Indian staff, with zero transfer to US servers.",
+   "foot": "Source: Inc42 (company figures)",
+   "prompt": "Wide exterior shot of a modern glass high tech data centre building in India",
+   "search": "data center building"
+  },
+  {
+   "cover": false,
+   "theme": "space",
+   "tag": "INFRASTRUCTURE",
+   "big": "100s",
+   "mid": "gateway antennas already installed",
+   "small": "SpaceX built hundreds of ground antennas in India. Service will only activate for accounts completing strict KYC verification.",
+   "foot": "Source: Livemint",
+   "prompt": "Panoramic view of telecommunication antennas set up in a wide open rural Indian landscape",
+   "search": "telecom tower field"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "YOUR TAKE",
+   "big": "Will you switch to Starlink?",
+   "mid": "Yes 📡 or no 🤔? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Night sky filled with stars over a quiet Indian countryside home",
+   "search": "starry night countryside"
+  }
+ ]
+}

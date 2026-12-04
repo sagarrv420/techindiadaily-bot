@@ -1,0 +1,16 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
+   "small": "• Dedicated AI companion chip for devices\n• Runs 100B parameter models by 2028\n• Official unveil coming at MWC March",
+   "foot": "Source: GSM Arena, Android Authority",
+   "icon": "🤖",
+   "prompt": "A sleek microchip component held gently near a desk in daylight, medium shot, high clarity, no text, no screens",
+   "search": "microchip in hand"
+  }
+ ]
+}
