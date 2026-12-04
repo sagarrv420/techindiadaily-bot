@@ -47,6 +47,9 @@ jobs:
           python pipeline/make_short.py test-out
           mkdir -p test-out/frames
           for t in 0 1 4 8 12 16 20 24 27; do ffmpeg -loglevel error -y -ss $t -i test-out/reel.mp4 -frames:v 1 test-out/frames/t$t.png; done
+          # small preview in the log too (artifact downloads can be blocked where the log is read)
+          ffmpeg -loglevel error -y -i test-out/reel.mp4 -vf scale=540:960 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k test-out/preview.mp4
+          echo "PREVIEW-B64-START"; base64 -w0 test-out/preview.mp4; echo; echo "PREVIEW-B64-END"
       - uses: actions/upload-artifact@v4
         with:
           name: test-reel
