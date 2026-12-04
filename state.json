@@ -3,83 +3,67 @@
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
-      "status": "approved",
+      "status": "published",
       "title": "Starlink Prepares for India Launch After Security Compliance",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:30:27.025493+05:30",
-      "msg_id": 13
+      "msg_id": 13,
+      "links": {
+        "carousel": "https://www.instagram.com/p/DgiOSr1nElO/"
+      }
     },
     "2026-12-04-2-google-pillowfort-ai-game-creator": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Launches Pillowfort AI Game Creation Tool",
       "kind": "single",
       "rank": 2,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:30:40.963892+05:30",
-      "msg_id": 15
+      "msg_id": 15,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiN_RZms12/"
+      }
     },
     "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Xiaomi 18 Leaks on Geekbench with Snapdragon 8 Elite Gen 6",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:30:51.328599+05:30",
       "msg_id": 25,
-      "leak": true
+      "leak": true,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiODMVmqJQ/"
+      }
     },
     "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
-      "status": "approved",
+      "status": "published",
       "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:31:06.922126+05:30",
-      "msg_id": 19
+      "msg_id": 19,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiOH3NGqEX/"
+      }
     },
     "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
-      "status": "approved",
+      "status": "published",
       "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
       "kind": "single",
       "rank": 5,
       "batch": "2026-12-04",
       "created": "2026-12-04T22:31:22.504620+05:30",
-      "msg_id": 21
+      "msg_id": 21,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiOLuumvXz/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-04-1-starlink-india-launch-security",
-      "what": "reel",
-      "at": "2026-12-04T22:39:20+05:30"
-    },
-    {
-      "draft": "2026-12-04-2-google-pillowfort-ai-game-creator",
-      "what": "image",
-      "at": "2026-12-04T22:39:21+05:30"
-    },
-    {
-      "draft": "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch",
-      "what": "image",
-      "at": "2026-12-04T22:39:22+05:30"
-    },
-    {
-      "draft": "2026-12-04-4-qualcomm-dedicated-ai-coprocessor",
-      "what": "image",
-      "at": "2026-12-04T22:39:23+05:30"
-    },
-    {
-      "draft": "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing",
-      "what": "image",
-      "at": "2026-12-04T22:39:24+05:30"
-    },
-    {
-      "draft": "2026-12-04-1-starlink-india-launch-security",
-      "what": "carousel",
-      "at": "2026-12-04T22:39:25+05:30"
-    }
-  ],
-  "last_publish": "2026-12-04T22:42:37.734264+05:30"
+  "queue": [],
+  "last_publish": "2026-12-04T22:47:54.034688+05:30"
 }
