@@ -276,6 +276,7 @@ def main():
     for i, s in enumerate(scenes):
         clip, img = os.path.join(work, f"v{i}.mp4"), os.path.join(work, f"i{i}.jpg")
         q = s.get("search", "")
+        q = re.sub(r"\bsatellite dish\b", "satellite antenna", q, flags=re.I)  # "dish" returns food clips
         if os.path.exists(clip) or (not os.path.exists(img) and stock.video(q, s["dur"] + T, clip, used)):
             s["clip"] = clip; continue
         if not os.path.exists(img) and stock.photo(q, img, used):
