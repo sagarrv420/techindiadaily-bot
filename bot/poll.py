@@ -76,6 +76,9 @@ def spare_story(state, batch):
     return min(c)[2] if c else None
 
 
+AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
+
+
 def publish_item(state, chat, item):
     q = state.get("queue", [])
     if item in q:
@@ -106,7 +109,7 @@ def publish_item(state, chat, item):
         if not any(x["draft"] == draft_id for x in q):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
-        if what == "reel":  # every reel also goes to the Story (Sagar, 2026-12-04)
+        if what == "reel" and AUTO_STORY:  # also post the reel to the Story
             save_state(state)
             time.sleep(10)
             publish_item(load_state(), chat, {"draft": draft_id, "what": "story", "at": now().isoformat()})
