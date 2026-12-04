@@ -150,6 +150,8 @@ def cards(scenes, hook):
         fact = hook if (i == 0 and hook) else s.get("fact", "")  # the hook always opens the reel
         if fact:
             kick = ass_esc(s.get("kicker") or ("BREAKING" if i == 0 else "")).upper()
+            if kick in ("THE HOOK", "HOOK"):  # the writer sometimes labels the hook literally
+                kick = "BREAKING"
             if i in mid and len(mid) > 2:
                 kick = f"{mid.index(i) + 1}/{len(mid)}  {kick}".strip()
             start = t0 if i == 0 else t0 + 0.12
