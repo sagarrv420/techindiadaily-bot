@@ -236,7 +236,7 @@ def main():
     ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(work, "alist.txt"), voice])
     wave = os.path.join(work, "wave.mov")
     ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-filter_complex",
-           f"showwaves=s={W}x110:mode=cline:draw=full:scale=sqrt:colors=#FF9933:rate={FPS},format=rgba", "-c:v", "png", wave])
+           f"[0:a]showwaves=s={W}x110:mode=cline:draw=full:scale=sqrt:colors=#FF9933:rate={FPS},format=rgba", "-c:v", "png", wave])
     srcs = []
     for s in scenes:
         for part in re.split(r",|\bvia\b|\band\b", re.sub(r"(?i)^source:\s*", "", clean(s.get("card_source")))):
