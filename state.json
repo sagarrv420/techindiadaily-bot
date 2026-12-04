@@ -12,7 +12,8 @@
       "msg_id": 13,
       "links": {
         "carousel": "https://www.instagram.com/p/DgiOSr1nElO/",
-        "reel": "https://www.instagram.com/reel/DgiOv6xJAKC/"
+        "reel": "https://www.instagram.com/reel/DgiOv6xJAKC/",
+        "story": "https://www.instagram.com/stories/techindiadaily/4044864681993905871"
       }
     },
     "2026-12-04-2-google-pillowfort-ai-game-creator": {
@@ -65,12 +66,6 @@
       }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-04-1-starlink-india-launch-security",
-      "what": "story",
-      "at": "2026-12-04T22:59:23+05:30"
-    }
-  ],
-  "last_publish": "2026-12-04T22:50:59.712239+05:30"
+  "queue": [],
+  "last_publish": "2026-12-04T23:00:47.501495+05:30"
 }
