@@ -28,9 +28,15 @@ def latest_pending(state):
     return (main or p or [None])[-1]
 
 
+LATE_HOUR = 21  # approvals after 9 PM IST go to tomorrow's slots instead of posting late at night
+
+
 def slot_time(hhmm):
     h, m = map(int, hhmm.split(":"))
-    return now().replace(hour=h, minute=m, second=0, microsecond=0)
+    t = now().replace(hour=h, minute=m, second=0, microsecond=0)
+    if t <= now() and now().hour >= LATE_HOUR:
+        t += datetime.timedelta(days=1)
+    return t
 
 
 def approve(state, chat, draft_id):
@@ -47,7 +53,8 @@ def approve(state, chat, draft_id):
     for what, hhmm in items:
         at = slot_time(hhmm)
         q.append({"draft": draft_id, "what": what, "at": at.isoformat()})
-        msg.append(f"{what} at {fmt_slot(hhmm)}" if at > now() else f"{what} in the next free slot (soon)")
+        day = "" if at.date() == now().date() else " tomorrow"
+        msg.append(f"{what} at {fmt_slot(hhmm)}{day}" if at > now() else f"{what} in the next free slot (soon)")
     q.sort(key=lambda x: x["at"])
     save_state(state)
     say(chat, f"✅ Approved {draft_id}: " + ", ".join(msg) + " IST.")
