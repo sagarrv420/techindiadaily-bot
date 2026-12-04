@@ -221,11 +221,9 @@ def shade(path):
     except ImportError:
         return False
     col = []
-    for y in range(1920):
-        a = 0.0
-        if y < 1000:
-            a = 175 * (1 - max(0, y - 250) / 750) ** 1.6 if y >= 250 else 175
-        a = max(a, 95 * max(0.0, 1 - abs(y - 1300) / 230))
+    for y in range(1920):  # light touch: the footage stays bright and colourful, the text has its own outline
+        a = 120 * (1 - max(0, y - 200) / 600) ** 1.6 if y < 800 else 0.0
+        a = max(a, 70 * max(0.0, 1 - abs(y - 1300) / 200))
         col.append(int(a))
     alpha = Image.new("L", (1, 1920))
     alpha.putdata(col)

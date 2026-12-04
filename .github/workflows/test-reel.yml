@@ -4,7 +4,7 @@ name: Test reel (no posting)
 on:
   push:
     branches: ["claude/**"]
-    paths: ["pipeline/make_short.py", "bot/draft.py", "bot/free_llm.py", ".github/workflows/test-reel.yml"]
+    paths: ["pipeline/make_short.py", "pipeline/stock.py", "bot/draft.py", "bot/free_llm.py", ".github/workflows/test-reel.yml"]
   workflow_dispatch:
     inputs:
       draft: { description: "draft folder with notes.md", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
