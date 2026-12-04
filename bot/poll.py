@@ -70,9 +70,9 @@ def drop(state, draft_id, status):
 
 def spare_story(state, batch):
     """Best remaining single-image story of the same batch (not yet published)."""
-    c = [(v.get("rank", 9), k) for k, v in state["drafts"].items()
+    c = [(bool(v.get("leak")), v.get("rank", 9), k) for k, v in state["drafts"].items()
          if v.get("batch") == batch and v.get("kind") == "single" and v["status"] in ("pending", "approved")]
-    return min(c)[1] if c else None
+    return min(c)[2] if c else None
 
 
 def publish_item(state, chat, item):

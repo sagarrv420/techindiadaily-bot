@@ -141,7 +141,7 @@ SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "i
     "required": ["index", "also", "big_name", "india", "visual", "rumour", "why"]}}}, "required": ["stories"]}
 
 
-# Headline words that mean "not confirmed yet" (Gemini sometimes misses them); the framework says no rumours.
+# Headline words that mean "not confirmed yet" (Gemini sometimes misses them). Leaks are allowed but labelled (Sagar, 2026-12-04).
 RUMOUR_WORDS = re.compile(r"\b(leak(s|ed)?|rumou?r(s|ed)?|reportedly|seemingly|tipped|allegedly|unconfirmed|geekbench|renders?|"
                           r"spotted|sources say|could launch|may launch|expected to launch|set to launch)\b", re.I)
 
@@ -164,11 +164,10 @@ Headlines:
     ranked, used = [], set()
     for s in got:
         idx = [i for i in [s["index"]] + s.get("also", []) if 0 <= i < len(items)]
-        if not idx or idx[0] in used or s.get("rumour"):
+        if not idx or idx[0] in used:
             continue
         group = [items[i] for i in idx]
-        if any(RUMOUR_WORDS.search(g["title"]) for g in group):
-            continue
+        leak = bool(s.get("rumour")) or any(RUMOUR_WORDS.search(g["title"]) for g in group)
         official = any(g["official"] for g in group)
         outlets = {g["source"] for g in group}
         if not official and len(outlets) < 2:  # trust rule: official source or 2+ trusted outlets
@@ -177,7 +176,7 @@ Headlines:
         fresh = 2 if age <= 12 else 1
         score = min(s["big_name"], 3) + min(s["india"], 3) + fresh + min(s["visual"], 2)  # out of 10
         used.update(idx)
-        ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group})
+        ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group, "leak": leak})
     ranked.sort(key=lambda r: -r["score"])
     return ranked[:n]
 
@@ -201,17 +200,28 @@ company figures. End with one "Source: <url>" line per article.
 
 
 def research_batch(avoid, today, n=5):
-    """Top n stories, best first: [{"title", "score", "why", "notes", "sources"}]."""
+    """Top n stories, best first: [{"title", "score", "why", "notes", "sources", "leak"}].
+    Story 1 (the reel) is always a confirmed story when there is one; leaks go to the image posts."""
     out = []
     for st in shortlist(avoid, today, n + 3):
         notes, links = notes_for(st)
         if notes:
-            out.append({"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links})
+            if st["leak"]:
+                notes = LEAK_NOTE + notes
+            out.append({"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links,
+                        "leak": st["leak"]})
         if len(out) == n:
             break
     if not out:
         raise RuntimeError("Could not read any of the shortlisted articles")
+    confirmed = [x for x in out if not x["leak"]]
+    if out[0]["leak"] and confirmed:
+        out.remove(confirmed[0]); out.insert(0, confirmed[0])
     return out
+
+
+LEAK_NOTE = ("LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, "
+             "and never present the leaked details as confirmed.\n")
 
 
 def research(avoid, today):

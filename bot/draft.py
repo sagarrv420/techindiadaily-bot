@@ -71,7 +71,7 @@ Tone: human, conversational, Indian-English friendly. Use ONLY facts from the re
 SINGLE_STYLE = """You write single-image posts for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India.
 One 1080x1350 image (slide) with: cover=true, tag = short ALL-CAPS topic label ("AI", "SMARTPHONES", "SPACE"), big = the headline (UNDER 8 words), mid = "" , small = 2-3 key facts, each on its own line starting with "• " (each under 45 characters; include the India price/launch/impact if the notes have it), foot = "Source: <publication>", icon = "" or one emoji, theme = closest of space|agri|ai|fintech|ev|default, prompt = a photo prompt for the background (wide or medium shot, sharp, daylight, no text, no money, no screens with text), search = 2-4 plain words for a matching stock photo, generic, no brand or person names (e.g. "smartphone in hand", "rocket launch").
 Caption: 2-3 short lines (first line = headline with searchable keywords and one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags (Instagram allows at most 5).
-Use ONLY facts from the research notes. Never invent numbers, prices or dates."""
+Use ONLY facts from the research notes. Never invent numbers, prices or dates. If the notes start with "LEAK:", the headline must say it is a leak (e.g. "Xiaomi 18 leaks on Geekbench") and the facts must read as leaked or reported, not confirmed."""
 
 
 def ask_claude(**kw):
@@ -184,6 +184,25 @@ def save(post, d):
     open(os.path.join(d, "notes.md"), "w").write(post.get("_notes", ""))
 
 
+def label_leak(d):
+    """Leaked / unconfirmed stories are allowed but labelled (Sagar, 2026-12-04): red LEAKED tag and a
+    "NOT CONFIRMED" badge on the image(s), and a LEAK line at the top of the caption."""
+    p = os.path.join(d, "spec.json")
+    spec = json.load(open(p))
+    for i, s in enumerate(spec["slides"]):
+        s["theme"], s["leak"] = "leak", True
+        tag = s.get("tag", "")
+        if i == 0 and "LEAK" not in tag.upper():
+            s["tag"] = ("LEAKED · " + tag)[:24].rstrip(" ·") if tag else "LEAKED"
+    json.dump(spec, open(p, "w"), indent=1, ensure_ascii=False)
+    c = os.path.join(d, "caption.txt")
+    cap = open(c).read().strip()
+    if not cap.startswith("🚨 LEAK"):
+        first, _, rest = cap.partition("\n")
+        cap = f"🚨 LEAK: {first}\n⚠️ Not officially confirmed yet.\n{rest}"
+    open(c, "w").write(cap.strip() + "\n")
+
+
 def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
@@ -192,7 +211,7 @@ def clean(d):
             os.remove(os.path.join(d, f))
 
 
-def make_post(state, notes, kind, rank, batch, extra=""):
+def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     """Write + render one post. kind: main (reel + carousel) or single (one image)."""
     post = write(notes, extra, single=(kind == "single"))
     post["_notes"] = notes
@@ -202,12 +221,14 @@ def make_post(state, notes, kind, rank, batch, extra=""):
         draft_id += "x"
     d = os.path.join(ROOT, "drafts", draft_id)
     save(post, d)
+    if leak:
+        label_leak(d)
     if kind == "main":
         cover = post["slides"][0].get("big", "")
         open(os.path.join(d, "hook.txt"), "w").write(" ".join(cover.split()[:7]) + "\n")
     render(d, reel=(kind == "main"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
-                                 "batch": batch, "created": datetime.datetime.now(IST).isoformat()}
+                                 "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
     save_state(state)
     return draft_id
 
@@ -219,7 +240,7 @@ def new_batch(state, chat):
     ids = []
     for rank, st in enumerate(stories, 1):
         try:
-            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch))
+            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch, leak=st.get("leak", False)))
         except Exception as e:
             print(f"story {rank} failed: {e}")
             if rank == 1:
@@ -238,7 +259,7 @@ def new_batch(state, chat):
 def new_draft(state, chat):
     """/draft: one extra reel + carousel post from the best fresh story."""
     st = research_batch(recent_titles(state), 1)[0]
-    draft_id = make_post(state, st["notes"], "main", 1, datetime.datetime.now(IST).strftime("%Y-%m-%d"))
+    draft_id = make_post(state, st["notes"], "main", 1, datetime.datetime.now(IST).strftime("%Y-%m-%d"), leak=st.get("leak", False))
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
     save_state(state)
     print("DRAFT", draft_id)
@@ -250,7 +271,8 @@ def promote(state, chat, spare_id):
     notes = open(os.path.join(ROOT, "drafts", spare_id, "notes.md")).read()
     info["status"] = "promoted"
     save_state(state)
-    draft_id = make_post(state, notes, "main", 1, info.get("batch") or datetime.datetime.now(IST).strftime("%Y-%m-%d"))
+    draft_id = make_post(state, notes, "main", 1, info.get("batch") or datetime.datetime.now(IST).strftime("%Y-%m-%d"),
+                         leak=info.get("leak", False))
     say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
     save_state(state)
@@ -267,6 +289,8 @@ def edit_draft(state, chat, draft_id, request):
     post["_notes"] = notes
     clean(d)
     save(post, d)
+    if info.get("leak"):
+        label_leak(d)
     if not single:
         open(os.path.join(d, "hook.txt"), "w").write(" ".join(post["slides"][0].get("big", "").split()[:7]) + "\n")
     render(d, reel=not single)

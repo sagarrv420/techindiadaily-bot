@@ -2,7 +2,8 @@
 // Usage: node render.js spec.json OUT_DIR
 // spec: {"handle":"@techindiadaily","slides":[{
 //   "tag":"01 · SPACE TECH", "big":"$75M", "mid":"headline", "small":"detail", "foot":"Source: ...",
-//   "cover":true|false, "icon":"🚀", "theme":"space|agri|ai|fintech|ev|default",
+//   "cover":true|false, "icon":"🚀", "theme":"space|agri|ai|fintech|ev|default|leak",
+//   "leak":true -> red "NOT CONFIRMED" badge top-right (leaked / unconfirmed stories),
 //   "prompt":"AI image prompt (used by gen_images.py)", "image":"bg-2.png (optional, relative to OUT_DIR)"}]}
 // If OUT_DIR/bg-N.png exists (made by gen_images.py) it is used as the slide's photo background.
 const { chromium } = require('playwright');
@@ -19,6 +20,7 @@ const THEMES = {
   fintech: ['#0ea5e9', '#22c55e', '#03121c'],
   ev:      ['#22c55e', '#06b6d4', '#03140f'],
   default: ['#ff9933', '#6d28d9', '#0b0b1a'],
+  leak:    ['#ef4444', '#f59e0b', '#14070a'],
 };
 const LOGO_FILE = path.join(__dirname, '..', 'brand', 'logo.svg');
 const LOGO = fs.existsSync(LOGO_FILE) ? 'data:image/svg+xml;base64,' + fs.readFileSync(LOGO_FILE).toString('base64') : null;
@@ -48,7 +50,8 @@ ${backdrop}
   <div style="display:flex;justify-content:space-between;align-items:center">
     <div style="display:flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:rgba(0,0,0,.35);border:2px solid ${a};backdrop-filter:blur(10px);font-size:28px;font-weight:800;letter-spacing:3px">
       <span style="width:14px;height:14px;border-radius:50%;background:${a};box-shadow:0 0 16px ${a}"></span>${esc(s.tag)}</div>
-    ${n > 1 ? `<div style="font-size:28px;font-weight:700;color:rgba(255,255,255,.75);padding:14px 24px;border-radius:999px;background:rgba(0,0,0,.35)">${i + 1}/${n}</div>` : ''}
+    ${s.leak ? `<div style="font-size:26px;font-weight:900;letter-spacing:2px;color:#fff;padding:16px 26px;border-radius:999px;background:#dc2626;box-shadow:0 8px 30px rgba(220,38,38,.5)">⚠ NOT CONFIRMED</div>`
+      : n > 1 ? `<div style="font-size:28px;font-weight:700;color:rgba(255,255,255,.75);padding:14px 24px;border-radius:999px;background:rgba(0,0,0,.35)">${i + 1}/${n}</div>` : ''}
   </div>
   <div style="margin-top:auto;margin-bottom:56px">
     ${stat}

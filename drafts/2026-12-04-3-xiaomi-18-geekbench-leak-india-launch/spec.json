@@ -3,14 +3,15 @@
  "slides": [
   {
    "cover": true,
-   "theme": "default",
-   "tag": "SMARTPHONES",
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
    "big": "Xiaomi 18 Leaks on Geekbench",
    "small": "• Snapdragon 8 Elite Gen 6 & 16GB RAM\n• Dual 200MP Leica rear cameras\n• Standard model may skip India launch",
    "foot": "Source: GSMArena",
    "icon": "📱",
    "prompt": "A modern sleek smartphone being held outdoors in natural daylight, sharp focus, clean clear background, no text on screen",
-   "search": "smartphone in hand"
+   "search": "smartphone in hand",
+   "leak": true
   }
  ]
 }
