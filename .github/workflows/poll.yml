@@ -8,6 +8,10 @@ on:
         description: "Post every approved item right away (ignore the time slots)"
         type: boolean
         default: false
+      fbtest:
+        description: "Facebook permission check: make hidden copies of a draft (photo, carousel, reel) and delete them"
+        type: string
+        default: ""
 concurrency: { group: bot, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -31,6 +35,14 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           IMAGE_PROVIDER: pollinations
         run: python bot/poll.py ${{ inputs.now && '--now' || '' }}
+      - name: Facebook permission check (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fbtest != '' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FBTEST: ${{ inputs.fbtest }}
+        run: |
+          for d in $FBTEST; do python pipeline/publish_fb.py --test --dir "drafts/$d" || true; done
+          set -- $FBTEST; python pipeline/publish_fb.py --test --reel --dir "drafts/$1" || true
       - name: Save state
         if: always()
         run: bash bot/commit.sh "poll"

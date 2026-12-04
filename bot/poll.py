@@ -77,6 +77,24 @@ def spare_story(state, batch):
 
 
 AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
+AUTO_FACEBOOK = True  # every Instagram post also goes to the Facebook Page right after (Sagar, 2026-12-04)
+
+
+def publish_fb(chat, draft_id, what):
+    """Same post on the Facebook Page. A Facebook failure never marks the Instagram post as failed."""
+    cmd = [sys.executable, "pipeline/publish_fb.py", "--dir", os.path.join("drafts", draft_id)] + (["--reel"] if what == "reel" else [])
+    r = run(cmd)
+    out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
+    print(out[-1500:], flush=True)
+    m = re.search(r"PUBLISHED: (\S+)", out)
+    state = load_state()
+    info = state["drafts"].get(draft_id, {})
+    if m:
+        info.setdefault("links", {})["fb_" + what] = m.group(1)
+        say(chat, f"📘 Also on Facebook ({what}): {m.group(1)}")
+    else:
+        say(chat, f"⚠️ Instagram is fine, but posting to Facebook failed ({what}):\n{out[-400:]}")
+    save_state(state)
 
 
 def publish_item(state, chat, item):
@@ -109,11 +127,13 @@ def publish_item(state, chat, item):
         if not any(x["draft"] == draft_id for x in q):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
+        save_state(state)
+        if AUTO_FACEBOOK:
+            publish_fb(chat, draft_id, what)
         if what == "reel" and AUTO_STORY:  # also post the reel to the Story
-            save_state(state)
             time.sleep(10)
             publish_item(load_state(), chat, {"draft": draft_id, "what": "story", "at": now().isoformat()})
-            return
+        return
     else:
         info["status"] = "failed"
         say(chat, f"❌ Publishing {draft_id} ({what}) failed:\n{out[-700:]}\n\nNothing was posted for it.")
