@@ -94,23 +94,53 @@ def wait_ready(cid, tries=30):
         time.sleep(5)
     sys.exit("Timed out waiting for media processing")
 
-def publish_reel(ig, d, caption, feed=False):
-    """Upload DIR/reel.mp4 straight to Instagram (resumable upload, no public hosting needed).
-    feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only."""
-    video = os.path.join(d, "reel.mp4")
-    r = call("POST", f"{ig['id']}/media", {"media_type": "REELS", "upload_type": "resumable",
-                                            "caption": caption, "share_to_feed": "true" if feed else "false"})
-    data = open(video, "rb").read()
-    req = urllib.request.Request(r["uri"], data=data, headers={
-        "Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(data))})
+def upload_video(uri, data, ctype=None):
+    """Send the whole file to rupload.facebook.com. Returns (ok, message)."""
+    h = {"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(data))}
+    if ctype:
+        h["Content-Type"] = ctype
+    req = urllib.request.Request(uri, data=data, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=300) as resp:
-            json.load(resp)
+            return True, resp.read().decode(errors="replace")[:300]
     except urllib.error.HTTPError as e:
-        sys.exit(f"Reel upload failed {e.code}: {e.read().decode(errors='replace')[:300].replace(TOKEN, '***')}")
-    wait_ready(r["id"], tries=72)
-    mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
-    return call("GET", mid, {"fields": "permalink"}).get("permalink")
+        return False, f"{e.code}: {e.read().decode(errors='replace')[:300]}".replace(TOKEN, "***")
+    except Exception as e:
+        return False, str(e)[:300]
+
+
+def container_status(cid):
+    try:
+        return call("GET", cid, {"fields": "status_code,status,video_status"})
+    except SystemExit as e:
+        return {"error": str(e)[:300]}
+
+
+def publish_reel(ig, d, caption, feed=False):
+    """Upload DIR/reel.mp4 straight to Instagram (resumable upload, no public hosting needed).
+    feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only.
+    The upload is retried with a fresh container (Meta's upload server sometimes answers "Request processing failed")."""
+    video = os.path.join(d, "reel.mp4")
+    data = open(video, "rb").read()
+    last = ""
+    for attempt, ctype in enumerate(["application/octet-stream", None, "application/octet-stream"]):
+        if attempt:
+            time.sleep(45)
+        r = call("POST", f"{ig['id']}/media", {"media_type": "REELS", "upload_type": "resumable",
+                                                "caption": caption, "share_to_feed": "true" if feed else "false"})
+        ok, msg = upload_video(r["uri"], data, ctype)
+        print(f"reel upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
+        if not ok:
+            st = container_status(r["id"])
+            print("  container status:", json.dumps(st)[:400], flush=True)
+            phase = ((st.get("video_status") or {}).get("uploading_phase") or {}).get("status")
+            if phase != "complete":
+                last = msg
+                continue
+        wait_ready(r["id"], tries=72)
+        mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
+        return call("GET", mid, {"fields": "permalink"}).get("permalink")
+    sys.exit(f"Reel upload failed 3 times: {last}")
 
 
 def main():
