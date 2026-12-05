@@ -95,6 +95,26 @@ def is_ready(cid, tries):
         time.sleep(5)
     return False
 
+def publish_container(ig, cid, caption=""):
+    """media_publish, but check the account before believing an error: on 5 Dec 2026 Instagram answered
+    "action is blocked" (2207051) three times while the posts went live anyway, which made a duplicate."""
+    try:
+        return call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
+    except SystemExit as e:
+        err = str(e)
+        key = " ".join((caption or "").split())[:60]
+        for _ in range(4):
+            time.sleep(15)
+            try:
+                recent = call("GET", f"{ig['id']}/media", {"fields": "id,caption,timestamp", "limit": "5"}).get("data", [])
+            except SystemExit:
+                continue
+            for m in recent:
+                if key and " ".join((m.get("caption") or "").split())[:60] == key:
+                    print(f"Instagram answered with an error but the post is live (media {m['id']}): {err[:160]}", flush=True)
+                    return m["id"]
+        sys.exit(err)
+
 def wait_ready(cid, tries=30):
     for _ in range(tries):
         s = call("GET", cid, {"fields": "status_code"}).get("status_code")
@@ -164,7 +184,7 @@ def publish_video(ig, d, params):
             # container and publishes it at a later check instead of uploading again.
             print(f"PENDING_CONTAINER: {r['id']}", flush=True)
             sys.exit(3)
-        mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
+        mid = publish_container(ig, r["id"], params.get("caption", ""))
         try:
             link = call("GET", mid, {"fields": "permalink"}).get("permalink")
         except SystemExit:
@@ -196,7 +216,8 @@ def main():
             print(f"PENDING_CONTAINER: {a.container}", flush=True); sys.exit(3)
         if st != "FINISHED":
             sys.exit(f"Uploaded container {a.container} is {st}; it can't be published")
-        mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": a.container})["id"]
+        cap = open(os.path.join(a.dir, "caption.txt")).read().strip() if a.reel else ""
+        mid = publish_container(ig, a.container, cap)
         link = call("GET", mid, {"fields": "permalink"}).get("permalink") or f"media {mid}"
         with open(log, "a") as f:
             f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
@@ -227,7 +248,7 @@ def main():
         for c in children: wait_ready(c)
         cid = call("POST", f"{ig['id']}/media", {"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})["id"]
     wait_ready(cid)
-    mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
+    mid = publish_container(ig, cid, caption)
     link = call("GET", mid, {"fields": "permalink"}).get("permalink")
     with open(log, "a") as f:
         f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
