@@ -74,7 +74,10 @@
       "created": "2026-12-05T08:13:11.220549+05:30",
       "leak": false,
       "msg_id": 51,
-      "reminded": true
+      "reminded": true,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgjVlQrhqds/"
+      }
     },
     "2026-12-05-2-samsung-galaxy-s27-leak": {
       "status": "approved",
@@ -123,11 +126,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-05-1-iqoo-16s-india-launch",
-      "what": "reel",
-      "at": "2026-12-05T09:00:00+05:30"
-    },
-    {
       "draft": "2026-12-05-4-tsmc-arizona-expansion",
       "what": "image",
       "at": "2026-12-05T10:30:00+05:30"
@@ -153,5 +151,5 @@
       "at": "2026-12-05T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-04T23:00:47.501495+05:30"
+  "last_publish": "2026-12-05T09:09:23.456537+05:30"
 }
