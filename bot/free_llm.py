@@ -52,7 +52,7 @@ def _when(txt):
     return w if w.tzinfo else w.replace(tzinfo=datetime.timezone.utc)
 
 
-def headlines(hours=24):
+def headlines(hours=24, limit=150):
     """Last-24h headlines from all feeds (RSS or Atom), newest first, with source name and age."""
     now = datetime.datetime.now(datetime.timezone.utc)
     items, seen = [], set()
@@ -78,7 +78,7 @@ def headlines(hours=24):
             items.append({"title": html.unescape(title), "link": link, "source": name, "official": official,
                           "age_h": age, "summary": desc[:300]})
     items.sort(key=lambda x: x["age_h"] if x["age_h"] is not None else 99)
-    return items[:150]
+    return items[:limit]
 
 
 def article_text(url, limit=15000):
@@ -241,3 +241,50 @@ def research(avoid, today):
 
 def write(system, prompt, schema):
     return json.loads(gemini(prompt, system=system, schema=schema))
+
+
+# ---------- Weekly "phones launched in India this week" roundup (Sunday, growth plan 2026-12-05) ----------
+PHONE_WORDS = re.compile(r"\b(phone|smartphone|iphone|galaxy|pixel|redmi|realme|poco|oneplus|vivo|iqoo|oppo|motorola|moto|"
+                         r"nothing phone|cmf|infinix|tecno|lava|honor|xiaomi|samsung)\b", re.I)
+LAUNCH_WORDS = re.compile(r"\b(launch(ed|es)?|price in india|price|goes on sale|sale|debuts?|unveil(ed|s)?)\b", re.I)
+
+PICK_SCHEMA = {"type": "object", "properties": {"phones": {"type": "array", "items": {"type": "object", "properties": {
+    "name": {"type": "string"}, "index": {"type": "integer", "description": "headline that reports its India launch or price"}},
+    "required": ["name", "index"]}}}, "required": ["phones"]}
+
+
+def phone_roundup(today, days=7, most=6):
+    """Notes for a 'new phones in India this week' post: phones LAUNCHED IN INDIA in the last week with their ₹ price,
+    from the same news feeds. Returns (notes, links) or (None, []) when fewer than 3 such phones were found."""
+    items = [x for x in headlines(hours=24 * days, limit=600)
+             if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"]) and "india" in (x["title"] + x["summary"]).lower()]
+    if len(items) < 3:
+        return None, []
+    listing = "\n".join(f"{i}. [{x['source']}, {x['age_h']}h ago] {x['title']} | {x['summary'][:160]}" for i, x in enumerate(items[:80]))
+    picks = json.loads(gemini(f"""Today is {today} (India time). From these headlines of the last {days} days, list the smartphones that
+LAUNCHED IN INDIA in this period with an India price in rupees announced (not leaks, not global-only launches, not "expected" or
+"upcoming" phones). One entry per phone model, at most {most}, cheapest first if the headlines show prices. Give the index of the
+headline that best reports its India launch.
+
+Headlines:
+{listing}""", schema=PICK_SCHEMA))["phones"]
+    texts, links, seen = [], [], set()
+    for p in picks[:most]:
+        i = p.get("index", -1)
+        if not 0 <= i < len(items) or items[i]["link"] in seen:
+            continue
+        seen.add(items[i]["link"])
+        body = article_text(items[i]["link"], limit=5000)
+        if len(body) >= 400:
+            texts.append(f"ARTICLE from {items[i]['source']} about {p['name']} ({items[i]['title']}):\n{body}")
+            links.append(items[i]["link"])
+    if len(texts) < 3:
+        return None, []
+    notes = gemini(f"""Write research notes for a weekly Instagram post "New phones launched in India this week" ({today}).
+For each phone in these articles that launched in India: name; India starting price in rupees (and other variants' prices);
+first sale date and where (Amazon, Flipkart, offline); 2-3 key specs with numbers (processor, battery mAh, main camera MP,
+display, charging W). Only facts stated in the articles; skip a phone whose India price the article doesn't give. List the phones
+cheapest first. End with one "Source: <url>" line per article.
+
+""" + "\n\n".join(texts) + "\n\nSources:\n" + "\n".join(links))
+    return "WEEKLY ROUNDUP: new phones launched in India this week.\n" + notes, links

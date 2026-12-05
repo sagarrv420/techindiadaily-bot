@@ -1,0 +1,24 @@
+name: Score test (temporary, posts nothing)
+on:
+  push:
+    branches: ["claude/score-test"]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q anthropic
+          cd bot && python -c "
+          import json, free_llm, draft
+          notes, links = free_llm.phone_roundup('06 December 2026')
+          print('NOTES:'); print(notes); print('LINKS', links)
+          if notes:
+              post = draft.write(notes, draft.ROUNDUP_EXTRA, single=True)
+              print('POST:'); print(json.dumps({k: post[k] for k in ('title', 'slides', 'caption')}, ensure_ascii=False, indent=1))
+          "
