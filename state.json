@@ -1,198 +1,198 @@
 {
- "offset": 578127247,
- "owner_chat_id": "6638698457",
- "drafts": {
-  "2026-12-04-1-starlink-india-launch-security": {
-   "status": "published",
-   "title": "Starlink Prepares for India Launch After Security Compliance",
-   "kind": "main",
-   "rank": 1,
-   "batch": "2026-12-04",
-   "created": "2026-12-04T22:30:27.025493+05:30",
-   "msg_id": 13,
-   "links": {
-    "carousel": "https://www.instagram.com/p/DgiOSr1nElO/",
-    "reel": "https://www.instagram.com/reel/DgiOv6xJAKC/",
-    "story": "https://www.instagram.com/stories/techindiadaily/4044864681993905871"
-   }
+  "offset": 578127247,
+  "owner_chat_id": "6638698457",
+  "drafts": {
+    "2026-12-04-1-starlink-india-launch-security": {
+      "status": "published",
+      "title": "Starlink Prepares for India Launch After Security Compliance",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:27.025493+05:30",
+      "msg_id": 13,
+      "links": {
+        "carousel": "https://www.instagram.com/p/DgiOSr1nElO/",
+        "reel": "https://www.instagram.com/reel/DgiOv6xJAKC/",
+        "story": "https://www.instagram.com/stories/techindiadaily/4044864681993905871"
+      }
+    },
+    "2026-12-04-2-google-pillowfort-ai-game-creator": {
+      "status": "published",
+      "title": "Google Launches Pillowfort AI Game Creation Tool",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:40.963892+05:30",
+      "msg_id": 15,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiN_RZms12/"
+      }
+    },
+    "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch": {
+      "status": "published",
+      "title": "Xiaomi 18 Leaks on Geekbench with Snapdragon 8 Elite Gen 6",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:30:51.328599+05:30",
+      "msg_id": 25,
+      "leak": true,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiODMVmqJQ/"
+      }
+    },
+    "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
+      "status": "published",
+      "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:31:06.922126+05:30",
+      "msg_id": 19,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiOH3NGqEX/"
+      }
+    },
+    "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
+      "status": "published",
+      "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-04",
+      "created": "2026-12-04T22:31:22.504620+05:30",
+      "msg_id": 21,
+      "links": {
+        "image": "https://www.instagram.com/p/DgiOLuumvXz/"
+      }
+    },
+    "2026-12-05-1-iqoo-16s-india-launch": {
+      "status": "published",
+      "title": "iQOO 16s Vector Grey design story and India pricing revealed",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:13:11.220549+05:30",
+      "leak": false,
+      "msg_id": 51,
+      "reminded": true,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgjVlQrhqds/",
+        "carousel": "https://www.instagram.com/p/DgkNzhnDVv0/"
+      }
+    },
+    "2026-12-05-2-samsung-galaxy-s27-leak": {
+      "status": "published",
+      "title": "Samsung Galaxy S27 Series Leaked Pricing and Launch Timeline",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:16:45.339995+05:30",
+      "leak": true,
+      "msg_id": 55,
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgjtbk8DSHp/"
+      }
+    },
+    "2026-12-05-3-android-18-beta-1-pixel": {
+      "status": "approved",
+      "title": "Google Rolls Out Android 18 Beta 1 for Pixel Devices",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:16:59.068072+05:30",
+      "leak": false,
+      "msg_id": 59,
+      "reminded": true
+    },
+    "2026-12-05-4-tsmc-arizona-expansion": {
+      "status": "published",
+      "title": "TSMC Breaks Ground on Fifth Arizona Chip Facility and Expands U.S. Investment",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:17:09.643633+05:30",
+      "leak": false,
+      "msg_id": 63,
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/DgjftY_oIYS/"
+      }
+    },
+    "2026-12-05-5-meta-muse-smartphone-leak": {
+      "status": "published",
+      "title": "Meta Muse Smartphone Leak",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:17:23.564732+05:30",
+      "leak": true,
+      "msg_id": 67,
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgj3uw4jRfN/"
+      }
+    },
+    "2026-12-05-pm-1-india-pqc-encryption-alert": {
+      "status": "approved",
+      "title": "India Prepones PQC Target as AI & Quantum Risks Threaten Aadhaar & UPI Encryption",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-05-pm",
+      "created": "2026-12-05T17:36:01.118358+05:30",
+      "leak": false,
+      "msg_id": 91
+    },
+    "2026-12-05-pm-2-android-auto-youtube-app-rollout": {
+      "status": "approved",
+      "title": "Official YouTube App Begins Rolling Out for Android Auto",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-05-pm",
+      "created": "2026-12-05T17:36:21.715044+05:30",
+      "leak": false,
+      "msg_id": 96
+    },
+    "2026-12-05-pm-3-openai-cash-crunch-ipo-leak": {
+      "status": "approved",
+      "title": "OpenAI Faces Financial Struggles and Revenue Shortfalls Ahead of Planned IPO",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-05-pm",
+      "created": "2026-12-05T17:36:44.381350+05:30",
+      "leak": true,
+      "msg_id": 101
+    }
   },
-  "2026-12-04-2-google-pillowfort-ai-game-creator": {
-   "status": "published",
-   "title": "Google Launches Pillowfort AI Game Creation Tool",
-   "kind": "single",
-   "rank": 2,
-   "batch": "2026-12-04",
-   "created": "2026-12-04T22:30:40.963892+05:30",
-   "msg_id": 15,
-   "links": {
-    "image": "https://www.instagram.com/p/DgiN_RZms12/"
-   }
-  },
-  "2026-12-04-3-xiaomi-18-geekbench-leak-india-launch": {
-   "status": "published",
-   "title": "Xiaomi 18 Leaks on Geekbench with Snapdragon 8 Elite Gen 6",
-   "kind": "single",
-   "rank": 3,
-   "batch": "2026-12-04",
-   "created": "2026-12-04T22:30:51.328599+05:30",
-   "msg_id": 25,
-   "leak": true,
-   "links": {
-    "image": "https://www.instagram.com/p/DgiODMVmqJQ/"
-   }
-  },
-  "2026-12-04-4-qualcomm-dedicated-ai-coprocessor": {
-   "status": "published",
-   "title": "Qualcomm Teases Dedicated Mobile AI Coprocessor",
-   "kind": "single",
-   "rank": 4,
-   "batch": "2026-12-04",
-   "created": "2026-12-04T22:31:06.922126+05:30",
-   "msg_id": 19,
-   "links": {
-    "image": "https://www.instagram.com/p/DgiOH3NGqEX/"
-   }
-  },
-  "2026-12-04-5-nvidia-ceo-jensen-huang-senate-hearing": {
-   "status": "published",
-   "title": "Nvidia CEO Jensen Huang Faces Senate Hearing",
-   "kind": "single",
-   "rank": 5,
-   "batch": "2026-12-04",
-   "created": "2026-12-04T22:31:22.504620+05:30",
-   "msg_id": 21,
-   "links": {
-    "image": "https://www.instagram.com/p/DgiOLuumvXz/"
-   }
-  },
-  "2026-12-05-1-iqoo-16s-india-launch": {
-   "status": "published",
-   "title": "iQOO 16s Vector Grey design story and India pricing revealed",
-   "kind": "main",
-   "rank": 1,
-   "batch": "2026-12-05",
-   "created": "2026-12-05T08:13:11.220549+05:30",
-   "leak": false,
-   "msg_id": 51,
-   "reminded": true,
-   "links": {
-    "reel": "https://www.instagram.com/reel/DgjVlQrhqds/",
-    "carousel": "https://www.instagram.com/p/DgkNzhnDVv0/"
-   }
-  },
-  "2026-12-05-2-samsung-galaxy-s27-leak": {
-   "status": "published",
-   "title": "Samsung Galaxy S27 Series Leaked Pricing and Launch Timeline",
-   "kind": "single",
-   "rank": 2,
-   "batch": "2026-12-05",
-   "created": "2026-12-05T08:16:45.339995+05:30",
-   "leak": true,
-   "msg_id": 55,
-   "reminded": true,
-   "links": {
-    "image": "https://www.instagram.com/p/Dgjtbk8DSHp/"
-   }
-  },
-  "2026-12-05-3-android-18-beta-1-pixel": {
-   "status": "approved",
-   "title": "Google Rolls Out Android 18 Beta 1 for Pixel Devices",
-   "kind": "single",
-   "rank": 3,
-   "batch": "2026-12-05",
-   "created": "2026-12-05T08:16:59.068072+05:30",
-   "leak": false,
-   "msg_id": 59,
-   "reminded": true
-  },
-  "2026-12-05-4-tsmc-arizona-expansion": {
-   "status": "published",
-   "title": "TSMC Breaks Ground on Fifth Arizona Chip Facility and Expands U.S. Investment",
-   "kind": "single",
-   "rank": 4,
-   "batch": "2026-12-05",
-   "created": "2026-12-05T08:17:09.643633+05:30",
-   "leak": false,
-   "msg_id": 63,
-   "reminded": true,
-   "links": {
-    "image": "https://www.instagram.com/p/DgjftY_oIYS/"
-   }
-  },
-  "2026-12-05-5-meta-muse-smartphone-leak": {
-   "status": "published",
-   "title": "Meta Muse Smartphone Leak",
-   "kind": "single",
-   "rank": 5,
-   "batch": "2026-12-05",
-   "created": "2026-12-05T08:17:23.564732+05:30",
-   "leak": true,
-   "msg_id": 67,
-   "reminded": true,
-   "links": {
-    "image": "https://www.instagram.com/p/Dgj3uw4jRfN/"
-   }
-  },
-  "2026-12-05-pm-1-india-pqc-encryption-alert": {
-   "status": "approved",
-   "title": "India Prepones PQC Target as AI & Quantum Risks Threaten Aadhaar & UPI Encryption",
-   "kind": "main",
-   "rank": 1,
-   "batch": "2026-12-05-pm",
-   "created": "2026-12-05T17:36:01.118358+05:30",
-   "leak": false,
-   "msg_id": 91
-  },
-  "2026-12-05-pm-2-android-auto-youtube-app-rollout": {
-   "status": "approved",
-   "title": "Official YouTube App Begins Rolling Out for Android Auto",
-   "kind": "single",
-   "rank": 2,
-   "batch": "2026-12-05-pm",
-   "created": "2026-12-05T17:36:21.715044+05:30",
-   "leak": false,
-   "msg_id": 96
-  },
-  "2026-12-05-pm-3-openai-cash-crunch-ipo-leak": {
-   "status": "approved",
-   "title": "OpenAI Faces Financial Struggles and Revenue Shortfalls Ahead of Planned IPO",
-   "kind": "single",
-   "rank": 3,
-   "batch": "2026-12-05-pm",
-   "created": "2026-12-05T17:36:44.381350+05:30",
-   "leak": true,
-   "msg_id": 101
-  }
- },
- "queue": [
-  {
-   "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
-   "what": "reel",
-   "at": "2026-12-06T09:00:00+05:30",
-   "container": "18233795017334974",
-   "pending_since": "2026-12-06T06:30:00+05:30"
-  },
-  {
-   "draft": "2026-12-05-3-android-18-beta-1-pixel",
-   "what": "image",
-   "at": "2026-12-06T11:30:00+05:30"
-  },
-  {
-   "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
-   "what": "carousel",
-   "at": "2026-12-06T14:00:00+05:30"
-  },
-  {
-   "draft": "2026-12-05-pm-2-android-auto-youtube-app-rollout",
-   "what": "image",
-   "at": "2026-12-06T17:00:00+05:30"
-  },
-  {
-   "draft": "2026-12-05-pm-3-openai-cash-crunch-ipo-leak",
-   "what": "image",
-   "at": "2026-12-06T19:30:00+05:30"
-  }
- ],
- "last_publish": "2026-12-05T17:22:07.047709+05:30",
- "pause_until": "2026-12-06T09:00:00+05:30"
+  "queue": [
+    {
+      "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
+      "what": "reel",
+      "at": "2026-12-06T09:00:00+05:30",
+      "container": "18233795017334974",
+      "pending_since": "2026-12-06T06:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-3-android-18-beta-1-pixel",
+      "what": "image",
+      "at": "2026-12-06T11:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
+      "what": "carousel",
+      "at": "2026-12-06T14:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-2-android-auto-youtube-app-rollout",
+      "what": "image",
+      "at": "2026-12-06T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-3-openai-cash-crunch-ipo-leak",
+      "what": "image",
+      "at": "2026-12-06T19:30:00+05:30"
+    }
+  ],
+  "last_publish": "2026-12-05T17:22:07.047709+05:30",
+  "pause_until": "2026-12-06T09:00:00+05:30"
 }
