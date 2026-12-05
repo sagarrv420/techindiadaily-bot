@@ -137,6 +137,17 @@ def publish_item(state, chat, item):
             say(chat, f"⚠️ The reel is live, but adding it to the Story failed:\n{out[-400:]}")
         save_state(state)
         return
+    if "2207051" in out or "action is blocked" in out:
+        # Instagram's anti-spam check blocked publishing: keep the post, pause all posting, don't retry for hours.
+        q.insert(0, {k: v for k, v in item.items() if k != "retry"})
+        state["last_publish"] = prev_publish
+        until = now() + datetime.timedelta(hours=BLOCK_PAUSE_H)
+        state["pause_until"] = until.isoformat()
+        say(chat, f"⛔ Instagram blocked this post for now (\"action is blocked\", its anti-spam check). Nothing was posted. "
+                  f"I've paused all posting until {until:%d %b %I:%M %p}, because retrying makes blocks last longer. "
+                  "Your approved posts stay in the queue. Send /resume to try earlier.")
+        save_state(state)
+        return
     pend = re.search(r"PENDING_CONTAINER: (\d+)", out)
     if pend and not m:
         since = item.get("pending_since") or now().isoformat()
@@ -176,8 +187,21 @@ def publish_item(state, chat, item):
     save_state(state)
 
 
+BLOCK_PAUSE_H = 12  # Instagram "action is blocked" (anti-spam): stop posting this long, retrying only makes it worse
+
+
+def paused(state):
+    """The time posting is paused until (after Instagram blocked an action), or None."""
+    u = state.get("pause_until")
+    if u and datetime.datetime.fromisoformat(u) > now():
+        return datetime.datetime.fromisoformat(u)
+    return None
+
+
 def publish_due(state, chat):
     """Publish at most one due item per run, and never within MIN_GAP_MIN of the last post."""
+    if paused(state):
+        return
     q = state.get("queue", [])
     due = [x for x in q if datetime.datetime.fromisoformat(x["at"]) <= now()]
     if not due:
@@ -193,10 +217,15 @@ def publish_all_now(state, chat):
     q = list(state.get("queue", []))
     if not q:
         say(chat, "Nothing approved is waiting to be posted."); return
+    if paused(state):
+        say(chat, f"⏸ Posting is paused until {paused(state):%d %b %I:%M %p} because Instagram blocked the last post "
+                  "(anti-spam). Send /resume to try earlier."); return
     say(chat, f"🚀 Posting {len(q)} approved item(s) now...")
     for i, item in enumerate(q):
         if i:
             time.sleep(20)
+        if paused(load_state()):
+            break
         publish_item(load_state(), chat, item)
 
 
@@ -241,6 +270,9 @@ def main():
                 actions.append(("new", "", chat))
             elif text.startswith("/postnow") or text.lower().strip(" !.") in ("post now", "post all", "post all now"):
                 actions.append(("postnow", "", chat))
+            elif text.startswith("/resume") or text.lower().strip(" !.") in ("resume", "resume posting"):
+                state.pop("pause_until", None); save_state(state)
+                say(chat, "▶️ Posting resumed. Approved posts go out at the next check, one at a time.")
             elif text.startswith("/approveall") or text.lower().strip(" !.") in ("approve all", "approve all posts"):
                 actions.append(("approveall", "", chat))
             elif text.startswith("/status"):
@@ -248,7 +280,8 @@ def main():
                         for k, v in state["drafts"].items() if v["status"] == "pending"]
                 queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
                          for x in state.get("queue", [])]
-                say(chat, "Waiting for approval:\n" + ("\n".join(pend) or "none") + "\n\nScheduled:\n" + ("\n".join(queue) or "none"))
+                hold = f"⏸ Posting paused until {paused(state):%d %b %I:%M %p} (send /resume to try earlier)\n\n" if paused(state) else ""
+                say(chat, hold + "Waiting for approval:\n" + ("\n".join(pend) or "none") + "\n\nScheduled:\n" + ("\n".join(queue) or "none"))
             elif text:
                 target = None
                 rid = (msg.get("reply_to_message") or {}).get("message_id")
