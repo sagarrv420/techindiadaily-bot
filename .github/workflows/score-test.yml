@@ -16,6 +16,10 @@ jobs:
           pip install -q anthropic
           cd bot && python -c "
           import json, free_llm, draft
+          allx = free_llm.headlines(hours=168, limit=600, feeds=free_llm.PHONE_FEEDS)
+          from collections import Counter; print(Counter(x['source'] for x in allx))
+          for x in allx:
+              if free_llm.PHONE_WORDS.search(x['title']) and free_llm.LAUNCH_WORDS.search(x['title']): print('  ', x['source'], x['age_h'], x['title'][:110])
           notes, links = free_llm.phone_roundup('06 December 2026')
           print('NOTES:'); print(notes); print('LINKS', links)
           if notes:

@@ -52,11 +52,11 @@ def _when(txt):
     return w if w.tzinfo else w.replace(tzinfo=datetime.timezone.utc)
 
 
-def headlines(hours=24, limit=150):
+def headlines(hours=24, limit=150, feeds=None):
     """Last-24h headlines from all feeds (RSS or Atom), newest first, with source name and age."""
     now = datetime.datetime.now(datetime.timezone.utc)
     items, seen = [], set()
-    for name, url, official in FEEDS:
+    for name, url, official in feeds or FEEDS:
         try:
             root = ET.fromstring(fetch(url))
         except Exception as e:
@@ -253,11 +253,24 @@ PICK_SCHEMA = {"type": "object", "properties": {"phones": {"type": "array", "ite
     "required": ["name", "index"]}}}, "required": ["phones"]}
 
 
+# Indian phone-launch sites, read only for the weekly roundup (they cover every India launch with its ₹ price).
+PHONE_FEEDS = [
+    ("Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest", False),
+    ("91mobiles", "https://www.91mobiles.com/hub/feed/", False),
+    ("Smartprix", "https://www.smartprix.com/bytes/feed/", False),
+    ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3", False),
+    ("Mint Tech", "https://www.livemint.com/rss/technology", False),
+]
+INDIAN_SITES = {"Gadgets 360", "91mobiles", "Smartprix", "Mint Tech"}
+
+
 def phone_roundup(today, days=7, most=6):
     """Notes for a 'new phones in India this week' post: phones LAUNCHED IN INDIA in the last week with their ₹ price,
     from the same news feeds. Returns (notes, links) or (None, []) when fewer than 3 such phones were found."""
-    items = [x for x in headlines(hours=24 * days, limit=600)
-             if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"]) and "india" in (x["title"] + x["summary"]).lower()]
+    allx = headlines(hours=24 * days, limit=600, feeds=PHONE_FEEDS)
+    items = [x for x in allx if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"])
+             and ("india" in (x["title"] + x["summary"]).lower() or x["source"] in INDIAN_SITES)]
+    print(f"phone roundup: {len(allx)} headlines in {days} days, {len(items)} about phone launches")
     if len(items) < 3:
         return None, []
     listing = "\n".join(f"{i}. [{x['source']}, {x['age_h']}h ago] {x['title']} | {x['summary'][:160]}" for i, x in enumerate(items[:80]))
@@ -278,6 +291,7 @@ Headlines:
         if len(body) >= 400:
             texts.append(f"ARTICLE from {items[i]['source']} about {p['name']} ({items[i]['title']}):\n{body}")
             links.append(items[i]["link"])
+    print(f"phone roundup: {len(picks)} phones picked, {len(texts)} articles read")
     if len(texts) < 3:
         return None, []
     notes = gemini(f"""Write research notes for a weekly Instagram post "New phones launched in India this week" ({today}).
