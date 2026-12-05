@@ -1,7 +1,8 @@
-name: Morning batch (6:00 AM IST)
+name: Daily batches (6:00 AM + 3:00 PM IST)
 on:
   schedule:
-    - cron: "30 0 * * *"   # 6:00 AM IST: collect, score, top 5, write, render, send for approval
+    - cron: "30 0 * * *"   # 6:00 AM IST: morning batch (approve by 9 AM; posts 9 AM - 5 PM)
+    - cron: "30 9 * * *"   # 3:00 PM IST: evening batch with fresh news (approve by 6 PM; posts 6 PM - 8 AM next day)
   workflow_dispatch:
 concurrency: { group: bot, cancel-in-progress: false }
 permissions: { contents: write }
@@ -16,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q anthropic pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
-      - name: Make the morning batch and send it to Telegram
+      - name: Make the batch (morning or evening, by IST time) and send it to Telegram
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

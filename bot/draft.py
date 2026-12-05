@@ -1,7 +1,7 @@
 """Make Instagram drafts and send them to Telegram for approval (Daily Auto News Framework).
 
 Usage:
-  python bot/draft.py --batch              # morning batch: top 5 stories -> #1 reel + carousel, #2-#5 single-image posts
+  python bot/draft.py --batch              # batch (morning before noon IST, evening after): top 3 stories -> #1 reel + carousel, #2-#3 image posts
   python bot/draft.py                      # one extra reel + carousel draft (the /draft command)
   python bot/draft.py --promote DRAFT_ID   # turn a single-image story into the reel + carousel (reel story was rejected)
   python bot/draft.py --edit DRAFT_ID "change request"
@@ -10,7 +10,8 @@ Env: GEMINI_API_KEY (free mode) or ANTHROPIC_API_KEY (Claude mode), TELEGRAM_BOT
 import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, MODEL, SLOTS, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot
+from common import (ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
+                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -95,7 +96,7 @@ Caption: 2-3 short lines (first line = headline with searchable keywords and one
 Use ONLY facts from the research notes. Never invent numbers, prices or dates. If the notes start with "LEAK:", the headline must say it is a leak (e.g. "Xiaomi 18 leaks on Geekbench") and the facts must read as leaked or reported, not confirmed."""
 
 
-# Image posts (stories 2-5). Sagar asked for more complete information in them (2026-12-05):
+# Image posts (stories 2-3). Sagar asked for more complete information in them (2026-12-05):
 #   "slides3" = 3-slide mini carousel (cover, the details, what it means for India)   <- default
 #   "dense"   = one image with a headline and 5-6 facts
 #   "short"   = one image with a headline and 3 short facts (the first version)
@@ -120,6 +121,7 @@ SINGLE3_STYLE = """You write 3-slide image posts (a mini carousel) for the Insta
 All slides: cover=true, mid may be "", foot = "Source: <publication names>", theme = closest of space|agri|ai|fintech|ev|default (same on all 3). Bullet lines start with "• ", one per line, each UNDER 48 characters, each a concrete fact (numbers, specs, dates, names), no filler.
 Slide 1 (cover): tag = short ALL-CAPS topic ("AI", "SMARTPHONES", "SPACE"), big = the headline (under 45 characters, the news itself, e.g. "Google's new AI makes games for you"), mid = one short line with the key hook and one emoji (under 35 characters), small = a teaser "Swipe for ..." (under 50 characters), icon = "" or one emoji, prompt = a photo prompt for the background (wide or medium shot, sharp, daylight, no text, no money, no screens with text), search = 2-4 plain words for a matching stock photo, generic, no brand or person names.
 Slide 2 (details): tag = "WHAT'S NEW", "HOW IT WORKS", "THE SPECS" or "THE DETAILS" (whichever fits), big = a punchy summary under 30 characters (e.g. "Type it. Sketch it. Play it."), mid = "", small = 4-5 bullet facts: who, what, how, key numbers or specs, when. icon = "", prompt = "", search = "".
+Every bullet must carry something the reader didn't know: a number, a name, a spec, a date or a ₹ amount. Never use empty words like "major", "significant", "innovative", "game-changer" or "revolutionary". No bullet repeats the headline.
 Slide 3 (India): tag = "FOR INDIA" (or "WHY IT MATTERS" when the notes have no India detail), big = the India price, launch date or impact in under 30 characters (e.g. "Free till 14 December", "₹79,999 from 10 Dec"), mid = a short question to readers ending with 👇 (under 40 characters), small = 3-4 bullet facts: India price in ₹, launch/sale date, availability, what changes for Indian users. icon = "", prompt = "", search = "".
 """ + _COMMON_SINGLE
 
@@ -309,9 +311,15 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
 
 
 def new_batch(state, chat):
-    """Morning run: top 5 -> #1 reel + carousel, #2-#5 single-image posts, each sent with its own buttons."""
-    batch = datetime.datetime.now(IST).strftime("%Y-%m-%d")
-    stories = research_batch(recent_titles(state))
+    """Morning (6 AM) or evening (3 PM) run: top 3 -> #1 reel + carousel, #2-#3 image posts, each sent with its own buttons.
+    Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
+    The evening run skips every story already drafted today (recent_titles), so it brings fresh news."""
+    batch = batch_id()
+    stories = research_batch(recent_titles(state), BATCH_SIZE)
+    weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
+    stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
+    for s in weak:
+        print(f"skipped weak story (score {s.get('score')}): {s.get('title')}")
     ids = []
     for rank, st in enumerate(stories, 1):
         try:
@@ -320,9 +328,11 @@ def new_batch(state, chat):
             print(f"story {rank} failed: {e}")
             if rank == 1:
                 raise
-    lines = [f"☀️ Today's batch: {len(ids)} stories. Approve the ones you like; approved posts go out at these times (IST):",
-             f"1️⃣ Reel {fmt_slot(SLOTS['reel'])} + carousel {fmt_slot(SLOTS['carousel'])}"]
-    lines += [f"{r}️⃣ {fmt_slot(SLOTS[r])}" for r in range(2, len(ids) + 1)]
+    b = BATCHES[period_of(batch)]
+    lines = [f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
+             "approved posts go out at these times (IST):"] + schedule_lines(batch, len(ids))
+    if weak:
+        lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     lines.append("If you reject the reel story, story 2 becomes the reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
@@ -334,7 +344,7 @@ def new_batch(state, chat):
 def new_draft(state, chat):
     """/draft: one extra reel + carousel post from the best fresh story."""
     st = research_batch(recent_titles(state), 1)[0]
-    draft_id = make_post(state, st["notes"], "main", 1, datetime.datetime.now(IST).strftime("%Y-%m-%d"), leak=st.get("leak", False))
+    draft_id = make_post(state, st["notes"], "main", 1, batch_id(), leak=st.get("leak", False))
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
     save_state(state)
     print("DRAFT", draft_id)
@@ -346,7 +356,7 @@ def promote(state, chat, spare_id):
     notes = open(os.path.join(ROOT, "drafts", spare_id, "notes.md")).read()
     info["status"] = "promoted"
     save_state(state)
-    draft_id = make_post(state, notes, "main", 1, info.get("batch") or datetime.datetime.now(IST).strftime("%Y-%m-%d"),
+    draft_id = make_post(state, notes, "main", 1, info.get("batch") or batch_id(),
                          leak=info.get("leak", False))
     say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])

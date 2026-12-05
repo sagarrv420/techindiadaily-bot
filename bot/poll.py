@@ -2,11 +2,11 @@
 Runs every ~30 minutes from GitHub Actions.
 
 Buttons:
-  ✅ Approve                 -> queue the post for its time slot (common.SLOTS, IST)
+  ✅ Approve                 -> queue the post for its time slot (common.BATCHES, IST)
   ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel + carousel
   ⏭ Skip                    -> single-image post dropped for the day
 Commands from the owner chat:
-  /batch   -> make a full morning batch now (5 stories)
+  /batch   -> make a full batch now (3 stories; morning batch before noon IST, evening batch after)
   /draft   -> make one extra reel + carousel draft now
   /status  -> pending drafts and the publishing queue
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
@@ -17,7 +17,8 @@ The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT
 import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, IST, SLOTS, MIN_GAP_MIN, fmt_slot, load_state, save_state, owner, tg, say, run
+from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
+                    owner, tg, say, run)
 
 
 def now():
@@ -30,36 +31,41 @@ def latest_pending(state):
     return (main or p or [None])[-1]
 
 
-LATE_HOUR = 21  # approvals after 9 PM IST go to tomorrow's slots instead of posting late at night
-
-
-def slot_time(hhmm):
-    h, m = map(int, hhmm.split(":"))
-    t = now().replace(hour=h, minute=m, second=0, microsecond=0)
-    if t <= now() and now().hour >= LATE_HOUR:
-        t += datetime.timedelta(days=1)
-    return t
-
-
 def approve(state, chat, draft_id):
     info = state["drafts"].get(draft_id)
     if not info or info["status"] != "pending":
         say(chat, f"{draft_id} is not waiting for approval (status: {info and info['status']})."); return
     info["status"] = "approved"
     q = state.setdefault("queue", [])
-    if info.get("kind", "main") == "main":
-        items = [("reel", SLOTS["reel"]), ("carousel", SLOTS["carousel"])]
-    else:
-        items = [("image", SLOTS.get(info.get("rank"), SLOTS[5]))]
+    b, rank = info.get("batch"), info.get("rank")
+    items = ["reel", "carousel"] if info.get("kind", "main") == "main" else ["image"]
     msg = []
-    for what, hhmm in items:
-        at = slot_time(hhmm)
+    for what in items:
+        at = slot_at(b, what, rank)  # a slot that has already passed goes out in the next free check
         q.append({"draft": draft_id, "what": what, "at": at.isoformat()})
         day = "" if at.date() == now().date() else " tomorrow"
-        msg.append(f"{what} at {fmt_slot(hhmm)}{day}" if at > now() else f"{what} in the next free slot (soon)")
+        msg.append(f"{what} at {fmt_slot(slot_hhmm(b, what, rank))}{day}" if at > now() else f"{what} in the next free slot (soon)")
     q.sort(key=lambda x: x["at"])
     save_state(state)
     say(chat, f"✅ Approved {draft_id}: " + ", ".join(msg) + " IST.")
+
+
+def remind(state, chat):
+    """In the last 45 minutes before a batch's approval deadline (9 AM / 6 PM), nudge once about drafts still waiting."""
+    for k, v in state["drafts"].items():
+        if v["status"] != "pending" or v.get("reminded"):
+            continue
+        b = v.get("batch")
+        deadline = slot_at(b, "reel")
+        if deadline - datetime.timedelta(minutes=45) <= now() < deadline:
+            pend = [x for x, y in state["drafts"].items() if y["status"] == "pending" and y.get("batch") == b]
+            for x in pend:
+                state["drafts"][x]["reminded"] = True
+            save_state(state)
+            name = BATCHES[period_of(b)]["name"].lower()
+            say(chat, f"⏰ {len(pend)} post(s) of the {name} batch still need your ✅ before {fmt_slot(BATCHES[period_of(b)]['approve_by'])}:\n"
+                      + "\n".join(f"• {x}" for x in pend))
+            return
 
 
 def drop(state, draft_id, status):
@@ -192,8 +198,8 @@ def main():
             msg = u["message"]; chat = str(msg["chat"]["id"]); text = (msg.get("text") or "").strip()
             if not owner(state) and text.lower().startswith(("/start", "hi")) and msg["chat"]["type"] == "private":
                 state["owner_chat_id"] = chat
-                say(chat, "✅ Linked! Each morning around 6 AM IST you'll get the day's batch here: story 1 as a reel + carousel, "
-                          "stories 2-5 as image posts. Approve what you like; approved posts go out from 9 AM.\n"
+                say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
+                          "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-3 are image posts.\n"
                           "Commands: /batch (new batch now), /draft (one extra reel), /status.")
                 continue
             if chat != str(owner(state)): continue
@@ -208,7 +214,8 @@ def main():
             elif text.startswith("/approveall") or text.lower().strip(" !.") in ("approve all", "approve all posts"):
                 actions.append(("approveall", "", chat))
             elif text.startswith("/status"):
-                pend = [f"• {k} ({v.get('kind', 'main')})" for k, v in state["drafts"].items() if v["status"] == "pending"]
+                pend = [f"• {BATCHES[period_of(v.get('batch'))]['icon']} {k} ({v.get('kind', 'main')})"
+                        for k, v in state["drafts"].items() if v["status"] == "pending"]
                 queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
                          for x in state.get("queue", [])]
                 say(chat, "Waiting for approval:\n" + ("\n".join(pend) or "none") + "\n\nScheduled:\n" + ("\n".join(queue) or "none"))
@@ -240,7 +247,7 @@ def main():
             drop(state, arg, "skipped")
             say(chat, f"⏭ Skipped {arg}.")
         elif act == "batch":
-            say(chat, "🛠 Making a new batch of 5 stories, this takes 10-20 minutes...")
+            say(chat, "🛠 Making a new batch of 3 stories, this takes 10-20 minutes...")
             make_draft(["--batch"])
         elif act == "new":
             say(chat, "🛠 Making a new reel + carousel draft, give me a few minutes...")
@@ -266,7 +273,8 @@ def main():
         if "--now" in sys.argv:
             publish_all_now(state, str(owner(state)))
         else:
-            publish_due(state, str(owner(state)))
+            remind(state, str(owner(state)))
+            publish_due(load_state(), str(owner(state)))
 
 
 if __name__ == "__main__":
