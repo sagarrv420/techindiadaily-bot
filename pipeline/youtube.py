@@ -151,7 +151,13 @@ def connect(tell, max_wait=None):
             stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
             with open(TOKEN_FILE, "wb") as f:
                 f.write(f"# connected {stamp}\n".encode() + _crypt(t["refresh_token"].encode()) + b"\n")
-            ch = channel(t["access_token"])
+            try:
+                ch = channel(t["access_token"])
+            except YTError:  # signed in, but that account has no channel yet: the saved sign-in works once it has one
+                tell("⚠️ Google sign-in worked, but this Google account has no YouTube channel yet, so there's nowhere to "
+                     "upload. Create the channel (YouTube app → You → Create a channel) on this same account, then send "
+                     "/youtube again. If the channel is on a different Google account, tell Claude which one.")
+                raise
             name = ch["snippet"]["title"]
             tell(f"✅ YouTube connected: channel \"{name}\". Every reel that goes live on Instagram is now also uploaded to "
                  "YouTube Shorts, and I'll send you the link. Google ends this sign-in after 7 days, so I'll remind you "
