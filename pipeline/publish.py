@@ -133,11 +133,14 @@ def publish_video(ig, d, params):
     video = os.path.join(d, "reel.mp4")
     data = open(video, "rb").read()
     last = ""
-    for attempt, ctype in enumerate([None, None, "application/octet-stream"]):
+    # Meta's upload server sometimes refuses several uploads in a row ("OIL Error FILE_NOT_FOUND", 2026-12-05 evening:
+    # 3 of 3 failed), so try up to 5 fresh containers with growing pauses (about 6 minutes in all).
+    tries = [None, None, "application/octet-stream", None, "application/octet-stream"]
+    for attempt, ctype in enumerate(tries):
         if attempt:
-            time.sleep(45)
+            time.sleep(30 + 30 * attempt)
         r = call("POST", f"{ig['id']}/media", {**params, "upload_type": "resumable"})
-        time.sleep(15)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
+        time.sleep(20)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
         ok, msg = upload_video(r["uri"], data, ctype)
         print(f"{params['media_type'].lower()} upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
         if not ok:
@@ -154,7 +157,7 @@ def publish_video(ig, d, params):
         except SystemExit:
             link = None
         return link or f"https://www.instagram.com/stories/techindiadaily/ (media {mid})"
-    sys.exit(f"Video upload failed 3 times: {last}")
+    sys.exit(f"Video upload failed {len(tries)} times: {last}")
 
 
 def main():

@@ -113,6 +113,7 @@ def publish_item(state, chat, item):
     q = state.get("queue", [])
     if item in q:
         q.remove(item)
+    prev_publish = state.get("last_publish")
     state["last_publish"] = now().isoformat()
     save_state(state)
     draft_id, what = item["draft"], item["what"]
@@ -146,9 +147,17 @@ def publish_item(state, chat, item):
             time.sleep(10)
             publish_item(load_state(), chat, {"draft": draft_id, "what": "story", "at": now().isoformat()})
         return
+    elif not item.get("retry"):
+        # Instagram's upload server fails now and then; try once more 20 minutes later instead of giving up.
+        again = now() + datetime.timedelta(minutes=20)
+        q.insert(0, {**item, "at": again.isoformat(), "retry": 1})
+        state["last_publish"] = prev_publish  # a failed try isn't a post, so it doesn't hold up the next one
+        say(chat, f"⚠️ Instagram's upload failed for {draft_id} ({what}). Nothing was posted yet; "
+                  f"I'll try again at about {again:%I:%M %p}.\n{out[-300:]}")
     else:
         info["status"] = "failed"
-        say(chat, f"❌ Publishing {draft_id} ({what}) failed:\n{out[-700:]}\n\nNothing was posted for it.")
+        state["last_publish"] = prev_publish
+        say(chat, f"❌ Publishing {draft_id} ({what}) failed twice:\n{out[-700:]}\n\nNothing was posted for it.")
     save_state(state)
 
 
