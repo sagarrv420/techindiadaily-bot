@@ -36,6 +36,9 @@ SPEC_SCHEMA = {
         "caption": {"type": "string"},
         "reel_hook": {"type": "string", "description": "on-screen hook for the first 2 seconds of the reel, 3-7 words, "
                       "with the most shocking number, ₹ amount or a sharp question"},
+        "hook_options": {"type": "array", "items": {"type": "string"},
+                         "description": "3 OTHER candidate hooks for the same story, each 3-7 words and a different angle "
+                                        "(a number/₹ lead, a sharp question, what changes for Indians); same rules as reel_hook"},
         "scenes": {"type": "array", "description": "explainer reel of about 50 seconds told as a story in 4-5 chapters: 9-11 lines, each leads into the next and carries a fact", "items": {
             "type": "object",
             "properties": {"line": {"type": "string", "description": "spoken story line, 8-14 words, carries a fact and flows from the previous line"},
@@ -49,7 +52,7 @@ SPEC_SCHEMA = {
             "required": ["line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"], "additionalProperties": False}},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "reel_hook", "scenes", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "sources"],
     "additionalProperties": False,
 }
 
@@ -75,6 +78,7 @@ tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon
 Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags mixing broad (#technews) and topic tags (Instagram allows at most 5).
 Reel (reel_hook + scenes): a faceless explainer of about 50 seconds (45-55 s) told as a STORY in 4-5 chapters, read aloud by a calm Indian-English news presenter (style: a "tech news in 60 seconds" explainer). Not a list of bullet points: the narration flows like a friend telling you what happened, each line leading into the next ("But first...", "So...", "Then...", "Here's the catch...", "That's why..."). Yet it must be packed with information: by the end the viewer has learned 6-8 concrete facts (numbers, ₹, dates, names, places), never one idea stretched out.
 - reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). Lead with the most striking number, ₹ amount, date or a sharp question (style examples from other stories, never copy them: "iPhone price CUT by ₹10,000?", "1 crore users. 1 bad update."). No vague hooks like "Big news!" or "X moves closer".
+- hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, a sharp question, what changes for Indians), same rules. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
 - scenes: 9-11 lines, 100-120 spoken words in total (more will not fit in a minute); each line is one or two short spoken sentences of 8-14 words. Group them into 4-5 chapters with kicker = chapter label, 2-3 lines each:
   1. HOOK: open with tension or surprise and the biggest number, then set up the story (what happened, who, when).
   2-3. Middle chapters, labelled by what they explain (e.g. THE CONDITION, THE PRICE, THE SPECS, THE DEAL): the key details and numbers as a chain of cause and effect, including the India angle: India price in ₹ / launch date / what changes for Indian users (say "not announced yet" only once if unknown).
@@ -239,7 +243,10 @@ Write the post as JSON. Put every source URL from the notes in "sources"."""
             max_tokens=16000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
             system=system, messages=[{"role": "user", "content": prompt}])
         post = json.loads(text_of(m))
-    return shape_single(post) if single else post
+    post = shape_single(post) if single else post
+    import textclean
+    textclean.clean_post(post)  # strip AI tells (em dashes, stock phrases, hidden characters); never fails
+    return post
 
 
 def save(post, d):
@@ -278,16 +285,38 @@ def label_leak(d):
 
 
 def reel_hook(post):
-    """On-screen hook for the reel's first 2 seconds: the written reel_hook, else the cover headline."""
+    """On-screen hook for the reel's first 2 seconds: the best-scoring of reel_hook + hook_options
+    (bot/hookscore.py), else the written reel_hook, else the cover headline."""
     hook = (post.get("reel_hook") or "").strip() or post["slides"][0].get("big", "")
+    post["_hook_note"] = ""
+    try:
+        import hookscore
+        options = [hook] + [h for h in (post.get("hook_options") or []) if isinstance(h, str)]
+        best, best_score, ranked = hookscore.pick(options)
+        if best:
+            if len(ranked) > 1:
+                post["_hook_note"] = f"🪝 Reel hook: best of {len(ranked)}, score {best_score:.0f}/100"
+                print("hooks:", "; ".join(f"{s:.0f} {h}" for s, h in ranked))
+            hook = best
+    except Exception as e:  # scorer trouble never blocks a draft
+        print(f"hook scoring skipped: {e}")
     return " ".join(hook.split()[:8])
+
+
+def write_hook(post, d):
+    open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
+    note = os.path.join(d, "hook_note.txt")
+    if post.get("_hook_note"):
+        open(note, "w").write(post["_hook_note"] + "\n")
+    elif os.path.exists(note):
+        os.remove(note)
 
 
 def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
     for f in os.listdir(d):
-        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt"):
+        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt"):
             os.remove(os.path.join(d, f))
 
 
@@ -304,7 +333,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     if leak:
         label_leak(d)
     if kind == "main":
-        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
+        write_hook(post, d)
     render(d, reel=(kind == "main"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
@@ -379,7 +408,8 @@ def edit_draft(state, chat, draft_id, request):
     if info.get("leak"):
         label_leak(d)
     if not single:
-        open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
+        post["hook_options"] = []  # an edit keeps the hook as written, so a requested hook is never swapped out
+        write_hook(post, d)
     render(d, reel=not single)
     info.update(status="pending", title=post["title"])
     save_state(state)
