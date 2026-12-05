@@ -1,5 +1,5 @@
 {
-  "offset": 578127236,
+  "offset": 578127238,
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
@@ -110,7 +110,7 @@
       "reminded": true
     },
     "2026-12-05-5-meta-muse-smartphone-leak": {
-      "status": "pending",
+      "status": "approved",
       "title": "Meta Muse Smartphone Leak",
       "kind": "single",
       "rank": 5,
@@ -121,6 +121,12 @@
       "reminded": true
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-05-5-meta-muse-smartphone-leak",
+      "what": "image",
+      "at": "2026-12-05T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-04T23:00:47.501495+05:30"
 }
