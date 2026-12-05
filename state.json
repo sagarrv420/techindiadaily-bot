@@ -1,5 +1,5 @@
 {
-  "offset": 578127248,
+  "offset": 578127249,
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
@@ -137,7 +137,7 @@
       }
     },
     "2026-12-05-pm-1-india-pqc-encryption-alert": {
-      "status": "approved",
+      "status": "published",
       "title": "India Prepones PQC Target as AI & Quantum Risks Threaten Aadhaar & UPI Encryption",
       "kind": "main",
       "rank": 1,
@@ -146,7 +146,8 @@
       "leak": false,
       "msg_id": 91,
       "links": {
-        "carousel": "https://www.instagram.com/p/DgkgbnLDPUX/"
+        "carousel": "https://www.instagram.com/p/DgkgbnLDPUX/",
+        "reel": "https://www.instagram.com/reel/DgkytP0BTIe/"
       }
     },
     "2026-12-05-pm-2-android-auto-youtube-app-rollout": {
@@ -176,16 +177,8 @@
       }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
-      "what": "reel",
-      "at": "2026-12-05T22:10:42.085153+05:30",
-      "container": "18233818297334974",
-      "pending_since": "2026-12-05T21:37:58.958252+05:30"
-    }
-  ],
-  "last_publish": "2026-12-05T20:42:00.706929+05:30",
+  "queue": [],
+  "last_publish": "2026-12-05T22:44:37.757647+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
