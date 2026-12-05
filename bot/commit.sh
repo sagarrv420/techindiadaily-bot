@@ -10,7 +10,7 @@ for d in drafts/*/; do
     find "$d" -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.mp4' \) -delete
   fi
 done
-git add -A drafts state.json posted.log 2>/dev/null
+git add -A drafts state.json posted.log phone_launches.json 2>/dev/null
 git diff --cached --quiet && exit 0
 git commit -qm "bot: $1 $(date -u +%FT%TZ)"
 for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done

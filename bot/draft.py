@@ -341,16 +341,54 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     return draft_id
 
 
+ROUNDUP_DAY = 6  # Sunday morning batch: story 3 becomes "new phones launched in India this week" (Sagar said ok, 2026-12-05)
+ROUNDUP_EXTRA = """
+This is the weekly series post "New phones in India this week" (a money post people forward to friends who are buying a phone).
+Use 4 slides when the notes have 4 or more phones, else 3. Cover: tag = "PHONES THIS WEEK", big = e.g. "5 new phones in India this week",
+mid = the price range with one emoji (e.g. "From ₹9,999 to ₹79,999 📱"), small = "Swipe for prices and specs".
+Detail slides: one bullet per phone, "• <phone>: ₹<starting price>, <one key spec>" (under 48 characters), cheapest first; the extra
+slide (4 slides) carries the remaining phones or the sale dates. Last slide: tag = "WHICH ONE?", big = a short line such as
+"Cheapest: <phone> at ₹<price>", mid = "Which one would you buy? 👇", small = 3-4 bullets of plain facts from the notes
+(cheapest, biggest battery, fastest charging, first sale date); never "best" or recommendations the notes don't state.
+Caption: first line "New phones launched in India this week 📱 (<dates>)", then each phone with its ₹ price on its own line,
+then the usual Source line, question, a "Send this to a friend who is buying a new phone 📲" line, the Follow line and hashtags.
+"""
+
+
+def roundup_due(batch):
+    try:
+        day = datetime.date.fromisoformat(str(batch)[:10])
+    except ValueError:
+        return False
+    return ROUNDUP_DAY is not None and day.weekday() == ROUNDUP_DAY and period_of(batch) == "am" and not USE_CLAUDE
+
+
 def new_batch(state, chat):
     """Morning (6 AM) or evening (3 PM) run: top 3 -> #1 reel + carousel, #2-#3 image posts, each sent with its own buttons.
     Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
     The evening run skips every story already drafted today (recent_titles), so it brings fresh news."""
     batch = batch_id()
+    if not USE_CLAUDE:
+        try:  # feeds only reach back 1-3 days: log phone launches every batch for the Sunday "new phones" post
+            import free_llm
+            free_llm.collect_phone_launches()
+        except Exception as e:
+            print(f"phone launch log skipped: {e}")
     stories = research_batch(recent_titles(state), BATCH_SIZE)
     weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
     stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
     for s in weak:
         print(f"skipped weak story (score {s.get('score')}): {s.get('title')}")
+    roundup = None
+    if roundup_due(batch):
+        try:
+            import free_llm
+            notes, links = free_llm.phone_roundup(datetime.datetime.now(IST).strftime("%d %B %Y"))
+            if notes:
+                roundup = notes
+                stories = stories[:2]  # the roundup takes story 3's slot, so the day's post count stays the same
+        except Exception as e:
+            print(f"phone roundup skipped: {e}")
     ids = []
     for rank, st in enumerate(stories, 1):
         try:
@@ -359,11 +397,20 @@ def new_batch(state, chat):
             print(f"story {rank} failed: {e}")
             if rank == 1:
                 raise
+    roundup_id = None
+    if roundup:
+        try:
+            roundup_id = make_post(state, roundup, "single", len(stories) + 1, batch, extra=ROUNDUP_EXTRA)
+            ids.append(roundup_id)
+        except Exception as e:
+            print(f"phone roundup failed: {e}")
     b = BATCHES[period_of(batch)]
     lines = [f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
              "approved posts go out at these times (IST):"] + schedule_lines(batch, len(ids))
     if weak:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
+    if roundup_id:
+        lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     lines.append("If you reject the reel story, story 2 becomes the reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:

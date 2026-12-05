@@ -52,11 +52,11 @@ def _when(txt):
     return w if w.tzinfo else w.replace(tzinfo=datetime.timezone.utc)
 
 
-def headlines(hours=24):
+def headlines(hours=24, limit=150, feeds=None):
     """Last-24h headlines from all feeds (RSS or Atom), newest first, with source name and age."""
     now = datetime.datetime.now(datetime.timezone.utc)
     items, seen = [], set()
-    for name, url, official in FEEDS:
+    for name, url, official in feeds or FEEDS:
         try:
             root = ET.fromstring(fetch(url))
         except Exception as e:
@@ -78,7 +78,7 @@ def headlines(hours=24):
             items.append({"title": html.unescape(title), "link": link, "source": name, "official": official,
                           "age_h": age, "summary": desc[:300]})
     items.sort(key=lambda x: x["age_h"] if x["age_h"] is not None else 99)
-    return items[:150]
+    return items[:limit]
 
 
 def article_text(url, limit=15000):
@@ -241,3 +241,90 @@ def research(avoid, today):
 
 def write(system, prompt, schema):
     return json.loads(gemini(prompt, system=system, schema=schema))
+
+
+# ---------- Weekly "phones launched in India this week" roundup (Sunday, growth plan 2026-12-05) ----------
+PHONE_WORDS = re.compile(r"\b(phone|smartphone|iphone|galaxy|pixel|redmi|realme|poco|oneplus|vivo|iqoo|oppo|motorola|moto|"
+                         r"nothing phone|cmf|infinix|tecno|lava|honor|xiaomi|samsung)\b", re.I)
+LAUNCH_WORDS = re.compile(r"\b(launch(ed|es)?|price in india|price|goes on sale|sale|debuts?|unveil(ed|s)?)\b", re.I)
+
+PICK_SCHEMA = {"type": "object", "properties": {"phones": {"type": "array", "items": {"type": "object", "properties": {
+    "name": {"type": "string"}, "index": {"type": "integer", "description": "headline that reports its India launch or price"}},
+    "required": ["name", "index"]}}}, "required": ["phones"]}
+
+
+# Indian phone-launch sites, read only for the weekly roundup (they cover every India launch with its ₹ price).
+PHONE_FEEDS = [
+    ("Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest", False),
+    ("Smartprix", "https://www.smartprix.com/bytes/feed/", False),
+    ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3", False),
+    ("Mint Tech", "https://www.livemint.com/rss/technology", False),
+]
+INDIAN_SITES = {"Gadgets 360", "Smartprix", "Mint Tech"}
+# The feeds only reach back 1-3 days, so every batch run adds phone-launch headlines to this log and the Sunday post reads a week of it.
+PHONE_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phone_launches.json")
+
+
+def _phone_items(items):
+    return [x for x in items if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"])
+            and ("india" in (x["title"] + x["summary"]).lower() or x["source"] in INDIAN_SITES)]
+
+
+def collect_phone_launches(keep_days=8):
+    """Add the last 3 days' phone-launch headlines to PHONE_LOG (kept 8 days). Called by every batch run."""
+    try:
+        log = json.load(open(PHONE_LOG))
+    except (FileNotFoundError, ValueError):
+        log = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for x in _phone_items(headlines(hours=72, limit=600, feeds=PHONE_FEEDS)):
+        seen = (now - datetime.timedelta(hours=x["age_h"] or 0)).isoformat()
+        log.setdefault(x["link"], {"title": x["title"], "source": x["source"], "summary": x["summary"][:200], "when": seen})
+    cutoff = (now - datetime.timedelta(days=keep_days)).isoformat()
+    log = {k: v for k, v in log.items() if v["when"] >= cutoff}
+    with open(PHONE_LOG, "w") as f:
+        json.dump(log, f, indent=1, ensure_ascii=False)
+    print(f"phone launch log: {len(log)} headlines")
+    return log
+
+
+def phone_roundup(today, days=7, most=6):
+    """Notes for a 'new phones in India this week' post: phones LAUNCHED IN INDIA in the last week with their ₹ price,
+    from the same news feeds. Returns (notes, links) or (None, []) when fewer than 3 such phones were found."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = (now - datetime.timedelta(days=days)).isoformat()
+    log = collect_phone_launches()
+    items = sorted(({"link": k, **v, "age_h": round((now - datetime.datetime.fromisoformat(v["when"])).total_seconds() / 3600)}
+                    for k, v in log.items() if v["when"] >= since), key=lambda x: x["when"])
+    print(f"phone roundup: {len(items)} phone-launch headlines in {days} days")
+    if len(items) < 3:
+        return None, []
+    listing = "\n".join(f"{i}. [{x['source']}, {x['age_h']}h ago] {x['title']} | {x['summary'][:160]}" for i, x in enumerate(items[:80]))
+    picks = json.loads(gemini(f"""Today is {today} (India time). From these headlines of the last {days} days, list the smartphones that
+LAUNCHED IN INDIA in this period with an India price in rupees announced (not leaks, not global-only launches, not "expected" or
+"upcoming" phones). One entry per phone model, at most {most}, cheapest first if the headlines show prices. Give the index of the
+headline that best reports its India launch.
+
+Headlines:
+{listing}""", schema=PICK_SCHEMA))["phones"]
+    texts, links, seen = [], [], set()
+    for p in picks[:most]:
+        i = p.get("index", -1)
+        if not 0 <= i < len(items) or items[i]["link"] in seen:
+            continue
+        seen.add(items[i]["link"])
+        body = article_text(items[i]["link"], limit=5000)
+        if len(body) >= 400:
+            texts.append(f"ARTICLE from {items[i]['source']} about {p['name']} ({items[i]['title']}):\n{body}")
+            links.append(items[i]["link"])
+    print(f"phone roundup: {len(picks)} phones picked, {len(texts)} articles read")
+    if len(texts) < 3:
+        return None, []
+    notes = gemini(f"""Write research notes for a weekly Instagram post "New phones launched in India this week" ({today}).
+For each phone in these articles that launched in India: name; India starting price in rupees (and other variants' prices);
+first sale date and where (Amazon, Flipkart, offline); 2-3 key specs with numbers (processor, battery mAh, main camera MP,
+display, charging W). Only facts stated in the articles; skip a phone whose India price the article doesn't give. List the phones
+cheapest first. End with one "Source: <url>" line per article.
+
+""" + "\n\n".join(texts) + "\n\nSources:\n" + "\n".join(links))
+    return "WEEKLY ROUNDUP: new phones launched in India this week.\n" + notes, links
