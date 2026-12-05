@@ -11,7 +11,7 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch)
+                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -407,6 +407,8 @@ def main():
         elif a.batch:
             if a.if_missing and has_batch(state, batch_id()):
                 print(f"Batch {batch_id()} was already made; nothing to do."); return
+            if a.if_missing and not batch_scheduled(batch_id()):
+                print(f"Batch {batch_id()} is skipped (reduced posting after Instagram's block, common.batch_scheduled)."); return
             new_batch(state, chat)
         else:
             new_draft(state, chat)

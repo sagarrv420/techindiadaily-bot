@@ -19,7 +19,7 @@ import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
-                    owner, tg, say, run, batch_id, has_batch)
+                    owner, tg, say, run, batch_id, has_batch, batch_scheduled)
 
 
 APPROVE_WORDS = {"approve", "approved", "yes", "post", "post it", "go"}
@@ -176,7 +176,8 @@ def publish_item(state, chat, item):
     elif not item.get("retry"):
         # Instagram's upload server fails now and then; try once more 20 minutes later instead of giving up.
         again = now() + datetime.timedelta(minutes=20)
-        q.insert(0, {**item, "at": again.isoformat(), "retry": 1})
+        base = {k: v for k, v in item.items() if k not in ("container", "pending_since")}  # a fresh upload next time
+        q.insert(0, {**base, "at": again.isoformat(), "retry": 1})
         state["last_publish"] = prev_publish  # a failed try isn't a post, so it doesn't hold up the next one
         say(chat, f"⚠️ Instagram's upload failed for {draft_id} ({what}). Nothing was posted yet; "
                   f"I'll try again at about {again:%I:%M %p}.\n{out[-300:]}")
@@ -353,7 +354,7 @@ def main():
     t = now()
     bid = batch_id(t)
     due = 6 <= t.hour < 12 or 15 <= t.hour < 20
-    if "--no-catchup" not in sys.argv and owner(state) and due and not has_batch(state, bid):
+    if "--no-catchup" not in sys.argv and owner(state) and due and not has_batch(state, bid) and batch_scheduled(bid):
         b = BATCHES[period_of(bid)]
         say(str(owner(state)), f"{b['icon']} The {b['name'].lower()} batch didn't start on time, so I'm making it now. "
                                "It takes 10-20 minutes...")

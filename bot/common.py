@@ -25,6 +25,21 @@ REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~50 s chapter expl
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
 
+# Posting volume after Instagram's anti-spam block (Sagar chose "4 a day for a week", 2026-12-05): no new batch on
+# 6 Dec (only the 5 approved leftovers go out, spread through the day), then the morning batch only (4 posts a day)
+# up to and including 13 Dec, then both batches again. A /batch sent by Sagar in Telegram still always works.
+QUIET_DAYS = {"2026-12-06"}
+ONE_BATCH_UNTIL = "2026-12-13"
+
+
+def batch_scheduled(bid):
+    """False if the scheduled/catch-up run should not make batch bid (e.g. 2026-12-07-pm) because of the volume limit."""
+    day = str(bid)[:10]
+    if day in QUIET_DAYS:
+        return False
+    return not (day <= ONE_BATCH_UNTIL and period_of(bid) == "pm")
+
+
 def period_of(batch):
     """'am' or 'pm' from a batch id: 2026-12-05-am, 2026-12-05-pm (older ids like 2026-12-04 were morning batches)."""
     return "pm" if str(batch or "").endswith("-pm") else "am"
