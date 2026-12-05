@@ -102,7 +102,7 @@
       "reminded": true
     },
     "2026-12-05-4-tsmc-arizona-expansion": {
-      "status": "approved",
+      "status": "published",
       "title": "TSMC Breaks Ground on Fifth Arizona Chip Facility and Expands U.S. Investment",
       "kind": "single",
       "rank": 4,
@@ -110,7 +110,10 @@
       "created": "2026-12-05T08:17:09.643633+05:30",
       "leak": false,
       "msg_id": 63,
-      "reminded": true
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/DgjftY_oIYS/"
+      }
     },
     "2026-12-05-5-meta-muse-smartphone-leak": {
       "status": "approved",
@@ -125,11 +128,6 @@
     }
   },
   "queue": [
-    {
-      "draft": "2026-12-05-4-tsmc-arizona-expansion",
-      "what": "image",
-      "at": "2026-12-05T10:30:00+05:30"
-    },
     {
       "draft": "2026-12-05-2-samsung-galaxy-s27-leak",
       "what": "image",
@@ -151,5 +149,5 @@
       "at": "2026-12-05T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-05T09:09:23.456537+05:30"
+  "last_publish": "2026-12-05T10:39:25.100643+05:30"
 }
