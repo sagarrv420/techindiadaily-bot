@@ -106,7 +106,7 @@ SINGLE3_SCHEMA = {
     "type": "object",
     "properties": {
         "slug": {"type": "string"}, "title": {"type": "string"},
-        "slides": {"type": "array", "description": "exactly 3 slides: cover, details, India", "items": SPEC_SCHEMA["properties"]["slides"]["items"]},
+        "slides": {"type": "array", "description": "3 or 4 slides: cover, details, (only for detail-rich stories) more details, India last", "items": SPEC_SCHEMA["properties"]["slides"]["items"]},
         "caption": {"type": "string"},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
@@ -114,15 +114,17 @@ SINGLE3_SCHEMA = {
     "additionalProperties": False,
 }
 
-_COMMON_SINGLE = """Caption: 2-3 short lines (first line = headline with searchable keywords and one emoji), then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags (Instagram allows at most 5).
+_COMMON_SINGLE = """Caption: first line = the headline with searchable keywords (company, product, "India", "price") and one emoji; then 2-3 short lines with EXTRA facts that are not on the slides (numbers, names, dates, ₹; Instagram search reads captions); then "Source: <publication names>", then a question to get comments, then "Follow @techindiadaily for India's tech news, simplified.", then 3-5 specific hashtags (Instagram allows at most 5).
 Use ONLY facts from the research notes. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, say it is not announced yet. If the notes start with "LEAK:", the headline must say it is a leak (e.g. "Xiaomi 18 leaks on Geekbench") and the facts must read as leaked or reported, not confirmed."""
 
-SINGLE3_STYLE = """You write 3-slide image posts (a mini carousel) for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India. The reader must get the COMPLETE story from the 3 slides: what it is, the key details with numbers, and what it means for India.
-All slides: cover=true, mid may be "", foot = "Source: <publication names>", theme = closest of space|agri|ai|fintech|ev|default (same on all 3). Bullet lines start with "• ", one per line, each UNDER 48 characters, each a concrete fact (numbers, specs, dates, names), no filler.
+SINGLE3_STYLE = """You write image posts (a mini carousel of 3 or 4 slides) for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India. The reader must get the COMPLETE story from the slides: what it is, the key details with numbers, and what it means for India. More information is good, but every slide must be readable in 3 seconds: never more than 5 bullets on a slide; when the notes have more facts than fit, add the optional extra slide instead of cramming.
+Use 3 slides normally. Use 4 slides only when the notes have at least 10 concrete facts (numbers, specs, dates, names, ₹), so the extra slide is full of new facts; then the order is cover, details, more details, India.
+All slides: cover=true, mid may be "", foot = "Source: <publication names>", theme = closest of space|agri|ai|fintech|ev|default (same on all slides). Bullet lines start with "• ", one per line, each UNDER 48 characters, each a concrete fact (numbers, specs, dates, names), no filler.
 Slide 1 (cover): tag = short ALL-CAPS topic ("AI", "SMARTPHONES", "SPACE"), big = the headline (under 45 characters, the news itself, e.g. "Google's new AI makes games for you"), mid = one short line with the key hook and one emoji (under 35 characters), small = a teaser "Swipe for ..." (under 50 characters), icon = "" or one emoji, prompt = a photo prompt for the background (wide or medium shot, sharp, daylight, no text, no money, no screens with text), search = 2-4 plain words for a matching stock photo, generic, no brand or person names.
 Slide 2 (details): tag = "WHAT'S NEW", "HOW IT WORKS", "THE SPECS" or "THE DETAILS" (whichever fits), big = a punchy summary under 30 characters (e.g. "Type it. Sketch it. Play it."), mid = "", small = 4-5 bullet facts: who, what, how, key numbers or specs, when. icon = "", prompt = "", search = "".
 Every bullet must carry something the reader didn't know: a number, a name, a spec, a date or a ₹ amount. Never use empty words like "major", "significant", "innovative", "game-changer" or "revolutionary". No bullet repeats the headline.
-Slide 3 (India): tag = "FOR INDIA" (or "WHY IT MATTERS" when the notes have no India detail), big = the India price, launch date or impact in under 30 characters (e.g. "Free till 14 December", "₹79,999 from 10 Dec"), mid = a short question to readers ending with 👇 (under 40 characters), small = 3-4 bullet facts: India price in ₹, launch/sale date, availability, what changes for Indian users. icon = "", prompt = "", search = "".
+Optional extra slide (only with 4 slides, before India): tag = "KEY NUMBERS", "MORE DETAILS", "WHAT'S NEXT" or "THE RIVALS" (whichever fits), big = a punchy summary under 30 characters, mid = "", small = 3-5 bullet facts that are NOT on slide 2. icon = "", prompt = "", search = "".
+Last slide (India): tag = "FOR INDIA" (or "WHY IT MATTERS" when the notes have no India detail), big = the India price, launch date or impact in under 30 characters (e.g. "Free till 14 December", "₹79,999 from 10 Dec"), mid = a short question to readers ending with 👇 (under 40 characters), small = 3-4 bullet facts: India price in ₹, launch/sale date, availability, what changes for Indian users. icon = "", prompt = "", search = "".
 """ + _COMMON_SINGLE
 
 DENSE_STYLE = SINGLE_STYLE.replace(
@@ -131,9 +133,9 @@ DENSE_STYLE = SINGLE_STYLE.replace(
 
 
 def shape_single(post):
-    """Fixed layout for image posts: 3-slide posts get a photo on the cover only (text slides stay clean)."""
+    """Fixed layout for image posts: 3-4 slide posts get a photo on the cover only (text slides stay clean)."""
     if post.get("slides"):
-        post["slides"] = post["slides"][:3]
+        post["slides"] = post["slides"][:4]
         for i, s in enumerate(post["slides"]):
             s["cover"] = True
             if i:
