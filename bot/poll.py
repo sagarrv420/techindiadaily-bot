@@ -202,12 +202,13 @@ def publish_item(state, chat, item):
         return
     pend = re.search(r"PENDING_CONTAINER: (\d+)", out)
     if pend and not m:
-        since = item.get("pending_since") or now().isoformat()
+        same = item.get("container") == pend.group(1)  # a new container means the video was uploaded again just now
+        since = (item.get("pending_since") if same else None) or now().isoformat()
         if now() - datetime.datetime.fromisoformat(since) < datetime.timedelta(hours=3):
             q.insert(0, {**item, "container": pend.group(1), "pending_since": since,
                          "at": (now() + datetime.timedelta(minutes=10)).isoformat()})
             state["last_publish"] = prev_publish
-            if not item.get("pending_since"):
+            if not same:
                 say(chat, f"⏳ The {what} for {draft_id} is uploaded, but Instagram is still processing it. "
                           "I'll publish it at the next check once it's ready.")
             save_state(state)

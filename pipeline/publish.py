@@ -9,7 +9,7 @@ Usage:
   python3 publish.py --dir DRAFT_DIR              # publish DRAFT_DIR/slide-*.png + caption.txt
 Env: IG_ACCESS_TOKEN (system-user token). Never prints the token.
 """
-import argparse, glob, json, os, sys, time, urllib.parse, urllib.request
+import argparse, datetime, glob, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://graph.facebook.com/v21.0"
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip("'\"").strip()
@@ -86,18 +86,29 @@ def to_jpeg(path):
     Image.open(path).convert("RGB").save(out, "JPEG", quality=92)
     return out
 
+def broken(st):
+    """A video container whose upload or processing phase says "error" never finishes, although its status_code
+    stays IN_PROGRESS (5 Dec 2026: OIL FILE_NOT_FOUND, the bot waited on one for over an hour)."""
+    vs = st.get("video_status") or {}
+    return any((vs.get(p) or {}).get("status") == "error" for p in ("uploading_phase", "processing_phase"))
+
+
 def is_ready(cid, tries):
-    """True when the container is FINISHED within tries*5 s, False if Instagram is still processing it."""
+    """True when the container is FINISHED within tries*5 s, False if Instagram is still processing it,
+    None if the container is broken (upload it again)."""
     for _ in range(tries):
-        s = call("GET", cid, {"fields": "status_code"}).get("status_code")
+        st = call("GET", cid, {"fields": "status_code,video_status"})
+        s = st.get("status_code")
         if s == "FINISHED": return True
         if s in ("ERROR", "EXPIRED"): sys.exit(f"Media container {cid} failed processing ({s})")
+        if broken(st): return None
         time.sleep(5)
     return False
 
 def publish_container(ig, cid, caption=""):
     """media_publish, but check the account before believing an error: on 5 Dec 2026 Instagram answered
     "action is blocked" (2207051) three times while the posts went live anyway, which made a duplicate."""
+    started = time.time() - 120
     try:
         return call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
     except SystemExit as e:
@@ -110,6 +121,10 @@ def publish_container(ig, cid, caption=""):
             except SystemExit:
                 continue
             for m in recent:
+                # Only a post made just now counts: a reel and its carousel share the caption's first line.
+                when = datetime.datetime.strptime(m.get("timestamp", "1970-01-01T00:00:00+0000"), "%Y-%m-%dT%H:%M:%S%z")
+                if when.timestamp() < started:
+                    continue
                 if key and " ".join((m.get("caption") or "").split())[:60] == key:
                     print(f"Instagram answered with an error but the post is live (media {m['id']}): {err[:160]}", flush=True)
                     return m["id"]
@@ -179,7 +194,12 @@ def publish_video(ig, d, params):
             if phase != "complete":
                 last = msg
                 continue
-        if not is_ready(r["id"], tries=72):
+        ready = is_ready(r["id"], tries=72)
+        if ready is None:
+            print(f"  container {r['id']} broke at Instagram after the upload: {json.dumps(container_status(r['id']))[:300]}", flush=True)
+            last = "upload broke at Instagram"
+            continue
+        if not ready:
             # Uploaded, but Instagram is slow to process it (2026-12-05 evening: over 15 min). The bot keeps the
             # container and publishes it at a later check instead of uploading again.
             print(f"PENDING_CONTAINER: {r['id']}", flush=True)
@@ -210,8 +230,12 @@ def main():
     if a.story: key += "#story"
     if os.path.exists(log) and any(l.split()[1:2] == [key] for l in open(log)):
         sys.exit(f"Already published ({key} is in posted.log). Not posting again.")
+    full = call("GET", a.container, {"fields": "status_code,video_status"}) if a.container else {}
+    if a.container and broken(full):  # never going to finish: upload the video again in this same run
+        print(f"Uploaded container {a.container} broke at Instagram ({json.dumps(full.get('video_status'))[:240]}); uploading again.", flush=True)
+        a.container = None
     if a.container:
-        st = call("GET", a.container, {"fields": "status_code"}).get("status_code")
+        st = full.get("status_code")
         if st == "IN_PROGRESS":
             print(f"PENDING_CONTAINER: {a.container}", flush=True); sys.exit(3)
         if st != "FINISHED":
