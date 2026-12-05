@@ -119,7 +119,7 @@
       }
     },
     "2026-12-05-5-meta-muse-smartphone-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Meta Muse Smartphone Leak",
       "kind": "single",
       "rank": 5,
@@ -127,15 +127,13 @@
       "created": "2026-12-05T08:17:23.564732+05:30",
       "leak": true,
       "msg_id": 67,
-      "reminded": true
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgj3uw4jRfN/"
+      }
     }
   },
   "queue": [
-    {
-      "draft": "2026-12-05-5-meta-muse-smartphone-leak",
-      "what": "image",
-      "at": "2026-12-05T13:45:00+05:30"
-    },
     {
       "draft": "2026-12-05-1-iqoo-16s-india-launch",
       "what": "carousel",
@@ -147,5 +145,5 @@
       "at": "2026-12-05T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-05T12:39:22.243344+05:30"
+  "last_publish": "2026-12-05T14:09:19.910156+05:30"
 }
