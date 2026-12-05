@@ -18,7 +18,7 @@ import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
-                    owner, tg, say, run)
+                    owner, tg, say, run, batch_id, has_batch)
 
 
 def now():
@@ -269,6 +269,17 @@ def main():
             make_draft(["--edit", d, text])
 
     state = load_state()
+    # Safety net: GitHub's schedule can run hours late or not at all (the 6 AM batch never started on 5 Dec), so a check
+    # between 6 AM and noon, or 3 PM and 8 PM, makes the morning/evening batch if it is still missing.
+    t = now()
+    bid = batch_id(t)
+    due = 6 <= t.hour < 12 or 15 <= t.hour < 20
+    if "--no-catchup" not in sys.argv and owner(state) and due and not has_batch(state, bid):
+        b = BATCHES[period_of(bid)]
+        say(str(owner(state)), f"{b['icon']} The {b['name'].lower()} batch didn't start on time, so I'm making it now. "
+                               "It takes 10-20 minutes...")
+        make_draft(["--batch", "--if-missing"])
+        state = load_state()
     if owner(state):
         if "--now" in sys.argv:
             publish_all_now(state, str(owner(state)))

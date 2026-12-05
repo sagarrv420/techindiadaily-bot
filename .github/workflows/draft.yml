@@ -1,8 +1,14 @@
 name: Daily batches (6:00 AM + 3:00 PM IST)
 on:
   schedule:
-    - cron: "30 0 * * *"   # 6:00 AM IST: morning batch (approve by 9 AM; posts 9 AM - 5 PM)
-    - cron: "30 9 * * *"   # 3:00 PM IST: evening batch with fresh news (approve by 6 PM; posts 6 PM - 8 AM next day)
+    # GitHub delays or skips schedules at busy times (the 6 AM run never started on 5 Dec), so each batch has three
+    # tries, off the hour; a try finds the batch already made and stops (--if-missing). poll.py also catches up.
+    - cron: "35 0 * * *"   # 6:05 AM IST: morning batch (approve by 9 AM; posts 9 AM - 5 PM)
+    - cron: "5 1 * * *"    # 6:35 AM IST: backup
+    - cron: "35 1 * * *"   # 7:05 AM IST: backup
+    - cron: "35 9 * * *"   # 3:05 PM IST: evening batch with fresh news (approve by 6 PM; posts 6 PM - 8 AM next day)
+    - cron: "5 10 * * *"   # 3:35 PM IST: backup
+    - cron: "35 10 * * *"  # 4:05 PM IST: backup
   workflow_dispatch:
 concurrency: { group: bot, cancel-in-progress: false }
 permissions: { contents: write }
@@ -28,8 +34,9 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           IMAGE_PROVIDER: pollinations
         run: |
-          python bot/poll.py   # pick up /start or pending button taps first
-          python bot/draft.py --batch
+          git pull -q --rebase || true   # a run that waited in the queue may have an old state.json
+          python bot/poll.py --no-catchup   # pick up /start or pending button taps first
+          python bot/draft.py --batch ${{ github.event_name == 'schedule' && '--if-missing' || '' }}
       - name: Save state
         if: always()
         run: bash bot/commit.sh "draft"

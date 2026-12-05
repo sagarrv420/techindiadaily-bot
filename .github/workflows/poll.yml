@@ -1,7 +1,7 @@
 name: Check Telegram + publish approved posts (every 30 min, 6:30 AM - midnight IST)
 on:
   schedule:
-    - cron: "0,30 1-18 * * *"   # :00/:30 UTC = :30/:00 IST; covers every slot of both batches (7:00 AM - 10:30 PM IST, see common.BATCHES)
+    - cron: "8,38 0-18 * * *"   # every 30 min, 5:38 AM - 12:08 AM IST, off the hour because GitHub delays :00 schedules; posts go out ~8 min after their slot (see common.BATCHES)
   workflow_dispatch:
     inputs:
       now:
@@ -34,7 +34,9 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           IMAGE_PROVIDER: pollinations
-        run: python bot/poll.py ${{ inputs.now && '--now' || '' }}
+        run: |
+          git pull -q --rebase || true   # a run that waited in the queue may have an old state.json
+          python bot/poll.py ${{ inputs.now && '--now' || '' }}
       - name: Facebook permission check (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.fbtest != '' }}
         env:

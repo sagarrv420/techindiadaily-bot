@@ -40,6 +40,12 @@ def batch_id(t=None):
     return f"{t:%Y-%m-%d}-{current_period(t)}"
 
 
+def has_batch(state, bid):
+    """True if the batch bid (e.g. 2026-12-05-am) was already made; old ids without -am/-pm count as morning."""
+    return any(str(v.get("batch") or "")[:10] == bid[:10] and period_of(v.get("batch")) == period_of(bid)
+               for v in state["drafts"].values())
+
+
 def slot_hhmm(batch, what, rank=None):
     slots = BATCHES[period_of(batch)]["slots"]
     return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[max(k for k in slots if isinstance(k, int))])

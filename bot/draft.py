@@ -11,7 +11,7 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE)
+                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -388,6 +388,8 @@ def edit_draft(state, chat, draft_id, request):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", action="store_true")
+    ap.add_argument("--if-missing", action="store_true",
+                    help="with --batch: do nothing if this morning's/evening's batch was already made (GitHub's schedule can run late or twice)")
     ap.add_argument("--promote", metavar="DRAFT_ID")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
     a = ap.parse_args()
@@ -401,6 +403,8 @@ def main():
         elif a.promote:
             promote(state, chat, a.promote)
         elif a.batch:
+            if a.if_missing and has_batch(state, batch_id()):
+                print(f"Batch {batch_id()} was already made; nothing to do."); return
             new_batch(state, chat)
         else:
             new_draft(state, chat)
