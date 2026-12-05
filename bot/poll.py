@@ -12,7 +12,7 @@ Commands from the owner chat:
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
   /approveall -> approve every pending draft for its usual slot; also "approve all"
   /report  -> the weekly numbers report now (it also comes by itself on Sunday evenings)
-  /youtube -> new Google code to (re)connect YouTube Shorts uploads (Google ends the sign-in every 7 days)
+  /youtube -> new Google code to (re)connect YouTube Shorts uploads (or switch channel)
   reply "approve" / "skip" to a draft -> same as its buttons; short words like "ok" or "done" are never edit requests
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
@@ -152,12 +152,14 @@ def youtube_connect(chat):
 
 
 def youtube_reminder(state, chat):
-    """Google ends the test-mode sign-in 7 days after consent: remind Sagar once, on day 6, in the daytime."""
-    at = youtube.connected_at() if youtube.connected() else None
-    if not at or state.get("yt_reminded") == at.isoformat() or not 9 <= now().hour < 21:
+    """A sign-in made while the Google app was in Testing ends 7 days after consent: remind Sagar once, on day 6, in
+    the daytime. Sign-ins made after the app was published (2026-12-05) don't expire, so nothing is sent for them."""
+    ends = youtube.expires_at() if youtube.connected() else None
+    at = youtube.connected_at()
+    if not ends or state.get("yt_reminded") == at.isoformat() or not 9 <= now().hour < 21:
         return
-    if datetime.datetime.now(datetime.timezone.utc) - at >= datetime.timedelta(days=6):
-        ends = (at + datetime.timedelta(days=7)).astimezone(IST)
+    if datetime.datetime.now(datetime.timezone.utc) >= ends - datetime.timedelta(days=1):
+        ends = ends.astimezone(IST)
         say(chat, f"🔁 The YouTube sign-in ends around {ends:%a %d %b, %I:%M %p} (Google's 7-day limit for test apps). "
                   "Send /youtube when you have a minute: you'll get a code to type at google.com/device (sign in as the "
                   "channel's account). Until then reels still go to YouTube.")

@@ -5,9 +5,10 @@ Setup, once, by Sagar (on the Google account that owns the channel):
   (in "Testing" Google's sign-in dies after 7 days) -> OAuth client of type "TVs and Limited Input devices" ->
   its ID and secret saved as the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET.
 Then the youtube-connect workflow (`--connect`) sends him a code on Telegram; he types it at google.com/device and
-picks the channel. Google wouldn't publish the app without a website and privacy policy (12-05), so it is in "Testing"
-with hrvs26@gmail.com (the channel's account) as test user: Google ends that sign-in 7 days after consent. The bot
-reminds Sagar on day 6 and /youtube in Telegram reconnects (poll.py runs --connect). The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
+picks the channel (Tech India Daily, @techindiadaily, on hrvs26@gmail.com). The app was published ("In production")
+on 2026-12-05 with the home page and privacy policy at https://sagarrv420.github.io/, so a sign-in made after that
+doesn't expire. One made while it was in "Testing" ends after 7 days (header line without "production"): the bot
+reminds Sagar on day 6 for those. /youtube in Telegram reconnects (poll.py runs --connect). The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
 copies it by hand and the file is useless without the GitHub secrets. Nothing here prints a token.
 
 Google's device sign-in offers only the broad "youtube" scope (youtube.upload isn't allowed there), so that's asked for.
@@ -24,6 +25,7 @@ import argparse, datetime, json, os, re, subprocess, sys, time, urllib.error, ur
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 TOKEN_FILE = os.path.join(ROOT, "youtube_token.enc")
 POSTED_LOG = os.path.join(ROOT, "posted.log")
+APP_PUBLISHED = True  # Google Auth Platform publishing status "In production" (2026-12-05)
 CID = os.environ.get("YT_CLIENT_ID", "").strip().strip('"').strip("'")
 SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip().strip('"').strip("'")
 SCOPE = "https://www.googleapis.com/auth/youtube"
@@ -45,9 +47,19 @@ def connected_at():
     """When Sagar last signed in (first line of the token file), or None."""
     try:
         first = open(TOKEN_FILE).readline()
-        return datetime.datetime.fromisoformat(first.split("connected", 1)[1].strip()) if first.startswith("#") else None
+        return datetime.datetime.fromisoformat(first.split("connected", 1)[1].split()[0]) if first.startswith("#") else None
     except (OSError, ValueError, IndexError):
         return None
+
+
+def expires_at():
+    """When Google ends the saved sign-in: 7 days after a test-mode sign-in, None for one made after publishing."""
+    try:
+        first = open(TOKEN_FILE).readline()
+    except OSError:
+        return None
+    at = connected_at()
+    return None if (not at or "production" in first) else at + datetime.timedelta(days=7)
 
 
 # ---------- text for the Short (also used by the Telegram kit) ----------
@@ -102,8 +114,8 @@ def access_token():
                                      "grant_type": "refresh_token"})
     if st != 200 or "access_token" not in r:
         if r.get("error") == "invalid_grant":
-            raise YTError("Google ended the YouTube sign-in (it does that every 7 days for our test-mode app). "
-                          "Send /youtube in Telegram to reconnect.")
+            raise YTError("Google ended the YouTube sign-in (access removed, password changed, or a test-mode sign-in "
+                          "older than 7 days). Send /youtube in Telegram to reconnect.")
         raise YTError(f"Google sign-in refresh failed ({st}): {r.get('error')} {r.get('error_description', '')}")
     return r["access_token"]
 
@@ -150,7 +162,8 @@ def connect(tell, max_wait=None):
         if st == 200 and t.get("refresh_token"):
             stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
             with open(TOKEN_FILE, "wb") as f:
-                f.write(f"# connected {stamp}\n".encode() + _crypt(t["refresh_token"].encode()) + b"\n")
+                mode = " production" if APP_PUBLISHED else ""
+                f.write(f"# connected {stamp}{mode}\n".encode() + _crypt(t["refresh_token"].encode()) + b"\n")
             try:
                 ch = channel(t["access_token"])
             except YTError:  # signed in, but that account has no channel yet: the saved sign-in works once it has one
@@ -159,9 +172,10 @@ def connect(tell, max_wait=None):
                      "/youtube again. If the channel is on a different Google account, tell Claude which one.")
                 raise
             name = ch["snippet"]["title"]
+            later = ("This sign-in doesn't expire." if APP_PUBLISHED else
+                     "Google ends this sign-in after 7 days, so I'll remind you to send /youtube for a new code.")
             tell(f"✅ YouTube connected: channel \"{name}\". Every reel that goes live on Instagram is now also uploaded to "
-                 "YouTube Shorts, and I'll send you the link. Google ends this sign-in after 7 days, so I'll remind you "
-                 "to send /youtube for a new code. Wrong channel? Send /youtube and pick the right one.")
+                 f"YouTube Shorts, and I'll send you the link. {later} Wrong channel? Send /youtube and pick the right one.")
             print(f"Connected to channel: {name} ({ch['id']})", flush=True)
             return ch
         if err == "slow_down":
