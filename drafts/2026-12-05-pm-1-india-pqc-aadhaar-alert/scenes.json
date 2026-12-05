@@ -1,0 +1,102 @@
+[
+ {
+  "line": "Is your Aadhaar and UPI data safe from next generation cyber attacks?",
+  "kicker": "HOOK",
+  "fact": "Is Aadhaar safe from quantum hackers?",
+  "detail": "India alerts key digital infrastructure",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian commuters walking in a bright modern metro station concourse during daytime",
+  "search": "metro station commuters"
+ },
+ {
+  "line": "Eight global tech giants just joined hands to abandon a key encryption standard.",
+  "kicker": "HOOK",
+  "fact": "Is Aadhaar safe from quantum hackers?",
+  "detail": "India alerts key digital infrastructure",
+  "card": "",
+  "card_source": "",
+  "prompt": "Engineers talking near server racks in a bright tech data center",
+  "search": "data center server room"
+ },
+ {
+  "line": "Google, Apple, and Microsoft warn that current P-256 encryption is becoming vulnerable.",
+  "kicker": "THE THREAT",
+  "fact": "8 tech giants drop P-256",
+  "detail": "Google Apple Microsoft issue joint alert",
+  "card": "Eight tech companies issued a joint statement urging organizations to accelerate the transition to Post-Quantum Cryptography.",
+  "card_source": "Inc42",
+  "prompt": "Clean corridor of a high tech computer facility with overhead blue lights",
+  "search": "server room corridor"
+ },
+ {
+  "line": "In fact, over fifty percent of global web certificates still use this standard.",
+  "kicker": "THE THREAT",
+  "fact": "8 tech giants drop P-256",
+  "detail": "Google Apple Microsoft issue joint alert",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of computer network cables plugged into internet routers in server room",
+  "search": "datacenter network cables"
+ },
+ {
+  "line": "Starting March 15th, Google Chrome will show full-page warnings for old certificates.",
+  "kicker": "THE ALERT",
+  "fact": "March 15 Chrome warnings",
+  "detail": "Sites with P-256 certificates flagged",
+  "card": "",
+  "card_source": "",
+  "prompt": "Corporate professional typing on a laptop at a bright desk in an office",
+  "search": "person working laptop office"
+ },
+ {
+  "line": "So the Indian government has put Aadhaar and NPCI on high alert.",
+  "kicker": "THE ALERT",
+  "fact": "March 15 Chrome warnings",
+  "detail": "Sites with P-256 certificates flagged",
+  "card": "Aadhaar, NPCI, banking, and telecom systems are being prepared for post-quantum cryptographic security updates.",
+  "card_source": "MeitY",
+  "prompt": "Exterior shot of a government office building in New Delhi in morning daylight",
+  "search": "government building exterior daylight"
+ },
+ {
+  "line": "India is now advancing its original 2030 deadline for post-quantum security.",
+  "kicker": "INDIA PLAN",
+  "fact": "Advancing 2030 deadline",
+  "detail": "National Quantum Mission reviews plan",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian tech professionals in a brightly lit meeting room discussing project plans",
+  "search": "office meeting room discussion"
+ },
+ {
+  "line": "Top agencies like CERT-In are updating roadmaps to protect critical infrastructure.",
+  "kicker": "INDIA PLAN",
+  "fact": "Advancing 2030 deadline",
+  "detail": "National Quantum Mission reviews plan",
+  "card": "",
+  "card_source": "",
+  "prompt": "Tall telecom tower antenna against clear blue sky in daytime",
+  "search": "telecom tower daytime"
+ },
+ {
+  "line": "Upgrading national digital systems before quantum attacks arrive is a smart move.",
+  "kicker": "OUR TAKE",
+  "fact": "Is India ready for quantum threat?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "People paying at a modern retail store counter using a smartphone in India",
+  "search": "person paying smartphone store"
+ },
+ {
+  "line": "Are you worried about digital security? Follow Techiee India Daily for more.",
+  "kicker": "OUR TAKE",
+  "fact": "Is India ready for quantum threat?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide angle view of cityscape skyline in India during golden sunset daylight",
+  "search": "city skyline daytime"
+ }
+]

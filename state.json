@@ -66,7 +66,7 @@
       }
     },
     "2026-12-05-1-iqoo-16s-india-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "iQOO 16s Vector Grey design story and India pricing revealed",
       "kind": "main",
       "rank": 1,
@@ -76,7 +76,8 @@
       "msg_id": 51,
       "reminded": true,
       "links": {
-        "reel": "https://www.instagram.com/reel/DgjVlQrhqds/"
+        "reel": "https://www.instagram.com/reel/DgjVlQrhqds/",
+        "carousel": "https://www.instagram.com/p/DgkNzhnDVv0/"
       }
     },
     "2026-12-05-2-samsung-galaxy-s27-leak": {
@@ -135,15 +136,10 @@
   },
   "queue": [
     {
-      "draft": "2026-12-05-1-iqoo-16s-india-launch",
-      "what": "carousel",
-      "at": "2026-12-05T15:00:00+05:30"
-    },
-    {
       "draft": "2026-12-05-3-android-18-beta-1-pixel",
       "what": "image",
       "at": "2026-12-05T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-05T14:09:19.910156+05:30"
+  "last_publish": "2026-12-05T17:22:07.047709+05:30"
 }

@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "CYBERSECURITY · INDIA",
+   "big": "Govt alerts Aadhaar & NPCI on cyber threat",
+   "mid": "Quantum encryption alert 🔒",
+   "small": "Swipe to see what is changing.",
+   "foot": "4 Dec 2026",
+   "icon": "🔒",
+   "prompt": "Modern glass office building of a tech center in New Delhi during bright daylight, wide exterior angle",
+   "search": "modern office building exterior"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE THREAT",
+   "big": "8 Tech",
+   "mid": "giants ditching P-256 encryption",
+   "small": "Amazon, Apple, Google, Microsoft, and 4 others urged a fast transition to post-quantum cryptography to counter AI security risks.",
+   "foot": "Source: Inc42",
+   "icon": "⚠️",
+   "prompt": "IT engineer walking inside a brightly lit data center room with long rows of server racks",
+   "search": "server room data center"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "WEB IMPACT",
+   "big": ">50%",
+   "mid": "of web certificates affected",
+   "small": "Over half of recent digital certificates use P-256. Google Chrome will display full-page warnings for them after March 15.",
+   "foot": "Source: The Hindu / CTLogs.dev",
+   "icon": "🌐",
+   "prompt": "Wide shot of a modern IT office workspace with professionals working at desks during daytime",
+   "search": "office space workers"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "INDIA ANGLE",
+   "big": "2030",
+   "mid": "deadline being pushed forward",
+   "small": "India is advancing its post-quantum encryption timeline to protect Aadhaar, NPCI, banking, and telecom networks.",
+   "foot": "Source: Inc42",
+   "icon": "🇮🇳",
+   "prompt": "Wide view of a busy commercial business district in Mumbai under bright daylight",
+   "search": "mumbai city business district"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Is Indian tech ready for quantum threats?",
+   "mid": "Yes 🔒 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "❓",
+   "prompt": "A modern Indian technology campus courtyard with green trees under bright daylight",
+   "search": "tech campus courtyard"
+  }
+ ]
+}
