@@ -1,0 +1,123 @@
+[
+ {
+  "line": "Google Chrome will show security warnings on millions of websites starting March 15th.",
+  "kicker": "HOOK",
+  "fact": "March 15: Google blocks half the web?",
+  "detail": "Google Chrome setting cutoff date",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person using a laptop computer at an office desk in bright daylight",
+  "search": "person laptop office",
+  "dur": 5.31
+ },
+ {
+  "line": "But why is global tech suddenly panicking about security?",
+  "kicker": "HOOK",
+  "fact": "March 15: Google blocks half the web?",
+  "detail": "Google Chrome setting cutoff date",
+  "card": "",
+  "card_source": "",
+  "prompt": "An IT professional standing in a modern office hallway, daytime",
+  "search": "office team laptop",
+  "dur": 3.34
+ },
+ {
+  "line": "The NSA warned that new AI discoveries pose a direct threat to web encryption.",
+  "kicker": "THE WARNING",
+  "fact": "AI threatens encryption",
+  "detail": "NSA issues emergency warning",
+  "card": "The US NSA issued a warning citing AI-driven discoveries by OpenAI and Anthropic as a threat to current encryption standards.",
+  "card_source": "The Hindu",
+  "prompt": "Row of server racks in a well-lit data center room",
+  "search": "data center servers",
+  "dur": 5.05
+ },
+ {
+  "line": "Eight tech giants including Apple, Google, and OpenAI are urging an immediate shift.",
+  "kicker": "THE WARNING",
+  "fact": "AI threatens encryption",
+  "detail": ">50% web certificates affected",
+  "card": "",
+  "card_source": "",
+  "prompt": "Engineers working on computers inside a tech company office",
+  "search": "office team laptop",
+  "dur": 5.35
+ },
+ {
+  "line": "Over 50 percent of recent web certificates still use the vulnerable P-256 standard.",
+  "kicker": "THE WARNING",
+  "fact": "AI threatens encryption",
+  "detail": ">50% web certificates affected",
+  "card": "",
+  "card_source": "",
+  "prompt": "Data center hallway with brightly lit server cabinets",
+  "search": "server room equipment",
+  "dur": 5.48
+ },
+ {
+  "line": "So India placed Aadhaar and UPI's NPCI network on cybersecurity alert.",
+  "kicker": "INDIA ANGLE",
+  "fact": "Aadhaar & NPCI on alert",
+  "detail": "2030 target deadline preponed",
+  "card": "MeitY alerted CERT-In and CCA to prepare Aadhaar and NPCI for post-quantum encryption upgrades.",
+  "card_source": "Inc42",
+  "prompt": "An Indian citizen holding a smartphone in a bustling city market, daylight",
+  "search": "person using smartphone street",
+  "dur": 5.27
+ },
+ {
+  "line": "Government officials are advancing India's 2030 target for post-quantum encryption.",
+  "kicker": "INDIA ANGLE",
+  "fact": "Aadhaar & NPCI on alert",
+  "detail": "2030 target deadline preponed",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern Indian government administrative office building exterior, daytime",
+  "search": "mumbai city traffic",
+  "dur": 5.51
+ },
+ {
+  "line": "MeitY directed banks and power grids to accelerate their server upgrades.",
+  "kicker": "WHAT'S NEXT",
+  "fact": "Urgent sector upgrades",
+  "detail": "Banks and telecom preparing plans",
+  "card": "",
+  "card_source": "",
+  "prompt": "Bank staff working inside a bright modern bank branch in India",
+  "search": "person laptop office",
+  "dur": 4.58
+ },
+ {
+  "line": "UPI payments remain safe today, but digital infrastructure faces a major overhaul.",
+  "kicker": "OUR TAKE",
+  "fact": "Are you worried about quantum threats?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A customer scanning a UPI QR code at a local store counter",
+  "search": "person paying smartphone",
+  "dur": 5.59
+ },
+ {
+  "line": "Are you worried about quantum threats?",
+  "kicker": "OUR TAKE",
+  "fact": "Are you worried about quantum threats?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of a modern Indian technology park during golden hour",
+  "search": "mumbai city traffic",
+  "dur": 2.09
+ },
+ {
+  "line": "Follow Techiee India Daily for more.",
+  "kicker": "OUR TAKE",
+  "fact": "Are you worried about quantum threats?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of glass office buildings in Bengaluru, daylight",
+  "search": "mumbai skyline buildings",
+  "dur": 2.18
+ }
+]

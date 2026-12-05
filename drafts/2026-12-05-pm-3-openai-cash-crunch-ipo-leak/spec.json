@@ -1,0 +1,49 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · AI",
+   "big": "Leak: OpenAI faces cash crunch before IPO",
+   "mid": "Cash burn hits $45B before IPO 💸",
+   "small": "Swipe for leaked financial details",
+   "foot": "Source: The Hindu, TechCrunch",
+   "icon": "💸",
+   "prompt": "A modern glass skyscraper illuminated at dusk with crisp geometric shadows",
+   "search": "modern glass office skyscraper",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Revenue drops & burn rises",
+   "small": "• Leaked SEC filing shows June 2026 IPO plan\n• Nov 2026 revenue of $50B missed target by 20%\n• 2026 cash burn projected at $45B, up 80%\n• Raised $11B of $20B round at $1.25T valuation",
+   "foot": "Source: The Hindu, TechCrunch",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE RIVALS",
+   "big": "Anthropic leads in revenue",
+   "small": "• Anthropic raised $81B in IPO with $17B Q3 revenue\n• OpenAI Q3 revenue lagged Anthropic by $7B\n• Cyber Monday ad run rate reached $3B in Dec\n• Apollo pilot restricted to 1 part of 1 model",
+   "foot": "Source: The Hindu, TechCrunch",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "No India launch date yet",
+   "mid": "Will OpenAI solve its cash crunch? 👇",
+   "small": "• OpenAI India pricing is not announced yet\n• Global subscription prices remain unchanged\n• Ad tier expansion may affect free Indian users",
+   "foot": "Source: The Hindu, TechCrunch",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "CYBERSECURITY · INDIA",
+   "big": "AI threats force big encryption shift",
+   "mid": "Aadhaar & UPI put on alert 🔒",
+   "small": "Swipe to see what's changing.",
+   "foot": "3 Dec 2026",
+   "icon": "🔒",
+   "prompt": "Engineers monitoring network infrastructure inside a bright modern operations control room in India, medium shot",
+   "search": "server room equipment"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "GLOBAL SHIFT",
+   "big": "March 15",
+   "mid": "Google Chrome drops P-256 standard",
+   "small": "Chrome will show full-page security warnings on websites using P-256 digital certificates after NSA warned of AI-driven threat discoveries.",
+   "foot": "Source: The Hindu",
+   "prompt": "An Indian professional working on a laptop at a bright desk near a window, daytime shot",
+   "search": "person laptop office"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "AT RISK",
+   "big": ">50%",
+   "mid": "of recent web certificates affected",
+   "small": "More than half of hundreds of millions of web certificates issued last month rely on P-256 across 60+ certificate authorities globally.",
+   "foot": "Source: CTLogs.dev, via The Hindu",
+   "prompt": "Technicians inspecting server racks inside a brightly lit data center facility",
+   "search": "data center servers"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA ANGLE",
+   "big": "2030",
+   "mid": "PQC deadline to be preponed",
+   "small": "India put Aadhaar and NPCI on alert, directing banking, telecom, and power sectors to urgently upgrade to quantum-resistant encryption standards.",
+   "foot": "Source: Inc42",
+   "prompt": "An Indian shopper making a quick mobile payment in a brightly lit retail store, medium shot",
+   "search": "person paying smartphone"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Is your data safe from AI threats?",
+   "mid": "Yes 🔒 or no 😟? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🔒",
+   "prompt": "A modern Indian commercial district skyline during daytime under clear blue skies",
+   "search": "mumbai city traffic"
+  }
+ ]
+}

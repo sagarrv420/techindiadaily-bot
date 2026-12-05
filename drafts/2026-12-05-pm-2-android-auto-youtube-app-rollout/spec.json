@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "ANDROID AUTO",
+   "big": "YouTube comes to Android Auto",
+   "mid": "Watch videos inside your car 🚘",
+   "small": "Swipe for specs & India details",
+   "foot": "Source: 9to5Google, Android Authority",
+   "prompt": "A modern electric vehicle dashboard with a clean digital dashboard in daylight",
+   "search": "car dashboard screen interior"
+  },
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "WHAT'S NEW",
+   "big": "Stream YouTube in your car",
+   "small": "• Started rolling out on 4 December 2026\n• Max video quality capped at 1080p60\n• Spotted on Android Auto v18.3 beta\n• Plays only when car is parked with brake",
+   "foot": "Source: 9to5Google, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "HOW IT WORKS",
+   "big": "Locked while driving",
+   "small": "• Driving halts video and grays out app icon\n• Shows 'Not available while driving' warning\n• Google claims audio for Premium subscribers\n• Initial testing shows playback stops fully\n• Verified live on a Volvo car display",
+   "foot": "Source: 9to5Google, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "FOR INDIA",
+   "big": "Tata & Mahindra included",
+   "mid": "Will you watch videos in car? 👇",
+   "small": "• Tata Motors and Mahindra on supported list\n• Skoda, Hyundai, Kia & BMW also included\n• Specific India launch date not announced\n• Comes free with Android Auto update",
+   "foot": "Source: 9to5Google, Android Authority",
+   "image": "none.png"
+  }
+ ]
+}
