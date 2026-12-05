@@ -39,6 +39,10 @@ KEYWORDS = ('"tech news" "tech news India" "Techiee India Daily" "tech India" ga
             '"India price" AI "AI tools" ISRO space startups "tech shorts" "technology news"')
 
 
+sys.path.insert(0, os.path.join(ROOT, "bot"))
+import hashtags  # noqa: E402
+
+
 class YTError(Exception):
     pass
 
@@ -75,12 +79,12 @@ def shorts_text(d):
     first = cap.splitlines()[0].strip() if cap else hook
     first = first.replace("<", "").replace(">", "")  # YouTube refuses titles with angle brackets
     title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
-    desc = cap.replace(FOLLOW_IG, FOLLOW_YT)
+    body, _ = hashtags.split(cap)
+    line, tags = hashtags.youtube(cap)   # topic tag, #TechNews #Shorts #TechNewsIndia, more topics (max 10)
+    desc = body.replace(FOLLOW_IG, FOLLOW_YT)
     desc = re.sub(r"(?m)^Send this to .*$", "Send this to someone who needs it 📲", desc)
-    if "#Shorts" not in desc:
-        desc += " #Shorts"
-    tags = [t for t in re.findall(r"#(\w+)", cap) if t.lower() != "shorts"][:12]
-    return title, desc.replace("<", "").replace(">", "")[:4900], tags + ["Techiee India Daily", "tech news India"]
+    desc = desc.replace("<", "").replace(">", "")[:4700] + "\n\n" + " ".join(line)
+    return title, desc, tags
 
 
 # ---------- Google sign-in ----------
