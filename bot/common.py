@@ -28,7 +28,7 @@ MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if app
 # Posting volume after Instagram's anti-spam block (Sagar chose "4 a day for a week", 2026-12-05): no new batch on
 # 6 Dec (only the 5 approved leftovers go out, spread through the day), then the morning batch only (4 posts a day)
 # up to and including 13 Dec, then both batches again. A /batch sent by Sagar in Telegram still always works.
-QUIET_DAYS = {"2026-12-06"}
+QUIET_DAYS = set()  # 6 Dec was quiet; Sagar wants fresh news daily instead (5 Dec, 8:40 PM)
 ONE_BATCH_UNTIL = "2026-12-13"
 
 
