@@ -1,0 +1,30 @@
+name: Check token / delete one Instagram post (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      media_id:
+        description: "Instagram media id to delete (leave empty to only check the token's permissions)"
+        type: string
+        default: ""
+      shortcode:
+        description: "The post's link code (after /p/ or /reel/); must match the media id"
+        type: string
+        default: ""
+concurrency: { group: bot, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check token and delete
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_ID: ${{ inputs.media_id }}
+          SHORTCODE: ${{ inputs.shortcode }}
+        run: |
+          if [ -n "$MEDIA_ID" ]; then python pipeline/delete_media.py --media "$MEDIA_ID" --shortcode "$SHORTCODE"
+          else python pipeline/delete_media.py; fi
