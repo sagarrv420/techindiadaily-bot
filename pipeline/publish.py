@@ -86,6 +86,15 @@ def to_jpeg(path):
     Image.open(path).convert("RGB").save(out, "JPEG", quality=92)
     return out
 
+def is_ready(cid, tries):
+    """True when the container is FINISHED within tries*5 s, False if Instagram is still processing it."""
+    for _ in range(tries):
+        s = call("GET", cid, {"fields": "status_code"}).get("status_code")
+        if s == "FINISHED": return True
+        if s in ("ERROR", "EXPIRED"): sys.exit(f"Media container {cid} failed processing ({s})")
+        time.sleep(5)
+    return False
+
 def wait_ready(cid, tries=30):
     for _ in range(tries):
         s = call("GET", cid, {"fields": "status_code"}).get("status_code")
@@ -150,7 +159,11 @@ def publish_video(ig, d, params):
             if phase != "complete":
                 last = msg
                 continue
-        wait_ready(r["id"], tries=72)
+        if not is_ready(r["id"], tries=72):
+            # Uploaded, but Instagram is slow to process it (2026-12-05 evening: over 15 min). The bot keeps the
+            # container and publishes it at a later check instead of uploading again.
+            print(f"PENDING_CONTAINER: {r['id']}", flush=True)
+            sys.exit(3)
         mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
         try:
             link = call("GET", mid, {"fields": "permalink"}).get("permalink")
@@ -165,6 +178,7 @@ def main():
     ap.add_argument("--reel", action="store_true", help="publish DIR/reel.mp4 as a Reel instead of the carousel")
     ap.add_argument("--feed", action="store_true", help="with --reel: also show the Reel on the grid/feed")
     ap.add_argument("--story", action="store_true", help="post DIR/reel.mp4 as a Story")
+    ap.add_argument("--container", help="with --reel/--story: publish this already-uploaded container once it's processed")
     a = ap.parse_args()
     if not TOKEN: sys.exit("IG_ACCESS_TOKEN is not set.")
     page = ids(); ig = page["instagram_business_account"]
@@ -176,6 +190,17 @@ def main():
     if a.story: key += "#story"
     if os.path.exists(log) and any(l.split()[1:2] == [key] for l in open(log)):
         sys.exit(f"Already published ({key} is in posted.log). Not posting again.")
+    if a.container:
+        st = call("GET", a.container, {"fields": "status_code"}).get("status_code")
+        if st == "IN_PROGRESS":
+            print(f"PENDING_CONTAINER: {a.container}", flush=True); sys.exit(3)
+        if st != "FINISHED":
+            sys.exit(f"Uploaded container {a.container} is {st}; it can't be published")
+        mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": a.container})["id"]
+        link = call("GET", mid, {"fields": "permalink"}).get("permalink") or f"media {mid}"
+        with open(log, "a") as f:
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
+        print(f"PUBLISHED: {link}"); return
     if a.story:
         link = publish_story(ig, a.dir)
         with open(log, "a") as f:

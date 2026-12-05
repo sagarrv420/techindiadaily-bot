@@ -123,6 +123,8 @@ def publish_item(state, chat, item):
         cmd += ["--reel", "--feed"]
     elif what == "story":
         cmd += ["--story"]
+    if item.get("container"):  # uploaded earlier, still being processed by Instagram then
+        cmd += ["--container", item["container"]]
     r = run(cmd)
     out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
     print(out[-1500:], flush=True)
@@ -135,6 +137,19 @@ def publish_item(state, chat, item):
             say(chat, f"⚠️ The reel is live, but adding it to the Story failed:\n{out[-400:]}")
         save_state(state)
         return
+    pend = re.search(r"PENDING_CONTAINER: (\d+)", out)
+    if pend and not m:
+        since = item.get("pending_since") or now().isoformat()
+        if now() - datetime.datetime.fromisoformat(since) < datetime.timedelta(hours=3):
+            q.insert(0, {**item, "container": pend.group(1), "pending_since": since,
+                         "at": (now() + datetime.timedelta(minutes=10)).isoformat()})
+            state["last_publish"] = prev_publish
+            if not item.get("pending_since"):
+                say(chat, f"⏳ The {what} for {draft_id} is uploaded, but Instagram is still processing it. "
+                          "I'll publish it at the next check once it's ready.")
+            save_state(state)
+            return
+        item = {k: v for k, v in item.items() if k not in ("container", "pending_since")}
     if m:
         info.setdefault("links", {})[what] = m.group(1)
         if not any(x["draft"] == draft_id for x in q):
