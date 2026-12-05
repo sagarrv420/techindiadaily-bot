@@ -12,6 +12,7 @@ Commands from the owner chat:
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
   /approveall -> approve every pending draft for its usual slot; also "approve all"
   /report  -> the weekly numbers report now (it also comes by itself on Sunday evenings)
+  /youtube -> new Google code to (re)connect YouTube Shorts uploads (Google ends the sign-in every 7 days)
   reply "approve" / "skip" to a draft -> same as its buttons; short words like "ok" or "done" are never edit requests
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
@@ -136,6 +137,32 @@ def youtube_upload(chat, draft_id):
     err = (re.search(r"YOUTUBE_ERROR: (.*)", out) or re.search(r"(.{0,300})$", out.strip())).group(1)
     say(chat, f"⚠️ The YouTube upload didn't work ({err[:300]}). Here's the reel to upload by hand instead:")
     youtube_kit(chat, draft_id)
+
+
+def youtube_connect(chat):
+    """/youtube: Google code on Telegram, wait up to 15 min for Sagar to type it, then upload reels he missed."""
+    if not (youtube.CID and youtube.SECRET):
+        say(chat, "YouTube isn't set up yet: the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET are missing.")
+        return
+    r = run([sys.executable, "pipeline/youtube.py", "--connect", "--max-wait", "900"])
+    print((r.stdout + r.stderr)[-600:], flush=True)
+    if r.returncode == 0:
+        r = run([sys.executable, "pipeline/youtube.py", "--catch-up", "48"])
+        print((r.stdout + r.stderr)[-800:], flush=True)
+
+
+def youtube_reminder(state, chat):
+    """Google ends the test-mode sign-in 7 days after consent: remind Sagar once, on day 6, in the daytime."""
+    at = youtube.connected_at() if youtube.connected() else None
+    if not at or state.get("yt_reminded") == at.isoformat() or not 9 <= now().hour < 21:
+        return
+    if datetime.datetime.now(datetime.timezone.utc) - at >= datetime.timedelta(days=6):
+        ends = (at + datetime.timedelta(days=7)).astimezone(IST)
+        say(chat, f"🔁 The YouTube sign-in ends around {ends:%a %d %b, %I:%M %p} (Google's 7-day limit for test apps). "
+                  "Send /youtube when you have a minute: you'll get a code to type at google.com/device (sign in as the "
+                  "channel's account). Until then reels still go to YouTube.")
+        state["yt_reminded"] = at.isoformat()
+        save_state(state)
 
 
 WEEKLY_DAY, WEEKLY_HOUR = 6, 19  # Sunday from 7 PM IST
@@ -334,7 +361,7 @@ def main():
                 state["owner_chat_id"] = chat
                 say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
                           "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-3 are image posts.\n"
-                          "Commands: /batch (new batch now), /draft (one extra reel), /status, /report.")
+                          "Commands: /batch (new batch now), /draft (one extra reel), /status, /report, /youtube.")
                 continue
             if chat != str(owner(state)): continue
             if text.startswith("/start"):
@@ -350,6 +377,8 @@ def main():
                 say(chat, "▶️ Posting resumed. Approved posts go out at the next check, one at a time.")
             elif text.startswith("/report") or text.lower().strip(" !.") in ("report", "weekly report"):
                 actions.append(("report", "", chat))
+            elif text.startswith("/youtube") or text.lower().strip(" !.") in ("youtube", "connect youtube"):
+                actions.append(("youtube", "", chat))
             elif text.startswith("/approveall") or text.lower().strip(" !.") in ("approve all", "approve all posts"):
                 actions.append(("approveall", "", chat))
             elif text.startswith("/status"):
@@ -412,6 +441,8 @@ def main():
             publish_all_now(state, chat)
         elif act == "report":
             weekly_report(state, chat, forced=True)
+        elif act == "youtube":
+            youtube_connect(chat)
         elif act == "approveall":
             pend = [k for k, v in state["drafts"].items() if v["status"] == "pending"]
             if not pend:
@@ -445,6 +476,7 @@ def main():
             remind(state, str(owner(state)))
             publish_due(load_state(), str(owner(state)))
         weekly_report(load_state(), str(owner(state)), forced="--weekly" in sys.argv)
+        youtube_reminder(load_state(), str(owner(state)))
 
 
 if __name__ == "__main__":

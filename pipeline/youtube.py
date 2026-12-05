@@ -5,14 +5,16 @@ Setup, once, by Sagar (on the Google account that owns the channel):
   (in "Testing" Google's sign-in dies after 7 days) -> OAuth client of type "TVs and Limited Input devices" ->
   its ID and secret saved as the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET.
 Then the youtube-connect workflow (`--connect`) sends him a code on Telegram; he types it at google.com/device and
-picks the channel. The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
+picks the channel. Google wouldn't publish the app without a website and privacy policy (12-05), so it is in "Testing"
+with hrvs26@gmail.com (the channel's account) as test user: Google ends that sign-in 7 days after consent. The bot
+reminds Sagar on day 6 and /youtube in Telegram reconnects (poll.py runs --connect). The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
 copies it by hand and the file is useless without the GitHub secrets. Nothing here prints a token.
 
 Google's device sign-in offers only the broad "youtube" scope (youtube.upload isn't allowed there), so that's asked for.
 Google's quota guide (Nov 2026) says uploads from unaudited projects are no longer forced private; upload() reports
 the privacy YouTube actually gave the video, so we see it if that ever changes.
 
-  python pipeline/youtube.py --connect            sign in (Telegram code), save the token, say which channel
+  python pipeline/youtube.py --connect [--max-wait S]   sign in (Telegram code), save the token, say which channel
   python pipeline/youtube.py --upload DIR         upload DIR/reel.mp4 as a Short (once; skips a same-title video)
   python pipeline/youtube.py --catch-up [HOURS]   upload reels that went live on Instagram in the last HOURS (24)
   python pipeline/youtube.py --check              print the connected channel's name
@@ -37,6 +39,15 @@ class YTError(Exception):
 
 def connected():
     return bool(CID and SECRET and os.path.exists(TOKEN_FILE))
+
+
+def connected_at():
+    """When Sagar last signed in (first line of the token file), or None."""
+    try:
+        first = open(TOKEN_FILE).readline()
+        return datetime.datetime.fromisoformat(first.split("connected", 1)[1].strip()) if first.startswith("#") else None
+    except (OSError, ValueError, IndexError):
+        return None
 
 
 # ---------- text for the Short (also used by the Telegram kit) ----------
@@ -85,13 +96,14 @@ def access_token():
         raise YTError("YT_CLIENT_ID / YT_CLIENT_SECRET are not set")
     if not os.path.exists(TOKEN_FILE):
         raise YTError("YouTube isn't connected yet (run the youtube-connect workflow)")
-    refresh = _crypt(open(TOKEN_FILE, "rb").read().strip() + b"\n", decrypt=True).decode().strip()
+    line = [l for l in open(TOKEN_FILE, "rb").read().splitlines() if l.strip() and not l.startswith(b"#")][-1]
+    refresh = _crypt(line.strip() + b"\n", decrypt=True).decode().strip()
     st, r = _form(f"{OAUTH}/token", {"client_id": CID, "client_secret": SECRET, "refresh_token": refresh,
                                      "grant_type": "refresh_token"})
     if st != 200 or "access_token" not in r:
         if r.get("error") == "invalid_grant":
-            raise YTError("Google ended the YouTube sign-in (removed access, password change, or the consent screen "
-                          "is still in Testing). Connect again.")
+            raise YTError("Google ended the YouTube sign-in (it does that every 7 days for our test-mode app). "
+                          "Send /youtube in Telegram to reconnect.")
         raise YTError(f"Google sign-in refresh failed ({st}): {r.get('error')} {r.get('error_description', '')}")
     return r["access_token"]
 
@@ -114,7 +126,7 @@ def channel(token):
     return items[0]
 
 
-def connect(tell):
+def connect(tell, max_wait=None):
     """Device sign-in: the code goes to Sagar on Telegram, he types it at google.com/device."""
     if not (CID and SECRET):
         raise YTError("Add the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET first")
@@ -128,19 +140,22 @@ def connect(tell):
          "channel you want the Shorts on.\n4. If Google says the app isn't verified, tap Advanced → Go to (your app), "
          f"it's your own app. Then tap Allow / Continue.\nThe code works for {mins} minutes.")
     print("Sign-in code sent to Telegram; waiting for Sagar.", flush=True)
-    interval, end = int(r.get("interval", 5)), time.time() + int(r.get("expires_in", 1800))
+    life = int(r.get("expires_in", 1800))
+    interval, end = int(r.get("interval", 5)), time.time() + min(life, max_wait or life)
     while time.time() < end:
         time.sleep(interval)
         st, t = _form(f"{OAUTH}/token", {"client_id": CID, "client_secret": SECRET, "device_code": r["device_code"],
                                          "grant_type": "urn:ietf:params:oauth:grant-type:device_code"})
         err = t.get("error")
         if st == 200 and t.get("refresh_token"):
+            stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
             with open(TOKEN_FILE, "wb") as f:
-                f.write(_crypt(t["refresh_token"].encode()) + b"\n")
+                f.write(f"# connected {stamp}\n".encode() + _crypt(t["refresh_token"].encode()) + b"\n")
             ch = channel(t["access_token"])
             name = ch["snippet"]["title"]
-            tell(f"✅ YouTube connected: channel \"{name}\". From now on, every reel that goes live on Instagram is also "
-                 "uploaded to YouTube Shorts, and I'll send you the link. Wrong channel? Send me a note and connect again.")
+            tell(f"✅ YouTube connected: channel \"{name}\". Every reel that goes live on Instagram is now also uploaded to "
+                 "YouTube Shorts, and I'll send you the link. Google ends this sign-in after 7 days, so I'll remind you "
+                 "to send /youtube for a new code. Wrong channel? Send /youtube and pick the right one.")
             print(f"Connected to channel: {name} ({ch['id']})", flush=True)
             return ch
         if err == "slow_down":
@@ -148,7 +163,7 @@ def connect(tell):
         elif err != "authorization_pending":
             tell(f"❌ YouTube wasn't connected: {t.get('error_description') or err}. Nothing changed.")
             raise YTError(f"device sign-in ended: {err}")
-    tell("⌛ The YouTube code expired before it was used. Nothing changed; ask for a new code any time.")
+    tell("⌛ The YouTube code wasn't used in time. Nothing changed; send /youtube for a new code any time.")
     raise YTError("device code expired")
 
 
@@ -239,6 +254,7 @@ def live_reels(hours=24):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--connect", action="store_true")
+    ap.add_argument("--max-wait", type=int, help="with --connect: stop waiting for the code after this many seconds")
     ap.add_argument("--upload")
     ap.add_argument("--catch-up", type=float, nargs="?", const=24.0)
     ap.add_argument("--check", action="store_true")
@@ -248,7 +264,7 @@ def main():
         if a.connect:
             from common import load_state, owner, say
             chat = owner(load_state())
-            connect(lambda text: say(chat, text) if chat else print(text))
+            connect(lambda text: say(chat, text) if chat else print(text), a.max_wait)
         if a.check:
             print("Channel:", channel(access_token())["snippet"]["title"])
         if a.upload:
