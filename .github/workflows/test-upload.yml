@@ -1,0 +1,16 @@
+name: Test hosted reel upload (no posting)
+on:
+  push:
+    branches: ["claude/hosted-reel-test"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Facebook-hosted reel -> Instagram container (not published)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python pipeline/publish.py --dir drafts/2026-12-05-pm-1-india-pqc-encryption-alert --test-hosted

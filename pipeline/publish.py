@@ -79,6 +79,71 @@ def host_catbox(path):
     if not url.startswith("https://"): sys.exit(f"catbox upload failed: {url[:200]}")
     return url
 
+def host_video(page, path):
+    """Upload the video as an unpublished Facebook Page video and return (video_id, CDN url) for Instagram's video_url.
+    Fallback for when Instagram's own upload server (rupload) keeps refusing the file (2026-12-05: 8 refusals in a row)."""
+    boundary = "----selfpost" + str(time.time_ns())
+    body = b""
+    for k, v in {"published": "false", "access_token": page["access_token"]}.items():
+        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"reel.mp4\"\r\n"
+             "Content-Type: video/mp4\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"https://graph-video.facebook.com/v21.0/{page['id']}/videos", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            vid = json.load(r)["id"]
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace").replace(TOKEN, "***").replace(page["access_token"], "***")
+        sys.exit(f"Facebook video hosting failed {e.code}: {msg[:400]}")
+    global TOKEN
+    saved, TOKEN = TOKEN, page["access_token"]
+    try:
+        info = {}
+        for _ in range(90):
+            info = call("GET", vid, {"fields": "status,source"})
+            vs = (info.get("status") or {}).get("video_status")
+            if vs == "ready" and info.get("source"):
+                return vid, info["source"]
+            if vs in ("error", "upload_failed", "expired"):
+                break
+            time.sleep(5)
+        sys.exit(f"Facebook video {vid} not ready: {json.dumps(info.get('status'))[:300]}")
+    finally:
+        TOKEN = saved
+
+
+def delete_hosted_video(page, vid):
+    global TOKEN
+    saved, TOKEN = TOKEN, page["access_token"]
+    try:
+        call("POST", vid, {"method": "delete"})
+    except SystemExit as e:
+        print(f"  (could not delete the hosting copy {vid}: {str(e)[:150]})", flush=True)
+    finally:
+        TOKEN = saved
+
+
+def publish_video_hosted(ig, d, params, publish=True):
+    """Host the video on the Facebook Page (unpublished), let Instagram fetch it by URL, publish, then delete the copy."""
+    page = ids()
+    vid, url = host_video(page, os.path.join(d, "reel.mp4"))
+    print(f"hosted on Facebook as unpublished video {vid}", flush=True)
+    try:
+        r = call("POST", f"{ig['id']}/media", {**params, "video_url": url})
+        wait_ready(r["id"], tries=120)
+        if not publish:
+            return f"TEST OK: container {r['id']} FINISHED (not published)"
+        mid = call("POST", f"{ig['id']}/media_publish", {"creation_id": r["id"]})["id"]
+        try:
+            link = call("GET", mid, {"fields": "permalink"}).get("permalink")
+        except SystemExit:
+            link = None
+        return link or f"https://www.instagram.com/techindiadaily/ (media {mid})"
+    finally:
+        delete_hosted_video(page, vid)
+
+
 def to_jpeg(path):
     """Instagram only accepts JPEG for images; convert PNG slides to high-quality JPEG."""
     from PIL import Image
@@ -133,9 +198,9 @@ def publish_video(ig, d, params):
     video = os.path.join(d, "reel.mp4")
     data = open(video, "rb").read()
     last = ""
-    # Meta's upload server sometimes refuses several uploads in a row ("OIL Error FILE_NOT_FOUND", 2026-12-05 evening:
-    # 3 of 3 failed), so try up to 5 fresh containers with growing pauses (about 6 minutes in all).
-    tries = [None, None, "application/octet-stream", None, "application/octet-stream"]
+    # Meta's upload server sometimes refuses many uploads in a row ("OIL Error FILE_NOT_FOUND", 2026-12-05 evening:
+    # 8 of 8 failed), so after 2 tries the video goes to Instagram by URL via an unpublished Facebook Page copy.
+    tries = [None, "application/octet-stream"]
     for attempt, ctype in enumerate(tries):
         if attempt:
             time.sleep(30 + 30 * attempt)
@@ -157,7 +222,8 @@ def publish_video(ig, d, params):
         except SystemExit:
             link = None
         return link or f"https://www.instagram.com/stories/techindiadaily/ (media {mid})"
-    sys.exit(f"Video upload failed {len(tries)} times: {last}")
+    print(f"Instagram's upload server refused {len(tries)} times ({last[:120]}); hosting the video on the Facebook Page instead", flush=True)
+    return publish_video_hosted(ig, d, params)
 
 
 def main():
@@ -165,11 +231,14 @@ def main():
     ap.add_argument("--reel", action="store_true", help="publish DIR/reel.mp4 as a Reel instead of the carousel")
     ap.add_argument("--feed", action="store_true", help="with --reel: also show the Reel on the grid/feed")
     ap.add_argument("--story", action="store_true", help="post DIR/reel.mp4 as a Story")
+    ap.add_argument("--test-hosted", action="store_true", help="check the Facebook-hosted reel path without publishing")
     a = ap.parse_args()
     if not TOKEN: sys.exit("IG_ACCESS_TOKEN is not set.")
     page = ids(); ig = page["instagram_business_account"]
     if a.check:
         print(f"OK: Page '{page['name']}' -> Instagram @{ig['username']} (id {ig['id']})"); return
+    if a.test_hosted:
+        print(publish_video_hosted(ig, a.dir, {"media_type": "REELS", "caption": "test", "share_to_feed": "false"}, publish=False)); return
     log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "posted.log")
     key = os.path.relpath(os.path.abspath(a.dir), os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     if a.reel: key += "#reel"
