@@ -1,5 +1,5 @@
 {
-  "offset": 578127238,
+  "offset": 578127239,
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
@@ -66,7 +66,7 @@
       }
     },
     "2026-12-05-1-iqoo-16s-india-launch": {
-      "status": "pending",
+      "status": "approved",
       "title": "iQOO 16s Vector Grey design story and India pricing revealed",
       "kind": "main",
       "rank": 1,
@@ -77,7 +77,7 @@
       "reminded": true
     },
     "2026-12-05-2-samsung-galaxy-s27-leak": {
-      "status": "pending",
+      "status": "approved",
       "title": "Samsung Galaxy S27 Series Leaked Pricing and Launch Timeline",
       "kind": "single",
       "rank": 2,
@@ -88,7 +88,7 @@
       "reminded": true
     },
     "2026-12-05-3-android-18-beta-1-pixel": {
-      "status": "pending",
+      "status": "approved",
       "title": "Google Rolls Out Android 18 Beta 1 for Pixel Devices",
       "kind": "single",
       "rank": 3,
@@ -99,7 +99,7 @@
       "reminded": true
     },
     "2026-12-05-4-tsmc-arizona-expansion": {
-      "status": "pending",
+      "status": "approved",
       "title": "TSMC Breaks Ground on Fifth Arizona Chip Facility and Expands U.S. Investment",
       "kind": "single",
       "rank": 4,
@@ -123,7 +123,32 @@
   },
   "queue": [
     {
+      "draft": "2026-12-05-1-iqoo-16s-india-launch",
+      "what": "reel",
+      "at": "2026-12-05T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-2-samsung-galaxy-s27-leak",
+      "what": "image",
+      "at": "2026-12-05T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-1-iqoo-16s-india-launch",
+      "what": "carousel",
+      "at": "2026-12-05T15:00:00+05:30"
+    },
+    {
       "draft": "2026-12-05-5-meta-muse-smartphone-leak",
+      "what": "image",
+      "at": "2026-12-05T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-3-android-18-beta-1-pixel",
+      "what": "image",
+      "at": "2026-12-05T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-4-tsmc-arizona-expansion",
       "what": "image",
       "at": "2026-12-05T17:00:00+05:30"
     }
