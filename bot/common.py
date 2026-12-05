@@ -7,17 +7,20 @@ MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 TG = "https://api.telegram.org/bot" + os.environ.get("TELEGRAM_BOT_TOKEN", "")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
-# Two batches a day so something goes out around the clock (Sagar, 2026-12-05). Each batch = 5 stories:
-# story 1 as reel + carousel, stories 2-5 as image posts. Times are IST, picked for peak Indian audience hours;
-# nothing between 11 PM and 7 AM. Evening times before noon (7:00, 8:00) fall on the next morning.
+# Two batches a day so something goes out morning to night (Sagar, 2026-12-05). Quality over volume: each batch is
+# the top 3 stories = 4 posts (story 1 as reel + carousel, stories 2-3 as 3-slide image posts), 8 posts a day.
+# Times are IST, picked for peak Indian audience hours; nothing between 11 PM and 7 AM.
+# The evening batch's last post (7:30 AM) falls on the next morning.
 # Slots sit on :00/:30 because the poll workflow checks at those times.
 BATCHES = {
     "am": {"name": "Morning", "icon": "☀️", "draft": "06:00", "approve_by": "09:00",
-           "slots": {"reel": "09:00", "carousel": "10:30", 2: "12:30", 3: "14:00", 4: "16:00", 5: "17:00"}},
+           "slots": {"reel": "09:00", 2: "12:30", "carousel": "15:00", 3: "17:00"}},
     "pm": {"name": "Evening", "icon": "🌙", "draft": "15:00", "approve_by": "18:00",
-           "slots": {"reel": "18:00", "carousel": "19:30", 2: "21:00", 3: "22:30", 4: "07:00", 5: "08:00"}},
+           "slots": {"reel": "18:00", "carousel": "20:00", 2: "21:30", 3: "07:30"}},
 }
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
+BATCH_SIZE = 3  # stories per batch
+MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
 
@@ -39,7 +42,7 @@ def batch_id(t=None):
 
 def slot_hhmm(batch, what, rank=None):
     slots = BATCHES[period_of(batch)]["slots"]
-    return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[5])
+    return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[max(k for k in slots if isinstance(k, int))])
 
 
 def slot_at(batch, what, rank=None):
@@ -56,15 +59,15 @@ def slot_at(batch, what, rank=None):
     return t
 
 
-def schedule_lines(batch, n=5):
-    """Human-readable posting times of a batch, for Telegram."""
+def schedule_lines(batch, n=BATCH_SIZE):
+    """Human-readable posting times of a batch, in posting order, for Telegram."""
     def when(what, rank=None):
         t = slot_at(batch, what, rank)
         nxt = " (next day)" if t.date() > datetime.date.fromisoformat(str(batch)[:10]) else ""
         return fmt_slot(slot_hhmm(batch, what, rank)) + nxt
-    lines = [f"1️⃣ Reel {when('reel')} + carousel {when('carousel')}"]
-    lines += [f"{r}️⃣ {when('image', r)}" for r in range(2, n + 1)]
-    return lines
+    posts = [(slot_at(batch, "reel"), f"1️⃣ Reel {when('reel')}"), (slot_at(batch, "carousel"), f"1️⃣ Carousel {when('carousel')}")]
+    posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1)]
+    return [line for _, line in sorted(posts)]
 
 
 def fmt_slot(hhmm):

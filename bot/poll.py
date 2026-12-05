@@ -6,7 +6,7 @@ Buttons:
   ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel + carousel
   ⏭ Skip                    -> single-image post dropped for the day
 Commands from the owner chat:
-  /batch   -> make a full batch now (5 stories; morning batch before noon IST, evening batch after)
+  /batch   -> make a full batch now (3 stories; morning batch before noon IST, evening batch after)
   /draft   -> make one extra reel + carousel draft now
   /status  -> pending drafts and the publishing queue
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
@@ -199,7 +199,7 @@ def main():
             if not owner(state) and text.lower().startswith(("/start", "hi")) and msg["chat"]["type"] == "private":
                 state["owner_chat_id"] = chat
                 say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
-                          "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-5 are image posts.\n"
+                          "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-3 are image posts.\n"
                           "Commands: /batch (new batch now), /draft (one extra reel), /status.")
                 continue
             if chat != str(owner(state)): continue
@@ -247,7 +247,7 @@ def main():
             drop(state, arg, "skipped")
             say(chat, f"⏭ Skipped {arg}.")
         elif act == "batch":
-            say(chat, "🛠 Making a new batch of 5 stories, this takes 10-20 minutes...")
+            say(chat, "🛠 Making a new batch of 3 stories, this takes 10-20 minutes...")
             make_draft(["--batch"])
         elif act == "new":
             say(chat, "🛠 Making a new reel + carousel draft, give me a few minutes...")
