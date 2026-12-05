@@ -368,6 +368,12 @@ def new_batch(state, chat):
     Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
     The evening run skips every story already drafted today (recent_titles), so it brings fresh news."""
     batch = batch_id()
+    if not USE_CLAUDE:
+        try:  # feeds only reach back 1-3 days: log phone launches every batch for the Sunday "new phones" post
+            import free_llm
+            free_llm.collect_phone_launches()
+        except Exception as e:
+            print(f"phone launch log skipped: {e}")
     stories = research_batch(recent_titles(state), BATCH_SIZE)
     weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
     stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories

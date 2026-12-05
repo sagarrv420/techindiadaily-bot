@@ -256,21 +256,47 @@ PICK_SCHEMA = {"type": "object", "properties": {"phones": {"type": "array", "ite
 # Indian phone-launch sites, read only for the weekly roundup (they cover every India launch with its ₹ price).
 PHONE_FEEDS = [
     ("Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest", False),
-    ("91mobiles", "https://www.91mobiles.com/hub/feed/", False),
     ("Smartprix", "https://www.smartprix.com/bytes/feed/", False),
     ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3", False),
     ("Mint Tech", "https://www.livemint.com/rss/technology", False),
 ]
-INDIAN_SITES = {"Gadgets 360", "91mobiles", "Smartprix", "Mint Tech"}
+INDIAN_SITES = {"Gadgets 360", "Smartprix", "Mint Tech"}
+# The feeds only reach back 1-3 days, so every batch run adds phone-launch headlines to this log and the Sunday post reads a week of it.
+PHONE_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phone_launches.json")
+
+
+def _phone_items(items):
+    return [x for x in items if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"])
+            and ("india" in (x["title"] + x["summary"]).lower() or x["source"] in INDIAN_SITES)]
+
+
+def collect_phone_launches(keep_days=8):
+    """Add the last 3 days' phone-launch headlines to PHONE_LOG (kept 8 days). Called by every batch run."""
+    try:
+        log = json.load(open(PHONE_LOG))
+    except (FileNotFoundError, ValueError):
+        log = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for x in _phone_items(headlines(hours=72, limit=600, feeds=PHONE_FEEDS)):
+        seen = (now - datetime.timedelta(hours=x["age_h"] or 0)).isoformat()
+        log.setdefault(x["link"], {"title": x["title"], "source": x["source"], "summary": x["summary"][:200], "when": seen})
+    cutoff = (now - datetime.timedelta(days=keep_days)).isoformat()
+    log = {k: v for k, v in log.items() if v["when"] >= cutoff}
+    with open(PHONE_LOG, "w") as f:
+        json.dump(log, f, indent=1, ensure_ascii=False)
+    print(f"phone launch log: {len(log)} headlines")
+    return log
 
 
 def phone_roundup(today, days=7, most=6):
     """Notes for a 'new phones in India this week' post: phones LAUNCHED IN INDIA in the last week with their ₹ price,
     from the same news feeds. Returns (notes, links) or (None, []) when fewer than 3 such phones were found."""
-    allx = headlines(hours=24 * days, limit=600, feeds=PHONE_FEEDS)
-    items = [x for x in allx if PHONE_WORDS.search(x["title"]) and LAUNCH_WORDS.search(x["title"])
-             and ("india" in (x["title"] + x["summary"]).lower() or x["source"] in INDIAN_SITES)]
-    print(f"phone roundup: {len(allx)} headlines in {days} days, {len(items)} about phone launches")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = (now - datetime.timedelta(days=days)).isoformat()
+    log = collect_phone_launches()
+    items = sorted(({"link": k, **v, "age_h": round((now - datetime.datetime.fromisoformat(v["when"])).total_seconds() / 3600)}
+                    for k, v in log.items() if v["when"] >= since), key=lambda x: x["when"])
+    print(f"phone roundup: {len(items)} phone-launch headlines in {days} days")
     if len(items) < 3:
         return None, []
     listing = "\n".join(f"{i}. [{x['source']}, {x['age_h']}h ago] {x['title']} | {x['summary'][:160]}" for i, x in enumerate(items[:80]))
