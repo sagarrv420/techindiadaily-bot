@@ -1,7 +1,7 @@
 name: Check Telegram + publish approved posts (every 30 min, 6:30 AM - midnight IST)
 on:
   schedule:
-    - cron: "0,30 1-18 * * *"   # :00/:30 UTC = :30/:00 IST, so the 9:00, 11:00, 13:00, 15:30, 18:00, 20:00 IST slots line up
+    - cron: "0,30 1-18 * * *"   # :00/:30 UTC = :30/:00 IST; covers every slot of both batches (7:00 AM - 10:30 PM IST, see common.BATCHES)
   workflow_dispatch:
     inputs:
       now:

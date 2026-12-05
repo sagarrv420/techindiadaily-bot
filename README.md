@@ -5,7 +5,7 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
 ## How it works
 
 ```
-6:00 AM IST (GitHub schedule)
+6:00 AM IST morning batch and 3:00 PM IST evening batch (GitHub schedule; the evening one skips stories already drafted that day)
    1. Collect: last-24h headlines from official newsrooms (Apple, Google, OpenAI, Samsung) + tech outlets + Indian tech sites
    2. Shortlist: score ~10 stories (big name, India impact, fresh, visual); trust rule = official source or 2+ outlets;
       keep the top 5. Leaks are allowed but labelled (red LEAKED tag, NOT CONFIRMED badge, LEAK line in the caption)
@@ -17,23 +17,26 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
    5. Telegram: the whole batch, each post with its own buttons
         ✅ Approve                -> queued for its time slot
         ❌ Reject (use story 2)   -> (reel story) the next story becomes the reel + carousel
-        ⏭ Skip                   -> (image post) dropped for the day
+        ⏭ Skip                   -> (image post) dropped from the batch
         reply to a post           -> edit request ("make the headline shorter"), redrafted and re-sent
-   6. Publish (IST): reel 9:00 AM · story 2 11:00 AM · story 3 1:00 PM · story 4 3:30 PM · story 5 6:00 PM · carousel 8:00 PM
-      At most one post per check and never two within an hour, so late approvals don't go out in bulk.
+   6. Publish (IST), 12 posts a day, nothing between 11 PM and 7 AM:
+        Morning batch (approve by 9 AM):  reel 9:00 AM · carousel 10:30 AM · story 2 12:30 PM · story 3 2:00 PM · story 4 4:00 PM · story 5 5:00 PM
+        Evening batch (approve by 6 PM):  reel 6:00 PM · carousel 7:30 PM · story 2 9:00 PM · story 3 10:30 PM · story 4 7:00 AM · story 5 8:00 AM (next day)
+      At most one post per check and never two within 45 minutes, so late approvals don't go out in bulk.
+      About 45 minutes before each deadline the bot reminds you of drafts still waiting.
 ```
 Telegram is checked every 30 minutes from 6:30 AM to midnight IST (GitHub's schedules can run a few minutes late).
-Commands: `/batch` (new batch now), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule),
+Commands: `/batch` (new batch now: morning batch before noon IST, evening batch after), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule),
 `/postnow` (post everything already approved right away, ignoring the time slots). The same is available as the
 "now" option when running the poll workflow by hand.
-Nothing is ever posted without your ✅. Times are in `bot/common.py` (`SLOTS`).
+Nothing is ever posted without your ✅. Times are in `bot/common.py` (`BATCHES`).
 
 Facebook (off for now, Instagram only): set `AUTO_FACEBOOK = True` in `bot/poll.py` and every Instagram post also goes
 to the Tech India Daily Facebook Page right after (`pipeline/publish_fb.py`: photo, multi-photo post for carousels, Reel). Don't also turn on
 Instagram's "share to Facebook" in Accounts Center, or posts appear twice.
 
-GitHub minutes: a private repo gets 2,000 free minutes a month. This schedule uses roughly 1,700-1,900
-(36 quick checks a day plus the morning batch). If it runs short, check hourly instead of every 30 minutes, or make the repo public (secrets stay hidden).
+GitHub minutes: a private repo gets 2,000 free minutes a month. This schedule needs roughly 1,700-2,100
+(36 quick checks a day plus two batches), so it can run short near the end of a month. If it runs short, check hourly instead of every 30 minutes, or make the repo public (secrets stay hidden).
 
 ## Secrets (Settings -> Secrets and variables -> Actions)
 | Name | What |

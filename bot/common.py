@@ -1,16 +1,70 @@
 """Shared helpers: repo paths, state file, Telegram API, Claude client."""
-import json, os, subprocess, sys, time, urllib.parse, urllib.request
+import datetime, json, os, subprocess, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STATE = os.path.join(ROOT, "state.json")
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 TG = "https://api.telegram.org/bot" + os.environ.get("TELEGRAM_BOT_TOKEN", "")
-IST = __import__("datetime").timezone(__import__("datetime").timedelta(hours=5, minutes=30))
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
-# Publishing times (IST) for an approved morning batch: story 1's reel and carousel, stories 2-5 as single images.
-SLOTS = {"reel": "09:00", 2: "11:00", 3: "13:00", 4: "15:30", 5: "18:00", "carousel": "20:00"}
-REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~50 s chapter explainer (Sagar, Dec 2026); short = <30 s
-MIN_GAP_MIN = 60  # never two posts within an hour (no bulk posting), even if approvals come in late
+# Two batches a day so something goes out around the clock (Sagar, 2026-12-05). Each batch = 5 stories:
+# story 1 as reel + carousel, stories 2-5 as image posts. Times are IST, picked for peak Indian audience hours;
+# nothing between 11 PM and 7 AM. Evening times before noon (7:00, 8:00) fall on the next morning.
+# Slots sit on :00/:30 because the poll workflow checks at those times.
+BATCHES = {
+    "am": {"name": "Morning", "icon": "☀️", "draft": "06:00", "approve_by": "09:00",
+           "slots": {"reel": "09:00", "carousel": "10:30", 2: "12:30", 3: "14:00", 4: "16:00", 5: "17:00"}},
+    "pm": {"name": "Evening", "icon": "🌙", "draft": "15:00", "approve_by": "18:00",
+           "slots": {"reel": "18:00", "carousel": "19:30", 2: "21:00", 3: "22:30", 4: "07:00", 5: "08:00"}},
+}
+SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
+MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
+
+
+def period_of(batch):
+    """'am' or 'pm' from a batch id: 2026-12-05-am, 2026-12-05-pm (older ids like 2026-12-04 were morning batches)."""
+    return "pm" if str(batch or "").endswith("-pm") else "am"
+
+
+def current_period(t=None):
+    """Which batch a run belongs to: before noon IST = morning, from noon = evening."""
+    t = t or datetime.datetime.now(IST)
+    return "am" if t.hour < 12 else "pm"
+
+
+def batch_id(t=None):
+    t = t or datetime.datetime.now(IST)
+    return f"{t:%Y-%m-%d}-{current_period(t)}"
+
+
+def slot_hhmm(batch, what, rank=None):
+    slots = BATCHES[period_of(batch)]["slots"]
+    return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[5])
+
+
+def slot_at(batch, what, rank=None):
+    """Exact IST time of a post in a batch. Evening times before noon are the next morning."""
+    hhmm = slot_hhmm(batch, what, rank)
+    h, m = map(int, hhmm.split(":"))
+    try:
+        day = datetime.date.fromisoformat(str(batch)[:10])
+    except ValueError:
+        day = datetime.datetime.now(IST).date()
+    t = datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
+    if period_of(batch) == "pm" and h < 12:
+        t += datetime.timedelta(days=1)
+    return t
+
+
+def schedule_lines(batch, n=5):
+    """Human-readable posting times of a batch, for Telegram."""
+    def when(what, rank=None):
+        t = slot_at(batch, what, rank)
+        nxt = " (next day)" if t.date() > datetime.date.fromisoformat(str(batch)[:10]) else ""
+        return fmt_slot(slot_hhmm(batch, what, rank)) + nxt
+    lines = [f"1️⃣ Reel {when('reel')} + carousel {when('carousel')}"]
+    lines += [f"{r}️⃣ {when('image', r)}" for r in range(2, n + 1)]
+    return lines
 
 
 def fmt_slot(hhmm):
@@ -85,12 +139,13 @@ def send_draft(chat, draft_id, d, info=None):
     sources = open(os.path.join(d, "sources.txt")).read().strip() if os.path.exists(os.path.join(d, "sources.txt")) else ""
     if kind == "main":
         head = f"1️⃣ REEL + CAROUSEL · {draft_id}"
-        when = f"If approved: reel at {fmt_slot(SLOTS['reel'])}, carousel at {fmt_slot(SLOTS['carousel'])} IST."
+        b = info.get("batch")
+        when = f"If approved: reel at {fmt_slot(slot_hhmm(b, 'reel'))}, carousel at {fmt_slot(slot_hhmm(b, 'carousel'))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "❌ Reject (use story 2)", "callback_data": f"reject:{draft_id}"}]]
     else:
         head = f"{rank}️⃣ IMAGE POST · {draft_id}"
-        when = f"If approved: posted at {fmt_slot(SLOTS.get(rank, '18:00'))} IST."
+        when = f"If approved: posted at {fmt_slot(slot_hhmm(info.get('batch'), 'image', rank))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "⏭ Skip", "callback_data": f"skip:{draft_id}"}]]
     text = f"{head}\n\n{caption}\n\n🔗 Sources:\n{sources}\n\n{when}\nCheck facts, prices and dates against the sources. Reply to this message with a change to edit it."
