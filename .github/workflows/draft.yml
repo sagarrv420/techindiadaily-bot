@@ -3,12 +3,12 @@ on:
   schedule:
     # GitHub delays or skips schedules at busy times (the 6 AM run never started on 5 Dec), so each batch has three
     # tries, off the hour; a try finds the batch already made and stops (--if-missing). poll.py also catches up.
-    - cron: "35 0 * * *"   # 6:05 AM IST: morning batch (approve by 9 AM; posts 9 AM - 5 PM)
-    - cron: "5 1 * * *"    # 6:35 AM IST: backup
-    - cron: "35 1 * * *"   # 7:05 AM IST: backup
-    - cron: "35 9 * * *"   # 3:05 PM IST: evening batch with fresh news (approve by 6 PM; posts 6 PM - 8 AM next day)
-    - cron: "5 10 * * *"   # 3:35 PM IST: backup
-    - cron: "35 10 * * *"  # 4:05 PM IST: backup
+    - cron: "34 0 * * *"   # 6:04 AM IST: morning batch (approve by 9 AM; posts 9 AM - 5 PM)
+    - cron: "4 1 * * *"    # 6:34 AM IST: backup
+    - cron: "34 1 * * *"   # 7:04 AM IST: backup
+    - cron: "34 9 * * *"   # 3:04 PM IST: evening batch with fresh news (approve by 6 PM; posts 6 PM - 8 AM next day)
+    - cron: "4 10 * * *"   # 3:34 PM IST: backup
+    - cron: "34 10 * * *"  # 4:04 PM IST: backup
   workflow_dispatch:
 concurrency: { group: bot, cancel-in-progress: false }
 permissions: { contents: write }

@@ -1,7 +1,7 @@
 name: Check Telegram + publish approved posts (every 30 min, 6:30 AM - midnight IST)
 on:
   schedule:
-    - cron: "8,38 0-18 * * *"   # every 30 min, 5:38 AM - 12:08 AM IST, off the hour because GitHub delays :00 schedules; posts go out ~8 min after their slot (see common.BATCHES)
+    - cron: "7,37 0-18 * * *"   # every 30 min, 5:37 AM - 12:07 AM IST, off the hour because GitHub delays :00 schedules; posts go out ~8 min after their slot (see common.BATCHES)
   workflow_dispatch:
     inputs:
       now:
