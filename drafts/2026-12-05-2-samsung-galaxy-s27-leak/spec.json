@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Galaxy S27 series prices leak!",
+   "mid": "European pricing revealed by report 📱",
+   "small": "Swipe for leaked specs and timeline 👉",
+   "foot": "Source: 9to5Google, Android Authority",
+   "prompt": "Sleek modern smartphone on minimalist dark surface, daylight studio lighting, realistic photography",
+   "search": "smartphone dark background",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LEAK DETAILS",
+   "big": "European prices and specs",
+   "small": "• Reported by TechManiacs in Greece\n• S27 256GB base priced at €1,149\n• S27+ 256GB listed at €1,399\n• S27 Ultra listed at €1,650 in Europe\n• S27 Pro listed at €1,550 in Europe\n• Official announcement expected in Feb",
+   "foot": "Source: 9to5Google, Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Not announced yet",
+   "mid": "Will you upgrade to the S27? 👇",
+   "small": "• India price not announced yet\n• India launch date not announced yet\n• US starting price estimated at $999\n• S27 Pro tipped with 50MP 3x zoom",
+   "foot": "Source: 9to5Google, Android Authority",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

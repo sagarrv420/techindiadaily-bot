@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "NEW LAUNCH",
+   "big": "iQOO 16s coming to India under ₹75,000",
+   "mid": "Cold-carved glass design 📱",
+   "small": "Swipe to see specs, price & details.",
+   "foot": "Source: GSMArena",
+   "icon": "📱",
+   "prompt": "Modern stylish smartphone lying on a clean wooden table in bright daytime lighting",
+   "search": "smartphone desk daylight"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "< ₹75K",
+   "mid": "expected price for iQOO 16s in India",
+   "small": "iQOO confirmed the 16s will launch in India very soon. The flagship iQOO 16 will cost over ₹1,00,000.",
+   "foot": "Source: GSMArena",
+   "prompt": "Indian user holding a sleek modern smartphone in hand outdoors under sunlight",
+   "search": "person using smartphone outdoors"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "DESIGN TECH",
+   "big": "33 steps",
+   "mid": "precision cutting for back panel glass",
+   "small": "The Vector Grey model features a single piece of cold-carved glass processed through 33 cutting steps (company figures).",
+   "foot": "Source: GSMArena",
+   "prompt": "Industrial high precision glass polishing machine creating glass panels in a modern tech factory",
+   "search": "glass manufacturing factory"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "GLOBAL ROLLOUT",
+   "big": "Malaysia",
+   "mid": "first to get iQOO 16s next week",
+   "small": "iQOO 16s releases next week in Malaysia and Russia in Vector Grey and Shadow Black, followed by an India launch.",
+   "foot": "Source: GSMArena",
+   "prompt": "Modern high tech urban office building skyline illuminated by daylight",
+   "search": "modern city skyscraper day"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you pay ₹75k for iQOO 16s?",
+   "mid": "Yes 📱 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Minimalist modern desk setup with a smartphone and coffee mug in soft morning light",
+   "search": "minimalist desk setup smartphone"
+  }
+ ]
+}

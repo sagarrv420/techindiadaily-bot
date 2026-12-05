@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SEMICONDUCTORS",
+   "big": "TSMC adds $100B to U.S. chip plants",
+   "mid": "Massive Arizona expansion! 🏭",
+   "small": "Swipe for U.S. chip factory details 👉",
+   "foot": "Source: TechCrunch, The Verge, 9to5Mac",
+   "prompt": "Wide shot of a modern high-tech semiconductor manufacturing cleanroom facility, bright daylight, professional lighting, no text.",
+   "search": "microchip factory manufacturing"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "12 factories and $265B total",
+   "small": "• Ground broken on 5th Arizona fab on Dec 4, 2026\n• CEO C.C. Wei added $100 billion investment\n• Apple to use over 100M chips made here in 2026\n• 3nm chip production moves up to late 2027\n• Campus will total 12 fabs and an R&D center",
+   "foot": "Source: TechCrunch, The Verge, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "WHY IT MATTERS",
+   "big": "Global supply chain shift",
+   "mid": "How does U.S. chip production affect India? 👇",
+   "small": "• India price and local launch: Not announced\n• Global tech supply chains scale up chip output\n• Major boost for Apple and Qualcomm devices\n• Frees up Taiwan capacity for broader markets",
+   "foot": "Source: TechCrunch, The Verge, 9to5Mac",
+   "image": "none.png"
+  }
+ ]
+}

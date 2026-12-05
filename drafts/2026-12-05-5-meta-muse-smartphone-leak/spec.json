@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · AI",
+   "big": "Meta Muse smartphone leaked by Bloomberg",
+   "mid": "New AI agent device reported 📱",
+   "small": "Swipe for leaks and specs",
+   "foot": "Source: GSMArena",
+   "prompt": "Wide shot of a modern minimalist tech desk in daylight with no screens",
+   "search": "minimalist tech desk daylight",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Built around Muse AI",
+   "small": "• Meta launched Muse Charm for $299\n• Features a 2-inch screen for AI\n• CTO Bosworth drafted 2027 memo\n• Gurman reports larger device ideas\n• Portal hardware could run Muse",
+   "foot": "Source: GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Not announced yet",
+   "mid": "Would you buy a Meta AI phone? 👇",
+   "small": "• India price not announced\n• Launch date not announced\n• Global leak via Mark Gurman\n• Focus on AI constellation hardware",
+   "foot": "Source: GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

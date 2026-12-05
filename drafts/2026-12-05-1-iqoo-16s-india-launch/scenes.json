@@ -1,0 +1,123 @@
+[
+ {
+  "line": "iQOO just revealed design and launch details for the upcoming iQOO 16s.",
+  "kicker": "HOOK",
+  "fact": "iQOO 16s coming under ₹75,000?",
+  "detail": "India launch coming very soon",
+  "card": "",
+  "card_source": "",
+  "prompt": "Designer working on modern electronic product concept inside a modern brightly lit office",
+  "search": "designer working office",
+  "dur": 5.13
+ },
+ {
+  "line": "The smartphone makes its global debut next week in Malaysia and Russia.",
+  "kicker": "HOOK",
+  "fact": "iQOO 16s coming under ₹75,000?",
+  "detail": "India launch coming very soon",
+  "card": "",
+  "card_source": "",
+  "prompt": "Aerial view of high rise modern architecture buildings in bright sunlight",
+  "search": "modern city buildings",
+  "dur": 4.19
+ },
+ {
+  "line": "Right after that, iQOO is bringing the 16s straight to India.",
+  "kicker": "THE LAUNCH",
+  "fact": "India launch expected very soon",
+  "detail": "Releasing alongside iQOO 16",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian man holding smartphone in a bright office environment",
+  "search": "indian man using smartphone",
+  "dur": 4.16
+ },
+ {
+  "line": "It will launch alongside the flagship iQOO 16 by next month.",
+  "kicker": "THE LAUNCH",
+  "fact": "India launch expected very soon",
+  "detail": "Releasing alongside iQOO 16",
+  "card": "",
+  "card_source": "",
+  "prompt": "Two sleek modern smartphones resting on a wooden desk side by side",
+  "search": "smartphones on wooden desk",
+  "dur": 4.11
+ },
+ {
+  "line": "In India, the iQOO 16s will cost under 75,000 rupees.",
+  "kicker": "THE PRICE",
+  "fact": "Priced under ₹75,000 in India",
+  "detail": "iQOO 16 over ₹1,00,000",
+  "card": "In India, the iQOO 16s is expected to launch under ₹75,000, while the iQOO 16 will cost over ₹1,00,000.",
+  "card_source": "GSMArena",
+  "prompt": "Shopper examining smartphones inside a brightly lit retail electronics store",
+  "search": "electronics store customer",
+  "dur": 4.46
+ },
+ {
+  "line": "Meanwhile, the main iQOO 16 flagship will cross 1,00,000 rupees.",
+  "kicker": "THE PRICE",
+  "fact": "Priced under ₹75,000 in India",
+  "detail": "iQOO 16 over ₹1,00,000",
+  "card": "",
+  "card_source": "",
+  "prompt": "Display window of a luxury tech store with modern gadgets",
+  "search": "tech store display",
+  "dur": 4.79
+ },
+ {
+  "line": "The Vector Grey model uses 1 single piece of cold-carved glass.",
+  "kicker": "THE DESIGN",
+  "fact": "33 steps of cold carved glass",
+  "detail": "Micro triangular photolithography",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of glass polishing process inside an industrial manufacturing plant",
+  "search": "glass polishing factory",
+  "dur": 4.05
+ },
+ {
+  "line": "iQOO says it takes 33 cutting and polishing steps to make.",
+  "kicker": "THE DESIGN",
+  "fact": "33 steps of cold carved glass",
+  "detail": "Micro triangular photolithography",
+  "card": "The Vector Grey back panel is crafted from a single piece of cold-carved glass with 33 precision cutting processes.",
+  "card_source": "Company figures",
+  "prompt": "Engineers supervising automated manufacturing assembly line in daylight",
+  "search": "factory assembly line engineers",
+  "dur": 3.96
+ },
+ {
+  "line": "With custom glass finishes, iQOO is pushing hard into premium territory.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you spend ₹75,000?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding sleek smartphone while walking in a modern city street",
+  "search": "person holding smartphone street",
+  "dur": 4.6
+ },
+ {
+  "line": "Would you choose iQOO over Samsung or Apple at 75,000 rupees?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you spend ₹75,000?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian professional looking thoughtfully while checking phone in daylight",
+  "search": "indian professional phone outdoors",
+  "dur": 4.57
+ },
+ {
+  "line": "Follow Techiee India Daily for more.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you spend ₹75,000?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean modern desk setup with notebook, phone and coffee mug under morning light",
+  "search": "modern clean workspace",
+  "dur": 2.18
+ }
+]

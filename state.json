@@ -64,6 +64,56 @@
       "links": {
         "image": "https://www.instagram.com/p/DgiOLuumvXz/"
       }
+    },
+    "2026-12-05-1-iqoo-16s-india-launch": {
+      "status": "pending",
+      "title": "iQOO 16s Vector Grey design story and India pricing revealed",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:13:11.220549+05:30",
+      "leak": false,
+      "msg_id": 51
+    },
+    "2026-12-05-2-samsung-galaxy-s27-leak": {
+      "status": "pending",
+      "title": "Samsung Galaxy S27 Series Leaked Pricing and Launch Timeline",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:16:45.339995+05:30",
+      "leak": true,
+      "msg_id": 55
+    },
+    "2026-12-05-3-android-18-beta-1-pixel": {
+      "status": "pending",
+      "title": "Google Rolls Out Android 18 Beta 1 for Pixel Devices",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:16:59.068072+05:30",
+      "leak": false,
+      "msg_id": 59
+    },
+    "2026-12-05-4-tsmc-arizona-expansion": {
+      "status": "pending",
+      "title": "TSMC Breaks Ground on Fifth Arizona Chip Facility and Expands U.S. Investment",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:17:09.643633+05:30",
+      "leak": false,
+      "msg_id": 63
+    },
+    "2026-12-05-5-meta-muse-smartphone-leak": {
+      "status": "pending",
+      "title": "Meta Muse Smartphone Leak",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-05",
+      "created": "2026-12-05T08:17:23.564732+05:30",
+      "leak": true,
+      "msg_id": 67
     }
   },
   "queue": [],

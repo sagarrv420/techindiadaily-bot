@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SMARTPHONES",
+   "big": "Google rolls out Android 18 Beta 1",
+   "mid": "API level 38 arrives for Pixel 📱",
+   "small": "Swipe for eligible models and features",
+   "foot": "Source: 9to5Google",
+   "prompt": "Modern smartphone displaying a glowing interface in a bright minimalist room",
+   "search": "smartphone glowing display"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "What is new in Android 18",
+   "small": "• Codenamed daifuku with API level 38\n• 22 Pixel models are eligible for beta\n• Pixel 6 and older models excluded\n• Target for Platform Stability in Feb\n• Hidden custom lock screen shortcuts",
+   "foot": "Source: 9to5Google",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced",
+   "mid": "Are you testing beta builds? 👇",
+   "small": "• India release date not announced yet\n• Available globally for supported Pixels\n• Pixel 7 to Pixel 11 series supported\n• Check System Update in settings to install",
+   "foot": "Source: 9to5Google",
+   "image": "none.png"
+  }
+ ]
+}
