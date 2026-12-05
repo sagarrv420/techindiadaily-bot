@@ -21,6 +21,7 @@ BATCHES = {
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 BATCH_SIZE = 3  # stories per batch
 MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
+REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~50 s chapter explainer (Sagar, Dec 2026); short = <30 s
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
 
