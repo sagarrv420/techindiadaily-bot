@@ -80,25 +80,25 @@ def host_catbox(path):
     return url
 
 def host_video(page, path):
-    """Upload the video as an unpublished Facebook Page video and return (video_id, CDN url) for Instagram's video_url.
-    Fallback for when Instagram's own upload server (rupload) keeps refusing the file (2026-12-05: 8 refusals in a row)."""
+    """Upload the video to the Facebook Page as a DRAFT reel (never shown) and return (video_id, CDN url) for Instagram's
+    video_url. Fallback for when Instagram's own upload server keeps refusing the file (2026-12-05: 8 refusals in a row).
+    Uses the Page's reel upload, which the system user may do (a plain unpublished /videos upload needs Page admin)."""
     global TOKEN
-    boundary = "----selfpost" + str(time.time_ns())
-    body = b""
-    for k, v in {"published": "false", "access_token": page["access_token"]}.items():
-        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
-    body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"reel.mp4\"\r\n"
-             "Content-Type: video/mp4\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
-    req = urllib.request.Request(f"https://graph-video.facebook.com/v21.0/{page['id']}/videos", data=body,
-                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    try:
-        with urllib.request.urlopen(req, timeout=600) as r:
-            vid = json.load(r)["id"]
-    except urllib.error.HTTPError as e:
-        msg = e.read().decode(errors="replace").replace(TOKEN, "***").replace(page["access_token"], "***")
-        sys.exit(f"Facebook video hosting failed {e.code}: {msg[:400]}")
     saved, TOKEN = TOKEN, page["access_token"]
     try:
+        r = call("POST", f"{page['id']}/video_reels", {"upload_phase": "start"})
+        vid, upload_url = r["video_id"], r["upload_url"]
+        time.sleep(5)
+        data = open(path, "rb").read()
+        req = urllib.request.Request(upload_url, data=data, headers={
+            "Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(data))})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                print("facebook upload:", resp.read()[:120].decode(errors="replace"), flush=True)
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Facebook video hosting upload failed {e.code}: {e.read().decode(errors='replace')[:300].replace(TOKEN, '***')}")
+        call("POST", f"{page['id']}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "DRAFT",
+                                                    "description": "hosting copy for Instagram"})
         info = {}
         for _ in range(90):
             info = call("GET", vid, {"fields": "status,source"})
@@ -108,7 +108,7 @@ def host_video(page, path):
             if vs in ("error", "upload_failed", "expired"):
                 break
             time.sleep(5)
-        sys.exit(f"Facebook video {vid} not ready: {json.dumps(info.get('status'))[:300]}")
+        sys.exit(f"Facebook video {vid} not ready: {json.dumps(info)[:300]}")
     finally:
         TOKEN = saved
 
