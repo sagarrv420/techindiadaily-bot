@@ -52,5 +52,7 @@ GitHub minutes: a private repo gets 2,000 free minutes a month. This schedule ne
 ## Files
 - `bot/draft.py`: research + write + render + send to Telegram (`--edit ID "change"` for edits)
 - `bot/poll.py`: handles button taps, replies and commands
+- `bot/textclean.py`: strips AI tells (em dashes, stock phrases like "game-changer", hidden characters) from every caption, voiceover line and on-screen text; word list in `bot/slop.json`
+- `bot/hookscore.py`: scores the writer's 4 reel hooks and puts the best on screen (score shown in Telegram); `python bot/hookscore.py "hook"` to try one
 - `pipeline/`: `render.js` (slides), `gen_images.py` (AI backgrounds), `publish.py` (Instagram)
 - `state.json`, `drafts/`, `posted.log`: the bot's memory, committed by the workflows

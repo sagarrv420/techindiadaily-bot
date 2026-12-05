@@ -162,6 +162,11 @@ def send_draft(chat, draft_id, d, info=None):
            files={"video": os.path.join(d, "reel.mp4")}, timeout=300)
     caption = open(os.path.join(d, "caption.txt")).read().strip()
     sources = open(os.path.join(d, "sources.txt")).read().strip() if os.path.exists(os.path.join(d, "sources.txt")) else ""
+    hook_note = os.path.join(d, "hook_note.txt")
+    if kind == "main" and os.path.exists(hook_note):
+        head_extra = "\n" + open(hook_note).read().strip()
+    else:
+        head_extra = ""
     if kind == "main":
         head = f"1️⃣ REEL + CAROUSEL · {draft_id}"
         b = info.get("batch")
@@ -173,7 +178,7 @@ def send_draft(chat, draft_id, d, info=None):
         when = f"If approved: posted at {fmt_slot(slot_hhmm(info.get('batch'), 'image', rank))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "⏭ Skip", "callback_data": f"skip:{draft_id}"}]]
-    text = f"{head}\n\n{caption}\n\n🔗 Sources:\n{sources}\n\n{when}\nCheck facts, prices and dates against the sources. Reply to this message with a change to edit it."
+    text = f"{head}{head_extra}\n\n{caption}\n\n🔗 Sources:\n{sources}\n\n{when}\nCheck facts, prices and dates against the sources. Reply to this message with a change to edit it."
     r = say(chat, text, buttons)
     if r and info is not None:
         info["msg_id"] = r.get("message_id")
