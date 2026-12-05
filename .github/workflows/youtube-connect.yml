@@ -1,0 +1,59 @@
+name: Connect YouTube / upload recent reels to YouTube Shorts (manual)
+# Sagar (2026-12-05): reels go to YouTube Shorts too. Needs the secrets YT_CLIENT_ID and YT_CLIENT_SECRET
+# (Google Cloud OAuth client of type "TVs and Limited Input devices"); see pipeline/youtube.py.
+on:
+  workflow_dispatch:
+    inputs:
+      connect:
+        description: "Send a Google sign-in code to Telegram and save the YouTube sign-in"
+        type: boolean
+        default: true
+      catch_up_hours:
+        description: "Then upload reels that went live on Instagram in the last N hours (empty = none)"
+        type: string
+        default: "24"
+permissions: { contents: write }
+jobs:
+  connect:
+    if: inputs.connect
+    runs-on: ubuntu-latest
+    timeout-minutes: 35   # the Google code is valid for about 30 minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Google sign-in (code goes to Telegram)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python pipeline/youtube.py --connect
+      - name: Save the encrypted sign-in
+        run: |
+          git config user.name "techindiadaily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add youtube_token.enc && git commit -qm "bot: YouTube connected $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done; exit 1
+  catch-up:
+    needs: connect
+    if: always() && inputs.catch_up_hours != '' && (needs.connect.result == 'success' || needs.connect.result == 'skipped')
+    concurrency: { group: bot, cancel-in-progress: false }   # writes posted.log, like the poll runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Upload recent reels to YouTube Shorts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          HOURS: ${{ inputs.catch_up_hours }}
+        run: |
+          git pull -q --rebase || true
+          python pipeline/youtube.py --catch-up "$HOURS"
+      - name: Save state
+        if: always()
+        run: bash bot/commit.sh "youtube"

@@ -21,6 +21,8 @@ import datetime, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
                     owner, tg, say, run, batch_id, has_batch, batch_scheduled)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
+import youtube  # noqa: E402  (YouTube Shorts upload, pipeline/youtube.py)
 
 
 APPROVE_WORDS = {"approve", "approved", "yes", "post", "post it", "go"}
@@ -92,33 +94,48 @@ def spare_story(state, batch):
 AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
 AUTO_FACEBOOK = False  # True = every Instagram post also goes to the Facebook Page right after (Sagar: Instagram only for now, 2026-12-04)
 YOUTUBE_KIT = True  # after a reel goes live, send the video + a ready title/description to Telegram for YouTube Shorts (growth plan, 2026-12-05)
+# Once YouTube is connected (youtube_token.enc + YT_CLIENT_* secrets) the reel is uploaded instead; the kit is the fallback.
 
 
 def youtube_kit(chat, draft_id):
     """YouTube shares ad money with creators in India and Instagram doesn't, so every reel also goes to YouTube Shorts.
-    YouTube keeps videos uploaded through an unaudited API app private, so Sagar uploads from his phone: this sends
-    the file and the words to copy. A failure here never touches the Instagram post."""
+    Before YouTube is connected (or if an upload fails), this sends Sagar the file and the words to copy so he can
+    upload from his phone. A failure here never touches the Instagram post."""
     d = os.path.join(ROOT, "drafts", draft_id)
     video = os.path.join(d, "reel.mp4")
     if not os.path.exists(video):
         return
     try:
-        hook = open(os.path.join(d, "hook.txt")).read().strip() if os.path.exists(os.path.join(d, "hook.txt")) else ""
-        cap = open(os.path.join(d, "caption.txt")).read().strip()
-        first = cap.splitlines()[0].strip() if cap else hook
-        title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
-        desc = cap.replace("Follow @techindiadaily for India's tech news, simplified.",
-                           "Subscribe for India's tech news, simplified, every day.")
-        desc = re.sub(r"(?m)^Send this to .*$", "Send this to someone who needs it 📲", desc)
-        if "#Shorts" not in desc:
-            desc += " #Shorts"
+        title, desc, _ = youtube.shorts_text(d)
         tg("sendVideo", {"chat_id": chat, "caption": "▶️ Same reel for YouTube Shorts: save this video, then in the YouTube app "
                                                      "tap + → Upload a video. The title and description to paste are in the next "
                                                      "two messages."}, files={"video": video}, timeout=300)
         say(chat, title)
-        say(chat, desc[:4900])
+        say(chat, desc)
     except Exception as e:
         print("youtube kit failed:", e)
+
+
+def youtube_upload(chat, draft_id):
+    """Sagar (2026-12-05): "can you do it for me". The reel he approved for Instagram also goes to YouTube Shorts.
+    Runs in its own process (like publish.py) and falls back to the Telegram kit if YouTube refuses."""
+    r = run([sys.executable, "pipeline/youtube.py", "--upload", os.path.join("drafts", draft_id)])
+    out = r.stdout + r.stderr
+    print(out[-800:], flush=True)
+    m = re.search(r"YOUTUBE: (\S+) (\S+) ?(.*)", out)
+    if m and m.group(1) != "None":
+        url, privacy, note = m.group(1), m.group(2), m.group(3).strip()
+        if privacy in ("public", "-"):
+            say(chat, f"▶️ Also on YouTube Shorts: {url}" + (f" ({note})" if note else ""))
+        else:
+            say(chat, f"⚠️ Uploaded to YouTube, but YouTube made it {privacy}: {url} {note}\n"
+                      "Open it in the YouTube Studio app and set it to Public if you can.")
+        return
+    if m:  # already uploaded earlier
+        return
+    err = (re.search(r"YOUTUBE_ERROR: (.*)", out) or re.search(r"(.{0,300})$", out.strip())).group(1)
+    say(chat, f"⚠️ The YouTube upload didn't work ({err[:300]}). Here's the reel to upload by hand instead:")
+    youtube_kit(chat, draft_id)
 
 
 WEEKLY_DAY, WEEKLY_HOUR = 6, 19  # Sunday from 7 PM IST
@@ -220,7 +237,9 @@ def publish_item(state, chat, item):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
         save_state(state)
-        if what == "reel" and YOUTUBE_KIT:
+        if what == "reel" and youtube.connected():
+            youtube_upload(chat, draft_id)
+        elif what == "reel" and YOUTUBE_KIT:
             youtube_kit(chat, draft_id)
         if AUTO_FACEBOOK:
             publish_fb(chat, draft_id, what)

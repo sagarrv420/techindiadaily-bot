@@ -1,0 +1,279 @@
+"""Upload the bot's reels to YouTube Shorts (Sagar, 2026-12-05: "can you do it for me").
+
+Setup, once, by Sagar (on the Google account that owns the channel):
+  Google Cloud project -> enable "YouTube Data API v3" -> OAuth consent screen (External) published "In production"
+  (in "Testing" Google's sign-in dies after 7 days) -> OAuth client of type "TVs and Limited Input devices" ->
+  its ID and secret saved as the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET.
+Then the youtube-connect workflow (`--connect`) sends him a code on Telegram; he types it at google.com/device and
+picks the channel. The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
+copies it by hand and the file is useless without the GitHub secrets. Nothing here prints a token.
+
+Google's device sign-in offers only the broad "youtube" scope (youtube.upload isn't allowed there), so that's asked for.
+Google's quota guide (Nov 2026) says uploads from unaudited projects are no longer forced private; upload() reports
+the privacy YouTube actually gave the video, so we see it if that ever changes.
+
+  python pipeline/youtube.py --connect            sign in (Telegram code), save the token, say which channel
+  python pipeline/youtube.py --upload DIR         upload DIR/reel.mp4 as a Short (once; skips a same-title video)
+  python pipeline/youtube.py --catch-up [HOURS]   upload reels that went live on Instagram in the last HOURS (24)
+  python pipeline/youtube.py --check              print the connected channel's name
+"""
+import argparse, datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+TOKEN_FILE = os.path.join(ROOT, "youtube_token.enc")
+POSTED_LOG = os.path.join(ROOT, "posted.log")
+CID = os.environ.get("YT_CLIENT_ID", "").strip().strip('"').strip("'")
+SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip().strip('"').strip("'")
+SCOPE = "https://www.googleapis.com/auth/youtube"
+OAUTH = "https://oauth2.googleapis.com"
+API = "https://www.googleapis.com/youtube/v3"
+FOLLOW_IG = "Follow @techindiadaily for India's tech news, simplified."
+FOLLOW_YT = "Subscribe for India's tech news, simplified, every day."
+
+
+class YTError(Exception):
+    pass
+
+
+def connected():
+    return bool(CID and SECRET and os.path.exists(TOKEN_FILE))
+
+
+# ---------- text for the Short (also used by the Telegram kit) ----------
+def shorts_text(d):
+    """(title, description, tags) for DIR's reel, from its Instagram caption."""
+    hook_f = os.path.join(d, "hook.txt")
+    hook = open(hook_f).read().strip() if os.path.exists(hook_f) else ""
+    cap = open(os.path.join(d, "caption.txt")).read().strip()
+    first = cap.splitlines()[0].strip() if cap else hook
+    first = first.replace("<", "").replace(">", "")  # YouTube refuses titles with angle brackets
+    title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
+    desc = cap.replace(FOLLOW_IG, FOLLOW_YT)
+    desc = re.sub(r"(?m)^Send this to .*$", "Send this to someone who needs it 📲", desc)
+    if "#Shorts" not in desc:
+        desc += " #Shorts"
+    tags = [t for t in re.findall(r"#(\w+)", cap) if t.lower() != "shorts"][:12]
+    return title, desc.replace("<", "").replace(">", "")[:4900], tags + ["Tech India Daily", "tech news India"]
+
+
+# ---------- Google sign-in ----------
+def _form(url, data):
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read() or b"{}")
+        except ValueError:
+            return e.code, {}
+
+
+def _crypt(data, decrypt=False):
+    """AES-256 with a key derived from YT_CLIENT_SECRET (openssl is on GitHub's runners)."""
+    cmd = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A", "-pass", "env:YT_KEY"]
+    if decrypt:
+        cmd.append("-d")
+    r = subprocess.run(cmd, input=data, capture_output=True, env={**os.environ, "YT_KEY": SECRET})
+    if r.returncode:
+        raise YTError("Couldn't read the saved YouTube sign-in (was YT_CLIENT_SECRET changed? connect again)")
+    return r.stdout
+
+
+def access_token():
+    if not (CID and SECRET):
+        raise YTError("YT_CLIENT_ID / YT_CLIENT_SECRET are not set")
+    if not os.path.exists(TOKEN_FILE):
+        raise YTError("YouTube isn't connected yet (run the youtube-connect workflow)")
+    refresh = _crypt(open(TOKEN_FILE, "rb").read().strip() + b"\n", decrypt=True).decode().strip()
+    st, r = _form(f"{OAUTH}/token", {"client_id": CID, "client_secret": SECRET, "refresh_token": refresh,
+                                     "grant_type": "refresh_token"})
+    if st != 200 or "access_token" not in r:
+        if r.get("error") == "invalid_grant":
+            raise YTError("Google ended the YouTube sign-in (removed access, password change, or the consent screen "
+                          "is still in Testing). Connect again.")
+        raise YTError(f"Google sign-in refresh failed ({st}): {r.get('error')} {r.get('error_description', '')}")
+    return r["access_token"]
+
+
+def api(token, method, path, params=None, body=None):
+    url = f"{API}/{path}" + ("?" + urllib.parse.urlencode(params) if params else "")
+    req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise YTError(f"YouTube API {path} error {e.code}: {e.read().decode(errors='replace')[:400]}")
+
+
+def channel(token):
+    items = api(token, "GET", "channels", {"part": "snippet,contentDetails", "mine": "true"}).get("items") or []
+    if not items:
+        raise YTError("This Google account has no YouTube channel (or the wrong account was picked)")
+    return items[0]
+
+
+def connect(tell):
+    """Device sign-in: the code goes to Sagar on Telegram, he types it at google.com/device."""
+    if not (CID and SECRET):
+        raise YTError("Add the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET first")
+    st, r = _form(f"{OAUTH}/device/code", {"client_id": CID, "scope": SCOPE})
+    if st != 200:
+        raise YTError(f"Google refused the sign-in request ({st}): {r.get('error')} {r.get('error_description', '')}. "
+                      "Check the OAuth client type is \"TVs and Limited Input devices\" and YouTube Data API v3 is enabled.")
+    mins = int(r.get("expires_in", 1800)) // 60
+    tell(f"🔗 Connect YouTube to the bot:\n1. Open {r.get('verification_url', 'https://www.google.com/device')}\n"
+         f"2. Type this code: {r['user_code']}\n3. Sign in with the Google account that owns the channel and pick the "
+         "channel you want the Shorts on.\n4. If Google says the app isn't verified, tap Advanced → Go to (your app), "
+         f"it's your own app. Then tap Allow / Continue.\nThe code works for {mins} minutes.")
+    print("Sign-in code sent to Telegram; waiting for Sagar.", flush=True)
+    interval, end = int(r.get("interval", 5)), time.time() + int(r.get("expires_in", 1800))
+    while time.time() < end:
+        time.sleep(interval)
+        st, t = _form(f"{OAUTH}/token", {"client_id": CID, "client_secret": SECRET, "device_code": r["device_code"],
+                                         "grant_type": "urn:ietf:params:oauth:grant-type:device_code"})
+        err = t.get("error")
+        if st == 200 and t.get("refresh_token"):
+            with open(TOKEN_FILE, "wb") as f:
+                f.write(_crypt(t["refresh_token"].encode()) + b"\n")
+            ch = channel(t["access_token"])
+            name = ch["snippet"]["title"]
+            tell(f"✅ YouTube connected: channel \"{name}\". From now on, every reel that goes live on Instagram is also "
+                 "uploaded to YouTube Shorts, and I'll send you the link. Wrong channel? Send me a note and connect again.")
+            print(f"Connected to channel: {name} ({ch['id']})", flush=True)
+            return ch
+        if err == "slow_down":
+            interval += 5
+        elif err != "authorization_pending":
+            tell(f"❌ YouTube wasn't connected: {t.get('error_description') or err}. Nothing changed.")
+            raise YTError(f"device sign-in ended: {err}")
+    tell("⌛ The YouTube code expired before it was used. Nothing changed; ask for a new code any time.")
+    raise YTError("device code expired")
+
+
+# ---------- upload ----------
+def _logged(key):
+    return os.path.exists(POSTED_LOG) and any(l.split()[1:2] == [key] for l in open(POSTED_LOG))
+
+
+def _recent_titles(token, ch, n=25):
+    pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    try:
+        items = api(token, "GET", "playlistItems", {"part": "snippet", "playlistId": pl, "maxResults": str(n)}).get("items", [])
+    except YTError:
+        return {}
+    return {i["snippet"]["title"].strip(): i["snippet"]["resourceId"]["videoId"] for i in items}
+
+
+def upload(d, token=None):
+    """Upload DIR/reel.mp4 as a public Short. Returns (url, privacy, note). Never uploads the same reel twice."""
+    d = os.path.normpath(d)
+    key = os.path.relpath(os.path.abspath(d), ROOT) + "#youtube"
+    if _logged(key):
+        return None, None, "already on YouTube (posted.log)"
+    video = os.path.join(d, "reel.mp4")
+    if not os.path.exists(video):
+        raise YTError(f"{video} is gone (videos are kept 3 days)")
+    token = token or access_token()
+    ch = channel(token)
+    title, desc, tags = shorts_text(d)
+    same = _recent_titles(token, ch).get(title.strip())
+    if same:  # Sagar already uploaded it by hand from the Telegram kit
+        url = f"https://www.youtube.com/shorts/{same}"
+        _log(key, url)
+        return url, None, "already on the channel (same title), not uploaded again"
+    meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28",
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}}
+    data = open(video, "rb").read()
+    last = ""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(20 * attempt)
+        try:
+            req = urllib.request.Request(
+                "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                data=json.dumps(meta).encode(), method="POST",
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
+                         "X-Upload-Content-Length": str(len(data)), "X-Upload-Content-Type": "video/mp4"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                loc = r.headers["Location"]
+            put = urllib.request.Request(loc, data=data, method="PUT", headers={"Content-Type": "video/mp4"})
+            with urllib.request.urlopen(put, timeout=600) as r:
+                v = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            last = f"{e.code}: {e.read().decode(errors='replace')[:400]}"
+            if e.code < 500:
+                raise YTError(f"YouTube refused the upload {last}")
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = str(e)
+    else:
+        raise YTError(f"YouTube upload failed 3 times: {last}")
+    url = f"https://www.youtube.com/shorts/{v['id']}"
+    _log(key, url)
+    st = v.get("status") or {}
+    note = st.get("rejectionReason") or st.get("failureReason") or ""
+    return url, st.get("privacyStatus"), note
+
+
+def _log(key, url):
+    with open(POSTED_LOG, "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {url}\n")
+
+
+def live_reels(hours=24):
+    """Draft dirs of reels that went live on Instagram in the last HOURS, oldest first."""
+    since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)
+    out = []
+    for line in open(POSTED_LOG) if os.path.exists(POSTED_LOG) else []:
+        parts = line.split()
+        if len(parts) >= 2 and parts[1].endswith("#reel"):
+            when = datetime.datetime.strptime(parts[0], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+            if when >= since:
+                out.append(os.path.join(ROOT, parts[1][: -len("#reel")]))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--connect", action="store_true")
+    ap.add_argument("--upload")
+    ap.add_argument("--catch-up", type=float, nargs="?", const=24.0)
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    sys.path.insert(0, os.path.join(ROOT, "bot"))
+    try:
+        if a.connect:
+            from common import load_state, owner, say
+            chat = owner(load_state())
+            connect(lambda text: say(chat, text) if chat else print(text))
+        if a.check:
+            print("Channel:", channel(access_token())["snippet"]["title"])
+        if a.upload:
+            url, privacy, note = upload(a.upload)
+            print(f"YOUTUBE: {url} {privacy or '-'} {note}".rstrip(), flush=True)
+        if a.catch_up is not None:
+            from common import load_state, owner, say
+            chat = owner(load_state())
+            token = access_token()
+            for d in live_reels(a.catch_up):
+                try:
+                    url, privacy, note = upload(d, token)
+                except YTError as e:
+                    print(f"{d}: {e}", flush=True)
+                    say(chat, f"⚠️ YouTube upload failed for {os.path.basename(d)}: {e}")
+                    continue
+                if url:
+                    print(f"YOUTUBE: {url} {privacy or '-'} {note}".rstrip(), flush=True)
+                    if privacy in (None, "public"):
+                        say(chat, f"▶️ On YouTube Shorts: {url}" + (f" ({note})" if note else ""))
+                    else:
+                        say(chat, f"⚠️ Uploaded to YouTube, but YouTube made it {privacy}: {url} {note}")
+    except YTError as e:
+        sys.exit(f"YOUTUBE_ERROR: {e}")
+
+
+if __name__ == "__main__":
+    main()
