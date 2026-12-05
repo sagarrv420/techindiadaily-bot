@@ -11,6 +11,7 @@ Commands from the owner chat:
   /status  -> pending drafts and the publishing queue
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
   /approveall -> approve every pending draft for its usual slot; also "approve all"
+  reply "approve" / "skip" to a draft -> same as its buttons; short words like "ok" or "done" are never edit requests
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
 """
@@ -19,6 +20,11 @@ import datetime, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
                     owner, tg, say, run, batch_id, has_batch)
+
+
+APPROVE_WORDS = {"approve", "approved", "yes", "post", "post it", "go"}
+SKIP_WORDS = {"skip", "reject", "drop"}
+ACK_WORDS = {"ok", "okay", "done", "thanks", "thank you", "hi", "hello", "fine", "good", "nice", "great"}
 
 
 def now():
@@ -222,8 +228,24 @@ def main():
             elif text:
                 target = None
                 rid = (msg.get("reply_to_message") or {}).get("message_id")
-                if rid:
-                    target = next((k for k, v in state["drafts"].items() if v.get("msg_id") == rid), None)
+                if rid:  # the draft's text message, or one of its photos/video sent just before it
+                    ids = [(v["msg_id"], k) for k, v in state["drafts"].items() if isinstance(v.get("msg_id"), int)]
+                    target = next((k for m, k in ids if m == rid), None) or \
+                        min(((m, k) for m, k in ids if rid < m <= rid + 12), default=(0, None))[1]
+                word = text.lower().strip(" !.,👍✅")
+                if word in APPROVE_WORDS or word in SKIP_WORDS or word in ACK_WORDS or not word:
+                    # Typed approvals (Sagar, 5 Dec): a reply "approve"/"skip" acts like the button; short words
+                    # like "done" or "ok" without a reply are never taken as an edit request.
+                    if target and word in APPROVE_WORDS | {"ok", "okay", ""}:
+                        actions.append(("approve", target, chat))
+                    elif target and word in SKIP_WORDS:
+                        main = state["drafts"][target].get("kind", "main") == "main"
+                        actions.append(("reject" if main else "skip", target, chat))
+                    else:
+                        say(chat, "To approve a post, tap ✅ Approve under it (or reply to it with \"approve\"). "
+                                  "To approve everything waiting, type \"approve all\". "
+                                  "To change a post, reply to it with what to change.")
+                    continue
                 actions.append(("edit", (target or latest_pending(state), text), chat))
     save_state(state)  # save offset first so a crash never repeats an action
 
