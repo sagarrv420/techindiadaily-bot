@@ -168,7 +168,8 @@
     {
       "draft": "2026-12-05-3-android-18-beta-1-pixel",
       "what": "image",
-      "at": "2026-12-05T18:55:00+05:30"
+      "at": "2026-12-05T19:17:08.368681+05:30",
+      "retry": 1
     },
     {
       "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
