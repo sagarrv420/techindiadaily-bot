@@ -73,7 +73,8 @@
       "batch": "2026-12-05",
       "created": "2026-12-05T08:13:11.220549+05:30",
       "leak": false,
-      "msg_id": 51
+      "msg_id": 51,
+      "reminded": true
     },
     "2026-12-05-2-samsung-galaxy-s27-leak": {
       "status": "pending",
@@ -83,7 +84,8 @@
       "batch": "2026-12-05",
       "created": "2026-12-05T08:16:45.339995+05:30",
       "leak": true,
-      "msg_id": 55
+      "msg_id": 55,
+      "reminded": true
     },
     "2026-12-05-3-android-18-beta-1-pixel": {
       "status": "pending",
@@ -93,7 +95,8 @@
       "batch": "2026-12-05",
       "created": "2026-12-05T08:16:59.068072+05:30",
       "leak": false,
-      "msg_id": 59
+      "msg_id": 59,
+      "reminded": true
     },
     "2026-12-05-4-tsmc-arizona-expansion": {
       "status": "pending",
@@ -103,7 +106,8 @@
       "batch": "2026-12-05",
       "created": "2026-12-05T08:17:09.643633+05:30",
       "leak": false,
-      "msg_id": 63
+      "msg_id": 63,
+      "reminded": true
     },
     "2026-12-05-5-meta-muse-smartphone-leak": {
       "status": "pending",
@@ -113,7 +117,8 @@
       "batch": "2026-12-05",
       "created": "2026-12-05T08:17:23.564732+05:30",
       "leak": true,
-      "msg_id": 67
+      "msg_id": 67,
+      "reminded": true
     }
   },
   "queue": [],
