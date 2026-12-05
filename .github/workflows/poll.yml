@@ -8,6 +8,10 @@ on:
         description: "Post every approved item right away (ignore the time slots)"
         type: boolean
         default: false
+      weekly:
+        description: "Send the weekly numbers report to Telegram now"
+        type: boolean
+        default: false
       fbtest:
         description: "Facebook permission check: make hidden copies of a draft (photo, carousel, reel) and delete them"
         type: string
@@ -36,7 +40,7 @@ jobs:
           IMAGE_PROVIDER: pollinations
         run: |
           git pull -q --rebase || true   # a run that waited in the queue may have an old state.json
-          python bot/poll.py ${{ inputs.now && '--now' || '' }}
+          python bot/poll.py ${{ inputs.now && '--now' || '' }} ${{ inputs.weekly && '--weekly' || '' }}
       - name: Facebook permission check (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.fbtest != '' }}
         env:

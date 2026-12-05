@@ -11,6 +11,7 @@ Commands from the owner chat:
   /status  -> pending drafts and the publishing queue
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
   /approveall -> approve every pending draft for its usual slot; also "approve all"
+  /report  -> the weekly numbers report now (it also comes by itself on Sunday evenings)
   reply "approve" / "skip" to a draft -> same as its buttons; short words like "ok" or "done" are never edit requests
   a reply to a draft message (or any text) -> change request for that draft (or the latest pending one)
 The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT_ID is set).
@@ -90,6 +91,57 @@ def spare_story(state, batch):
 
 AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
 AUTO_FACEBOOK = False  # True = every Instagram post also goes to the Facebook Page right after (Sagar: Instagram only for now, 2026-12-04)
+YOUTUBE_KIT = True  # after a reel goes live, send the video + a ready title/description to Telegram for YouTube Shorts (growth plan, 2026-12-05)
+
+
+def youtube_kit(chat, draft_id):
+    """YouTube shares ad money with creators in India and Instagram doesn't, so every reel also goes to YouTube Shorts.
+    YouTube keeps videos uploaded through an unaudited API app private, so Sagar uploads from his phone: this sends
+    the file and the words to copy. A failure here never touches the Instagram post."""
+    d = os.path.join(ROOT, "drafts", draft_id)
+    video = os.path.join(d, "reel.mp4")
+    if not os.path.exists(video):
+        return
+    try:
+        hook = open(os.path.join(d, "hook.txt")).read().strip() if os.path.exists(os.path.join(d, "hook.txt")) else ""
+        cap = open(os.path.join(d, "caption.txt")).read().strip()
+        first = cap.splitlines()[0].strip() if cap else hook
+        title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
+        desc = cap.replace("Follow @techindiadaily for India's tech news, simplified.",
+                           "Subscribe for India's tech news, simplified, every day.")
+        desc = re.sub(r"(?m)^Send this to .*$", "Send this to someone who needs it 📲", desc)
+        if "#Shorts" not in desc:
+            desc += " #Shorts"
+        tg("sendVideo", {"chat_id": chat, "caption": "▶️ Same reel for YouTube Shorts: save this video, then in the YouTube app "
+                                                     "tap + → Upload a video. The title and description to paste are in the next "
+                                                     "two messages."}, files={"video": video}, timeout=300)
+        say(chat, title)
+        say(chat, desc[:4900])
+    except Exception as e:
+        print("youtube kit failed:", e)
+
+
+WEEKLY_DAY, WEEKLY_HOUR = 6, 19  # Sunday from 7 PM IST
+
+
+def weekly_report(state, chat, forced=False):
+    """Sunday-evening numbers report (or /report and poll.py --weekly). Never blocks posting if Instagram refuses it."""
+    week = now().strftime("%G-W%V")
+    if not forced and not (now().weekday() == WEEKLY_DAY and now().hour >= WEEKLY_HOUR
+                           and (state.get("weekly") or {}).get("week") != week and state.get("weekly_failed") != week):
+        return
+    try:
+        import weekly
+        text = weekly.report(state)
+        state.pop("weekly_failed", None)
+        save_state(state)
+        say(chat, text)
+    except BaseException as e:  # publish.call exits on API errors
+        print("weekly report failed:", e)
+        state["weekly_failed"] = week
+        save_state(state)
+        if forced:
+            say(chat, f"⚠️ The weekly report failed: {str(e)[-300:]}")
 
 
 def publish_fb(chat, draft_id, what):
@@ -167,6 +219,8 @@ def publish_item(state, chat, item):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
         save_state(state)
+        if what == "reel" and YOUTUBE_KIT:
+            youtube_kit(chat, draft_id)
         if AUTO_FACEBOOK:
             publish_fb(chat, draft_id, what)
         if what == "reel" and AUTO_STORY:  # also post the reel to the Story
@@ -260,7 +314,7 @@ def main():
                 state["owner_chat_id"] = chat
                 say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
                           "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-3 are image posts.\n"
-                          "Commands: /batch (new batch now), /draft (one extra reel), /status.")
+                          "Commands: /batch (new batch now), /draft (one extra reel), /status, /report.")
                 continue
             if chat != str(owner(state)): continue
             if text.startswith("/start"):
@@ -274,6 +328,8 @@ def main():
             elif text.startswith("/resume") or text.lower().strip(" !.") in ("resume", "resume posting"):
                 state.pop("pause_until", None); save_state(state)
                 say(chat, "▶️ Posting resumed. Approved posts go out at the next check, one at a time.")
+            elif text.startswith("/report") or text.lower().strip(" !.") in ("report", "weekly report"):
+                actions.append(("report", "", chat))
             elif text.startswith("/approveall") or text.lower().strip(" !.") in ("approve all", "approve all posts"):
                 actions.append(("approveall", "", chat))
             elif text.startswith("/status"):
@@ -334,6 +390,8 @@ def main():
             make_draft()
         elif act == "postnow":
             publish_all_now(state, chat)
+        elif act == "report":
+            weekly_report(state, chat, forced=True)
         elif act == "approveall":
             pend = [k for k, v in state["drafts"].items() if v["status"] == "pending"]
             if not pend:
@@ -366,6 +424,7 @@ def main():
         else:
             remind(state, str(owner(state)))
             publish_due(load_state(), str(owner(state)))
+        weekly_report(load_state(), str(owner(state)), forced="--weekly" in sys.argv)
 
 
 if __name__ == "__main__":

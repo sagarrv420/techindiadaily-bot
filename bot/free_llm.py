@@ -29,6 +29,7 @@ FEEDS = [
     ("ET Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", False),
     ("The Hindu Tech", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", False),
     ("Inc42", "https://inc42.com/feed/", False),
+    ("MediaNama", "https://www.medianama.com/feed/", False),  # Indian tech policy: UPI, SIM, telecom and data rules
 ]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -136,9 +137,13 @@ SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "i
     "big_name": {"type": "integer", "description": "0-3: Apple, Google, OpenAI, Samsung, ISRO, Microsoft, Meta, Nvidia and similar = 3"},
     "india": {"type": "integer", "description": "0-3: India launch, price in rupees, Indian users affected"},
     "visual": {"type": "integer", "description": "0-2: has a product, gadget or demo to show"},
+    "share": {"type": "integer", "description": "0-3: would Indian readers send this to family or friends? 3 = a warning (scam, fraud, "
+              "fake app, security flaw, data leak hitting Indians), money (price cut, deal, buy-or-wait, cheaper plan), a free tool "
+              "or feature with steps, or a rule that changes daily life (UPI, SIM, telecom tariffs, government apps); "
+              "0 = industry or business news few people forward"},
     "rumour": {"type": "boolean", "description": "true if it is a leak, rumour or unconfirmed report"},
     "why": {"type": "string"}},
-    "required": ["index", "also", "big_name", "india", "visual", "rumour", "why"]}}}, "required": ["stories"]}
+    "required": ["index", "also", "big_name", "india", "visual", "share", "rumour", "why"]}}}, "required": ["stories"]}
 
 
 # Headline words that mean "not confirmed yet" (Gemini sometimes misses them). Leaks are allowed but labelled (Sagar, 2026-12-04).
@@ -155,6 +160,9 @@ def shortlist(avoid, today, n=5):
                          for i, x in enumerate(items))
     got = json.loads(gemini(f"""Today is {today} (India time). You choose stories for @techindiadaily, an Instagram page that explains
 global tech news for Indian readers (India price in rupees, India launch date, what it means for Indian users).
+The page is new and grows when readers forward posts to friends, so favour stories people send on: warnings about scams
+and security risks, money savers (price cuts, deals, buy or wait), free tools Indians can use today, and rule changes in daily life
+(UPI, SIM, telecom, government apps). Big launches with the India price still count.
 From the headlines below, find the 10 most interesting DIFFERENT stories. For each, list every other headline about the same story in "also",
 and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip stories that repeat these already-covered ones:
 {avoid or '(none yet)'}
@@ -174,7 +182,8 @@ Headlines:
             continue
         age = min(g["age_h"] for g in group if g["age_h"] is not None) if any(g["age_h"] is not None for g in group) else 24
         fresh = 2 if age <= 12 else 1
-        score = min(s["big_name"], 3) + min(s["india"], 3) + fresh + min(s["visual"], 2)  # out of 10
+        raw = min(s["big_name"], 3) + min(s["india"], 3) + fresh + min(s["visual"], 2) + min(s.get("share", 0), 3)  # out of 13
+        score = round(raw * 10 / 13)  # kept out of 10 for MIN_SCORE and the Telegram messages
         used.update(idx)
         ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group, "leak": leak})
     ranked.sort(key=lambda r: -r["score"])
