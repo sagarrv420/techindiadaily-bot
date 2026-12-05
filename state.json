@@ -134,7 +134,7 @@
       }
     },
     "2026-12-05-pm-1-india-pqc-encryption-alert": {
-      "status": "pending",
+      "status": "approved",
       "title": "India Prepones PQC Target as AI & Quantum Risks Threaten Aadhaar & UPI Encryption",
       "kind": "main",
       "rank": 1,
@@ -144,7 +144,7 @@
       "msg_id": 91
     },
     "2026-12-05-pm-2-android-auto-youtube-app-rollout": {
-      "status": "pending",
+      "status": "approved",
       "title": "Official YouTube App Begins Rolling Out for Android Auto",
       "kind": "single",
       "rank": 2,
@@ -154,7 +154,7 @@
       "msg_id": 96
     },
     "2026-12-05-pm-3-openai-cash-crunch-ipo-leak": {
-      "status": "pending",
+      "status": "approved",
       "title": "OpenAI Faces Financial Struggles and Revenue Shortfalls Ahead of Planned IPO",
       "kind": "single",
       "rank": 3,
@@ -169,6 +169,26 @@
       "draft": "2026-12-05-3-android-18-beta-1-pixel",
       "what": "image",
       "at": "2026-12-05T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
+      "what": "reel",
+      "at": "2026-12-05T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
+      "what": "carousel",
+      "at": "2026-12-05T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-2-android-auto-youtube-app-rollout",
+      "what": "image",
+      "at": "2026-12-05T21:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-05-pm-3-openai-cash-crunch-ipo-leak",
+      "what": "image",
+      "at": "2026-12-06T07:30:00+05:30"
     }
   ],
   "last_publish": "2026-12-05T17:22:07.047709+05:30"
