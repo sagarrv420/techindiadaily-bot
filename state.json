@@ -167,6 +167,11 @@
  "queue": [
   {
    "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
+   "what": "carousel",
+   "at": "2026-12-05T20:09:55.897247+05:30"
+  },
+  {
+   "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
    "what": "reel",
    "at": "2026-12-06T09:00:00+05:30",
    "container": "18233795017334974",
@@ -176,11 +181,6 @@
    "draft": "2026-12-05-3-android-18-beta-1-pixel",
    "what": "image",
    "at": "2026-12-06T11:30:00+05:30"
-  },
-  {
-   "draft": "2026-12-05-pm-1-india-pqc-encryption-alert",
-   "what": "carousel",
-   "at": "2026-12-06T14:00:00+05:30"
   },
   {
    "draft": "2026-12-05-pm-2-android-auto-youtube-app-rollout",
@@ -193,6 +193,5 @@
    "at": "2026-12-06T19:30:00+05:30"
   }
  ],
- "last_publish": "2026-12-05T17:22:07.047709+05:30",
- "pause_until": "2026-12-06T09:00:00+05:30"
+ "last_publish": "2026-12-05T17:22:07.047709+05:30"
 }
