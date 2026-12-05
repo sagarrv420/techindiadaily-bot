@@ -5,7 +5,7 @@ Setup, once, by Sagar (on the Google account that owns the channel):
   (in "Testing" Google's sign-in dies after 7 days) -> OAuth client of type "TVs and Limited Input devices" ->
   its ID and secret saved as the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET.
 Then the youtube-connect workflow (`--connect`) sends him a code on Telegram; he types it at google.com/device and
-picks the channel (Tech India Daily, @techindiadaily, on hrvs26@gmail.com). The app was published ("In production")
+picks the channel (Techiee India Daily, @techindiadaily, on hrvs26@gmail.com). The app was published ("In production")
 on 2026-12-05 with the home page and privacy policy at https://sagarrv420.github.io/, so a sign-in made after that
 doesn't expire. One made while it was in "Testing" ends after 7 days (header line without "production"): the bot
 reminds Sagar on day 6 for those. /youtube in Telegram reconnects (poll.py runs --connect). The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody
@@ -19,6 +19,7 @@ the privacy YouTube actually gave the video, so we see it if that ever changes.
   python pipeline/youtube.py --upload DIR         upload DIR/reel.mp4 as a Short (once; skips a same-title video)
   python pipeline/youtube.py --catch-up [HOURS]   upload reels that went live on Instagram in the last HOURS (24)
   python pipeline/youtube.py --check              print the connected channel's name
+  python pipeline/youtube.py --branding           set the channel banner (brand/youtube-banner.png), keywords, country
 """
 import argparse, datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -33,6 +34,9 @@ OAUTH = "https://oauth2.googleapis.com"
 API = "https://www.googleapis.com/youtube/v3"
 FOLLOW_IG = "Follow @techindiadaily for India's tech news, simplified."
 FOLLOW_YT = "Subscribe for India's tech news, simplified, every day."
+BANNER = os.path.join(ROOT, "brand", "youtube-banner.png")
+KEYWORDS = ('"tech news" "tech news India" "Techiee India Daily" "tech India" gadgets smartphones "mobile launch India" '
+            '"India price" AI "AI tools" ISRO space startups "tech shorts" "technology news"')
 
 
 class YTError(Exception):
@@ -76,7 +80,7 @@ def shorts_text(d):
     if "#Shorts" not in desc:
         desc += " #Shorts"
     tags = [t for t in re.findall(r"#(\w+)", cap) if t.lower() != "shorts"][:12]
-    return title, desc.replace("<", "").replace(">", "")[:4900], tags + ["Tech India Daily", "tech news India"]
+    return title, desc.replace("<", "").replace(">", "")[:4900], tags + ["Techiee India Daily", "tech news India"]
 
 
 # ---------- Google sign-in ----------
@@ -271,6 +275,33 @@ def live_reels(hours=24):
     return out
 
 
+def branding(token=None):
+    """Banner, keywords, country and language on the channel (Sagar 2026-12-06: "complete my YouTube channel").
+    Name, description and links were set in YouTube Studio; the profile photo has no API. channels.update replaces
+    the whole brandingSettings, so the current values (description, trailer) are read first and sent back."""
+    token = token or access_token()
+    ch = api(token, "GET", "channels", {"part": "brandingSettings", "mine": "true"})["items"][0]
+    with open(BANNER, "rb") as f:
+        req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert?uploadType=media",
+                                     data=f.read(), method="POST",
+                                     headers={"Authorization": f"Bearer {token}", "Content-Type": "image/png"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            banner_url = json.load(r)["url"]
+    except urllib.error.HTTPError as e:
+        raise YTError(f"banner upload error {e.code}: {e.read().decode(errors='replace')[:400]}")
+    old = ch.get("brandingSettings", {}).get("channel", {})
+    keep = {k: old[k] for k in ("description", "unsubscribedTrailer", "trackingAnalyticsAccountId") if old.get(k)}
+    body = {"id": ch["id"], "brandingSettings": {
+        "channel": {**keep, "keywords": KEYWORDS, "country": "IN", "defaultLanguage": "en"},
+        "image": {"bannerExternalUrl": banner_url}}}
+    new = api(token, "PUT", "channels", {"part": "brandingSettings"}, body)["brandingSettings"]
+    print("Banner set:", "yes" if new.get("image", {}).get("bannerExternalUrl") else "no")
+    print("Keywords:", new["channel"].get("keywords"))
+    print("Country:", new["channel"].get("country"), "| language:", new["channel"].get("defaultLanguage"))
+    print("Description kept:", bool(new["channel"].get("description")) == bool(keep.get("description")))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--connect", action="store_true")
@@ -278,6 +309,7 @@ def main():
     ap.add_argument("--upload")
     ap.add_argument("--catch-up", type=float, nargs="?", const=24.0)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--branding", action="store_true")
     a = ap.parse_args()
     sys.path.insert(0, os.path.join(ROOT, "bot"))
     try:
@@ -287,6 +319,8 @@ def main():
             connect(lambda text: say(chat, text) if chat else print(text), a.max_wait)
         if a.check:
             print("Channel:", channel(access_token())["snippet"]["title"])
+        if a.branding:
+            branding()
         if a.upload:
             url, privacy, note = upload(a.upload)
             print(f"YOUTUBE: {url} {privacy or '-'} {note}".rstrip(), flush=True)
