@@ -80,7 +80,7 @@
       }
     },
     "2026-12-05-2-samsung-galaxy-s27-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Samsung Galaxy S27 Series Leaked Pricing and Launch Timeline",
       "kind": "single",
       "rank": 2,
@@ -88,7 +88,10 @@
       "created": "2026-12-05T08:16:45.339995+05:30",
       "leak": true,
       "msg_id": 55,
-      "reminded": true
+      "reminded": true,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgjtbk8DSHp/"
+      }
     },
     "2026-12-05-3-android-18-beta-1-pixel": {
       "status": "approved",
@@ -129,11 +132,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-05-2-samsung-galaxy-s27-leak",
-      "what": "image",
-      "at": "2026-12-05T12:30:00+05:30"
-    },
-    {
       "draft": "2026-12-05-5-meta-muse-smartphone-leak",
       "what": "image",
       "at": "2026-12-05T13:45:00+05:30"
@@ -149,5 +147,5 @@
       "at": "2026-12-05T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-05T10:39:25.100643+05:30"
+  "last_publish": "2026-12-05T12:39:22.243344+05:30"
 }
