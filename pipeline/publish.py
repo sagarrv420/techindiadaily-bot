@@ -82,6 +82,7 @@ def host_catbox(path):
 def host_video(page, path):
     """Upload the video as an unpublished Facebook Page video and return (video_id, CDN url) for Instagram's video_url.
     Fallback for when Instagram's own upload server (rupload) keeps refusing the file (2026-12-05: 8 refusals in a row)."""
+    global TOKEN
     boundary = "----selfpost" + str(time.time_ns())
     body = b""
     for k, v in {"published": "false", "access_token": page["access_token"]}.items():
@@ -96,7 +97,6 @@ def host_video(page, path):
     except urllib.error.HTTPError as e:
         msg = e.read().decode(errors="replace").replace(TOKEN, "***").replace(page["access_token"], "***")
         sys.exit(f"Facebook video hosting failed {e.code}: {msg[:400]}")
-    global TOKEN
     saved, TOKEN = TOKEN, page["access_token"]
     try:
         info = {}
