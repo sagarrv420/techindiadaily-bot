@@ -1,0 +1,26 @@
+name: Instagram numbers (read-only)
+# Prints every post's reach, views, likes, shares, saves, follows and profile visits, and account totals.
+# Posts nothing, sends nothing to Telegram, commits nothing. insights.json is kept as a build artifact for 7 days.
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: "Days of account totals (max 30)", required: false, default: "7" }
+  push:
+    branches: ["claude/**"]
+    paths: ["bot/insights.py", ".github/workflows/insights.yml"]
+permissions: { contents: read }
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read numbers
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DAYS: ${{ inputs.days || '7' }}
+        run: python bot/insights.py
+      - uses: actions/upload-artifact@v4
+        with: { name: insights, path: insights.json, retention-days: 7 }
