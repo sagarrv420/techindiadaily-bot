@@ -79,6 +79,29 @@ def host_catbox(path):
     if not url.startswith("https://"): sys.exit(f"catbox upload failed: {url[:200]}")
     return url
 
+def host_video(d):
+    """A public URL for DIR/reel.mp4, for Instagram to fetch itself (video_url) when Meta's upload server keeps
+    refusing the direct upload (6 Dec 2026 morning: 5 of 5 "ProcessingFailedError", OIL FILE_DELETED).
+    REEL_VIDEO_URL (set by hand for one draft; must contain the draft's folder name), else litterbox.catbox.moe
+    (free, public, the file deletes itself after 12 hours)."""
+    url = os.environ.get("REEL_VIDEO_URL", "").strip()
+    if url and os.path.basename(os.path.normpath(d)) in url:
+        return url
+    path = os.path.join(d, "reel.mp4")
+    boundary = "----selfpost" + str(time.time_ns())
+    head = "".join(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n"
+                   for k, v in (("reqtype", "fileupload"), ("time", "12h")))
+    body = (head + f"--{boundary}\r\nContent-Disposition: form-data; name=\"fileToUpload\"; filename=\"reel.mp4\"\r\n"
+            "Content-Type: video/mp4\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request("https://litterbox.catbox.moe/resources/internals/api.php", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "selfpost"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        url = r.read().decode().strip()
+    if not url.startswith("https://"):
+        raise RuntimeError(f"video host answered: {url[:200]}")
+    return url
+
+
 def to_jpeg(path):
     """Instagram only accepts JPEG for images; convert PNG slides to high-quality JPEG."""
     from PIL import Image
@@ -178,23 +201,39 @@ def publish_video(ig, d, params):
     data = open(video, "rb").read()
     last = ""
     # Meta's upload server sometimes refuses several uploads in a row ("OIL Error FILE_NOT_FOUND", 2026-12-05 evening:
-    # 3 of 3 failed), so try up to 5 fresh containers with growing pauses (about 6 minutes in all).
-    tries = [None, None, "application/octet-stream", None, "application/octet-stream"]
+    # 3 of 3 failed; 2026-12-06 morning 5 of 5), so after the first failure Instagram fetches the video from a public
+    # copy instead ("url"), then more direct uploads with fresh containers and growing pauses.
+    tries = [None, "url", None, "application/octet-stream", None]
     for attempt, ctype in enumerate(tries):
-        if attempt:
+        if attempt and ctype != "url":
             time.sleep(30 + 30 * attempt)
-        r = call("POST", f"{ig['id']}/media", {**params, "upload_type": "resumable"})
-        time.sleep(20)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
-        ok, msg = upload_video(r["uri"], data, ctype)
-        print(f"{params['media_type'].lower()} upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
-        if not ok:
+        if ctype == "url":
+            try:
+                url = host_video(d)
+                r = call("POST", f"{ig['id']}/media", {**params, "video_url": url})
+                print(f"{params['media_type'].lower()} attempt {attempt + 1}: Instagram fetches the video from a public copy", flush=True)
+            except (Exception, SystemExit) as e:
+                print(f"  public copy failed: {str(e)[:300]}", flush=True)
+                last = f"public copy failed: {str(e)[:200]}"
+                continue
+        else:
+            r = call("POST", f"{ig['id']}/media", {**params, "upload_type": "resumable"})
+            time.sleep(20)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
+            ok, msg = upload_video(r["uri"], data, ctype)
+            print(f"{params['media_type'].lower()} upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
+        if ctype != "url" and not ok:
             st = container_status(r["id"])
             print("  container status:", json.dumps(st)[:400], flush=True)
             phase = ((st.get("video_status") or {}).get("uploading_phase") or {}).get("status")
             if phase != "complete":
                 last = msg
                 continue
-        ready = is_ready(r["id"], tries=72)
+        try:
+            ready = is_ready(r["id"], tries=72)
+        except SystemExit as e:  # ERROR / EXPIRED: Instagram couldn't fetch or process it; try the next way
+            print(f"  {e}", flush=True)
+            last = str(e)[:200]
+            continue
         if ready is None:
             print(f"  container {r['id']} broke at Instagram after the upload: {json.dumps(container_status(r['id']))[:300]}", flush=True)
             last = "upload broke at Instagram"
