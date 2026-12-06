@@ -204,6 +204,8 @@ def publish_video(ig, d, params):
     # 3 of 3 failed; 2026-12-06 morning 5 of 5), so after the first failure Instagram fetches the video from a public
     # copy instead ("url"), then more direct uploads with fresh containers and growing pauses.
     tries = [None, "url", None, "application/octet-stream", None]
+    if os.path.basename(os.path.normpath(d)) in os.environ.get("REEL_VIDEO_URL", ""):
+        tries = ["url", None, "application/octet-stream", None, None]  # a public copy was given for this draft: use it first
     for attempt, ctype in enumerate(tries):
         if attempt and ctype != "url":
             time.sleep(30 + 30 * attempt)

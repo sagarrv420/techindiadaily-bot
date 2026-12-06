@@ -12,6 +12,10 @@ on:
         description: "Send the weekly numbers report to Telegram now"
         type: boolean
         default: false
+      video_url:
+        description: "Public copy of one draft's reel.mp4 for Instagram to fetch (the URL must contain the draft folder name)"
+        type: string
+        default: ""
       fbtest:
         description: "Facebook permission check: make hidden copies of a draft (photo, carousel, reel) and delete them"
         type: string
@@ -41,6 +45,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           AUTO_APPROVE: ${{ vars.AUTO_APPROVE }}
           IMAGE_PROVIDER: pollinations
+          REEL_VIDEO_URL: ${{ inputs.video_url }}
         run: |
           git pull -q --rebase || true   # a run that waited in the queue may have an old state.json
           python bot/poll.py ${{ inputs.now && '--now' || '' }} ${{ inputs.weekly && '--weekly' || '' }}

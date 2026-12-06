@@ -310,7 +310,7 @@ def publish_fb(chat, draft_id, what):
     cmd = [sys.executable, "pipeline/publish_fb.py", "--dir", os.path.join("drafts", draft_id)] + (["--reel"] if what == "reel" else [])
     r = run(cmd)
     out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
-    print(out[-1500:], flush=True)
+    print(out[-8000:], flush=True)  # the whole publish log (every upload attempt)
     m = re.search(r"PUBLISHED: (\S+)", out)
     state = load_state()
     info = state["drafts"].get(draft_id, {})
@@ -340,7 +340,7 @@ def publish_item(state, chat, item):
         cmd += ["--container", item["container"]]
     r = run(cmd)
     out = (r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN", "~~"), "***")
-    print(out[-1500:], flush=True)
+    print(out[-8000:], flush=True)  # the whole publish log (every upload attempt)
     m = re.search(r"PUBLISHED: (\S+)", out)
     if what == "story":  # extra share of the reel: a failure here never marks the post as failed
         if m:
