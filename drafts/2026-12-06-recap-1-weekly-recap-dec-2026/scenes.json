@@ -1,0 +1,79 @@
+[
+ {
+  "line": "From satellite internet to phone leaks, here is your week in tech.",
+  "kicker": "HOOK",
+  "fact": "Under ₹75,000 to AI alerts",
+  "detail": "Weekly tech digest for India",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern satellite dish array installed under clear bright sunlight",
+  "search": "satellite dish roof",
+  "dur": 3.78
+ },
+ {
+  "line": "First, Starlink demonstrated security compliance to over 30 Indian agency officials.",
+  "kicker": "STARLINK",
+  "fact": "30+ security officials tested",
+  "detail": "DoT security compliance completed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Ground satellite gateway antennas set up on a hill under daylight",
+  "search": "satellite dish roof",
+  "dur": 5.77
+ },
+ {
+  "line": "Meanwhile, iQOO confirmed its 16s will launch in India under 75,000 rupees.",
+  "kicker": "IQOO 16S",
+  "fact": "Priced under ₹75,000",
+  "detail": "Cold-carved glass design",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a sleek smartphone showing the rear carved glass cover",
+  "search": "person holding smartphone",
+  "dur": 5.56
+ },
+ {
+  "line": "Then, India put Aadhaar and NPCI on cybersecurity alert over AI encryption risks.",
+  "kicker": "SECURITY",
+  "fact": "15 March Google warning cutoff",
+  "detail": "Aadhaar and NPCI on alert",
+  "card": "Google set March 15 as the cutoff before displaying full-page security warnings on older encrypted sites.",
+  "card_source": "The Hindu",
+  "prompt": "Rows of enterprise servers glowing inside a well lit data center",
+  "search": "data center servers",
+  "dur": 6.48
+ },
+ {
+  "line": "And Huawei announced a 10 December global launch for its Pura X Max foldable.",
+  "kicker": "HUAWEI",
+  "fact": "10 December global debut",
+  "detail": "Pura X Max wide-screen foldable",
+  "card": "",
+  "card_source": "",
+  "prompt": "A wide premium foldable phone lying on a clean surface under daylight",
+  "search": "foldable smartphone",
+  "dur": 4.78
+ },
+ {
+  "line": "Which of these four tech stories matters most to you?",
+  "kicker": "OUR TAKE",
+  "fact": "Which story matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of commuters in modern Mumbai during daylight hours",
+  "search": "mumbai street traffic",
+  "dur": 2.82
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Which story matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of modern cityscape skyline in bright daytime",
+  "search": "mumbai street traffic",
+  "dur": 3.31
+ }
+]

@@ -1,0 +1,63 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THIS WEEK · RECAP",
+   "big": "This week in tech for India",
+   "mid": "Weekly digest 30 Nov, 06 Dec 🗓️",
+   "small": "Swipe for the stories that matter.",
+   "foot": "30 Nov, 06 Dec 2026",
+   "prompt": "A modern Indian cityscape with subtle digital tech elements, daylight, wide angle shot",
+   "search": "mumbai city skyline"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "STARLINK INDIA",
+   "big": "30+",
+   "mid": "security officials tested Starlink",
+   "small": "SpaceX demonstrated security compliance to Indian officials. Starlink holds GMPCS & IN-SPACe authorisations and awaits final launch approval.",
+   "foot": "Source: Livemint",
+   "icon": "🛰️",
+   "prompt": "A satellite communications antenna gateway ground station in India, daylight, crisp details",
+   "search": "satellite dish roof"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "IQOO 16S LEAK",
+   "big": "<₹75,000",
+   "mid": "iQOO 16s India price expected",
+   "small": "iQOO 16s launches soon in India under ₹75,000 featuring a single-piece cold-carved glass back, while iQOO 16 will cost over ₹1,00,000.",
+   "foot": "Source: GSMArena",
+   "icon": "📱",
+   "prompt": "Indian user holding a sleek premium smartphone outdoors, sunlight reflecting off the glass back panel",
+   "search": "person holding smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "ENCRYPTION ALERT",
+   "big": "15 MAR",
+   "mid": "Google warning cutoff for P-256",
+   "small": "India put Aadhaar and NPCI on alert for Post-Quantum Cryptography after AI discoveries posed new threats to standard P-256 encryption.",
+   "foot": "Source: Inc42 / The Hindu",
+   "icon": "🔒",
+   "prompt": "Modern server rack equipment operating inside a clean Indian data center, bright lighting",
+   "search": "data center servers"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Which story mattered most this week?",
+   "mid": "Tell us below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Abstract digital background with clean blue and gold hues, modern technology feel",
+   "search": "mumbai city skyline"
+  }
+ ]
+}
