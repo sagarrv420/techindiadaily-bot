@@ -191,24 +191,21 @@
       }
     },
     "2026-12-06-recap-1-weekly-recap-dec-2026": {
-      "status": "approved",
+      "status": "published",
       "title": "Weekly Recap: Starlink Compliance, iQOO 16s Pricing, Aadhaar PQC Alert, Huawei Foldable",
       "kind": "recap",
       "rank": 1,
       "batch": "2026-12-06-recap",
       "created": "2026-12-06T16:07:32.811990+05:30",
       "leak": false,
-      "msg_id": 168
+      "msg_id": 168,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dgm95p7zTKO/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-06-recap-1-weekly-recap-dec-2026",
-      "what": "reel",
-      "at": "2026-12-06T19:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-06T15:00:47.060454+05:30",
+  "queue": [],
+  "last_publish": "2026-12-06T19:00:55.469489+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
