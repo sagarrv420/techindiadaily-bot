@@ -24,6 +24,13 @@ MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, e
 REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~30 s chapter explainer (Sagar chose 30 s over 50 s, 2026-12-06); short = <30 s
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
+# Weekly recap (Sagar, 2026-12-06: "a weekly post with all what we have learnt in the week"): every Sunday one extra
+# reel, "This week in tech: what India needs to know", made from the week's posted stories. It is the only extra post
+# of the week. Made from 4 PM IST, posted at 7 PM IST: 60 min away from the evening reel (6 PM) and carousel (8 PM).
+RECAP_DAY = 6          # Sunday (Monday = 0); None switches the recap off
+RECAP_MAKE_FROM = 16   # IST hour from which the recap draft is made (it needs a few hours of buffer before its slot)
+RECAP_SLOT = "19:00"
+
 
 # Posting volume after Instagram's anti-spam block (Sagar chose "4 a day for a week", 2026-12-05): no new batch on
 # 6 Dec (only the 5 approved leftovers go out, spread through the day), then the morning batch only (4 posts a day)
@@ -73,10 +80,17 @@ def batch_id(t=None):
 def has_batch(state, bid):
     """True if the batch bid (e.g. 2026-12-05-am) was already made; old ids without -am/-pm count as morning."""
     return any(str(v.get("batch") or "")[:10] == bid[:10] and period_of(v.get("batch")) == period_of(bid)
-               for v in state["drafts"].values())
+               and not is_recap(v.get("batch")) for v in state["drafts"].values())
+
+
+def is_recap(batch):
+    """Weekly recap drafts carry batch ids like 2026-12-13-recap."""
+    return str(batch or "").endswith("-recap")
 
 
 def slot_hhmm(batch, what, rank=None):
+    if is_recap(batch):
+        return RECAP_SLOT
     slots = BATCHES[period_of(batch)]["slots"]
     return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[max(k for k in slots if isinstance(k, int))])
 
@@ -160,12 +174,14 @@ def say(chat, text, buttons=None):
 
 
 def send_draft(chat, draft_id, d, info=None):
-    """Send one draft with its buttons. main = carousel album + reel video; single = one image."""
+    """Send one draft with its buttons. main = carousel album + reel video; single = image(s); recap = reel video."""
     info = info or {}
     kind, rank = info.get("kind", "main"), info.get("rank", 1)
     auto = auto_mode()
     slides = sorted((f for f in os.listdir(d) if f.startswith("slide-") and f.endswith(".png")), key=lambda f: int(f[6:-4]))
-    if len(slides) == 1:
+    if kind == "recap":
+        pass  # the weekly recap goes out as a reel only, so only the video is shown
+    elif len(slides) == 1:
         tg("sendPhoto", {"chat_id": chat}, files={"photo": os.path.join(d, slides[0])}, timeout=120)
     else:
         media, files = [], {}
@@ -173,13 +189,13 @@ def send_draft(chat, draft_id, d, info=None):
             media.append({"type": "photo", "media": f"attach://p{i}"})
             files[f"p{i}"] = os.path.join(d, f)
         tg("sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)}, files=files, timeout=180)
-    if kind == "main" and os.path.exists(os.path.join(d, "reel.mp4")):
+    if kind in ("main", "recap") and os.path.exists(os.path.join(d, "reel.mp4")):
         tg("sendVideo", {"chat_id": chat, "caption": "🎬 Reel with voiceover"},
            files={"video": os.path.join(d, "reel.mp4")}, timeout=300)
     caption = open(os.path.join(d, "caption.txt")).read().strip()
     sources = open(os.path.join(d, "sources.txt")).read().strip() if os.path.exists(os.path.join(d, "sources.txt")) else ""
     hook_note = os.path.join(d, "hook_note.txt")
-    if kind == "main" and os.path.exists(hook_note):
+    if kind in ("main", "recap") and os.path.exists(hook_note):
         head_extra = "\n" + open(hook_note).read().strip()
     else:
         head_extra = ""
@@ -189,6 +205,11 @@ def send_draft(chat, draft_id, d, info=None):
         when = f"{'Autopilot posts' if auto else 'If approved:'} reel at {fmt_slot(slot_hhmm(b, 'reel'))}, carousel at {fmt_slot(slot_hhmm(b, 'carousel'))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "❌ Reject (use story 2)", "callback_data": f"reject:{draft_id}"}]]
+    elif kind == "recap":
+        head = f"🗓 WEEKLY RECAP REEL · {draft_id}"
+        when = f"{'Autopilot posts it' if auto else 'If approved: posted'} at {fmt_slot(slot_hhmm(info.get('batch'), 'reel'))} IST (reel only)."
+        buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
+                    {"text": "⏭ Skip", "callback_data": f"skip:{draft_id}"}]]
     else:
         head = f"{rank}️⃣ IMAGE POST · {draft_id}"
         when = f"{'Autopilot posts it' if auto else 'If approved: posted'} at {fmt_slot(slot_hhmm(info.get('batch'), 'image', rank))} IST."

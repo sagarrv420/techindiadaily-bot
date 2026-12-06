@@ -11,7 +11,8 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled)
+                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, is_recap,
+                    RECAP_SLOT)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -328,7 +329,7 @@ def clean(d):
 
 
 def make_post(state, notes, kind, rank, batch, extra="", leak=False):
-    """Write + render one post. kind: main (reel + carousel) or single (one image)."""
+    """Write + render one post. kind: main (reel + carousel), single (image post) or recap (weekly recap reel)."""
     post = write(notes, extra, single=(kind == "single"))
     post["_notes"] = notes
     slug = re.sub(r"[^a-z0-9]+", "-", post["slug"].lower()).strip("-")[:40] or "post"
@@ -339,9 +340,9 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     save(post, d)
     if leak:
         label_leak(d)
-    if kind == "main":
+    if kind != "single":
         write_hook(post, d)
-    render(d, reel=(kind == "main"))
+    render(d, reel=(kind != "single"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
     save_state(state)
@@ -368,6 +369,81 @@ def roundup_due(batch):
     except ValueError:
         return False
     return ROUNDUP_DAY is not None and day.weekday() == ROUNDUP_DAY and period_of(batch) == "am" and not USE_CLAUDE
+
+
+# ---------- Weekly recap (Sagar, 2026-12-06: "a weekly post with all what we have learnt in the week") ----------
+RECAP_MIN, RECAP_MAX = 3, 4  # stories (4 fit in ~30 s; test 2026-12-06) in the recap; fewer than 3 posted stories in the week = no recap that week
+RECAP_EXTRA = """
+This is the WEEKLY RECAP post "This week in tech: what India needs to know". The notes hold this week's stories that were
+already posted on the page, best first. Recap them; never add a story or a fact that is not in the notes.
+Reel (scenes): still about 30 seconds, 7-8 lines, at most 80 spoken words in total.
+- HOOK (1 line): open with the most striking number, ₹ amount or consequence from the week, e.g. "One phone under 75,000 rupees, one leak, one AI scare: your week in tech." (invented example). reel_hook = a 3-7 word on-screen hook such as "Your week in tech, in 30 seconds" or one leading with a number.
+- Then one chapter PER STORY, in the order of the notes, 1 line each (8-12 words, one fact with its number, ₹ or date and what it means for Indians). Every story in the notes gets its own chapter; never put two stories in one chapter and never skip one. kicker = a short ALL-CAPS label naming the company or topic (e.g. "IQOO", "UPI", "SPACE"); fact = that story's headline in 3-6 words leading with the number/₹/date; detail = an extra fact from the notes; search = the physical subject of that story (first story's search drives the opening scene).
+  Lines link the stories ("Then...", "Meanwhile...", "And the big one...") so it still sounds like one story of the week.
+- A story marked LEAK must be said as a leak ("leaked", "reportedly"), never as confirmed.
+- Any count you say ("four stories") must equal the number of stories in the notes. The hook names only facts from the notes; no vague claims like "price drops" unless a story says so.
+- OUR TAKE: one line asking which story matters most to the viewer, then the last line exactly "Follow Techiee India Daily for tomorrow's big tech story."
+- No fact cards except at most one, on a middle line.
+Carousel (slides, 5): cover: tag "THIS WEEK", big "This week in tech for India" (or similar, under 45 characters), mid = the week's dates with one emoji, small "Swipe for the stories that matter"; slides 2-4: one story each, big = its key number/₹, mid = what it is (under 40 characters), small = 1-2 sentences on the India angle, foot = "Source: <publication>"; last slide: the "which one matters most?" question.
+Caption: first line "This week in tech: what India needs to know 🗓" with the dates; then one short line per story with its key number or ₹ (start each with an emoji); then "Source: <publication names>"; a question asking which story matters most; "Send this to a friend who missed this week's tech news 📲"; the Follow line; one line of 3-4 topic hashtags from the week's stories.
+"""
+
+
+def recap_stories(state, days=7):
+    """This week's posted stories, best first: reel stories, then image posts; confirmed before leaks; no repeats."""
+    import poll
+    cutoff = datetime.datetime.now(IST) - datetime.timedelta(days=days)
+    picked = []
+    for k, v in state["drafts"].items():
+        if v.get("status") != "published" or v.get("kind") not in ("main", "single") or is_recap(v.get("batch")):
+            continue
+        try:
+            if datetime.datetime.fromisoformat(v.get("created", "")) < cutoff:
+                continue
+        except ValueError:
+            continue
+        notes = os.path.join(ROOT, "drafts", k, "notes.md")
+        if not os.path.exists(notes) or any(poll._similar(v.get("title", ""), p[1].get("title", "")) for p in picked):
+            continue
+        picked.append((k, v))
+    picked.sort(key=lambda p: (bool(p[1].get("leak")), p[1].get("kind") != "main", p[1].get("created", "")))
+    return picked[:RECAP_MAX]
+
+
+def recap_notes(state, days=7):
+    """Research notes for the weekly recap, built only from the notes of stories the page already posted."""
+    out, links = [], []
+    for i, (k, v) in enumerate(recap_stories(state, days), 1):
+        d = os.path.join(ROOT, "drafts", k)
+        notes = open(os.path.join(d, "notes.md")).read().strip()
+        src = open(os.path.join(d, "sources.txt")).read().split() if os.path.exists(os.path.join(d, "sources.txt")) else []
+        links += [u for u in src if u.startswith("http") and u not in links]
+        when = v.get("created", "")[:10]
+        out.append(f"STORY {i}{' (LEAK: not officially confirmed)' if v.get('leak') else ''}, posted {when}: {v.get('title', '')}\n"
+                   f"{notes[:1500]}\nSources: {' '.join(src)}")
+    if len(out) < RECAP_MIN:
+        return None, links
+    end = datetime.datetime.now(IST).date()
+    head = f"WEEKLY RECAP, {end - datetime.timedelta(days=days - 1):%d %b} to {end:%d %b %Y}: {len(out)} stories."
+    return head + "\n\n" + "\n\n".join(out), links
+
+
+def new_recap(state, chat):
+    """Sunday: one recap reel of the week's stories, posted at RECAP_SLOT (poll.weekly_recap starts this)."""
+    batch = datetime.datetime.now(IST).strftime("%Y-%m-%d") + "-recap"
+    if any(v.get("batch") == batch for v in state["drafts"].values()):
+        print(f"Recap {batch} was already made; nothing to do."); return None
+    notes, _ = recap_notes(state)
+    if not notes:
+        say(chat, f"🗓 No weekly recap this week: fewer than {RECAP_MIN} stories were posted in the last 7 days.")
+        return None
+    draft_id = make_post(state, notes, "recap", 1, batch, extra=RECAP_EXTRA)
+    say(chat, f"🗓 Weekly recap: this week's top stories in one reel, posted at {fmt_slot(RECAP_SLOT)} IST. "
+              "It is the one extra post of the week.")
+    send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+    save_state(state)
+    print("RECAP", draft_id)
+    return draft_id
 
 
 def new_batch(state, chat):
@@ -457,6 +533,8 @@ def edit_draft(state, chat, draft_id, request):
     d = os.path.join(ROOT, "drafts", draft_id)
     info = state["drafts"][draft_id]
     single = info.get("kind") == "single"
+    if info.get("kind") == "recap":
+        request += "\n" + RECAP_EXTRA
     notes = open(os.path.join(d, "notes.md")).read() if os.path.exists(os.path.join(d, "notes.md")) else ""
     current = {"spec": open(os.path.join(d, "spec.json")).read(), "caption": open(os.path.join(d, "caption.txt")).read()}
     post = write(notes, f"\nCurrent draft:\n{json.dumps(current, ensure_ascii=False)}\n\nThe page owner asked for this change: {request}\n"
@@ -483,6 +561,7 @@ def main():
                     help="with --batch: do nothing if this morning's/evening's batch was already made (GitHub's schedule can run late or twice)")
     ap.add_argument("--promote", metavar="DRAFT_ID")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
+    ap.add_argument("--recap", action="store_true", help="Sunday: the weekly recap reel of the week's posted stories")
     a = ap.parse_args()
     state = load_state()
     chat = owner(state)
@@ -493,6 +572,8 @@ def main():
             edit_draft(state, chat, *a.edit)
         elif a.promote:
             promote(state, chat, a.promote)
+        elif a.recap:
+            new_recap(state, chat)
         elif a.batch:
             if a.if_missing and has_batch(state, batch_id()):
                 print(f"Batch {batch_id()} was already made; nothing to do."); return
