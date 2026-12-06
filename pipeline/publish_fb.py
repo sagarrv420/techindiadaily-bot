@@ -18,7 +18,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 def fb_caption(d):
     cap = open(os.path.join(d, "caption.txt")).read().strip()
-    return cap.replace("Follow @techindiadaily for", "Follow Tech India Daily for")
+    return cap.replace("Follow @techindiadaily", "Follow Tech India Daily")
 
 
 def permalink(obj_id):
