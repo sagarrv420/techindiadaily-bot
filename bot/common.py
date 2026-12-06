@@ -21,7 +21,7 @@ BATCHES = {
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 BATCH_SIZE = 3  # stories per batch
 MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
-REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~50 s chapter explainer (Sagar, Dec 2026); short = <30 s
+REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~30 s chapter explainer (Sagar chose 30 s over 50 s, 2026-12-06); short = <30 s
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
 
@@ -229,7 +229,7 @@ def render(d, reel=True):
         return
     r = None
     if os.path.exists(os.path.join(d, "scenes.json")) and REEL_STYLE == "story":
-        r = run([sys.executable, "pipeline/make_story.py", d])  # ~50 s explainer in chapters
+        r = run([sys.executable, "pipeline/make_story.py", d])  # ~30 s explainer in chapters
         print(r.stdout[-500:], r.stderr[-1000:])
     if os.path.exists(os.path.join(d, "scenes.json")) and (r is None or r.returncode != 0):
         r = run([sys.executable, "pipeline/make_short.py", d])  # faceless short under 30 s

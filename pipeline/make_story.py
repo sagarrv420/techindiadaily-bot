@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Explainer-style news Reel (about 45-58 s) from DRAFT_DIR/scenes.json, in the look Sagar picked (Dec 2026):
+"""Explainer-style news Reel (about 27-35 s) from DRAFT_DIR/scenes.json, in the look Sagar picked (Dec 2026):
 calm story narration in chapters, one topic-matched picture or stock clip per line, a chapter label pill + big
 left-aligned headline (key word in saffron), quote-style fact cards with the source named, "TECHIEE INDIA DAILY /
-INDIA TECH IN 60 SECONDS" series line, word-by-word captions, a saffron voice waveform and the same end card.
+INDIA TECH IN 30 SECONDS" series line, word-by-word captions, a saffron voice waveform and the same end card.
 
 scenes.json: [{"line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"}, ...]
   kicker = chapter label (consecutive scenes with the same kicker form one chapter), fact = chapter headline,
@@ -26,8 +26,8 @@ PANEL = "&H00150B05"    # dark navy panel behind labels and cards
 FONTS = os.path.join(HERE, "..", "brand", "fonts")
 ENDCARD = os.path.join(HERE, "..", "brand", "endcard.png")
 LOGO = os.path.join(HERE, "..", "brand", "watermark.png")
-SERIES = os.environ.get("REEL_SERIES", "INDIA TECH IN 60 SECONDS")
-MAX_LEN = 58.0          # keep under a minute
+SERIES = os.environ.get("REEL_SERIES", "INDIA TECH IN 30 SECONDS")
+MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s ones 2.7-5.4 s (Dec 2026)
 END = 2.0               # closing card
 XF = 0.45               # crossfade between scenes
 PAD = 0.22              # breath after each line
