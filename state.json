@@ -177,7 +177,7 @@
       }
     },
     "2026-12-06-am-1-huawei-pura-x-max-global-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Huawei Expands Wide-Screen Foldable Lineup Globally with Pura X Max",
       "kind": "main",
       "rank": 1,
@@ -185,17 +185,14 @@
       "created": "2026-12-06T06:10:27.658040+05:30",
       "leak": false,
       "msg_id": 147,
-      "reminded": true
+      "reminded": true,
+      "links": {
+        "carousel": "https://www.instagram.com/p/Dgmia3BjCdC/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-06-am-1-huawei-pura-x-max-global-launch",
-      "what": "carousel",
-      "at": "2026-12-06T15:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-06T10:06:10.829555+05:30",
+  "queue": [],
+  "last_publish": "2026-12-06T15:00:47.060454+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
