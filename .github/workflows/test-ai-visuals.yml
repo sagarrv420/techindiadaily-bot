@@ -1,0 +1,105 @@
+name: Test AI visuals (Open-Generative-AI local engine, no posting)
+# TEST ONLY (Sagar, 2026-12-06): remakes an existing draft's reel with pictures from a free open model run by
+# stable-diffusion.cpp, the local engine inside Open-Generative-AI, and puts it side by side with the reel the bot made.
+# Sends nothing to Telegram, Instagram or YouTube, commits nothing, needs no paid API. Uses ~20-45 Actions minutes,
+# so it runs only by hand or when this test's own files change on a claude/** branch.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/ai_local_test.py", ".github/workflows/test-ai-visuals.yml"]
+  workflow_dispatch:
+    inputs:
+      draft: { description: "draft folder with scenes.json (and ideally reel.mp4 to compare)", required: false, default: "2026-12-06-am-1-huawei-pura-x-max-global-launch" }
+      model: { description: "z-image (better, slow) or sdxl-turbo (fast, weaker)", required: false, default: "z-image" }
+      budget: { description: "minutes for making pictures; later scenes keep stock footage", required: false, default: "35" }
+permissions:
+  contents: read
+jobs:
+  visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      DRAFT: ${{ inputs.draft || '2026-12-06-am-1-huawei-pura-x-max-global-launch' }}
+      AI_MODEL: ${{ inputs.model || 'z-image' }}
+      BUDGET_MIN: ${{ inputs.budget || '35' }}
+      MODELS: /home/runner/models
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
+      - name: Get stable-diffusion.cpp (sd-cli, CPU build)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p ../sd && cd ../sd
+          url=$(gh api repos/leejet/stable-diffusion.cpp/releases/latest --jq '.assets[].browser_download_url' \
+                | grep -i 'bin-Linux' | grep -i 'x86_64' | grep -viE 'vulkan|cuda|rocm|hip|sycl|musa' | head -1)
+          if [ -n "$url" ]; then
+            echo "release: $url"; curl -sSL --retry 4 -o sd.zip "$url" && unzip -q sd.zip
+          fi
+          if ! find . -name sd-cli -type f | grep -q .; then
+            echo "no release binary, building from source"
+            git clone -q --depth 1 --recursive https://github.com/leejet/stable-diffusion.cpp src
+            cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON >/dev/null && cmake --build build -j4 --target sd-cli >/dev/null
+          fi
+          cli=$(find "$PWD" -name sd-cli -type f | head -1); chmod +x "$cli"
+          echo "SD_CLI=$cli" >> $GITHUB_ENV
+          echo "LD_LIBRARY_PATH=$(dirname $cli):$LD_LIBRARY_PATH" >> $GITHUB_ENV
+          LD_LIBRARY_PATH=$(dirname $cli) "$cli" --help | head -3 || true
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/models
+          key: ai-weights-${{ inputs.model || 'z-image' }}-v1
+      - name: Download open weights (Hugging Face, free)
+        run: |
+          mkdir -p "$MODELS" && cd "$MODELS"
+          get() { [ -s "$1" ] && return 0; for u in "${@:2}"; do curl -fsSL --retry 4 -o "$1" "https://huggingface.co/$u" && return 0; echo "  not at $u"; done; return 1; }
+          if [ "$AI_MODEL" = "z-image" ]; then
+            get z_image_turbo.gguf leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K.gguf leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q3_K.gguf
+            get qwen3_4b.gguf unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+            get ae.safetensors Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors black-forest-labs/FLUX.1-schnell/resolve/main/ae.safetensors
+          else
+            get sdxl_turbo.safetensors stabilityai/sdxl-turbo/resolve/main/sd_xl_turbo_1.0_fp16.safetensors
+            get sdxl_vae.safetensors madebyollin/sdxl-vae-fp16-fix/resolve/main/sdxl_vae.safetensors
+          fi
+          ls -la "$MODELS"
+      - name: Make AI pictures + render the reel with them
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          IMAGE_PROVIDER: none
+        run: |
+          src="drafts/$DRAFT"; d=test-out
+          mkdir -p $d/short
+          cp "$src/scenes.json" $d/; [ -f "$src/hook.txt" ] && cp "$src/hook.txt" $d/
+          python pipeline/ai_local_test.py $d/scenes.json $d/short
+          python pipeline/make_story.py $d
+      - name: Side-by-side with the bot's reel + picture sheet
+        run: |
+          d=test-out; src="drafts/$DRAFT"; mkdir -p $d/frames
+          ffmpeg -loglevel error -y -pattern_type glob -i "$d/short/ai*.png" -vf "scale=256:448,tile=6x2:padding=4" -frames:v 1 $d/ai-sheet.jpg || true
+          for t in 1 6 11 16 21 26; do ffmpeg -loglevel error -y -ss $t -i $d/reel.mp4 -frames:v 1 $d/frames/ai-t$t.png; done
+          if [ -f "$src/reel.mp4" ]; then
+            ffmpeg -loglevel error -y -i "$src/reel.mp4" -i $d/reel.mp4 -filter_complex \
+              "[0:v]scale=360:640,setsar=1[a];[1:v]scale=360:640,setsar=1[b];[a][b]hstack,format=yuv420p[v]" \
+              -map "[v]" -map 1:a -shortest -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k $d/compare.mp4
+            prev=$d/compare.mp4
+          else
+            ffmpeg -loglevel error -y -i $d/reel.mp4 -vf scale=360:640 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k $d/preview.mp4
+            prev=$d/preview.mp4
+          fi
+          cat $d/short/ai_times.json
+          echo "LEFT = bot's reel (stock), RIGHT = local AI pictures"
+          echo "PREVIEW-B64-START"; base64 -w0 $prev; echo; echo "PREVIEW-B64-END"
+          echo "SHEET-B64-START"; base64 -w0 $d/ai-sheet.jpg 2>/dev/null; echo; echo "SHEET-B64-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-ai-visuals
+          path: |
+            test-out/reel.mp4
+            test-out/compare.mp4
+            test-out/ai-sheet.jpg
+            test-out/short/ai*.png
+            test-out/short/ai_times.json
+            test-out/frames/
