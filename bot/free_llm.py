@@ -13,10 +13,24 @@ UA = {"User-Agent": "Mozilla/5.0 (techindiadaily-bot)"}
 
 # Global tech first (framework: global tech, explained for India), official newsrooms, then Indian outlets for ₹ prices/launch dates.
 FEEDS = [
-    ("Apple Newsroom", "https://www.apple.com/newsroom/rss-feed.rss", True),
+    # Apple's India newsroom carries the same stories as the global one, with India pages (Sagar, 2026-12-06).
+    ("Apple Newsroom India", "https://www.apple.com/in/newsroom/rss-feed.rss", True),
     ("Google Blog", "https://blog.google/rss/", True),
     ("OpenAI News", "https://openai.com/news/rss.xml", True),
     ("Samsung Newsroom", "https://news.samsung.com/global/feed", True),
+    # More official sources so more stories pass the trust rule on their own (Sagar, 2026-12-06).
+    # India-focused: launches with ₹ prices, features rolling out in India, payment and government rules.
+    ("Samsung Newsroom India", "https://news.samsung.com/in/feed", True),
+    ("Google India Blog", "https://blog.google/intl/en-in/rss/", True),
+    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml", True),  # mostly banking notices; scoring drops them
+    ("PIB India", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", True),  # all ministries; may block some servers
+    # Global big names.
+    ("Microsoft News", "https://news.microsoft.com/source/feed/", True),
+    ("NVIDIA Newsroom", "https://nvidianews.nvidia.com/releases.xml", True),
+    ("Meta Newsroom", "https://about.fb.com/feed/", True),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml", True),
+    ("Android Developers", "https://developer.android.com/static/blog/atom.xml", True),
+    ("Amazon News", "https://www.aboutamazon.com/news/feed", True),
     ("The Verge", "https://www.theverge.com/rss/index.xml", False),
     ("TechCrunch", "https://techcrunch.com/feed/", False),
     ("Engadget", "https://www.engadget.com/rss.xml", False),
