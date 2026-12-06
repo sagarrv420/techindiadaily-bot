@@ -372,15 +372,16 @@ def roundup_due(batch):
 
 
 # ---------- Weekly recap (Sagar, 2026-12-06: "a weekly post with all what we have learnt in the week") ----------
-RECAP_MIN, RECAP_MAX = 3, 5  # stories in the recap; fewer than 3 posted stories in the week = no recap that week
+RECAP_MIN, RECAP_MAX = 3, 4  # stories (4 fit in ~30 s; test 2026-12-06) in the recap; fewer than 3 posted stories in the week = no recap that week
 RECAP_EXTRA = """
 This is the WEEKLY RECAP post "This week in tech: what India needs to know". The notes hold this week's stories that were
 already posted on the page, best first. Recap them; never add a story or a fact that is not in the notes.
 Reel (scenes): still about 30 seconds, 7-8 lines, at most 80 spoken words in total.
 - HOOK (1 line): open with the most striking number, ₹ amount or consequence from the week, e.g. "One phone under 75,000 rupees, one leak, one AI scare: your week in tech." (invented example). reel_hook = a 3-7 word on-screen hook such as "Your week in tech, in 30 seconds" or one leading with a number.
-- Then one chapter per story, 1 line each (8-12 words, one fact with its number, ₹ or date and what it means for Indians). kicker = a short ALL-CAPS label naming the company or topic (e.g. "IQOO", "UPI", "SPACE"); fact = that story's headline in 3-6 words leading with the number/₹/date; detail = an extra fact from the notes; search = the physical subject of that story (first story's search drives the opening scene).
+- Then one chapter PER STORY, in the order of the notes, 1 line each (8-12 words, one fact with its number, ₹ or date and what it means for Indians). Every story in the notes gets its own chapter; never put two stories in one chapter and never skip one. kicker = a short ALL-CAPS label naming the company or topic (e.g. "IQOO", "UPI", "SPACE"); fact = that story's headline in 3-6 words leading with the number/₹/date; detail = an extra fact from the notes; search = the physical subject of that story (first story's search drives the opening scene).
   Lines link the stories ("Then...", "Meanwhile...", "And the big one...") so it still sounds like one story of the week.
 - A story marked LEAK must be said as a leak ("leaked", "reportedly"), never as confirmed.
+- Any count you say ("four stories") must equal the number of stories in the notes. The hook names only facts from the notes; no vague claims like "price drops" unless a story says so.
 - OUR TAKE: one line asking which story matters most to the viewer, then the last line exactly "Follow Techiee India Daily for tomorrow's big tech story."
 - No fact cards except at most one, on a middle line.
 Carousel (slides, 5): cover: tag "THIS WEEK", big "This week in tech for India" (or similar, under 45 characters), mid = the week's dates with one emoji, small "Swipe for the stories that matter"; slides 2-4: one story each, big = its key number/₹, mid = what it is (under 40 characters), small = 1-2 sentences on the India angle, foot = "Source: <publication>"; last slide: the "which one matters most?" question.
