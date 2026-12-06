@@ -1,0 +1,23 @@
+name: Send a reel to Telegram to post by hand (manual)
+# Sagar (2026-12-06): when Instagram keeps refusing the bot's upload, he posts the reel himself from his phone.
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Draft folder name, e.g. 2026-12-06-am-1-huawei-pura-x-max-global-launch"
+        type: string
+        required: true
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Send video, caption, YouTube title and description
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRAFT: ${{ inputs.draft }}
+        run: python bot/manual_kit.py "$DRAFT"
