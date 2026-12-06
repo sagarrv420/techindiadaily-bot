@@ -10,7 +10,7 @@ Env: GEMINI_API_KEY (free mode) or ANTHROPIC_API_KEY (Claude mode), TELEGRAM_BOT
 import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import (ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
+from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
                     batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -411,13 +411,18 @@ def new_batch(state, chat):
         except Exception as e:
             print(f"phone roundup failed: {e}")
     b = BATCHES[period_of(batch)]
-    lines = [f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
-             "approved posts go out at these times (IST):"] + schedule_lines(batch, len(ids))
+    if auto_mode(state):
+        head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. 🤖 Autopilot: each one is checked and posted by itself "
+                "at these times (IST), no tap needed:")
+    else:
+        head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
+                "approved posts go out at these times (IST):")
+    lines = [head] + schedule_lines(batch, len(ids))
     if weak:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
-    lines.append("If you reject the reel story, story 2 becomes the reel.")
+    lines.append("If you reject the reel story (or it fails a check), story 2 becomes the reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
         send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
@@ -498,6 +503,12 @@ def main():
     except Exception as e:
         say(chat, f"⚠️ The draft run failed: {str(e)[:300]}\nSend /batch or /draft to try again.")
         raise
+    if auto_mode(load_state()):  # autopilot: check and approve the new drafts right away, not at the next poll
+        import poll
+        poll.auto_approve(load_state(), chat)
+        # Catch-up (Sagar, 6 Dec: "missing reel or post at 9 am should be posted immediately"): a batch that was made late
+        # has slots that already passed, so post the first overdue one now instead of waiting for the next check.
+        poll.publish_due(load_state(), chat)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,11 @@
 """Read new Telegram messages/buttons, act on them, and publish approved posts when their time comes.
 Runs every ~30 minutes from GitHub Actions.
 
-Buttons:
+Autopilot (common.auto_mode, on by default): every new draft is checked by itself (check_draft) and approved for its
+usual slot, or dropped with a note if a check fails; Telegram only reports. ❌ / ⏭ under a draft still stops it.
+  /manual -> back to tapping ✅ Approve for every post      /auto -> autopilot again
+  /pause  -> stop all posting until /resume                 /resume -> post again
+Buttons (manual mode):
   ✅ Approve                 -> queue the post for its time slot (common.BATCHES, IST)
   ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel + carousel
   ⏭ Skip                    -> single-image post dropped for the day
@@ -21,7 +25,7 @@ import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
-                    owner, tg, say, run, batch_id, has_batch, batch_scheduled)
+                    owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
 import youtube  # noqa: E402  (YouTube Shorts upload, pipeline/youtube.py)
 
@@ -41,7 +45,7 @@ def latest_pending(state):
     return (main or p or [None])[-1]
 
 
-def approve(state, chat, draft_id):
+def approve(state, chat, draft_id, auto=False):
     info = state["drafts"].get(draft_id)
     if not info or info["status"] != "pending":
         say(chat, f"{draft_id} is not waiting for approval (status: {info and info['status']})."); return
@@ -57,11 +61,122 @@ def approve(state, chat, draft_id):
         msg.append(f"{what} at {fmt_slot(slot_hhmm(b, what, rank))}{day}" if at > now() else f"{what} in the next free slot (soon)")
     q.sort(key=lambda x: x["at"])
     save_state(state)
-    say(chat, f"✅ Approved {draft_id}: " + ", ".join(msg) + " IST.")
+    say(chat, f"{'🤖 Checks passed, auto-approved' if auto else '✅ Approved'} {draft_id}: " + ", ".join(msg) + " IST.")
+
+
+# ---------- Autopilot: automatic checks instead of Sagar's look at each draft ----------
+AUTO_MAX_AGE_H = 12  # only drafts made in the last 12 h are auto-approved; older leftovers wait for a tap
+
+
+def _words(t):
+    return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 or w.isdigit()}
+
+
+def _similar(a, b):
+    a, b = _words(a), _words(b)
+    return bool(a and b) and len(a & b) / len(a | b) >= 0.6
+
+
+def check_draft(state, draft_id):
+    """The checks a draft must pass to be posted without a tap. Returns a list of problems (empty = good to post)."""
+    info = state["drafts"].get(draft_id, {})
+    d = os.path.join(ROOT, "drafts", draft_id)
+    problems = []
+    if not os.path.isdir(d):
+        return ["the draft folder is missing"]
+    cap = open(os.path.join(d, "caption.txt")).read().strip() if os.path.exists(os.path.join(d, "caption.txt")) else ""
+    if len(cap) < 60:
+        problems.append("the caption is missing or too short")
+    elif re.search(r"\{\{|\}\}|lorem ipsum|TODO|as an ai\b|\[insert", cap, re.I):
+        problems.append("the caption has placeholder text in it")
+    src = open(os.path.join(d, "sources.txt")).read() if os.path.exists(os.path.join(d, "sources.txt")) else ""
+    if not re.search(r"https?://\S+\.\S+", src):
+        problems.append("no source link behind the facts")
+    slides = [f for f in os.listdir(d) if re.fullmatch(r"slide-\d+\.png", f)]
+    if not slides or "slide-1.png" not in slides:
+        problems.append("the images didn't render")
+    elif any(os.path.getsize(os.path.join(d, f)) < 20_000 for f in slides):
+        problems.append("an image looks blank (file too small)")
+    elif info.get("kind", "main") == "main" and len(slides) < 2:
+        problems.append("the carousel has only one slide")
+    if info.get("kind", "main") == "main":
+        reel = os.path.join(d, "reel.mp4")
+        if not os.path.exists(reel) or os.path.getsize(reel) < 500_000:
+            problems.append("the reel video didn't render")
+        else:
+            dur = _duration(reel)
+            if dur is not None and not 8 <= dur <= 90:
+                problems.append(f"the reel is {dur:.0f} s long (expected 8-90 s)")
+    # Never post the same story twice: compare with everything already posted or queued in the last 7 days.
+    cutoff = now() - datetime.timedelta(days=7)
+    title = info.get("title", "")
+    for k, v in state["drafts"].items():
+        if k == draft_id or v.get("status") not in ("approved", "published"):
+            continue
+        try:
+            recent = datetime.datetime.fromisoformat(v.get("created", "")) >= cutoff
+        except ValueError:
+            recent = True
+        if recent and _similar(title, v.get("title", "")):
+            problems.append(f"same story as {k}, already posted or scheduled"); break
+    log = os.path.join(ROOT, "posted.log")
+    if os.path.exists(log) and not any(p.startswith("same story") for p in problems):
+        slug = re.sub(r"^\d{4}-\d\d-\d\d(-[ap]m)?-\d+-", "", draft_id).replace("-", " ")
+        for line in open(log).read().splitlines()[-60:]:
+            m = re.search(r"drafts/(\S+?)(#|\s)", line + " ")
+            if m and m.group(1) != draft_id and _similar(slug, re.sub(r"^\d{4}-\d\d-\d\d(-[ap]m)?-\d+-", "", m.group(1)).replace("-", " ")):
+                problems.append(f"same story as {m.group(1)}, already posted"); break
+    return problems
+
+
+def _duration(path):
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                           capture_output=True, text=True, timeout=30)
+        return float(r.stdout.strip())
+    except Exception:  # no ffprobe on the runner: size check above is enough
+        return None
+
+
+def auto_approve(state, chat):
+    """Autopilot: check every fresh pending draft and approve it for its slot, or drop it and say why.
+    A failed reel story hands its slot to the best image story of the batch (same as ❌ Reject)."""
+    if not auto_mode(state):
+        return
+    for k in [k for k, v in state["drafts"].items() if v["status"] == "pending"]:
+        state = load_state()
+        info = state["drafts"].get(k, {})
+        if info.get("status") != "pending":
+            continue
+        try:
+            fresh = now() - datetime.datetime.fromisoformat(info.get("created", "")) < datetime.timedelta(hours=AUTO_MAX_AGE_H)
+        except ValueError:
+            fresh = False
+        if not fresh:
+            continue
+        problems = check_draft(state, k)
+        if not problems:
+            approve(state, chat, k, auto=True)
+            continue
+        why = "; ".join(problems)
+        if info.get("kind", "main") == "main":
+            drop(state, k, "rejected")
+            spare = spare_story(state, info.get("batch"))
+            if spare:
+                drop(state, spare, "promoted")
+                say(chat, f"🤖 Not posting {k}: {why}. Story {state['drafts'][spare].get('rank', 2)} becomes the reel instead.")
+                make_draft(["--promote", spare])
+            else:
+                say(chat, f"🤖 Not posting {k}: {why}. No other story left in this batch, so this reel slot stays empty.")
+        else:
+            drop(state, k, "skipped")
+            say(chat, f"🤖 Not posting {k}: {why}. Its slot stays empty.")
 
 
 def remind(state, chat):
     """In the last 45 minutes before a batch's approval deadline (9 AM / 6 PM), nudge once about drafts still waiting."""
+    if auto_mode(state):
+        return
     for k, v in state["drafts"].items():
         if v["status"] != "pending" or v.get("reminded"):
             continue
@@ -322,8 +437,8 @@ def publish_all_now(state, chat):
     if not q:
         say(chat, "Nothing approved is waiting to be posted."); return
     if paused(state):
-        say(chat, f"⏸ Posting is paused until {paused(state):%d %b %I:%M %p} because Instagram blocked the last post "
-                  "(anti-spam). Send /resume to try earlier."); return
+        say(chat, f"⏸ Posting is paused until {paused(state):%d %b %I:%M %p} (after /pause or an Instagram anti-spam block). "
+                  "Send /resume to post again."); return
     say(chat, f"🚀 Posting {len(q)} approved item(s) now...")
     for i, item in enumerate(q):
         if i:
@@ -374,6 +489,15 @@ def main():
                 actions.append(("new", "", chat))
             elif text.startswith("/postnow") or text.lower().strip(" !.") in ("post now", "post all", "post all now"):
                 actions.append(("postnow", "", chat))
+            elif text.startswith("/pause") or text.lower().strip(" !.") in ("pause", "pause posting", "stop posting"):
+                state["pause_until"] = (now() + datetime.timedelta(days=30)).isoformat(); save_state(state)
+                say(chat, "⏸ Posting paused. Nothing goes out until you send /resume (new drafts still arrive and wait in the queue).")
+            elif text.startswith("/manual") or text.lower().strip(" !.") in ("manual", "manual approval"):
+                state["auto_approve"] = False; save_state(state)
+                say(chat, "✋ Manual mode: every post needs your ✅ Approve again (approve by 9 AM / 6 PM). Send /auto to go back to autopilot.")
+            elif text.startswith("/auto") or text.lower().strip(" !.") in ("auto", "autopilot"):
+                state["auto_approve"] = True; save_state(state)
+                actions.append(("auto", "", chat))
             elif text.startswith("/resume") or text.lower().strip(" !.") in ("resume", "resume posting"):
                 state.pop("pause_until", None); save_state(state)
                 say(chat, "▶️ Posting resumed. Approved posts go out at the next check, one at a time.")
@@ -388,7 +512,8 @@ def main():
                         for k, v in state["drafts"].items() if v["status"] == "pending"]
                 queue = [f"• {datetime.datetime.fromisoformat(x['at']).strftime('%d %b %I:%M %p')}: {x['draft']} ({x['what']})"
                          for x in state.get("queue", [])]
-                hold = f"⏸ Posting paused until {paused(state):%d %b %I:%M %p} (send /resume to try earlier)\n\n" if paused(state) else ""
+                mode = "🤖 Autopilot on (send /manual to approve posts yourself)\n" if auto_mode(state) else "✋ Manual approval (send /auto for autopilot)\n"
+                hold = mode + f"⏸ Posting paused until {paused(state):%d %b %I:%M %p} (send /resume to try earlier)\n\n" if paused(state) else mode
                 say(chat, hold + "Waiting for approval:\n" + ("\n".join(pend) or "none") + "\n\nScheduled:\n" + ("\n".join(queue) or "none"))
             elif text:
                 target = None
@@ -445,6 +570,9 @@ def main():
             weekly_report(state, chat, forced=True)
         elif act == "youtube":
             youtube_connect(chat)
+        elif act == "auto":
+            say(chat, "🤖 Autopilot on: each new draft is checked (caption, sources, images, reel, not a repeat) and posted at "
+                      "its slot with no tap needed. I'll message you after every post or problem. /manual to switch back, /pause to stop.")
         elif act == "approveall":
             pend = [k for k, v in state["drafts"].items() if v["status"] == "pending"]
             if not pend:
@@ -472,6 +600,8 @@ def main():
         make_draft(["--batch", "--if-missing"])
         state = load_state()
     if owner(state):
+        auto_approve(load_state(), str(owner(state)))  # autopilot: checks + approval for fresh drafts (no-op in manual mode)
+        state = load_state()
         if "--now" in sys.argv:
             publish_all_now(state, str(owner(state)))
         else:

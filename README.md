@@ -29,7 +29,22 @@ Telegram is checked every 30 minutes from 6:30 AM to midnight IST (GitHub's sche
 Commands: `/batch` (new batch now: morning batch before noon IST, evening batch after), `/draft` (one extra reel + carousel), `/status` (pending drafts and schedule),
 `/postnow` (post everything already approved right away, ignoring the time slots). The same is available as the
 "now" option when running the poll workflow by hand.
-Nothing is ever posted without your ✅. Times are in `bot/common.py` (`BATCHES`).
+Times are in `bot/common.py` (`BATCHES`).
+
+## Autopilot (on by default)
+No tap needed: each new draft is checked by itself (`check_draft` in bot/poll.py) and approved for its usual slot.
+The checks: caption present and free of placeholder text, at least one source link, every slide rendered (not blank),
+carousel has 2+ slides, reel video rendered and 8-90 s long, and not the same story as anything posted or scheduled
+in the last 7 days (titles in state.json and posted.log). A reel story that fails hands its slot to the best image story
+(like ❌ Reject); a failed image post is dropped and its slot stays empty. Telegram then only reports: the batch,
+each auto-approval, every post that goes live and every failure. ❌ / ⏭ under a draft still stops it.
+A slot that already passed (late batch, late run) is posted at once, still never two posts within 45 minutes.
+All safety nets stay: the 12 h pause on Instagram's "action is blocked", checking the live account before any retry,
+one retry for failed uploads.
+
+Switch: repo variable `AUTO_APPROVE` (Settings > Secrets and variables > Actions > Variables; `0` = manual approval,
+unset or `1` = autopilot), or in Telegram `/manual` and `/auto` (these win over the variable).
+`/pause` stops all posting until `/resume`.
 
 Facebook (off for now, Instagram only): set `AUTO_FACEBOOK = True` in `bot/poll.py` and every Instagram post also goes
 to the Tech India Daily Facebook Page right after (`pipeline/publish_fb.py`: photo, multi-photo post for carousels, Reel). Don't also turn on
