@@ -7,7 +7,7 @@ on:
     paths: ["pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "bot/draft.py", "bot/free_llm.py", ".github/workflows/test-reel.yml"]
   workflow_dispatch:
     inputs:
-      draft: { description: "draft folder with notes.md", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
+      draft: { description: "draft folder with notes.md, or recap for the weekly recap reel", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
 jobs:
   reel:
     runs-on: ubuntu-latest
@@ -32,11 +32,15 @@ jobs:
           src = os.path.join("drafts", os.environ["DRAFT"])
           d = "test-out"
           os.makedirs(d, exist_ok=True)
-          for f in os.listdir(src):
+          for f in (os.listdir(src) if os.path.isdir(src) else []):
               if f.startswith(("bg-", "slide-")):
                   shutil.copy(os.path.join(src, f), d)
-          notes = open(os.path.join(src, "notes.md")).read()
-          post = draft.write(notes)
+          if os.environ["DRAFT"] == "recap":  # the Sunday weekly recap reel, from the last 14 days of posted stories
+              notes, _ = draft.recap_notes(draft.load_state(), days=14)
+              post = draft.write(notes, draft.RECAP_EXTRA)
+          else:
+              notes = open(os.path.join(src, "notes.md")).read()
+              post = draft.write(notes)
           json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)
           scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
           json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)

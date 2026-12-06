@@ -25,7 +25,8 @@ import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
-                    owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode)
+                    owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode, RECAP_DAY, RECAP_MAKE_FROM,
+                    RECAP_SLOT)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
 import youtube  # noqa: E402  (YouTube Shorts upload, pipeline/youtube.py)
 
@@ -52,7 +53,8 @@ def approve(state, chat, draft_id, auto=False):
     info["status"] = "approved"
     q = state.setdefault("queue", [])
     b, rank = info.get("batch"), info.get("rank")
-    items = ["reel", "carousel"] if info.get("kind", "main") == "main" else ["image"]
+    kind = info.get("kind", "main")
+    items = {"main": ["reel", "carousel"], "recap": ["reel"]}.get(kind, ["image"])  # the weekly recap is a reel only
     msg = []
     for what in items:
         at = slot_at(b, what, rank)  # a slot that has already passed goes out in the next free check
@@ -99,7 +101,7 @@ def check_draft(state, draft_id):
         problems.append("an image looks blank (file too small)")
     elif info.get("kind", "main") == "main" and len(slides) < 2:
         problems.append("the carousel has only one slide")
-    if info.get("kind", "main") == "main":
+    if info.get("kind", "main") in ("main", "recap"):
         reel = os.path.join(d, "reel.mp4")
         if not os.path.exists(reel) or os.path.getsize(reel) < 500_000:
             problems.append("the reel video didn't render")
@@ -107,6 +109,8 @@ def check_draft(state, draft_id):
             dur = _duration(reel)
             if dur is not None and not 8 <= dur <= 90:
                 problems.append(f"the reel is {dur:.0f} s long (expected 8-90 s)")
+    if info.get("kind") == "recap":
+        return problems  # the recap retells the week's posted stories by design, so the repeat checks below don't apply
     # Never post the same story twice: compare with everything already posted or queued in the last 7 days.
     cutoff = now() - datetime.timedelta(days=7)
     title = info.get("title", "")
@@ -159,7 +163,10 @@ def auto_approve(state, chat):
             approve(state, chat, k, auto=True)
             continue
         why = "; ".join(problems)
-        if info.get("kind", "main") == "main":
+        if info.get("kind") == "recap":
+            drop(state, k, "skipped")
+            say(chat, f"🤖 Not posting this week's recap ({k}): {why}.")
+        elif info.get("kind", "main") == "main":
             drop(state, k, "rejected")
             spare = spare_story(state, info.get("batch"))
             if spare:
@@ -178,7 +185,7 @@ def remind(state, chat):
     if auto_mode(state):
         return
     for k, v in state["drafts"].items():
-        if v["status"] != "pending" or v.get("reminded"):
+        if v["status"] != "pending" or v.get("reminded") or v.get("kind") == "recap":
             continue
         b = v.get("batch")
         deadline = slot_at(b, "reel")
@@ -303,6 +310,21 @@ def weekly_report(state, chat, forced=False):
         save_state(state)
         if forced:
             say(chat, f"⚠️ The weekly report failed: {str(e)[-300:]}")
+
+
+def weekly_recap(state, chat):
+    """Sunday from RECAP_MAKE_FROM IST: make the weekly recap reel (once a week; posted at RECAP_SLOT).
+    Tried once per Sunday, so a failure never repeats the 10-minute draft run every 30 minutes."""
+    t = now()
+    slot_h = int(RECAP_SLOT.split(":")[0])
+    if RECAP_DAY is None or t.weekday() != RECAP_DAY or not RECAP_MAKE_FROM <= t.hour < slot_h:
+        return  # made before the slot only: a recap after 7 PM would crowd the evening posts
+    day = f"{t:%Y-%m-%d}"
+    if state.get("recap_tried") == day or any(v.get("batch") == day + "-recap" for v in state["drafts"].values()):
+        return
+    state["recap_tried"] = day
+    save_state(state)
+    make_draft(["--recap"])
 
 
 def publish_fb(chat, draft_id, what):
@@ -598,6 +620,9 @@ def main():
         say(str(owner(state)), f"{b['icon']} The {b['name'].lower()} batch didn't start on time, so I'm making it now. "
                                "It takes 10-20 minutes...")
         make_draft(["--batch", "--if-missing"])
+        state = load_state()
+    if "--no-catchup" not in sys.argv and owner(state):
+        weekly_recap(state, str(owner(state)))
         state = load_state()
     if owner(state):
         auto_approve(load_state(), str(owner(state)))  # autopilot: checks + approval for fresh drafts (no-op in manual mode)
