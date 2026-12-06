@@ -37,6 +37,35 @@ def clean(t):
     return ms.ass_esc(t or "")
 
 
+# Stock searches that return footage unrelated to the story. Insights (2026-12-06): 3 of 4 storytelling reels opened on
+# a keyboard or a car-museum hall; viewers stayed 2.7-5.4 s on average, against 7.6 s for the reel that opened on the
+# subject itself (Starlink dish). The first frame must show what the story is about.
+GENERIC = re.compile(r"\b(keyboard|typing|desk|office|hall|exhibition|expo|corridor|building|workspace|computer screen|"
+                     r"meeting|working)\b", re.I)
+# Words that name a real subject: a search with one of these is kept even if it also says "desk" ("phone office desk").
+SUBJECT = re.compile(r"(phone|foldable|satellite|antenna|dish|rocket|server|data ?cent|chip|wafer|car\b|charging|robot|"
+                     r"drone|television|\btv\b|watch|earbuds|camera|payment|paying|upi|atm|card\b|tower|cable|battery)", re.I)
+
+
+def is_generic(q):
+    return not q or (bool(GENERIC.search(q)) and not SUBJECT.search(q))
+
+
+def fix_generic_searches(scenes):
+    """Swap a generic search for another scene's specific one; the opening scene gets one that names a subject.
+    stock.py never reuses a clip, so two scenes with the same words still get different footage."""
+    good = [s["search"] for s in scenes if not is_generic(s.get("search", ""))]
+    if not good:
+        return
+    subject = [q for q in good if SUBJECT.search(q)] or good
+    if is_generic(scenes[0].get("search", "")) or not SUBJECT.search(scenes[0].get("search", "")):
+        if subject[0] != scenes[0].get("search"):
+            scenes[0]["search"] = subject[0]
+    for i, s in enumerate(scenes[1:], 1):
+        if is_generic(s.get("search", "")):
+            s["search"] = good[i % len(good)]
+
+
 def chapters_of(scenes):
     out = []
     for s in scenes:
@@ -181,6 +210,7 @@ def main():
 
     # 2. a picture per line: stock HD clip -> stock HD photo -> AI image -> carousel slide
     used = set()
+    fix_generic_searches(scenes)
     for i, s in enumerate(scenes):
         clip, img = os.path.join(work, f"v{i}.mp4"), os.path.join(work, f"i{i}.jpg")
         q = re.sub(r"\bsatellite dish\b", "satellite antenna", s.get("search", ""), flags=re.I)

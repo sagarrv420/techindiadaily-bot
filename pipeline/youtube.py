@@ -32,7 +32,6 @@ SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip().strip('"').strip("'")
 SCOPE = "https://www.googleapis.com/auth/youtube"
 OAUTH = "https://oauth2.googleapis.com"
 API = "https://www.googleapis.com/youtube/v3"
-FOLLOW_IG = "Follow @techindiadaily for India's tech news, simplified."
 FOLLOW_YT = "Subscribe for India's tech news, simplified, every day."
 BANNER = os.path.join(ROOT, "brand", "youtube-banner.png")
 KEYWORDS = ('"tech news" "tech news India" "Techiee India Daily" "tech India" gadgets smartphones "mobile launch India" '
@@ -81,7 +80,7 @@ def shorts_text(d):
     title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
     body, _ = hashtags.split(cap)
     line, tags = hashtags.youtube(cap)   # topic tag, #TechNews #Shorts #TechNewsIndia, more topics (max 10)
-    desc = body.replace(FOLLOW_IG, FOLLOW_YT)
+    desc = re.sub(r"(?m)^Follow @techindiadaily\b.*$", FOLLOW_YT, body)  # any wording of the IG follow line
     desc = re.sub(r"(?m)^Send this to .*$", "Send this to someone who needs it 📲", desc)
     desc = desc.replace("<", "").replace(">", "")[:4700] + "\n\n" + " ".join(line)
     return title, desc, tags
