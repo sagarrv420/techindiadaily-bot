@@ -124,7 +124,8 @@ def save_state(s):
 
 
 def owner(state):
-    return os.environ.get("TELEGRAM_CHAT_ID") or state.get("owner_chat_id")
+    # strip: a secret pasted on a phone can carry a stray space or newline and then no chat would match (security check, 2026-12-06)
+    return (os.environ.get("TELEGRAM_CHAT_ID") or "").strip().strip('"') or state.get("owner_chat_id")
 
 
 # ---------- Telegram ----------
