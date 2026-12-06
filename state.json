@@ -1,5 +1,5 @@
 {
-  "offset": 578127249,
+  "offset": 578127250,
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
@@ -177,7 +177,7 @@
       }
     },
     "2026-12-06-am-1-huawei-pura-x-max-global-launch": {
-      "status": "pending",
+      "status": "approved",
       "title": "Huawei Expands Wide-Screen Foldable Lineup Globally with Pura X Max",
       "kind": "main",
       "rank": 1,
@@ -188,7 +188,19 @@
       "reminded": true
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-06-am-1-huawei-pura-x-max-global-launch",
+      "what": "reel",
+      "at": "2026-12-06T10:02:25.905859+05:30",
+      "retry": 1
+    },
+    {
+      "draft": "2026-12-06-am-1-huawei-pura-x-max-global-launch",
+      "what": "carousel",
+      "at": "2026-12-06T15:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-05T22:44:37.757647+05:30",
   "weekly": {
     "followers": 3,
