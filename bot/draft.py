@@ -11,7 +11,7 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, is_recap,
+                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
                     RECAP_SLOT)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -577,13 +577,17 @@ def main():
         elif a.batch:
             if a.if_missing and has_batch(state, batch_id()):
                 print(f"Batch {batch_id()} was already made; nothing to do."); return
+            if a.if_missing and not in_batch_window():
+                print(f"Outside the batch window ({datetime.datetime.now(IST):%H:%M} IST): a late scheduled run, nothing to do."); return
             if a.if_missing and not batch_scheduled(batch_id()):
                 print(f"Batch {batch_id()} is skipped (reduced posting after Instagram's block, common.batch_scheduled)."); return
             new_batch(state, chat)
         else:
             new_draft(state, chat)
     except Exception as e:
-        say(chat, f"⚠️ The draft run failed: {str(e)[:300]}\nSend /batch or /draft to try again.")
+        retry = " I'll try again at the next check (every 30 min) until noon/8 PM, or send /batch now." if (
+            a.batch and in_batch_window()) else " Send /batch or /draft to try again."
+        say(chat, f"⚠️ The draft run failed: {str(e)[:300]}\n{retry.strip()}")
         raise
     if auto_mode(load_state()):  # autopilot: check and approve the new drafts right away, not at the next poll
         import poll

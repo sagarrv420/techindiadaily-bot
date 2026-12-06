@@ -3,7 +3,7 @@
 Needs env GEMINI_API_KEY (free key from aistudio.google.com, no card).
 Model: GEMINI_TEXT_MODEL, else the first of MODELS that this key can use (older models get retired for new keys).
 """
-import datetime, email.utils, html, json, os, re, time, urllib.request
+import datetime, email.utils, html, json, os, re, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
 KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -106,9 +106,21 @@ def article_text(url, limit=15000):
     return "\n".join(l for l in text.splitlines() if len(l) > 40)[:limit]
 
 
-def gemini(prompt, system=None, schema=None, tries=5):
-    """generateContent with retries; moves to the next model in MODELS if one is retired/unavailable (404/403)
-    or its free quota is used up (429 after retries)."""
+# Gemini answers 503 "high demand" / 500 / 429 at busy times (the 7 Dec 12:16 AM IST batch died on 503 from
+# gemini-3.5-flash after 5 tries without ever trying the other models). Busy errors are temporary: try each model a few
+# times with growing waits, then the next model, then go round all models again after a longer pause (Claude, 2026-12-07).
+BUSY = (429, 500, 502, 503, 504)
+ROUNDS = int(os.environ.get("GEMINI_ROUNDS", "3"))   # passes over the model list before giving up (~10 min worst case)
+SLEEP = float(os.environ.get("GEMINI_SLEEP", "1"))  # tests set 0 to skip the waits
+
+
+def _wait(sec):
+    time.sleep(sec * SLEEP)
+
+
+def gemini(prompt, system=None, schema=None, tries=3):
+    """generateContent with retries. A model this key can't use (404/403) is dropped for good; a busy model (503/429/500)
+    gets `tries` attempts with backoff, then the next model is tried; after all models, wait and go round again."""
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -118,30 +130,41 @@ def gemini(prompt, system=None, schema=None, tries=5):
     if schema:
         body["generationConfig"].update(responseMimeType="application/json", responseJsonSchema=schema)
     last = ""
-    while MODELS:
-        model = MODELS[0]
-        for t in range(tries):
-            req = urllib.request.Request(API.format(model), data=json.dumps(body).encode(),
-                                         headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-            try:
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    data = json.load(r)
+    for rnd in range(ROUNDS):
+        if not MODELS:
+            break
+        if rnd:
+            print(f"All Gemini models busy; waiting before round {rnd + 1} of {ROUNDS}", flush=True)
+            _wait(60 * rnd)
+        for model in list(MODELS):
+            for t in range(tries):
+                req = urllib.request.Request(API.format(model), data=json.dumps(body).encode(),
+                                             headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
                 try:
-                    return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-                except (KeyError, IndexError):
-                    raise RuntimeError(f"Gemini ({model}) returned no text: " + json.dumps(data)[:300])
-            except urllib.error.HTTPError as e:
-                last = f"Gemini ({model}) error {e.code}: " + e.read().decode(errors="replace")[:300]
-                print(last)
-                if e.code in (404, 403):
-                    break  # model not available for this key: try the next one
-                if e.code in (429, 500, 503) and t < tries - 1:
-                    time.sleep(20 * (t + 1)); continue
-                if e.code == 429:
-                    break  # quota used up on this model: try the next one
-                raise RuntimeError(last)
-        MODELS.pop(0)
-        print("switching Gemini model ->", MODELS[0] if MODELS else "none left")
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        data = json.load(r)
+                    try:
+                        return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+                    except (KeyError, IndexError):
+                        last = f"Gemini ({model}) returned no text: " + json.dumps(data)[:300]
+                        print(last, flush=True)
+                        _wait(5); continue  # blocked/empty answer: ask again, then another model
+                except urllib.error.HTTPError as e:
+                    last = f"Gemini ({model}) error {e.code}: " + e.read().decode(errors="replace")[:300]
+                    print(last, flush=True)
+                    if e.code in (404, 403):
+                        MODELS.remove(model)  # retired or not allowed for this key: never ask it again in this run
+                        break
+                    if e.code in BUSY:
+                        if t < tries - 1:
+                            _wait(10 * 2 ** t)  # 10 s, 20 s
+                        continue
+                    raise RuntimeError(last)
+                except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                    last = f"Gemini ({model}) network error: {e}"
+                    print(last, flush=True)
+                    _wait(10)
+            print("Gemini: trying the next model", flush=True)
     raise RuntimeError(last or "no Gemini model available")
 
 

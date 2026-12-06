@@ -77,6 +77,18 @@ def batch_id(t=None):
     return f"{t:%Y-%m-%d}-{current_period(t)}"
 
 
+# A scheduled or catch-up run only makes a batch inside its window. GitHub ran the 3 PM backup crons ~9 h late on 6 Dec
+# (12:11 AM IST on 7 Dec), and that run tried to make the 7 Dec MORNING batch at midnight with stale news, which would
+# also break the 12 h freshness check for the 5 PM post (Claude, 2026-12-07). /batch from Sagar ignores this.
+BATCH_WINDOWS = {"am": (5, 12), "pm": (14, 20)}  # IST hours [from, to)
+
+
+def in_batch_window(t=None):
+    t = t or datetime.datetime.now(IST)
+    lo, hi = BATCH_WINDOWS[current_period(t)]
+    return lo <= t.hour < hi
+
+
 def has_batch(state, bid):
     """True if the batch bid (e.g. 2026-12-05-am) was already made; old ids without -am/-pm count as morning."""
     return any(str(v.get("batch") or "")[:10] == bid[:10] and period_of(v.get("batch")) == period_of(bid)
