@@ -1,0 +1,160 @@
+# CLAUDE.md
+
+Guide for Claude Code working in this repository. Read it fully before changing anything: this bot posts **live** to a real Instagram account (@techindiadaily) and a real YouTube channel.
+
+## What this is
+
+`techindiadaily-bot` makes and publishes daily tech-news posts for **Techiee India Daily** (@techindiadaily on Instagram, @techindiadaily on YouTube Shorts). The idea, from Sagar's "Tech India Daily – Daily Auto News Framework": global tech news explained **for India** (₹ price, India launch date, what it means for Indian users).
+
+Everything runs in the cloud on **GitHub Actions**, with no laptop. Telegram (bot @hrvs26_bot, owner chat = Sagar) is the control panel and notification feed. The owner is Sagar (GitHub `sagarrv420`).
+
+Each batch:
+1. **Collect** last-24h headlines (official newsrooms, tech outlets, Indian tech sites, MediaNama) from RSS (`bot/free_llm.py`).
+2. **Shortlist**: score ~10 stories (big name, India impact, fresh, visual, shareability). Trust rule: official source or 2+ outlets. Keep the top 3. Stories 2-3 need score ≥ `MIN_SCORE` (6/10) or their slot stays empty.
+3. **Write**: story 1 becomes a reel script + carousel; stories 2-3 become 3-slide image posts (cover, details, FOR INDIA; `SINGLE_FORMAT=slides3`). Captions name the source, ask a question, carry hashtags. Facts only from the articles.
+4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
+5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
+6. **Publish** at the slot times (`pipeline/publish.py`), then upload reels to YouTube Shorts (`pipeline/youtube.py`).
+
+Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "🚨 LEAK / Not officially confirmed yet" in the caption, `draft.label_leak`) and never take the reel slot while a confirmed story exists.
+
+## Key files
+
+| Path | Role |
+|---|---|
+| `bot/common.py` | Shared config: `BATCHES` (slot times), `BATCH_SIZE`, `MIN_SCORE`, `REEL_STYLE`, `MIN_GAP_MIN`, `ONE_BATCH_UNTIL`, `QUIET_DAYS`, `AUTO_APPROVE_DEFAULT`, Telegram + state helpers, `MODEL` (Claude mode) |
+| `bot/draft.py` | Research + write + render + send a batch (`--batch`, `--edit ID "change"`). `SINGLE_FORMAT`, `ROUNDUP_DAY` (Sunday phone round-up), `label_leak` |
+| `bot/free_llm.py` | Free mode: RSS collection, Gemini writing/scoring (model fallback list), `phone_roundup` |
+| `bot/poll.py` | Runs every 30 min: Telegram commands/buttons/replies, autopilot, batch catch-up, publishing due slots, retries, YouTube upload. Flags `AUTO_STORY`, `AUTO_FACEBOOK` (both False), `YOUTUBE_KIT` |
+| `bot/hashtags.py` | Hashtag rules for Instagram and YouTube (see below) |
+| `bot/textclean.py` + `bot/slop.json` | Strips AI tells (em dashes, "game-changer", hidden chars) from all captions, voiceover and on-screen text |
+| `bot/hookscore.py` | Scores the writer's reel hooks, puts the best on screen |
+| `bot/insights.py` | Read-only Instagram numbers dump |
+| `bot/weekly.py` | Sunday 7 PM IST Telegram report (`/report`) |
+| `bot/manual_kit.py` | Sends a reel + IG caption + YouTube title/description/tags to Telegram for posting by hand |
+| `bot/commit.sh` | Commits `drafts/ state.json posted.log phone_launches.json youtube_token.enc` back to the repo after each run; prunes media older than 3 days |
+| `pipeline/make_story.py` | Current reel maker (`REEL_STYLE=story`): ~30 s chapter explainer, `MAX_LEN = 35` |
+| `pipeline/make_short.py` | Older <30 s reel maker (`REEL_STYLE=short`), also the fallback |
+| `pipeline/publish.py` | Instagram Graph API publishing (images, carousels, reels; resumable upload, broken-container detection, live-account duplicate check, `--story`) |
+| `pipeline/publish_fb.py` | Facebook Page posting (built, switched off) |
+| `pipeline/youtube.py` | YouTube device-flow sign-in, Shorts upload, `--branding` |
+| `pipeline/delete_media.py` | Delete one Instagram post (used by delete-post.yml) |
+| `state.json`, `posted.log`, `drafts/`, `phone_launches.json` | The bot's memory, committed by the workflows. **Never hand-edit casually** |
+| `youtube_token.enc` | Encrypted YouTube sign-in. Never decrypt, print or commit a plaintext token |
+| `brand/` | Logo (pixel "Byte T": saffron #FF9933, white, green #2EB820 on #0B1120), fonts, end card, watermark, bio text, YouTube banner. The logo goes on every post |
+
+## Workflows (`.github/workflows/`)
+
+| File | What |
+|---|---|
+| `poll.yml` | The heartbeat. Inputs: `now` (post all approved immediately), `weekly`, `video_url` (public copy of a reel for IG to fetch; URL must contain the draft folder name), `fbtest` |
+| `draft.yml` | Batches at 6:04 AM and 3:04 PM IST, with backups |
+| `test-reel.yml` | Renders a reel from a draft's notes on pushes to `claude/**` branches. **Posts nothing.** Preview is base64 in the job log |
+| `insights.yml` | "Instagram numbers (read-only)": per-post reach/views/likes/shares/saves/follows/watch time + account totals. Also runs on `claude/**` pushes touching those files |
+| `manual-kit.yml` | Input `draft`: send that reel to Telegram for posting by hand |
+| `delete-post.yml` | No inputs: print the token's permissions. `media_id` + `shortcode`: delete that post (shortcode must match) |
+| `youtube-connect.yml` | (Re)connect YouTube / upload recent reels |
+| `youtube-branding.yml` | Channel banner and keywords |
+
+### The timer: cron-job.org, not GitHub cron
+
+GitHub's own schedules almost never fire for this private repo (2 runs in ~38 h). Since 2026-12-05 an **outside timer at cron-job.org** (Sagar's free account, job "Tech India Daily check") POSTs `workflow_dispatch` for `poll.yml` on `ref: main`, crontab `*/30 6-23 * * *` in Asia/Kolkata (6:00 AM-11:30 PM IST). It authenticates with a fine-grained PAT ("cron-job.org bot timer", this repo only, Actions read/write) that **expires 2027-12-04**: remind Sagar to renew it in Nov 2027. Runs show as `workflow_dispatch` by sagarrv420.
+
+The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is missing in its window (6 AM-noon, 3-8 PM IST) it makes it, so the timer alone runs everything. Posts go out within ~30 min of their slot.
+
+## Schedule and batches (IST)
+
+Quality over volume: 3 stories per batch = 4 posts. Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
+
+| Batch | Drafted | Posts |
+|---|---|---|
+| Morning (`YYYY-MM-DD-am`) | 6:00 AM | reel 9:00 · story 2 12:30 · carousel 3:00 PM · story 3 5:00 PM |
+| Evening (`YYYY-MM-DD-pm`) | 3:00 PM | reel 6:00 PM · carousel 8:00 PM · story 2 9:30 PM · story 3 7:30 AM next day |
+
+- **Temporary volume limit**: `ONE_BATCH_UNTIL = "2026-12-13"` (morning batch only, 4 posts/day, after Instagram's anti-spam scare). Both batches resume 14 Dec, but **confirm with Sagar first**. `/batch` from Sagar always works.
+- Never plan a day of leftovers only; fresh news daily.
+- Sunday morning batch: story 3 = "New phones launched in India this week" when ≥3 India launches with ₹ price exist (`phone_launches.json` logs launches for 8 days).
+- A slot that already passed is posted at once (still respecting the 45-min gap); a late batch posts its first overdue item immediately.
+
+## Autopilot (on by default)
+
+No tap needed. `poll.check_draft` checks each draft (caption present, no placeholder text, ≥1 source link, every slide rendered and not blank, carousel ≥2 slides, reel 8-90 s, not a repeat of anything posted/scheduled in 7 days, draft under 12 h old), then `poll.auto_approve` queues it for its slot. A failed reel story hands its slot to the best image story; a failed image post is dropped. Telegram then only reports (batch, approvals, live posts, failures); ❌/⏭ under a draft still stops it.
+
+Switches:
+- Repo variable **`AUTO_APPROVE`**: `0` = manual approval; unset or `1` = autopilot.
+- Telegram **`/manual`** and **`/auto`** override the variable (`state.auto_approve`).
+- **`/pause`** stops all posting until **`/resume`**. `/resume` also clears the 12 h block pause.
+- Other commands: `/batch`, `/draft`, `/status`, `/postnow` (or "post now"), `/approveall`, `/report`, `/youtube` (reconnect). Replying to a draft = edit request.
+
+## Reel style
+
+- **About 30 s** (Sagar's choice 2026-12-06, PR 7; overrides the earlier ~50 s test). 6-7 lines, 65-75 words, 3-4 chapters, `MAX_LEN 35`, series line "INDIA TECH IN 30 SECONDS". Reels that ran 48-56 s held viewers only 2.7-5.4 s; the 29 s one held 7.6 s.
+- **Storytelling**, not key bullets: connected lines (setup, condition, proof, twist, what's next, question). Style reference Sagar likes: AI Pulse short `youtube.com/shorts/TYnE50ECOoA` (chapter labels, big headline, fact cards with source, series label).
+- **Hook first**: the first spoken line must be the hook, and the opening scene's stock footage must show the story's subject (`make_story.fix_generic_searches`), never a generic keyboard or hall. Gemini still tends to write plain first lines; keep an eye on it.
+- Backgrounds match each line's topic. Facts: ₹ price, India launch date, India impact.
+- Voice `en-IN-NeerjaNeural` (Sagar's pick, ~2.2 words/s), word-by-word captions, transitions, progress bar, original music beds, logo, same end card daily.
+- Follow line gives a reason ("so you never miss the India price and launch date 🔔"); reel ends "for tomorrow's big tech story".
+
+## Hashtag rules (`bot/hashtags.py`)
+
+- **Instagram: max 5 per post** (Instagram's limit since Dec 2025): 3 topic tags + `#TechNews #TechNewsIndia`.
+- **YouTube Shorts: up to 10** (YouTube ignores all tags if >15): topic, `#TechNews #Shorts #TechNewsIndia`, topics, `#IndiaTech #TechShorts`.
+- Drop `#viral #trending #fyp` and own-name tags (no search value). Hashtags don't make posts go viral; watch time and shares do.
+- Captions: 2-3 lines, source named, a question, a "Send this to a friend who ... 📲" line before the Follow line.
+
+## Secrets and variables (names only, never values)
+
+Never print, log, echo or commit a secret value. Set them in GitHub: Settings > Secrets and variables > Actions.
+
+- `GEMINI_API_KEY`: free mode writer (default)
+- `ANTHROPIC_API_KEY`: optional Claude mode (paid; not set by design)
+- `PIXABAY_API_KEY`: stock clips/photos
+- `PEXELS_API_KEY`: optional alternative
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional)
+- `IG_ACCESS_TOKEN`: Meta system-user token (system user "Selfpost-bot"), includes `instagram_manage_contents` and `instagram_manage_insights`. `publish.py` strips stray spaces/quotes/`NAME=` from it
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`: Google OAuth client (TVs and Limited Input devices)
+- Variable `AUTO_APPROVE`
+
+## Instagram publishing lessons (read before touching publish code or retrying anything)
+
+1. **Check the live account before any retry.** `media_publish` returned 403 code 4 / subcode **2207051 "action is blocked"** three times on 2026-12-05, yet every one of those posts **went live**. Retrying posted a duplicate carousel that had to be deleted. `publish_container()` now checks the account's latest media for a matching caption (first 60 chars, only posts from the last 2 min) after any publish error and treats a match as published. Do the same by hand: `GET {ig-user}/media` first.
+2. If 2207051 happens and the post is **not** live, `poll.py` pauses posting for 12 h (`state.pause_until`; `/resume` clears it).
+3. **Dead containers**: a reel container can show `status_code IN_PROGRESS` forever while `video_status` says uploading/processing_phase `error` (FILE_NOT_FOUND). Check `video_status`, not just `status_code`. `publish.py broken()` detects this and re-uploads.
+4. rupload.facebook.com sometimes refuses uploads for hours (400 ProcessingFailedError, OIL FILE_NOT_FOUND / FILE_DELETED). This is Meta-side. Current handling: 5 upload tries; slow processing goes to PENDING_CONTAINER and is re-checked every ~10 min up to 3 h; after the first failed upload Instagram is given a public `video_url` copy; a failed item gets one retry 20 min later. Last resort: `manual-kit.yml` so Sagar posts by hand, and mark it `manual` in `posted.log` so the bot never posts it again.
+5. Never bulk-post; keep the 45-min gap. Never post the same story twice. Deleting a post needs Sagar's explicit OK (use `delete-post.yml`).
+6. Story auto-posting (`AUTO_STORY`) and Facebook (`AUTO_FACEBOOK`) are off by Sagar's choice. If Facebook is turned on, don't also enable Instagram's "share to Facebook" in Accounts Center (double posts).
+7. Profile picture and bio can't be changed through the API.
+
+## YouTube Shorts
+
+- Channel "Techiee India Daily" @techindiadaily (id `UCIIhacNWpigXjJmqqmVXihw`) on the **hrvs26** Google account. Not Sagar's personal channel.
+- Google Cloud project "techindiadaily-bot" (YouTube Data API v3), published "In production", so sign-ins don't expire. Homepage/privacy site: https://sagarrv420.github.io/ (repo `sagarrv420.github.io`).
+- Sign-in is device flow: the code goes to Telegram, Sagar enters it at google.com/device as hrvs26. Token in `youtube_token.enc`. `/youtube` reconnects. Only the broad `youtube` scope works with device flow.
+- After each reel goes live on Instagram, `poll` uploads it as a **public** Short and sends the link; falls back to the Telegram kit. Skips a same-title video already on the channel. Quota ~100 uploads/day.
+
+## Growth findings (Dec 2026)
+
+- ~4 followers, 23 posts on 2026-12-06. 7-day reach 279, all non-followers. **Reels drive all discovery** (25-107 reach each); carousels/image posts reach 0-2 at this size.
+- Shorter reels with the subject on screen and a strong opening hold viewers longest (see Reel style).
+- Use `insights.yml` to read numbers; don't guess.
+- Ideas not built yet: replace an image post with a second daily reel; 125-char caption feed-window check; a brand voice file for the writer. Instagram trial reels not useful yet.
+- Earning: no Amazon affiliate yet (wait until ~1,000 followers and Sagar checks his employer's policy). Don't repost others' reels.
+
+## Sagar's preferences
+
+- **Free mode**: RSS + Gemini + Pixabay. Don't add paid services or set `ANTHROPIC_API_KEY` without asking.
+- **Quality over volume.** Fewer, better posts.
+- Phone-first: everything must work from Telegram, no laptop needed.
+- When opening YouTube in a browser, use the Google account **rvsagar.rao95@gmail.com**. YouTube/Google Cloud work is preferably done in the Claude app's built-in browser. Sagar types passwords and accepts Google/YouTube terms himself.
+- Keep personal email addresses off public pages (website, channel About). If this repo is ever made public, remove the address above first.
+- Plain, simple explanations; ask before anything that can't be undone (deleting posts, posting outside the schedule, changing volume).
+
+## Working on the code
+
+- **The bot commits to `main` every ~30 min** (`bot: poll ...` commits touching `state.json`, `drafts/`, `posted.log`). Always `git pull --rebase` before starting and before pushing. Don't commit local changes to the state files.
+- Work on a branch and open a PR; Sagar merges. Pushes to `claude/**` run `test-reel.yml` (safe, posts nothing). Never push untested publishing changes straight to `main`.
+- Never run `bot/poll.py`, `bot/draft.py` or `pipeline/publish.py` locally with real tokens: they post live and change `state.json`. Test with `test-reel.yml`, `insights.yml` (read-only), or `python bot/hookscore.py "hook"`.
+- Local render setup mirrors `bot/setup_render.sh`: ffmpeg, Noto emoji + Inter fonts, `edge-tts pillow opencv-contrib-python-headless==4.10.0.84`, `playwright@1.49.1` + Chromium. Python 3.12, Node 20.
+- Gemini models: fallback list in `free_llm.py` (gemini-3.5-flash, -lite, flash-latest); 2.5 Flash is retired for new keys.
+- GitHub minutes: private repo has 2,000 free min/month; the schedule uses ~1,600-1,900. If short, poll hourly or make the repo public.
+- Keep comments in the existing style: a short reason plus who decided and when (e.g. "Sagar, 2026-12-06").
