@@ -32,6 +32,20 @@ QUIET_DAYS = set()  # 6 Dec was quiet; Sagar wants fresh news daily instead (5 D
 ONE_BATCH_UNTIL = "2026-12-13"
 
 
+# Autopilot (Sagar, 2026-12-06: "make the posts autonomous"): drafts are checked automatically (poll.check_draft) and,
+# if they pass, approved for their usual slots with no tap needed. Telegram then only reports what happened; ❌/⏭ under a
+# draft still stops it. One switch: the repo variable AUTO_APPROVE (1 = on, the default; 0 = back to manual approval).
+# /auto and /manual in Telegram flip it too and win over the variable until flipped again.
+AUTO_APPROVE_DEFAULT = os.environ.get("AUTO_APPROVE", "").strip().lower() not in ("0", "false", "no", "off")  # unset = on
+
+
+def auto_mode(state=None):
+    """True when drafts are approved automatically (autopilot), False for manual approval in Telegram."""
+    state = state if state is not None else load_state()
+    v = state.get("auto_approve")
+    return AUTO_APPROVE_DEFAULT if v is None else bool(v)
+
+
 def batch_scheduled(bid):
     """False if the scheduled/catch-up run should not make batch bid (e.g. 2026-12-07-pm) because of the volume limit."""
     day = str(bid)[:10]
@@ -148,6 +162,7 @@ def send_draft(chat, draft_id, d, info=None):
     """Send one draft with its buttons. main = carousel album + reel video; single = one image."""
     info = info or {}
     kind, rank = info.get("kind", "main"), info.get("rank", 1)
+    auto = auto_mode()
     slides = sorted((f for f in os.listdir(d) if f.startswith("slide-") and f.endswith(".png")), key=lambda f: int(f[6:-4]))
     if len(slides) == 1:
         tg("sendPhoto", {"chat_id": chat}, files={"photo": os.path.join(d, slides[0])}, timeout=120)
@@ -170,15 +185,20 @@ def send_draft(chat, draft_id, d, info=None):
     if kind == "main":
         head = f"1️⃣ REEL + CAROUSEL · {draft_id}"
         b = info.get("batch")
-        when = f"If approved: reel at {fmt_slot(slot_hhmm(b, 'reel'))}, carousel at {fmt_slot(slot_hhmm(b, 'carousel'))} IST."
+        when = f"{'Autopilot posts' if auto else 'If approved:'} reel at {fmt_slot(slot_hhmm(b, 'reel'))}, carousel at {fmt_slot(slot_hhmm(b, 'carousel'))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "❌ Reject (use story 2)", "callback_data": f"reject:{draft_id}"}]]
     else:
         head = f"{rank}️⃣ IMAGE POST · {draft_id}"
-        when = f"If approved: posted at {fmt_slot(slot_hhmm(info.get('batch'), 'image', rank))} IST."
+        when = f"{'Autopilot posts it' if auto else 'If approved: posted'} at {fmt_slot(slot_hhmm(info.get('batch'), 'image', rank))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "⏭ Skip", "callback_data": f"skip:{draft_id}"}]]
-    text = f"{head}{head_extra}\n\n{caption}\n\n🔗 Sources:\n{sources}\n\n{when}\nCheck facts, prices and dates against the sources. Reply to this message with a change to edit it."
+    if auto:  # nothing to approve: the checks run by themselves; the second button still stops the post
+        buttons = [buttons[0][1:]]
+        tail = "🤖 Autopilot: no tap needed. Tap the button only to stop this post. Reply with a change to edit it."
+    else:
+        tail = "Check facts, prices and dates against the sources. Reply to this message with a change to edit it."
+    text = f"{head}{head_extra}\n\n{caption}\n\n🔗 Sources:\n{sources}\n\n{when}\n{tail}"
     r = say(chat, text, buttons)
     if r and info is not None:
         info["msg_id"] = r.get("message_id")
