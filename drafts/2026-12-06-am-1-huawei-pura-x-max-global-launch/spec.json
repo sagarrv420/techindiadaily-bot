@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GLOBAL LAUNCH",
+   "big": "Huawei's wide foldable goes global",
+   "mid": "Pura X Max hits global market 📱",
+   "small": "Swipe to see specs and pricing details.",
+   "foot": "Dec 2026",
+   "icon": "📱",
+   "prompt": "A modern sleek foldable smartphone unfolded on a wooden table in bright indoor lighting, wide angle shot, realistic photo",
+   "search": "foldable smartphone table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE DEBUT",
+   "big": "Dec 10",
+   "mid": "global debut in Türkiye",
+   "small": "Huawei Pura X Max launched in China in April 2026. It makes its global debut on Dec 10 in Istanbul with 8 new products.",
+   "foot": "Source: Livemint",
+   "icon": "🌐",
+   "prompt": "Wide shot of a modern tech product launch venue stage with bright blue display lights, bright lighting, high quality photo",
+   "search": "tech launch event stage"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE SPECS",
+   "big": "7.7-inch",
+   "mid": "inner flexible OLED screen",
+   "small": "Features 5.4-inch outer screen, 11.2mm folded body, Kirin 9030 Pro chip, 5300mAh battery, and triple 50MP cameras.",
+   "foot": "Source: Livemint (company figures)",
+   "icon": "⚡",
+   "prompt": "Close shot of a person holding a large foldable display device in a bright modern office setting, daylight",
+   "search": "person holding foldable phone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA IMPACT",
+   "big": "~₹1.3L",
+   "mid": "starts at CNY 10,999 in China",
+   "small": "Priced from CNY 10,999 (~₹1,30,000) in China. Official India launch date and India price have not been announced yet.",
+   "foot": "Source: GSM Arena",
+   "icon": "🇮🇳",
+   "prompt": "A stylish smartphone sitting on an executive glass office desk during daylight, detailed shot",
+   "search": "smartphone glass desk"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a wide foldable?",
+   "mid": "Yes 📱 or no ❌? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "A high end luxury mobile phone placed beside a coffee cup on a modern desk, natural light",
+   "search": "premium mobile phone desk"
+  }
+ ]
+}

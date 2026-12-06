@@ -1,0 +1,123 @@
+[
+ {
+  "line": "Huawei is taking its wide-screen foldable smartphone global on December 10.",
+  "kicker": "HOOK",
+  "fact": "Huawei's ₹1.3L foldable goes global!",
+  "detail": "Global debut scheduled in Istanbul",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a tech exhibition hall with people walking past smartphone display banners in bright sunlight",
+  "search": "tech expo exhibition hall",
+  "dur": 4.7
+ },
+ {
+  "line": "The Pura X Max first debuted in China earlier this year.",
+  "kicker": "HOOK",
+  "fact": "Huawei's ₹1.3L foldable goes global!",
+  "detail": "Global debut scheduled in Istanbul",
+  "card": "The Pura X Max originally debuted in China in April 2026 with a 5.4-inch cover screen.",
+  "card_source": "Livemint",
+  "prompt": "An sleek smartphone laying flat on a plain white table in a bright modern workspace, daylight shot",
+  "search": "smartphone plain table",
+  "dur": 3.53
+ },
+ {
+  "line": "So what makes this foldable so unique?",
+  "kicker": "THE SPECS",
+  "fact": "7.7-inch OLED and 5300mAh battery",
+  "detail": "Kirin 9030 Pro chip and triple camera",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands operating a high end glass screen phone on a wooden table top in daylight",
+  "search": "hands using smartphone",
+  "dur": 2.37
+ },
+ {
+  "line": "It packs a massive 7.7-inch inner screen and a 5.4-inch outer display.",
+  "kicker": "THE SPECS",
+  "fact": "7.7-inch OLED and 5300mAh battery",
+  "detail": "Kirin 9030 Pro chip and triple camera",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern mobile device unfolded on an open notebook on an office table, daylight",
+  "search": "unfolded phone office desk",
+  "dur": 5.52
+ },
+ {
+  "line": "Plus it features a triple 50-megapixel camera and a 5,300mAh battery.",
+  "kicker": "THE SPECS",
+  "fact": "7.7-inch OLED and 5300mAh battery",
+  "detail": "Kirin 9030 Pro chip and triple camera",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up camera lenses on the back of a luxury mobile phone body, illuminated in bright studio light",
+  "search": "smartphone camera module",
+  "dur": 6.04
+ },
+ {
+  "line": "In China, it starts at 10,999 yuan, which is around 1,30,000 rupees.",
+  "kicker": "THE PRICE",
+  "fact": "Starts at ~₹1,30,000 in China",
+  "detail": "India launch not announced yet",
+  "card": "The base 12GB + 256GB variant launched in China at CNY 10,999 (~₹1,30,000).",
+  "card_source": "GSM Arena",
+  "prompt": "A person holding a luxury smartphone while standing in a brightly lit modern store",
+  "search": "person holding smartphone store",
+  "dur": 6.8
+ },
+ {
+  "line": "Here's the catch: the official India launch and price are not announced yet.",
+  "kicker": "THE PRICE",
+  "fact": "Starts at ~₹1,30,000 in China",
+  "detail": "India launch not announced yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "An empty modern retail store counter with natural light streaming through large windows",
+  "search": "empty tech retail store",
+  "dur": 4.55
+ },
+ {
+  "line": "Meanwhile, leaks suggest Huawei is already preparing the Pura 100 Pro Max.",
+  "kicker": "WHAT'S NEXT",
+  "fact": "Leaked Pura 100 Pro Max coming",
+  "detail": "Reportedly brings 10x optical zoom",
+  "card": "",
+  "card_source": "",
+  "prompt": "An engineer inspecting mobile phone circuit boards in a clean high tech lab, daytime shot",
+  "search": "tech lab hardware engineer",
+  "dur": 5.05
+ },
+ {
+  "line": "That upcoming flagship reportedly features a 10x optical zoom dual periscope camera.",
+  "kicker": "WHAT'S NEXT",
+  "fact": "Leaked Pura 100 Pro Max coming",
+  "detail": "Reportedly brings 10x optical zoom",
+  "card": "Leaked reports indicate the Pura 100 Pro Max will pack dual periscope cameras with 10x zoom.",
+  "card_source": "GSM Arena",
+  "prompt": "A high end telephoto smartphone lens surface reflecting ambient daylight inside a laboratory",
+  "search": "smartphone lens detail",
+  "dur": 5.32
+ },
+ {
+  "line": "If wide foldables land in India, competition in the ultra-premium segment will heat up.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy a wide foldable phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "People browsing high end smartphones inside a crowded bright electronics store, daytime",
+  "search": "people buying smartphones store",
+  "dur": 4.9
+ },
+ {
+  "line": "Would you buy a wide foldable phone? Follow Techiee India Daily for more.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy a wide foldable phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A clean shot of a modern dark blue background with abstract minimalist light waves",
+  "search": "modern tech surface desk",
+  "dur": 4.88
+ }
+]
