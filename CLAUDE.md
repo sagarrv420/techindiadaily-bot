@@ -71,7 +71,7 @@ Quality over volume: 3 stories per batch = 4 posts. Nothing between 11 PM and 7 
 | Morning (`YYYY-MM-DD-am`) | 6:00 AM | reel 9:00 · story 2 12:30 · carousel 3:00 PM · story 3 5:00 PM |
 | Evening (`YYYY-MM-DD-pm`) | 3:00 PM | reel 6:00 PM · carousel 8:00 PM · story 2 9:30 PM · story 3 7:30 AM next day |
 
-- **Temporary volume limit**: `ONE_BATCH_UNTIL = "2026-12-13"` (morning batch only, 4 posts/day, after Instagram's anti-spam scare). Both batches resume 14 Dec, but **confirm with Sagar first**. `/batch` from Sagar always works.
+- **Temporary volume limit**: `ONE_BATCH_UNTIL = "2026-12-06"` (morning batch only after Instagram's anti-spam scare). Sagar lifted it on 7 Dec: both batches run daily. `/batch` from Sagar always works.
 - Never plan a day of leftovers only; fresh news daily.
 - Sunday morning batch: story 3 = "New phones launched in India this week" when ≥3 India launches with ₹ price exist (`phone_launches.json` logs launches for 8 days).
 - A slot that already passed is posted at once (still respecting the 45-min gap); a late batch posts its first overdue item immediately.

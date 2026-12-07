@@ -22,6 +22,7 @@ SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 BATCH_SIZE = 3  # stories per batch
 MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
 REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~30 s chapter explainer (Sagar chose 30 s over 50 s, 2026-12-06); short = <30 s
+POST_HOURS = (7, 23)  # IST [from, to): nothing posts between 11 PM and 7 AM, even late items (Claude, 2026-12-07)
 MIN_GAP_MIN = 45  # never two posts within 45 min (no bulk posting), even if approvals come in late or GitHub runs late
 
 # Weekly recap (Sagar, 2026-12-06: "a weekly post with all what we have learnt in the week"): every Sunday one extra
@@ -35,8 +36,9 @@ RECAP_SLOT = "19:00"
 # Posting volume after Instagram's anti-spam block (Sagar chose "4 a day for a week", 2026-12-05): no new batch on
 # 6 Dec (only the 5 approved leftovers go out, spread through the day), then the morning batch only (4 posts a day)
 # up to and including 13 Dec, then both batches again. A /batch sent by Sagar in Telegram still always works.
+# Sagar lifted the limit early on 7 Dec, 8:27 PM ("Run evening batches also"): both batches daily from 7 Dec.
 QUIET_DAYS = set()  # 6 Dec was quiet; Sagar wants fresh news daily instead (5 Dec, 8:40 PM)
-ONE_BATCH_UNTIL = "2026-12-13"
+ONE_BATCH_UNTIL = "2026-12-06"
 
 
 # Autopilot (Sagar, 2026-12-06: "make the posts autonomous"): drafts are checked automatically (poll.check_draft) and,
