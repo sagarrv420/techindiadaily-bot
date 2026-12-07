@@ -24,7 +24,7 @@ The first chat that sends /start or "hi" becomes the owner (unless TELEGRAM_CHAT
 import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
+from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, POST_HOURS, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
                     owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode, RECAP_DAY, RECAP_MAKE_FROM,
                     RECAP_SLOT)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
@@ -459,8 +459,8 @@ def paused(state):
 
 def publish_due(state, chat):
     """Publish at most one due item per run, and never within MIN_GAP_MIN of the last post."""
-    if paused(state):
-        return
+    if paused(state) or not POST_HOURS[0] <= now().hour < POST_HOURS[1]:
+        return  # night: a late item waits for 7 AM
     q = state.get("queue", [])
     due = [x for x in q if datetime.datetime.fromisoformat(x["at"]) <= now()]
     if not due:
