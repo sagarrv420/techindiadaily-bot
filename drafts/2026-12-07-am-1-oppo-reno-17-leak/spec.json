@@ -1,0 +1,67 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK · SMARTPHONES",
+   "big": "OPPO Reno 17 launch date leaked",
+   "mid": "Global launch countdown online 📱",
+   "small": "Swipe to see leaked specs and India details.",
+   "foot": "Dec 2026",
+   "icon": "📱",
+   "prompt": "Modern sleek smartphone lying on a clean wooden table in bright natural light, professional product photography",
+   "search": "modern smartphone launch",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE LEAK",
+   "big": "Dec 23",
+   "mid": "leaked global launch date",
+   "small": "Leaked promotional countdowns point to a global debut on Dec 23 at 1:29 PM IST, following China's launch.",
+   "foot": "Source: Livemint",
+   "prompt": "Person holding a slim blue modern smartphone outdoors in bright daylight, soft background blur",
+   "search": "person holding smartphone outdoors",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "SPECS LEAK",
+   "big": "7 Gen 4",
+   "mid": "Snapdragon processor leaked",
+   "small": "Geekbench leaks reveal Snapdragon 7 Gen 4, 12GB RAM, Android 17, and a 50MP camera system.",
+   "foot": "Source: Livemint",
+   "prompt": "Close shot of a sleek modern smartphone showing metallic back panel on a bright surface",
+   "search": "smartphone camera glass",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "INDIA ANGLE",
+   "big": "BIS Listed",
+   "mid": "spotted on India database",
+   "small": "Model CPH2975 passed India's BIS certification. Official India price and launch date are not announced yet.",
+   "foot": "Source: Livemint",
+   "prompt": "Young Indian man using a sleek futuristic smartphone while sitting in a bright modern space",
+   "search": "person using modern mobile phone",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Are you waiting for the Reno 17?",
+   "mid": "Yes 📱 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "👇",
+   "prompt": "Minimalist aesthetic desk with a futuristic smartphone displaying glowing light, daytime studio shot",
+   "search": "smartphone technology launch",
+   "leak": true
+  }
+ ]
+}

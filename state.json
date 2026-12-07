@@ -1,5 +1,5 @@
 {
-  "offset": 578127251,
+  "offset": 578127252,
   "owner_chat_id": "6638698457",
   "drafts": {
     "2026-12-04-1-starlink-india-launch-security": {
@@ -202,9 +202,30 @@
       "links": {
         "reel": "https://www.instagram.com/reel/Dgm95p7zTKO/"
       }
+    },
+    "2026-12-07-am-1-oppo-reno-17-leak": {
+      "status": "approved",
+      "title": "OPPO Reno 17 Series Global Launch and Specs Leaked",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-07-am",
+      "created": "2026-12-07T07:35:30.236471+05:30",
+      "leak": true,
+      "msg_id": 191
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-07-am-1-oppo-reno-17-leak",
+      "what": "reel",
+      "at": "2026-12-07T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-07-am-1-oppo-reno-17-leak",
+      "what": "carousel",
+      "at": "2026-12-07T15:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-06T19:00:55.469489+05:30",
   "weekly": {
     "followers": 3,

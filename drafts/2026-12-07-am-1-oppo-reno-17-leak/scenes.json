@@ -1,0 +1,79 @@
+[
+ {
+  "line": "A leaked poster reveals the OPPO Reno 17 launch date.",
+  "kicker": "HOOK",
+  "fact": "OPPO Reno 17 launch leaked?",
+  "detail": "Unconfirmed global leak online",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a sleek modern smartphone outdoors in bright daylight",
+  "search": "modern smartphone",
+  "dur": 3.81
+ },
+ {
+  "line": "Promotional countdowns point to a global release on December 23.",
+  "kicker": "HOOK",
+  "fact": "OPPO Reno 17 launch leaked?",
+  "detail": "Unconfirmed global leak online",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands holding a newly released smartphone in a bright environment",
+  "search": "hands holding smartphone",
+  "dur": 4.02
+ },
+ {
+  "line": "Geekbench leaks show a Snapdragon 7 Gen 4 processor inside.",
+  "kicker": "THE SPECS",
+  "fact": "Snapdragon 7 Gen 4 chip",
+  "detail": "12GB RAM leaked on Geekbench",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern smartphone held horizontally showing thin bezels in bright daylight",
+  "search": "smartphone back camera",
+  "dur": 4.25
+ },
+ {
+  "line": "Leaked files also show a 50 megapixel ultra clear camera system.",
+  "kicker": "THE SPECS",
+  "fact": "Snapdragon 7 Gen 4 chip",
+  "detail": "12GB RAM leaked on Geekbench",
+  "card": "Promotional leaks list an Ultra-Clear 50MP camera system and 4K HDR steady video recording.",
+  "card_source": "Livemint",
+  "prompt": "Close shot of a mobile camera lens on a premium smartphone background",
+  "search": "mobile phone camera lens",
+  "dur": 4.52
+ },
+ {
+  "line": "The phone was spotted on India's BIS certification database recently.",
+  "kicker": "INDIA ANGLE",
+  "fact": "BIS certification spotted",
+  "detail": "India launch date not set",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian professional using a smartphone while standing on a bright city street",
+  "search": "person using phone outdoors",
+  "dur": 4.08
+ },
+ {
+  "line": "Would you upgrade to the Reno 17 this season?",
+  "kicker": "OUR TAKE",
+  "fact": "Worth waiting for?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern smartphone on a clean desk surface with natural afternoon light",
+  "search": "smartphone product photography",
+  "dur": 2.77
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Worth waiting for?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding up a sleek smartphone against a clean bright studio setup",
+  "search": "smartphone studio shot",
+  "dur": 3.31
+ }
+]
