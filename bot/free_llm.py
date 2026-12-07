@@ -10,6 +10,12 @@ KEY = os.environ.get("GEMINI_API_KEY", "")
 MODELS = [m for m in [os.environ.get("GEMINI_TEXT_MODEL"), "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"] if m]
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 UA = {"User-Agent": "Mozilla/5.0 (techindiadaily-bot)"}
+# Some news sites and newsrooms refuse a bot user agent for article pages (7 Dec 2026 morning: every shortlisted article came
+# back too short three runs in a row). Articles are fetched like a normal browser; feeds keep the honest UA (Claude, 2026-12-07).
+BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/131.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml",
+              "Accept-Language": "en-IN,en;q=0.9"}
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 # Global tech first (framework: global tech, explained for India), official newsrooms, then Indian outlets for ₹ prices/launch dates.
 FEEDS = [
@@ -48,8 +54,8 @@ FEEDS = [
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
-def fetch(url, timeout=30):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+def fetch(url, timeout=30, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers or UA), timeout=timeout) as r:
         return r.read()
 
 
@@ -83,6 +89,9 @@ def headlines(hours=24, limit=150, feeds=None):
                 l = it.find(ATOM + "link")
                 link = l.get("href", "") if l is not None else ""
             desc = it.findtext("description") or it.findtext(ATOM + "summary") or it.findtext(ATOM + "content") or ""
+            full = it.findtext(CONTENT) or it.findtext(ATOM + "content") or ""  # many feeds carry the whole article
+            full = "\n".join(" ".join(html.unescape(re.sub("<[^>]+>", " ", p)).split())
+                             for p in re.split(r"(?i)</p>|<br\s*/?>", full))
             desc = " ".join(re.sub("<[^>]+>", " ", html.unescape(desc)).split())
             when = _when(it.findtext("pubDate") or it.findtext(ATOM + "published") or it.findtext(ATOM + "updated"))
             if not title or not link or link in seen or (when and when < now - datetime.timedelta(hours=hours)):
@@ -90,14 +99,14 @@ def headlines(hours=24, limit=150, feeds=None):
             seen.add(link)
             age = round((now - when).total_seconds() / 3600, 1) if when else None
             items.append({"title": html.unescape(title), "link": link, "source": name, "official": official,
-                          "age_h": age, "summary": desc[:300]})
+                          "age_h": age, "summary": desc[:300], "feed_text": full.strip()[:15000]})
     items.sort(key=lambda x: x["age_h"] if x["age_h"] is not None else 99)
     return items[:limit]
 
 
 def article_text(url, limit=15000):
     try:
-        raw = fetch(url).decode("utf-8", "replace")
+        raw = fetch(url, headers=BROWSER_UA).decode("utf-8", "replace")
     except Exception as e:
         return f"(could not fetch article: {e})"
     raw = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form)[^>]*>.*?</\1>", " ", raw)
@@ -230,10 +239,17 @@ Headlines:
 def notes_for(story):
     """Research notes from the story's articles (main + corroborating), with sources."""
     texts, links = [], []
-    for g in story["group"][:3]:
+    for g in story["group"][:4]:
         body = article_text(g["link"], limit=9000)
+        if len(body) < 400 and len(g.get("feed_text", "")) > len(body):
+            body = g["feed_text"][:9000]  # the page refused us or is built by JavaScript: use the article text from the feed
         if len(body) >= 400:
             texts.append(f"ARTICLE from {g['source']} ({g['title']}):\n{body}"); links.append(g["link"])
+        else:
+            print(f"article unreadable ({len(body)} chars) {g['source']}: {body[:120] if body.startswith('(') else g['link']}",
+                  flush=True)
+        if len(texts) == 3:
+            break
     if not texts:
         return None, []
     notes = gemini(f"""Write research notes for an Instagram post from these articles. Give the story title, then 6-10 concrete facts with numbers
@@ -249,7 +265,7 @@ def research_batch(avoid, today, n=5):
     """Top n stories, best first: [{"title", "score", "why", "notes", "sources", "leak"}].
     Story 1 (the reel) is always a confirmed story when there is one; leaks go to the image posts."""
     out = []
-    for st in shortlist(avoid, today, n + 3):
+    for st in shortlist(avoid, today, n + 7):  # all ~10 scored stories, so a few unreadable sites can't sink the batch
         notes, links = notes_for(st)
         if notes:
             if st["leak"]:

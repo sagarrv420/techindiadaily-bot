@@ -383,6 +383,23 @@ def publish_item(state, chat, item):
                   "Your approved posts stay in the queue. Send /resume to try earlier.")
         save_state(state)
         return
+    if META_BLOCK.search(out):
+        # Meta locked the app/developer account ("API access blocked", code 200 / subcode 5258005, 7 Dec 2026): every call
+        # fails before anything is uploaded, and only Sagar can lift it in the Meta developer site. Keep the post queued,
+        # don't spend its retry, tell Sagar once, and try again at each check until it works (Claude, 2026-12-07).
+        q.insert(0, item)
+        state["last_publish"] = prev_publish
+        if not state.get("meta_blocked"):
+            state["meta_blocked"] = now().isoformat()
+            say(chat, "⛔ Meta has blocked the bot's access to Instagram (\"API access blocked\"). Nothing was posted, and "
+                      "the post stays in the queue.\n\nTo fix it: open developers.facebook.com on your phone, log in with the "
+                      "Facebook account that owns the app, and complete any security check or verification it asks for "
+                      "(also check the app's dashboard and business.facebook.com for a notice). The bot tries again every "
+                      "30 minutes and tells you as soon as posting works.")
+        save_state(state)
+        return
+    if state.pop("meta_blocked", None):
+        say(chat, "✅ Meta's block is gone: the bot can reach Instagram again.")
     pend = re.search(r"PENDING_CONTAINER: (\d+)", out)
     if pend and not m:
         same = item.get("container") == pend.group(1)  # a new container means the video was uploaded again just now
@@ -428,6 +445,7 @@ def publish_item(state, chat, item):
     save_state(state)
 
 
+META_BLOCK = re.compile(r"API access blocked|\b5258005\b")  # Meta-side app/account lock, not a post problem
 BLOCK_PAUSE_H = 12  # Instagram "action is blocked" (anti-spam): stop posting this long, retrying only makes it worse
 
 
