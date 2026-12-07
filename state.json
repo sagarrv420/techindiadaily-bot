@@ -211,27 +211,24 @@
       "batch": "2026-12-07-am",
       "created": "2026-12-07T07:35:30.236471+05:30",
       "leak": true,
-      "msg_id": 191
+      "msg_id": 191,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgomdiSyE4J/"
+      }
     }
   },
   "queue": [
-    {
-      "draft": "2026-12-07-am-1-oppo-reno-17-leak",
-      "what": "reel",
-      "at": "2026-12-07T09:00:00+05:30"
-    },
     {
       "draft": "2026-12-07-am-1-oppo-reno-17-leak",
       "what": "carousel",
       "at": "2026-12-07T15:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-06T19:00:55.469489+05:30",
+  "last_publish": "2026-12-07T10:14:36.002217+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
     "week": "2026-W49"
   },
-  "recap_tried": "2026-12-06",
-  "meta_blocked": "2026-12-07T10:00:53.838286+05:30"
+  "recap_tried": "2026-12-06"
 }
