@@ -204,7 +204,7 @@
       }
     },
     "2026-12-07-am-1-oppo-reno-17-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "OPPO Reno 17 Series Global Launch and Specs Leaked",
       "kind": "main",
       "rank": 1,
@@ -213,18 +213,13 @@
       "leak": true,
       "msg_id": 191,
       "links": {
-        "reel": "https://www.instagram.com/reel/DgomdiSyE4J/"
+        "reel": "https://www.instagram.com/reel/DgomdiSyE4J/",
+        "carousel": "https://www.instagram.com/p/DgpHOHKF6pv/"
       }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-07-am-1-oppo-reno-17-leak",
-      "what": "carousel",
-      "at": "2026-12-07T15:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-07T10:14:36.002217+05:30",
+  "queue": [],
+  "last_publish": "2026-12-07T15:00:52.598191+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
