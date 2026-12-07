@@ -1,0 +1,22 @@
+name: News sources check (read-only)
+# Fetches every news feed and one article from each, prints what works, and a dry-run shortlist.
+# Posts nothing, sends nothing to Telegram, commits nothing (Claude, 2026-12-07).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["bot/free_llm.py", "bot/check_feeds.py", ".github/workflows/test-feeds.yml"]
+permissions: { contents: read }
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check feeds
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SHORTLIST: "1"
+        run: python bot/check_feeds.py
