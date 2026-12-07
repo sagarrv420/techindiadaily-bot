@@ -204,7 +204,7 @@
       }
     },
     "2026-12-07-am-1-oppo-reno-17-leak": {
-      "status": "failed",
+      "status": "approved",
       "title": "OPPO Reno 17 Series Global Launch and Specs Leaked",
       "kind": "main",
       "rank": 1,
@@ -215,6 +215,11 @@
     }
   },
   "queue": [
+    {
+      "draft": "2026-12-07-am-1-oppo-reno-17-leak",
+      "what": "reel",
+      "at": "2026-12-07T09:00:00+05:30"
+    },
     {
       "draft": "2026-12-07-am-1-oppo-reno-17-leak",
       "what": "carousel",
