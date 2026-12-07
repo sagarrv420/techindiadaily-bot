@@ -216,10 +216,29 @@
         "reel": "https://www.instagram.com/reel/DgomdiSyE4J/",
         "carousel": "https://www.instagram.com/p/DgpHOHKF6pv/"
       }
+    },
+    "2026-12-07-pm-1-oneplus-pad-go-2r-launch": {
+      "status": "approved",
+      "title": "OnePlus Pad Go 2r Launching in India on Dec 9 with 11,000mAh Battery",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-07-pm",
+      "created": "2026-12-07T20:40:52.026214+05:30",
+      "leak": false,
+      "msg_id": 207,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgpuJmUhfgn/"
+      }
     }
   },
-  "queue": [],
-  "last_publish": "2026-12-07T15:00:52.598191+05:30",
+  "queue": [
+    {
+      "draft": "2026-12-07-pm-1-oneplus-pad-go-2r-launch",
+      "what": "carousel",
+      "at": "2026-12-07T20:00:00+05:30"
+    }
+  ],
+  "last_publish": "2026-12-07T20:41:01.989751+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",

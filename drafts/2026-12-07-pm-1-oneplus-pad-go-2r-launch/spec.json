@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "NEW LAUNCH",
+   "big": "OnePlus Pad Go 2r Launching Dec 9",
+   "mid": "11,000 mAh battery & 12.61 inch screen 📱",
+   "small": "Swipe to see specs, battery details & sales date...",
+   "foot": "Source: Livemint",
+   "icon": "📱",
+   "prompt": "A modern metallic silver tablet sitting on a clean wooden table with a digital stylus pen next to it in bright natural sunlight",
+   "search": "modern tablet device"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BATTERY",
+   "big": "11,000",
+   "mid": "mAh battery with 45W charging",
+   "small": "OnePlus claims it gives up to 14.1 hours of YouTube streaming and 17.4 hours of learning with Google Gemini on a single charge.",
+   "foot": "Source: Livemint (company figures)",
+   "icon": "🔋",
+   "prompt": "A sleek silver tablet displaying vibrant video content resting on a modern desk",
+   "search": "tablet battery power"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "DISPLAY & AI",
+   "big": "12.61\"",
+   "mid": "2.4K display with bundled stylus",
+   "small": "Features a 90Hz refresh rate and comes bundled in the box with a Smart Stylus having 4,096 levels of pressure sensitivity.",
+   "foot": "Source: Gadgets360",
+   "icon": "✏️",
+   "prompt": "An Indian artist using a digital stylus pen to sketch on a large tablet screen in a bright daylight room",
+   "search": "stylus drawing tablet"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA LAUNCH",
+   "big": "DEC 9",
+   "mid": "India launch date confirmed",
+   "small": "Open sales start on December 16, 2026. Official India price will be revealed at launch. Powered by Helio G200 Ultra with 4G LTE support.",
+   "foot": "Source: GSMArena",
+   "icon": "🇮🇳",
+   "prompt": "An Indian college student using a modern tablet outdoors in a sunny campus courtyard",
+   "search": "student using tablet"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will you buy this big-battery tablet?",
+   "mid": "Yes 📱 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "A tablet resting on an organized study desk next to a notebook in warm daylight",
+   "search": "tablet on desk"
+  }
+ ]
+}

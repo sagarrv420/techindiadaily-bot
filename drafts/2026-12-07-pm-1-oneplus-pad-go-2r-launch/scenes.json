@@ -1,0 +1,79 @@
+[
+ {
+  "line": "OnePlus is launching a massive tablet in India on December nine.",
+  "kicker": "HOOK",
+  "fact": "New OnePlus tablet incoming",
+  "detail": "Dec 9 launch in India",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian student using a sleek modern tablet while sitting in a sunny courtyard",
+  "search": "watching video on tablet",
+  "dur": 3.92
+ },
+ {
+  "line": "The Pad Go 2r packs an eleven thousand mAh battery inside.",
+  "kicker": "HOOK",
+  "fact": "New OnePlus tablet incoming",
+  "detail": "Dec 9 launch in India",
+  "card": "",
+  "card_source": "",
+  "prompt": "A metallic silver tablet resting on a wooden desk next to a coffee cup in bright morning light",
+  "search": "person drawing on tablet",
+  "dur": 3.76
+ },
+ {
+  "line": "You get a twelve point six inch display and MediaTek processor.",
+  "kicker": "THE SPECS",
+  "fact": "12.61-inch 2.4K screen",
+  "detail": "Helio G200 Ultra, stylus bundled",
+  "card": "The OnePlus Pad Go 2r comes with a bundled Smart Stylus featuring 4,096 levels of pressure sensitivity.",
+  "card_source": "Livemint",
+  "prompt": "An Indian designer using a stylus pen on a tablet screen in a bright modern office",
+  "search": "person drawing on tablet",
+  "dur": 3.67
+ },
+ {
+  "line": "OnePlus claims it streams YouTube for over fourteen hours non stop.",
+  "kicker": "THE BATTERY",
+  "fact": "11,000 mAh mega battery",
+  "detail": "45W charging, 27W reverse charge",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person relaxing on a sofa while watching video on a large handheld tablet in bright daylight",
+  "search": "watching video on tablet",
+  "dur": 4.06
+ },
+ {
+  "line": "Official sales start December sixteen, but pricing is not announced yet.",
+  "kicker": "INDIA LAUNCH",
+  "fact": "Sales start Dec 16",
+  "detail": "India price not revealed yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian student opening a technology gadget box at a wooden study desk in daytime",
+  "search": "shopping online tablet",
+  "dur": 4.51
+ },
+ {
+  "line": "Will an eleven thousand mAh battery make this your next tablet?",
+  "kicker": "OUR TAKE",
+  "fact": "Buy or pass?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian young professional holding a large tablet in a modern brightly lit office setting",
+  "search": "person holding tablet",
+  "dur": 3.52
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Buy or pass?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian youth smiling while looking at a smartphone screen in bright natural daylight outdoors",
+  "search": "person looking at phone",
+  "dur": 3.31
+ }
+]
