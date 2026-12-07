@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "DATA LEAK",
+   "big": "Leaked: DoorDash breach hits 273M",
+   "mid": "AI tools used in massive hack 🚨",
+   "small": "Swipe to see what data was leaked",
+   "foot": "Source: Engadget, TechCrunch",
+   "prompt": "A modern corporate glass building exterior under bright daylight, clean daylight architectural photo",
+   "search": "corporate building daylight",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "273M accounts exposed",
+   "small": "• Hackers used AI to breach network\n• Leaked names, emails & home addresses\n• Total records exceed 56M active users\n• 56% emails in Have I Been Pwned DB\n• DoorDash confirmed no card data stolen",
+   "foot": "Source: Engadget, TechCrunch",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "WHY IT MATTERS",
+   "big": "Check your data safety",
+   "mid": "Have you checked your breach status? 👇",
+   "small": "• Hack occurred in November 2026\n• Disclosed scope in early December 2026\n• 2019 leak exposed 4.9 million records\n• DoorDash patched affected systems",
+   "foot": "Source: Engadget, TechCrunch",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

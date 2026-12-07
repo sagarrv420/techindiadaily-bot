@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "GOOGLE PHOTOS",
+   "big": "Your 2026 Year in Photos is Here 📸",
+   "mid": "Google launches Photos Recap 2026 ✨",
+   "small": "Swipe to see what's new...",
+   "foot": "Source: 9to5Google",
+   "icon": "📸",
+   "prompt": "Indian woman looking at her smartphone memory gallery in a cozy bright living room, warm morning light, lifestyle photography",
+   "search": "person looking at smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "BY THE NUMBERS",
+   "big": "1.7B",
+   "mid": "monthly users worldwide",
+   "small": "Google Photos has over 1.7 billion active users each month, storing a massive 10+ trillion photos and videos globally.",
+   "foot": "Source: Google Blog (company figures)",
+   "icon": "📊",
+   "prompt": "A modern Indian family smiling together outdoors while taking a group selfie on a smartphone, sunny day, clear focus",
+   "search": "group taking smartphone photo"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "AI FEATURES",
+   "big": "Gemini",
+   "mid": "powers personalized captions",
+   "small": "If Gemini is enabled, the 2026 Recap generates smart captions and custom story themes based on your photo patterns.",
+   "foot": "Source: Android Authority",
+   "icon": "🤖",
+   "prompt": "An Indian college student holding a smartphone outdoors in a city park, reviewing digital memories on screen, daytime",
+   "search": "young man holding smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "CUSTOMIZATION",
+   "big": "Android",
+   "mid": "and iOS rollout active now",
+   "small": "You can swap photos, hide specific people, pick music, and apply CapCut templates directly inside the Google Photos app.",
+   "foot": "Source: 9to5Google",
+   "icon": "📱",
+   "prompt": "Hands holding a mobile phone in a brightly lit room showing photo editing, natural daylight, soft focus background",
+   "search": "hands holding smartphone"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Have you checked your 2026 photo recap yet?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "❓",
+   "prompt": "A colorful photo collage vibe, cozy sunset lighting on an Indian city street, high quality candid photo",
+   "search": "city sunset portrait"
+  }
+ ]
+}

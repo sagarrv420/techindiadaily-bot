@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google Photos just launched its 2026 recap for 1.7 billion users.",
+  "kicker": "HOOK",
+  "fact": "1.7B users get 2026 Recap",
+  "detail": "Google Photos 2026 recap rolling out now",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian woman holding a mobile phone and scrolling through photo memories outdoors, bright daylight, realistic photo",
+  "search": "person looking at smartphone",
+  "dur": 5.76
+ },
+ {
+  "line": "The feature compiles your top moments and video memories from this year.",
+  "kicker": "HOOK",
+  "fact": "1.7B users get 2026 Recap",
+  "detail": "Google Photos 2026 recap rolling out now",
+  "card": "",
+  "card_source": "",
+  "prompt": "Friends in India sitting at a outdoor cafe smiling while viewing smartphone screen together, sunny day",
+  "search": "friends around smartphone",
+  "dur": 4.03
+ },
+ {
+  "line": "It calculates stats like selfie totals and your most photographed friends.",
+  "kicker": "THE DETAILS",
+  "fact": "10 trillion photos stored",
+  "detail": "Calculates selfie totals and top friends",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian man taking a selfie outdoors in a park, natural sunlight, crisp image",
+  "search": "person taking selfie",
+  "dur": 4.36
+ },
+ {
+  "line": "Google says its platform now holds over ten trillion photos worldwide.",
+  "kicker": "THE DETAILS",
+  "fact": "10 trillion photos stored",
+  "detail": "Calculates selfie totals and top friends",
+  "card": "Google claims over 1.7 billion monthly active users store more than 10 trillion photos and videos on its platform.",
+  "card_source": "Google Blog",
+  "prompt": "A modern data center interior with rows of blue LED illuminated server racks, wide angle view",
+  "search": "data center servers",
+  "dur": 4.33
+ },
+ {
+  "line": "Gemini AI adds custom story themes and automated personalized captions.",
+  "kicker": "AI TOUCH",
+  "fact": "Gemini AI captions",
+  "detail": "Custom themes, music and CapCut edits",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian professional reviewing photos on a sleek smartphone in a modern office environment, daylight",
+  "search": "person holding smartphone",
+  "dur": 4.89
+ },
+ {
+  "line": "You can customize clips and block unwanted people before sharing.",
+  "kicker": "AI TOUCH",
+  "fact": "Gemini AI captions",
+  "detail": "Custom themes, music and CapCut edits",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close shot of hands holding smartphone customizing video templates, natural indoor lighting",
+  "search": "hands holding smartphone",
+  "dur": 3.81
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you check your recap?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a lively Indian city street at golden hour, vivid colors, realistic news style photo",
+  "search": "mumbai city street",
+  "dur": 3.31
+ }
+]

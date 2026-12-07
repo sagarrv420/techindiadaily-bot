@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "BUSINESS",
+   "big": "Tesla & SpaceX call off merger",
+   "mid": "Trillion-dollar deal cancelled ❌",
+   "small": "Swipe for full details & numbers ➡️",
+   "foot": "Source: TechCrunch, Engadget",
+   "prompt": "A sleek modern Electric Vehicle parked outside a space rocket center daylight wide shot sharp focus no text",
+   "search": "rocket and electric car"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "THE DETAILS",
+   "big": "Valuation disagreement",
+   "small": "• Dec 7, 2026: Merger talks officially ended\n• Musk aimed to finish deal by Christmas 2026\n• Tesla stock dropped 9-10% to $368 per share\n• Analyst: Tesla needed >$475 per share\n• Committees formed in Oct 2026 failed",
+   "foot": "Source: TechCrunch, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "KEY NUMBERS",
+   "big": "Massive scale & future plans",
+   "small": "• SpaceX merged with xAI for $1.25T in Feb 2026\n• SpaceX went public in June 2026\n• Deploying 1M satellites for Starmind AI\n• Self-driving cabs priced at $30,000\n• Monthly usage fee for cabs set at $300",
+   "foot": "Source: TechCrunch, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "WHY IT MATTERS",
+   "big": "Not announced for India",
+   "mid": "Should Tesla and SpaceX merge? 👇",
+   "small": "• India launch date is not announced yet\n• India pricing is not announced yet\n• Global megadeal cancelled on Dec 7, 2026\n• Tesla stock settled at $368 per share",
+   "foot": "Source: TechCrunch, Engadget",
+   "image": "none.png"
+  }
+ ]
+}

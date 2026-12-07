@@ -230,9 +230,60 @@
         "reel": "https://www.instagram.com/reel/DgpuJmUhfgn/",
         "carousel": "https://www.instagram.com/p/Dgpz3xIloGu/"
       }
+    },
+    "2026-12-08-am-1-google-photos-recap-2026": {
+      "status": "approved",
+      "title": "Google Photos Rolls Out 3rd Annual 2026 Recap Globally",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-08-am",
+      "created": "2026-12-08T05:27:45.813397+05:30",
+      "leak": false,
+      "msg_id": 219
+    },
+    "2026-12-08-am-2-doordash-data-breach-leak-2026": {
+      "status": "approved",
+      "title": "Leaked: DoorDash Data Breach Exposes 273 Million User Records",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-08-am",
+      "created": "2026-12-08T05:28:55.996228+05:30",
+      "leak": true,
+      "msg_id": 223
+    },
+    "2026-12-08-am-3-tesla-spacex-merger-cancelled": {
+      "status": "approved",
+      "title": "Tesla and SpaceX Call Off Trillion-Dollar Merger Negotiations Over Valuation Disagreements",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-08-am",
+      "created": "2026-12-08T05:29:25.734582+05:30",
+      "leak": false,
+      "msg_id": 228
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-08-am-1-google-photos-recap-2026",
+      "what": "reel",
+      "at": "2026-12-08T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-am-2-doordash-data-breach-leak-2026",
+      "what": "image",
+      "at": "2026-12-08T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-am-1-google-photos-recap-2026",
+      "what": "carousel",
+      "at": "2026-12-08T15:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-am-3-tesla-spacex-merger-cancelled",
+      "what": "image",
+      "at": "2026-12-08T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-07T21:30:56.122684+05:30",
   "weekly": {
     "followers": 3,
