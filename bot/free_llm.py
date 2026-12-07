@@ -50,6 +50,15 @@ FEEDS = [
     ("The Hindu Tech", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", False),
     ("Inc42", "https://inc42.com/feed/", False),
     ("MediaNama", "https://www.medianama.com/feed/", False),  # Indian tech policy: UPI, SIM, telecom and data rules
+    # Indian startup news (Sagar, 2026-12-07). Each checked with bot/check_feeds.py on GitHub: feed works and articles read.
+    # Left out: ET Startups (article pages unreadable), Trak.in/Techcircle/HT Tech (broken or stale feeds),
+    # Moneycontrol/Business Standard/Indian Express (403 to servers).
+    ("Indian Startup News", "https://indianstartupnews.com/rss", False),
+    ("Entrackr", "https://entrackr.com/rss", False),
+    ("YourStory", "https://yourstory.com/feed", False),
+    ("StartupTalky", "https://startuptalky.com/rss/", False),
+    ("Analytics India Mag", "https://analyticsindiamag.com/feed/", False),  # Indian AI industry; articles come from the feed text
+    ("TechPP", "https://techpp.com/feed/", False),
 ]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
