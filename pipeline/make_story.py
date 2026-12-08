@@ -179,6 +179,26 @@ def gradient(path):
            f"format=rgba,geq=r=0:g=0:b=0:a='{a}'", "-frames:v", "1", path])
 
 
+def spoken(t):
+    """Hook text as it should be read aloud: ₹75k -> 75 thousand rupees."""
+    t = re.sub(r"₹\s?([\d,.]+)\s?[kK]\b", r"\1 thousand rupees", t)
+    t = re.sub(r"₹\s?([\d,.]+)\s?(lakh|crore)?", lambda m: f"{m.group(1)} {m.group(2) or ''} rupees".replace("  ", " "), t)
+    return " ".join(t.split())
+
+
+def say_hook_first(scenes, hook):
+    """The voice opens on the on-screen hook. Gemini kept writing a plain first line ("Google Photos just launched...")
+    under a sharp on-screen question; both 8 Dec reels did. If line 1 doesn't already say the hook, the hook is read
+    out first (Claude, from Sagar's reel review, 2026-12-08)."""
+    if not hook or not scenes:
+        return
+    words = {w for w in re.findall(r"[a-z0-9]+", hook.lower()) if len(w) > 3}
+    first = set(re.findall(r"[a-z0-9]+", scenes[0]["line"].lower()))
+    if words and len(words & first) >= 0.6 * len(words):
+        return
+    scenes.insert(0, dict(scenes[0], line=spoken(hook), card="", card_source=""))
+
+
 def main():
     d = sys.argv[1]
     scenes = [s for s in json.load(open(os.path.join(d, "scenes.json"))) if s.get("line", "").strip()]
@@ -187,6 +207,8 @@ def main():
     work = os.path.join(d, "short")
     os.makedirs(work, exist_ok=True)
     slides = sorted(glob.glob(os.path.join(d, "slide-*.png")) + glob.glob(os.path.join(d, "bg-*.png")))
+
+    say_hook_first(scenes, hook)
 
     # 1. voice per line; speed up a little if the whole thing would pass MAX_LEN
     for i, s in enumerate(scenes):

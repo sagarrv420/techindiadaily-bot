@@ -14,12 +14,15 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 # Slots sit on :00/:30 because the poll workflow checks at those times.
 BATCHES = {
     "am": {"name": "Morning", "icon": "☀️", "draft": "06:00", "approve_by": "09:00",
-           "slots": {"reel": "09:00", 2: "12:30", "carousel": "15:00", 3: "17:00"}},
+           "slots": {"reel": "09:00", 2: "12:30", 3: "15:00", 4: "17:00", "carousel": "15:00"}},
     "pm": {"name": "Evening", "icon": "🌙", "draft": "15:00", "approve_by": "18:00",
-           "slots": {"reel": "18:00", "carousel": "20:00", 2: "21:30", 3: "07:30"}},
+           "slots": {"reel": "18:00", 2: "20:00", 3: "21:30", 4: "07:30", "carousel": "20:00"}},
 }
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
-BATCH_SIZE = 3  # stories per batch
+# The reel's story is no longer reposted as a carousel: viewers saw the same story twice a day (Claude, from Sagar's
+# reel review, 2026-12-08). Its old carousel slot now carries a 4th story as an image post, so a batch is still 4 posts.
+# "carousel" stays in the slots only for items queued before this change.
+BATCH_SIZE = 4  # stories per batch: 1 reel + 3 image posts
 MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
 REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~30 s chapter explainer (Sagar chose 30 s over 50 s, 2026-12-06); short = <30 s
 POST_HOURS = (7, 23)  # IST [from, to): nothing posts between 11 PM and 7 AM, even late items (Claude, 2026-12-07)
@@ -129,7 +132,7 @@ def schedule_lines(batch, n=BATCH_SIZE):
         t = slot_at(batch, what, rank)
         nxt = " (next day)" if t.date() > datetime.date.fromisoformat(str(batch)[:10]) else ""
         return fmt_slot(slot_hhmm(batch, what, rank)) + nxt
-    posts = [(slot_at(batch, "reel"), f"1️⃣ Reel {when('reel')}"), (slot_at(batch, "carousel"), f"1️⃣ Carousel {when('carousel')}")]
+    posts = [(slot_at(batch, "reel"), f"1️⃣ Reel {when('reel')}")]
     posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1)]
     return [line for _, line in sorted(posts)]
 
@@ -188,13 +191,13 @@ def say(chat, text, buttons=None):
 
 
 def send_draft(chat, draft_id, d, info=None):
-    """Send one draft with its buttons. main = carousel album + reel video; single = image(s); recap = reel video."""
+    """Send one draft with its buttons. main and recap = reel video (no carousel since 2026-12-08); single = image(s)."""
     info = info or {}
     kind, rank = info.get("kind", "main"), info.get("rank", 1)
     auto = auto_mode()
     slides = sorted((f for f in os.listdir(d) if f.startswith("slide-") and f.endswith(".png")), key=lambda f: int(f[6:-4]))
-    if kind == "recap":
-        pass  # the weekly recap goes out as a reel only, so only the video is shown
+    if kind in ("recap", "main"):
+        pass  # reels go out as a reel only, so only the video is shown
     elif len(slides) == 1:
         tg("sendPhoto", {"chat_id": chat}, files={"photo": os.path.join(d, slides[0])}, timeout=120)
     else:
@@ -214,9 +217,9 @@ def send_draft(chat, draft_id, d, info=None):
     else:
         head_extra = ""
     if kind == "main":
-        head = f"1️⃣ REEL + CAROUSEL · {draft_id}"
+        head = f"1️⃣ REEL · {draft_id}"
         b = info.get("batch")
-        when = f"{'Autopilot posts' if auto else 'If approved:'} reel at {fmt_slot(slot_hhmm(b, 'reel'))}, carousel at {fmt_slot(slot_hhmm(b, 'carousel'))} IST."
+        when = f"{'Autopilot posts' if auto else 'If approved:'} reel at {fmt_slot(slot_hhmm(b, 'reel'))} IST."
         buttons = [[{"text": "✅ Approve", "callback_data": f"approve:{draft_id}"},
                     {"text": "❌ Reject (use story 2)", "callback_data": f"reject:{draft_id}"}]]
     elif kind == "recap":

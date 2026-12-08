@@ -7,11 +7,11 @@ usual slot, or dropped with a note if a check fails; Telegram only reports. ❌ 
   /pause  -> stop all posting until /resume                 /resume -> post again
 Buttons (manual mode):
   ✅ Approve                 -> queue the post for its time slot (common.BATCHES, IST)
-  ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel + carousel
+  ❌ Reject (use story 2)    -> reel story dropped; the best remaining story becomes the reel
   ⏭ Skip                    -> single-image post dropped for the day
 Commands from the owner chat:
   /batch   -> make a full batch now (3 stories; morning batch before noon IST, evening batch after)
-  /draft   -> make one extra reel + carousel draft now
+  /draft   -> make one extra reel draft now
   /status  -> pending drafts and the publishing queue
   /postnow -> post everything already approved right away (ignores the time slots); also "post now"
   /approveall -> approve every pending draft for its usual slot; also "approve all"
@@ -54,7 +54,8 @@ def approve(state, chat, draft_id, auto=False):
     q = state.setdefault("queue", [])
     b, rank = info.get("batch"), info.get("rank")
     kind = info.get("kind", "main")
-    items = {"main": ["reel", "carousel"], "recap": ["reel"]}.get(kind, ["image"])  # the weekly recap is a reel only
+    # The reel story is a reel only; its carousel repeated the same story later the same day (2026-12-08)
+    items = {"main": ["reel"], "recap": ["reel"]}.get(kind, ["image"])
     msg = []
     for what in items:
         at = slot_at(b, what, rank)  # a slot that has already passed goes out in the next free check
@@ -517,7 +518,7 @@ def main():
             if not owner(state) and text.lower().startswith(("/start", "hi")) and msg["chat"]["type"] == "private":
                 state["owner_chat_id"] = chat
                 say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
-                          "(approve by 6 PM). Story 1 is a reel + carousel, stories 2-3 are image posts.\n"
+                          "(approve by 6 PM). Story 1 is a reel, stories 2-4 are image posts.\n"
                           "Commands: /batch (new batch now), /draft (one extra reel), /status, /report, /youtube.")
                 continue
             if chat != str(owner(state)): continue
@@ -591,7 +592,7 @@ def main():
             spare = spare_story(state, info.get("batch"))
             if spare:
                 drop(state, spare, "promoted")
-                say(chat, "❌ Rejected. Making the next story into the reel + carousel, give me a few minutes...")
+                say(chat, "❌ Rejected. Making the next story into the reel, give me a few minutes...")
                 make_draft(["--promote", spare])
             else:
                 say(chat, "❌ Rejected. No other story left in this batch; send /draft for a fresh one.")
@@ -602,7 +603,7 @@ def main():
             say(chat, "🛠 Making a new batch of 3 stories, this takes 10-20 minutes...")
             make_draft(["--batch"])
         elif act == "new":
-            say(chat, "🛠 Making a new reel + carousel draft, give me a few minutes...")
+            say(chat, "🛠 Making a new reel draft, give me a few minutes...")
             make_draft()
         elif act == "postnow":
             publish_all_now(state, chat)
