@@ -20,8 +20,8 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
         ⏭ Skip                   -> (image post) dropped from the batch
         reply to a post           -> edit request ("make the headline shorter"), redrafted and re-sent
    6. Publish (IST), up to 8 posts a day, nothing between 11 PM and 7 AM:
-        Morning batch (approve by 9 AM):  reel 9:00 AM · story 2 12:30 PM · carousel 3:00 PM · story 3 5:00 PM
-        Evening batch (approve by 6 PM):  reel 6:00 PM · carousel 8:00 PM · story 2 9:30 PM · story 3 7:30 AM (next day)
+        Morning batch (approve by 9 AM):  reel 9:00 AM · reel 12:30 PM · story 3 3:00 PM · story 4 5:00 PM
+        Evening batch (approve by 6 PM):  reel 6:00 PM · story 2 8:00 PM · story 3 9:00 PM · story 4 10:00 PM
       At most one post per check and never two within 45 minutes, so late approvals don't go out in bulk.
       About 45 minutes before each deadline the bot reminds you of drafts still waiting.
 ```

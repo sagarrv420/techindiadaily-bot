@@ -173,7 +173,7 @@ def auto_approve(state, chat):
             if spare:
                 drop(state, spare, "promoted")
                 say(chat, f"🤖 Not posting {k}: {why}. Story {state['drafts'][spare].get('rank', 2)} becomes the reel instead.")
-                make_draft(["--promote", spare])
+                make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
             else:
                 say(chat, f"🤖 Not posting {k}: {why}. No other story left in this batch, so this reel slot stays empty.")
         else:
@@ -518,7 +518,7 @@ def main():
             if not owner(state) and text.lower().startswith(("/start", "hi")) and msg["chat"]["type"] == "private":
                 state["owner_chat_id"] = chat
                 say(chat, "✅ Linked! Two batches a day arrive here: around 6 AM IST (approve by 9 AM) and around 3 PM IST "
-                          "(approve by 6 PM). Story 1 is a reel, stories 2-4 are image posts.\n"
+                          "(approve by 6 PM). Morning stories 1-2 and evening story 1 are reels, the rest image posts.\n"
                           "Commands: /batch (new batch now), /draft (one extra reel), /status, /report, /youtube.")
                 continue
             if chat != str(owner(state)): continue
@@ -593,14 +593,14 @@ def main():
             if spare:
                 drop(state, spare, "promoted")
                 say(chat, "❌ Rejected. Making the next story into the reel, give me a few minutes...")
-                make_draft(["--promote", spare])
+                make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
             else:
                 say(chat, "❌ Rejected. No other story left in this batch; send /draft for a fresh one.")
         elif act == "skip":
             drop(state, arg, "skipped")
             say(chat, f"⏭ Skipped {arg}.")
         elif act == "batch":
-            say(chat, "🛠 Making a new batch of 3 stories, this takes 10-20 minutes...")
+            say(chat, "🛠 Making a new batch of 4 stories, this takes 10-20 minutes...")
             make_draft(["--batch"])
         elif act == "new":
             say(chat, "🛠 Making a new reel draft, give me a few minutes...")
