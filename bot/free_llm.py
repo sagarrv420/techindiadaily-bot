@@ -348,7 +348,8 @@ def ai_bulletin(today, days=7, most=5):
                         f"{x['summary'][:140]}" for i, x in enumerate(items[-150:]))
     items = items[-150:]
     picks = json.loads(gemini(f"""Today is {today} (India time). From these AI headlines of the last {days} days, pick the {most} most
-important DIFFERENT AI developments for people in India heading into 2027. Favour, in this order: AI made in or for India (Indian AI
+important DIFFERENT AI developments for people in India heading into 2027 (list up to {most + 4}, best first, so a few
+unreadable sites don't sink the bulletin). Favour, in this order: AI made in or for India (Indian AI
 models and startups such as Sarvam, Krutrim, BharatGen; the IndiaAI Mission and government AI plans; AI data centres and GPUs in
 India), AI coming to things Indians use daily (phones, UPI, banks, Aadhaar and government apps, schools, jobs, Indian languages), then
 the biggest global AI launches that Indians can use. No leaks, rumours, stock or funding gossip, no opinion pieces. One entry per
@@ -357,17 +358,25 @@ development; give the index of the headline that reports it best (an official so
 Headlines:
 {listing}""", schema=AI_PICK_SCHEMA))["picks"]
     texts, links, seen = [], [], set()
-    for p in picks[:most + 2]:
+    spare = []
+    for p in picks[:most + 4]:
         i = p.get("index", -1)
         if not 0 <= i < len(items) or items[i]["link"] in seen:
             continue
         seen.add(items[i]["link"])
-        body = article_text(items[i]["link"], limit=4000)
+        x = items[i]
+        body = article_text(x["link"], limit=4000)
         if len(body) >= 400:
-            texts.append(f"ARTICLE from {items[i]['source']} about {p['name']} ({items[i]['title']}):\n{body}")
-            links.append(items[i]["link"])
+            texts.append(f"ARTICLE from {x['source']} about {p['name']} ({x['title']}):\n{body}")
+            links.append(x["link"])
+        else:
+            print(f"AI bulletin: article unreadable ({len(body)} chars) {x['source']}: {x['link']}", flush=True)
+            if len(x.get("summary", "")) >= 80:  # many sites block readers; the feed's own summary still states the facts
+                spare.append((f"FEED SUMMARY from {x['source']} about {p['name']} ({x['title']}):\n{x['summary']}", x["link"]))
         if len(texts) == most:
             break
+    for t, l in spare[:max(0, most - len(texts))]:
+        texts.append(t); links.append(l)
     print(f"AI bulletin: {len(picks)} developments picked, {len(texts)} articles read")
     if len(texts) < 3:
         return None, []
