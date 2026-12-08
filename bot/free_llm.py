@@ -270,11 +270,16 @@ company figures. End with one "Source: <url>" line per article.
     return notes, links
 
 
-def research_batch(avoid, today, n=5):
+def research_batch(avoid, today, n=5, used_links=()):
     """Top n stories, best first: [{"title", "score", "why", "notes", "sources", "leak"}].
-    Story 1 (the reel) is always a confirmed story when there is one; leaks go to the image posts."""
-    out = []
+    Story 1 (the reel) is always a confirmed story when there is one; leaks go to the image posts.
+    used_links: article URLs behind recent posts; a story built on one of them is a repeat and is skipped
+    (Sagar, 2026-12-08: no repeated content; the title check alone missed re-worded headlines)."""
+    out, used_links = [], {_norm_link(u) for u in used_links}
     for st in shortlist(avoid, today, n + 7):  # all ~10 scored stories, so a few unreadable sites can't sink the batch
+        if any(_norm_link(g["link"]) in used_links for g in st["group"]):
+            print(f"skipped repeat (same article as a recent post): {st['title']}", flush=True)
+            continue
         notes, links = notes_for(st)
         if notes:
             if st["leak"]:
@@ -289,6 +294,11 @@ def research_batch(avoid, today, n=5):
     if out[0]["leak"] and confirmed:
         out.remove(confirmed[0]); out.insert(0, confirmed[0])
     return out
+
+
+def _norm_link(u):
+    u = re.sub(r"[?#].*$", "", (u or "").strip().lower())
+    return re.sub(r"^https?://(www\.)?|/+$", "", u)
 
 
 LEAK_NOTE = ("LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, "

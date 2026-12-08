@@ -93,7 +93,7 @@ Reel (reel_hook + scenes): a faceless explainer of about 30 seconds (27-33 s; vi
 - Fact cards: on 1-2 lines (never the first or last line, never two in a row), card = 1-2 plain sentences (80-150 characters) stating the key fact behind that line, written like a quote from the source but in your own words, and card_source = the publication or body it comes from ("Livemint", "Telecom ministry", "Company statement"). All other lines: card = "" and card_source = "". Never put emojis in on-screen text.
 - Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"); on-screen text uses digits and ₹. No emojis, hashtags or URLs in lines or on-screen text.
 - Photo prompts (prompt): real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
-Stock search (search, on every scene and slide): 2-4 plain English words naming the PHYSICAL thing to show for that line (the object, place or action, e.g. "satellite dish roof", "server room", "rocket launch"), never abstract words like "security", "news", "compliance" or "future", which return random footage, and never "keyboard", "typing" or "office desk" unless the story is about one. Each scene's search must match THAT scene and the story's topic (a phone story shows phones, a space story shows rockets and satellites, a payments story shows people paying in shops), prefer bright daytime scenes, and vary the searches across scenes; generic, with no brand, product or person names (e.g. "person paying smartphone", "data center servers", "mumbai street traffic", "rocket launch", "electric car charging", "office team laptop").
+Stock search (search, on every scene and slide): 2-4 plain English words naming the PHYSICAL thing to show for that line (the object, place or action, e.g. "satellite dish roof", "server room", "rocket launch"), never abstract words like "security", "news", "compliance" or "future", which return random footage, and never "keyboard", "typing" or "office desk" unless the story is about one. Each scene's search must match THAT scene and the story's topic (a phone story shows phones, a space story shows rockets and satellites, a payments story shows people paying in shops), prefer bright daytime scenes, and vary the searches across scenes; generic, with no brand, product or person names (illustrations only, never copy them: "person paying smartphone", "rocket launch", "electric car charging"). Avoid the plain "person holding smartphone" type of search unless the line is about holding a phone: name what is special in THIS story (e.g. "foldable phone unfolding", "tablet stylus drawing", "stock market chart screen").
 Tone: human, conversational, Indian-English friendly. Use ONLY facts from the research notes; mark company claims as company figures. Never invent numbers, prices or dates; if the India price or launch date is not in the notes, don't guess it."""
 
 SINGLE_STYLE = """You write single-image posts for the Instagram page @techindiadaily ("Techiee India Daily"): global tech news, explained for India.
@@ -197,12 +197,23 @@ BATCH_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "i
     "required": ["stories"], "additionalProperties": False}
 
 
+def recent_links(days=7):
+    """Article URLs behind the drafts of the last `days` days (their sources.txt), so the same article is never reused."""
+    root, out = os.path.join(ROOT, "drafts"), []
+    cut = (datetime.datetime.now(IST) - datetime.timedelta(days=days)).date().isoformat()
+    for x in (os.listdir(root) if os.path.isdir(root) else []):
+        f = os.path.join(root, x, "sources.txt")
+        if x[:10] >= cut and os.path.exists(f):
+            out += re.findall(r"https?://\S+", open(f).read())
+    return out
+
+
 def research_batch(avoid, n=5):
     """Framework steps 1-2: collect last-24h news, score, keep the top n (best first)."""
     today = datetime.datetime.now(IST).strftime("%d %B %Y")
     if not USE_CLAUDE:
         import free_llm
-        return free_llm.research_batch(avoid, today, n)
+        return free_llm.research_batch(avoid, today, n, used_links=recent_links())
     m = ask_claude(
         max_tokens=32000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": BATCH_SCHEMA}},
         tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 15,
@@ -215,6 +226,38 @@ def research_batch(avoid, n=5):
 {avoid or '(none yet)'}
 For each: title, score, why (one line), notes = 6-10 concrete facts with numbers plus an "India angle" line (India price/launch/impact, or "not announced"), and the source URLs."""}])
     return json.loads(text_of(m))["stories"][:n]
+
+
+def recent_reels_note(n=8):
+    """What the last n reels already said and showed, so the writer doesn't repeat it. Sagar (2026-12-08): "Don't use the
+    same content again and again for creating reels". Reels kept opening the same way and searching the same stock words
+    ("person holding smartphone"), so different stories looked and sounded alike."""
+    root = os.path.join(ROOT, "drafts")
+    try:
+        dirs = sorted(x for x in os.listdir(root) if os.path.exists(os.path.join(root, x, "narration.txt")))[-n:]
+    except OSError:
+        return ""
+    opens, hooks, searches = [], [], []
+    for x in dirs:
+        try:
+            first = re.split(r"(?<=[.?!])\s", open(os.path.join(root, x, "narration.txt")).read().strip(), 1)[0]
+            opens.append(first[:120])
+            if os.path.exists(os.path.join(root, x, "hook.txt")):
+                hooks.append(open(os.path.join(root, x, "hook.txt")).read().strip()[:60])
+            if os.path.exists(os.path.join(root, x, "scenes.json")):
+                searches += [sc.get("search", "").strip().lower() for sc in json.load(open(os.path.join(root, x, "scenes.json")))]
+        except (OSError, ValueError):
+            continue
+    if not opens:
+        return ""
+    common = sorted({q for q in searches if q and searches.count(q) >= 2})
+    return ("\nRecent reels on the page (never reuse their wording, structure or opening style; viewers notice repeats):\n"
+            + "\n".join(f"- opened: \"{o}\"" for o in opens)
+            + ("\n- on-screen hooks used: " + "; ".join(f'"{h}"' for h in hooks if h) if hooks else "")
+            + ("\nStock searches used again and again lately (pick other, more specific footage for this story): "
+               + ", ".join(common[:15]) if common else "")
+            + "\nOpen with a different kind of hook than the recent ones (vary between a ₹/number lead, a question, a "
+              "consequence for Indians, a surprising contrast) and use searches that show THIS story's own subject.\n")
 
 
 def write(notes, extra="", single=False):
@@ -234,7 +277,7 @@ CAPTION: {ex_cap}
 
 Research notes for today's post:
 {notes}
-{extra}
+{extra}{recent_reels_note()}
 Write the post as JSON. Put every source URL from the notes in "sources"."""
         system, schema = STYLE, SPEC_SCHEMA
     if not USE_CLAUDE:
@@ -446,6 +489,29 @@ def new_recap(state, chat):
     return draft_id
 
 
+TOPIC_STOP = {"india", "indian", "launch", "launched", "launches", "launching", "price", "new", "with", "from", "after", "will",
+              "2026", "2027", "users", "update", "first", "says", "this", "that", "your", "leak", "leaked", "date"}
+
+
+def _topic_words(t):
+    return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 and w not in TOPIC_STOP}
+
+
+def vary_reel_topic(state, stories, last=3):
+    """The reel goes to story 1, but not if it is about the same company/product as one of the last few reels and another
+    confirmed story is strong enough (Sagar, 2026-12-08: don't use the same content again and again for reels)."""
+    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
+                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
+    seen = set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
+    if not stories or not seen or not (_topic_words(stories[0].get("title")) & seen):
+        return stories
+    for i, st in enumerate(stories[1:], 1):
+        if not st.get("leak") and st.get("score", 0) >= MIN_SCORE and not (_topic_words(st.get("title")) & seen):
+            print(f"reel topic repeats a recent reel; reel goes to: {st.get('title')}")
+            return [st] + stories[:i] + stories[i + 1:]
+    return stories
+
+
 def new_batch(state, chat):
     """Morning (6 AM) or evening (3 PM) run: top 3 -> #1 reel + carousel, #2-#3 image posts, each sent with its own buttons.
     Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
@@ -458,6 +524,7 @@ def new_batch(state, chat):
         except Exception as e:
             print(f"phone launch log skipped: {e}")
     stories = research_batch(recent_titles(state), BATCH_SIZE)
+    stories = vary_reel_topic(state, stories)
     weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
     stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
     for s in weak:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synthesize original, royalty-free background loops (no downloads, no licences needed).
 
-Usage: python3 make_music.py OUT_DIR   -> OUT_DIR/bed-1.mp3 ... bed-3.mp3 (about 32 s each)
+Usage: python3 make_music.py OUT_DIR   -> OUT_DIR/bed-1.mp3 ... bed-6.mp3 (about 32 s each)
 Soft pad chords + bass + light beat, mixed low so it sits under a voiceover.
 """
 import os, subprocess, sys, wave
@@ -93,6 +93,10 @@ def main():
         ([("C", "maj"), ("A", "min"), ("F", "maj"), ("G", "maj")], 100, 1),   # bright, upbeat
         ([("A", "min"), ("F", "maj"), ("C", "maj"), ("G", "maj")], 92, 2),    # news / serious
         ([("D", "min"), ("A#", "maj"), ("F", "maj"), ("C", "maj")], 110, 3),  # tech, driving
+        # 3 more beds so a reel's music doesn't repeat every third day (Sagar, 2026-12-08: no repeated content)
+        ([("G", "maj"), ("D", "maj"), ("E", "min"), ("C", "maj")], 104, 4),   # warm, positive
+        ([("E", "min"), ("C", "maj"), ("G", "maj"), ("D", "maj")], 96, 5),    # calm explainer
+        ([("F", "maj"), ("G", "maj"), ("E", "min"), ("A", "min")], 116, 6),   # quick, energetic
     ]
     for i, (prog, bpm, seed) in enumerate(tracks, 1):
         p = os.path.join(out, f"bed-{i}.mp3")

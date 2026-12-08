@@ -4,7 +4,7 @@ name: Test reel (no posting)
 on:
   push:
     branches: ["claude/**"]
-    paths: ["pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "bot/draft.py", "bot/free_llm.py", ".github/workflows/test-reel.yml"]
+    paths: ["pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "bot/draft.py", "bot/free_llm.py", "pipeline/music/**", ".github/workflows/test-reel.yml"]
   workflow_dispatch:
     inputs:
       draft: { description: "draft folder with notes.md, or recap for the weekly recap reel", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
@@ -49,6 +49,7 @@ jobs:
           print("words:", sum(len(s["line"].split()) for s in scenes))
           PY
           python pipeline/make_story.py test-out
+          echo "stock history:"; cat stock_used.json || true
           mkdir -p test-out/frames
           for t in 0 1 5 10 15 20 25 30 35 40 45 50; do ffmpeg -loglevel error -y -ss $t -i test-out/reel.mp4 -frames:v 1 test-out/frames/t$t.png; done
           # small preview in the log too (artifact downloads can be blocked where the log is read)
