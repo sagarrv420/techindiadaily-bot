@@ -206,9 +206,12 @@ RUMOUR_WORDS = re.compile(r"\b(leak(s|ed)?|rumou?r(s|ed)?|reportedly|seemingly|t
                           r"spotted|sources say|could launch|may launch|expected to launch|set to launch)\b", re.I)
 
 
-def shortlist(avoid, today, n=5):
-    """Framework step 2: score ~10 stories, keep the top n that pass the trust rule."""
-    items = headlines()
+def shortlist(avoid, today, n=5, focus="", only=None, hours=24):
+    """Framework step 2: score ~10 stories, keep the top n that pass the trust rule.
+    focus: an extra instruction for the scorer; only: a regex a headline must match (used by the AI India 2027 series)."""
+    items = headlines(hours=hours)
+    if only is not None:
+        items = [x for x in items if only.search(x["title"] + " " + x["summary"][:200])]
     if not items:
         raise RuntimeError("No fresh headlines from the news feeds")
     listing = "\n".join(f"{i}. [{x['source']}{', official' if x['official'] else ''}, {x['age_h']}h ago] {x['title']} | {x['summary'][:140]}"
@@ -221,7 +224,7 @@ and security risks, money savers (price cuts, deals, buy or wait), free tools In
 From the headlines below, find the 10 most interesting DIFFERENT stories. For each, list every other headline about the same story in "also",
 and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip stories that repeat these already-covered ones:
 {avoid or '(none yet)'}
-
+{focus}
 Headlines:
 {listing}""", schema=SCORE_SCHEMA))["stories"]
     ranked, used = [], set()
@@ -294,6 +297,34 @@ def research_batch(avoid, today, n=5, used_links=()):
     if out[0]["leak"] and confirmed:
         out.remove(confirmed[0]); out.insert(0, confirmed[0])
     return out
+
+
+# Daily "AI India 2027" series (Sagar, 2026-12-08: "developments of AI ... what is going to be in India in 2027", one a day).
+AI_WORDS = re.compile(r"\b(ai|a\.i\.|artificial intelligence|genai|generative|llms?|chatgpt|openai|gemini|claude|anthropic|"
+                      r"copilot|deepseek|sarvam|krutrim|bharatgen|indiaai|nvidia|gpu|chatbot|agentic|agents?|machine learning|"
+                      r"neural|robot(s|ics)?|data cent(er|re)s?)\b", re.I)
+AI_FOCUS = """THIS LIST IS FOR THE DAILY SERIES "AI INDIA 2027": only AI stories. Favour (score india high) AI that Indians will use or feel by
+2027: Indian AI models and startups, the IndiaAI Mission and government AI plans, AI data centres and GPUs coming to India, AI features
+coming to phones, UPI, Aadhaar, banks, schools, jobs or Indian languages, and big global AI launches with an India rollout. Score stories
+with no link to India lower. Never pick pure stock or funding gossip.
+"""
+
+
+def ai_india_story(avoid, today, used_links=()):
+    """The best AI story for the "AI India 2027" post, or None. Same trust rule and repeat check as the batch; leaks skipped."""
+    used = {_norm_link(u) for u in used_links}
+    try:
+        cands = shortlist(avoid, today, 4, focus=AI_FOCUS, only=AI_WORDS, hours=36)
+    except Exception as e:
+        print(f"AI India 2027: no AI headlines ({e})", flush=True)
+        return None
+    for st in cands:
+        if st["leak"] or any(_norm_link(g["link"]) in used for g in st["group"]):
+            continue
+        notes, links = notes_for(st)
+        if notes:
+            return {"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links, "leak": False}
+    return None
 
 
 def _norm_link(u):
