@@ -6,12 +6,71 @@ Providers, first one with a key wins:
 Without a key every function returns False and callers fall back to AI images.
 Files are downloaded (never hotlinked), as both providers ask.
 """
-import json, os, urllib.parse, urllib.request
+import datetime, json, os, random, urllib.parse, urllib.request
 
 PIXABAY = os.environ.get("PIXABAY_API_KEY", "")
 PEXELS = os.environ.get("PEXELS_API_KEY", "")
 UA = "techindiadaily-bot"
 MAX_BYTES = 80 * 1024 * 1024  # skip giant 4K files
+# Clips and photos already shown in recent posts. Sagar (2026-12-08): "Don't use the same content again and again for
+# creating reels". Before this, `used` only lived for one reel, so the same search ("person holding smartphone") picked
+# the same top Pixabay clip in reel after reel. Committed by bot/commit.sh so every run remembers it.
+HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stock_used.json")
+HISTORY_DAYS = 30
+
+
+def _today():
+    return datetime.date.today().isoformat()
+
+
+def load_history():
+    """{"clips": {id: date}, "music": [bed names, newest last]}, with entries older than HISTORY_DAYS dropped."""
+    try:
+        h = json.load(open(HISTORY))
+    except (OSError, ValueError):
+        h = {}
+    cut = (datetime.date.today() - datetime.timedelta(days=HISTORY_DAYS)).isoformat()
+    h["clips"] = {k: v for k, v in (h.get("clips") or {}).items() if v >= cut}
+    h["music"] = list(h.get("music") or [])[-10:]
+    return h
+
+
+def save_history(h):
+    try:
+        with open(HISTORY, "w") as f:
+            json.dump(h, f, indent=0, sort_keys=True)
+    except OSError as e:
+        print(f"  stock history not saved: {e}")
+
+
+def _remember(cid):
+    h = load_history()
+    h["clips"][cid] = _today()
+    save_history(h)
+
+
+def pick_music(beds):
+    """A music bed not used in the last few reels (rotates through all of them), plus a random start second so even
+    the same bed sounds different. Returns (path, start_seconds) or (None, 0)."""
+    if not beds:
+        return None, 0
+    h = load_history()
+    recent = h["music"][-(len(beds) - 1):] if len(beds) > 1 else []
+    bed = random.choice([b for b in beds if os.path.basename(b) not in recent] or beds)
+    h["music"] = (h["music"] + [os.path.basename(bed)])[-10:]
+    save_history(h)
+    return bed, random.randint(0, 20)
+
+
+def _fresh_first(cands, used, good=lambda c: True):
+    """Drop clips used in this reel; put clips shown in the last HISTORY_DAYS days last, oldest first (used only if
+    nothing else fits). The best few fresh `good` ones are shuffled, so the same words don't always give the same picture."""
+    seen = load_history()["clips"]
+    cands = [c for c in cands if c[0] not in used]
+    fresh, old = [c for c in cands if c[0] not in seen], [c for c in cands if c[0] in seen]
+    best = [c for c in fresh if good(c)][:3]
+    random.shuffle(best)
+    return best + [c for c in fresh if c not in best] + sorted(old, key=lambda c: seen[c[0]])
 
 
 def _get(url, headers=None):
@@ -68,9 +127,8 @@ def _candidates_video(query, min_dur, used):
             if files:
                 f = min(files, key=lambda f: abs((f.get("height") or 0) - 1920))
                 out.append(("px" + str(v["id"]), f["link"], f.get("width", 0), f.get("height", 0), v.get("duration", 0)))
-    out = [c for c in out if c[0] not in used]
     out.sort(key=lambda c: (c[3] <= c[2], c[4] < min_dur, -min(c[2], c[3])))
-    return out
+    return _fresh_first(out, used, good=lambda c: c[3] > c[2] and c[4] >= min_dur)  # shuffle only vertical, long-enough clips
 
 
 def video(query, min_dur, out, used):
@@ -81,10 +139,12 @@ def video(query, min_dur, out, used):
         cands = _candidates_video(query, min_dur, used)
     except Exception as e:
         print(f"  stock video search failed ({query}): {e}"); return False
+    seen = load_history()["clips"]
+    cands = [c for c in cands if c[0] not in seen]  # a clip shown lately: better a fresh photo (next step) than a repeat
     for cid, url, w, h, dur in cands[:4]:
         try:
             if _download(url, out):
-                used.add(cid); print(f"  stock video {cid} ({dur}s, {w}x{h})"); return True
+                used.add(cid); _remember(cid); print(f"  stock video {cid} ({dur}s, {w}x{h})"); return True
         except Exception as e:
             print(f"  stock video download failed: {e}")
     return False
@@ -108,12 +168,10 @@ def photo(query, out, used, w=1080, h=1920):
                 {"auto": "compress", "cs": "tinysrgb", "fit": "crop", "w": w, "h": h})) for p in data.get("photos", [])]
     except Exception as e:
         print(f"  stock photo search failed ({query}): {e}"); return False
-    for cid, url in cands:
-        if cid in used:
-            continue
+    for cid, url in _fresh_first(cands, used):
         try:
             if _download(url, out):
-                used.add(cid); print(f"  stock photo {cid}"); return True
+                used.add(cid); _remember(cid); print(f"  stock photo {cid}"); return True
         except Exception as e:
             print(f"  stock photo download failed: {e}")
     return False

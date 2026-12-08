@@ -351,7 +351,8 @@ def main():
     fc.append(f"color=c=0xFFD233:s=1080x14:r={FPS}[bar];[vl][bar]overlay=x='-W+W*t/{total:.2f}':y=H-14:shortest=1[vb]")
     fc.append(f"[vb]subtitles='{ass}':fontsdir='{FONTS}'[v]")
     if music:
-        cmd += ["-stream_loop", "-1", "-i", random.choice(music)]
+        bed, start = stock.pick_music(sorted(music))  # rotate beds + random start (Sagar, 2026-12-08: no repeats)
+        cmd += ["-stream_loop", "-1", "-ss", str(start), "-i", bed]
         fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{mi}:a]volume=0.10,afade=t=out:st={total - 0.8:.2f}:d=0.8[m];"
                   "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:

@@ -12,7 +12,7 @@ for d in drafts/*/; do
 done
 # Add only paths that exist: one missing path makes git add stage nothing at all, so the bot forgot its state
 # (5 Dec 2026, 10:30 PM IST: phone_launches.json did not exist yet).
-for f in drafts state.json posted.log phone_launches.json youtube_token.enc; do [ -e "$f" ] && git add -A "$f"; done
+for f in drafts state.json posted.log phone_launches.json youtube_token.enc stock_used.json; do [ -e "$f" ] && git add -A "$f"; done
 git diff --cached --quiet && exit 0
 git commit -qm "bot: $1 $(date -u +%FT%TZ)"
 for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done

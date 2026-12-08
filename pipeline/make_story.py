@@ -295,7 +295,8 @@ def main():
     fc.append(f"[v2]subtitles='{ass}':fontsdir='{FONTS}'[v]")
     music = glob.glob(os.path.join(HERE, "music", "*.mp3"))
     if music:
-        cmd += ["-stream_loop", "-1", "-i", random.choice(music)]
+        bed, start = stock.pick_music(sorted(music))  # rotate beds + random start (Sagar, 2026-12-08: no repeats)
+        cmd += ["-stream_loop", "-1", "-ss", str(start), "-i", bed]
         fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{n + 4}:a]volume=0.08,afade=t=out:st={total - 1:.2f}:d=1[m];"
                   "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:
