@@ -299,44 +299,95 @@ def research_batch(avoid, today, n=5, used_links=()):
     return out
 
 
-# Daily "AI India 2027" series (Sagar, 2026-12-08: "developments of AI ... what is going to be in India in 2027", one a day).
+# Weekly "AI India 2027" bulletin (Sagar, 2026-12-08: "a bulletin of AI India 2027 ... from the past 7 days", replacing the
+# single daily AI post he tried first). Feeds only reach back 1-3 days, so every batch logs AI headlines in AI_LOG (8 days).
 AI_WORDS = re.compile(r"\b(ai|a\.i\.|artificial intelligence|genai|generative|llms?|chatgpt|openai|gemini|claude|anthropic|"
                       r"copilot|deepseek|sarvam|krutrim|bharatgen|indiaai|nvidia|gpu|chatbot|agentic|agents?|machine learning|"
                       r"neural|robot(s|ics)?|data cent(er|re)s?)\b", re.I)
-AI_FOCUS = """THIS LIST IS FOR THE DAILY SERIES "AI INDIA 2027": only AI stories. Favour (score india high) AI that Indians will use or feel by
-2027: Indian AI models and startups, the IndiaAI Mission and government AI plans, AI data centres and GPUs coming to India, AI features
-coming to phones, UPI, Aadhaar, banks, schools, jobs or Indian languages, and big global AI launches with an India rollout. Score stories
-with no link to India lower. Never pick pure stock or funding gossip.
-"""
+AI_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ai_news.json")
 
 
-def ai_india_story(avoid, today, used_links=()):
-    """The best AI story for the "AI India 2027" post, or None. Same trust rule and repeat check as the batch; leaks skipped."""
-    used = {_norm_link(u) for u in used_links}
+def collect_ai_news(keep_days=8):
+    """Add the last 3 days' AI headlines to AI_LOG (kept 8 days). Called by every batch run."""
     try:
-        cands = shortlist(avoid, today, 4, focus=AI_FOCUS, only=AI_WORDS, hours=36)
-    except Exception as e:
-        print(f"AI India 2027: no AI headlines ({e})", flush=True)
-        return None
-    fallback = None
-    for st in cands:
-        if st["leak"] or any(_norm_link(g["link"]) in used for g in st["group"]):
-            continue
-        notes, links = notes_for(st)
-        if not notes:
-            continue
-        found = {"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links, "leak": False}
-        if india_facts(notes) >= 2:  # the series is about India: prefer a story whose articles say what India gets
-            return found
-        print(f"AI India 2027: little India detail, trying the next: {st['title']}", flush=True)
-        fallback = fallback or found
-    return fallback
+        log = json.load(open(AI_LOG))
+    except (FileNotFoundError, ValueError):
+        log = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for x in headlines(hours=72, limit=600):
+        if AI_WORDS.search(x["title"] + " " + x["summary"][:200]):
+            seen = (now - datetime.timedelta(hours=x["age_h"] or 0)).isoformat()
+            log.setdefault(x["link"], {"title": x["title"], "source": x["source"], "official": x["official"],
+                                       "summary": x["summary"][:200], "when": seen})
+    cutoff = (now - datetime.timedelta(days=keep_days)).isoformat()
+    log = {k: v for k, v in log.items() if v["when"] >= cutoff}
+    with open(AI_LOG, "w") as f:
+        json.dump(log, f, indent=1, ensure_ascii=False)
+    print(f"AI news log: {len(log)} headlines")
+    return log
 
 
-def india_facts(notes):
-    """How many lines of the notes say something about India (the "not announced" line doesn't count)."""
-    return sum(1 for l in notes.splitlines() if re.search(r"\bIndia|\bIndian|₹|rupee", l) and "not announced" not in l
-               and not l.strip().lower().startswith(("source", "**india angle", "india angle")))
+AI_PICK_SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {
+    "name": {"type": "string", "description": "the development in 3-8 words"},
+    "index": {"type": "integer", "description": "headline that reports it best"}}, "required": ["name", "index"]}}},
+    "required": ["picks"]}
+
+
+def ai_bulletin(today, days=7, most=5):
+    """Notes for the weekly "AI India 2027" bulletin: the week's biggest AI developments that matter for India.
+    Returns (notes, links) or (None, []) when fewer than 3 articles could be read."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = (now - datetime.timedelta(days=days)).isoformat()
+    log = collect_ai_news()
+    items = sorted(({"link": k, **v, "age_h": round((now - datetime.datetime.fromisoformat(v["when"])).total_seconds() / 3600)}
+                    for k, v in log.items() if v["when"] >= since), key=lambda x: x["when"])
+    print(f"AI bulletin: {len(items)} AI headlines in {days} days")
+    if len(items) < 3:
+        return None, []
+    listing = "\n".join(f"{i}. [{x['source']}{', official' if x.get('official') else ''}, {x['age_h']}h ago] {x['title']} | "
+                        f"{x['summary'][:140]}" for i, x in enumerate(items[-150:]))
+    items = items[-150:]
+    picks = json.loads(gemini(f"""Today is {today} (India time). From these AI headlines of the last {days} days, pick the {most} most
+important DIFFERENT AI developments for people in India heading into 2027 (list up to {most + 4}, best first, so a few
+unreadable sites don't sink the bulletin). Favour, in this order: AI made in or for India (Indian AI
+models and startups such as Sarvam, Krutrim, BharatGen; the IndiaAI Mission and government AI plans; AI data centres and GPUs in
+India), AI coming to things Indians use daily (phones, UPI, banks, Aadhaar and government apps, schools, jobs, Indian languages), then
+the biggest global AI launches that Indians can use. No leaks, rumours, stock or funding gossip, no opinion pieces. One entry per
+development; give the index of the headline that reports it best (an official source or a well-known outlet).
+
+Headlines:
+{listing}""", schema=AI_PICK_SCHEMA))["picks"]
+    texts, links, seen = [], [], set()
+    spare = []
+    for p in picks[:most + 4]:
+        i = p.get("index", -1)
+        if not 0 <= i < len(items) or items[i]["link"] in seen:
+            continue
+        seen.add(items[i]["link"])
+        x = items[i]
+        body = article_text(x["link"], limit=4000)
+        if len(body) >= 400:
+            texts.append(f"ARTICLE from {x['source']} about {p['name']} ({x['title']}):\n{body}")
+            links.append(x["link"])
+        else:
+            print(f"AI bulletin: article unreadable ({len(body)} chars) {x['source']}: {x['link']}", flush=True)
+            if len(x.get("summary", "")) >= 80:  # many sites block readers; the feed's own summary still states the facts
+                spare.append((f"FEED SUMMARY from {x['source']} about {p['name']} ({x['title']}):\n{x['summary']}", x["link"]))
+        if len(texts) == most:
+            break
+    for t, l in spare[:max(0, most - len(texts))]:
+        texts.append(t); links.append(l)
+    print(f"AI bulletin: {len(picks)} developments picked, {len(texts)} articles read")
+    if len(texts) < 3:
+        return None, []
+    notes = gemini(f"""Write research notes for a weekly Instagram bulletin "AI India 2027: this week in AI" ({today}).
+For each development in these articles, in order of importance for India: a one-line headline; the date it happened; 2-3 concrete
+facts with numbers (who, what, how much, when); and "For India:" what it means for Indian users, students, workers or businesses,
+ONLY if the article says so (India rollout, ₹ price, Indian languages, jobs, government plans), else "For India: not announced yet".
+Only facts stated in the articles; mark company claims as company figures. End with one "Source: <url>" line per article.
+
+""" + "\n\n".join(texts) + "\n\nSources:\n" + "\n".join(links))
+    return "WEEKLY BULLETIN: AI India 2027, this week's AI developments for India.\n" + notes, links
 
 
 def _norm_link(u):
