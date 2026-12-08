@@ -259,14 +259,17 @@
       }
     },
     "2026-12-08-am-3-tesla-spacex-merger-cancelled": {
-      "status": "approved",
+      "status": "published",
       "title": "Tesla and SpaceX Call Off Trillion-Dollar Merger Negotiations Over Valuation Disagreements",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-08-am",
       "created": "2026-12-08T05:29:25.734582+05:30",
       "leak": false,
-      "msg_id": 228
+      "msg_id": 228,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgr5wKml4WH/"
+      }
     },
     "2026-12-08-pm-1-whatsapp-sebi-scam-alert": {
       "status": "approved",
@@ -301,11 +304,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-08-am-3-tesla-spacex-merger-cancelled",
-      "what": "image",
-      "at": "2026-12-08T17:00:00+05:30"
-    },
-    {
       "draft": "2026-12-08-pm-1-whatsapp-sebi-scam-alert",
       "what": "reel",
       "at": "2026-12-08T18:00:00+05:30"
@@ -326,7 +324,7 @@
       "at": "2026-12-09T07:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-08T15:12:05.558500+05:30",
+  "last_publish": "2026-12-08T17:00:57.070662+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
