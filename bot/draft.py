@@ -51,9 +51,11 @@ SPEC_SCHEMA = {
                            "prompt": {"type": "string"},
                            "search": {"type": "string", "description": "2-4 plain words for a stock video search of the physical thing in THIS line"}},
             "required": ["line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"], "additionalProperties": False}},
+        "next_up": {"type": "string", "description": "reel end-card teaser under 40 characters: the story's next concrete date or "
+                    "reveal Indians are waiting for (e.g. 'India price reveal: 10 Dec'); empty string if the notes have none"},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "next_up", "sources"],
     "additionalProperties": False,
 }
 
@@ -76,16 +78,17 @@ Format: ONE story per post, a 5-slide carousel (3-5 allowed):
 2-4. one fact per slide: big = a number or very short figure (under 8 characters, e.g. "₹79,900", "4.2M", "-45%"), mid = what the number means (under 40 characters), small = 1-2 short sentences of context (under 200 characters), foot = "Source: <publication>". One of them should be the India angle (price, launch date or impact) when the notes have it.
 5. cover=true closing slide: big = a question to the reader, mid = "Yes or no? Comment below 👇" style line, small = "Follow @techindiadaily for India's tech news, simplified.", foot = "Save this post 🔖".
 tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
-Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then one line asking readers to send it to the person who needs it, naming who (e.g. "Send this to a friend who pays with UPI every day 📲"; never generic like "share this post"), then "Follow @techindiadaily so you never miss the India price and launch date 🔔", then one line of 3-4 specific topic hashtags: company, product or topic people search for (e.g. #iPhone17 #Apple #Smartphones); the bot adds #TechNews and #TechNewsIndia itself (Instagram allows at most 5).
+Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then one line asking readers to send it to the person who needs it, naming who (e.g. "Send this to a friend who pays with UPI every day 📲"; never generic like "share this post"), then a Follow line with the same reason as the reel's last line (e.g. "Follow @techindiadaily, we'll post the India price on launch day 🔔"; if the story has no next step: "Follow @techindiadaily so you never miss the India price and launch date 🔔"), then one line of 3-4 specific topic hashtags: company, product or topic people search for (e.g. #iPhone17 #Apple #Smartphones); the bot adds #TechNews and #TechNewsIndia itself (Instagram allows at most 5).
 Reel (reel_hook + scenes): a faceless explainer of about 30 seconds (27-33 s; viewers leave longer reels early) told as a STORY in 3-4 chapters, read aloud by a calm Indian-English news presenter (style: a "tech news in 60 seconds" explainer). Not a list of bullet points: the narration flows like a friend telling you what happened, each line leading into the next ("But first...", "So...", "Then...", "Here's the catch...", "That's why..."). Yet it must be packed with information: by the end the viewer has learned 4-5 concrete facts (numbers, ₹, dates, names, places), never one idea stretched out. Keep only the facts that matter most to Indian viewers.
 - reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). Lead with the most striking number, ₹ amount, date or a sharp question (style examples from other stories, never copy them: "iPhone price CUT by ₹10,000?", "1 crore users. 1 bad update."). No vague hooks like "Big news!" or "X moves closer".
 - hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, a sharp question, what changes for Indians), same rules. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
 - scenes: 6-7 lines, 65-75 spoken words in total (more will not fit in 30 seconds); each line is one short spoken sentence of 8-13 words. Group them into 3-4 chapters with kicker = chapter label, 1-2 lines each:
-  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) says the most surprising number, ₹ amount or consequence for Indians, or asks the hook question out loud; never open with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and promises a payoff later ("...but there's a catch").
+  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) says the most surprising number, ₹ amount or consequence for Indians, or asks the hook question out loud; never open with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and opens a loop: it promises a payoff later ("...but there's a catch", "and the India price is the surprise"), and that answer only comes in the middle chapter, so viewers stay to hear it.
      The first scene's search must show the story's subject itself (e.g. "foldable smartphone", "rocket launch", "person paying smartphone"), never a building, hall, room, desk, keyboard or someone typing.
   2-3. One or two middle chapters, labelled by what they explain (e.g. THE CONDITION, THE PRICE, THE SPECS, THE DEAL): the key details and numbers as a chain of cause and effect, including the India angle: India price in ₹ / launch date / what changes for Indian users (say "not announced yet" only once if unknown).
      Put the next step or date in the last middle line if the notes have one (no separate WHAT'S NEXT chapter).
-  Last chapter, OUR TAKE: one line with an honest opinion on what it means for Indians ending in a short question to the viewer, then the last line is exactly "Follow Techiee India Daily for tomorrow's big tech story."
+  Last chapter, OUR TAKE: one line with an honest opinion on what it means for Indians ending in a short question to the viewer, then the last line is the follow line: it starts "Follow Techiee India Daily" and gives a concrete reason tied to THIS story's next step from the notes, under 16 words (e.g. "Follow Techiee India Daily, we'll post the India price on launch day." or "Follow Techiee India Daily to know the day it reaches India."). Viewers follow for a payoff they still want, not for "daily news". Only if the story has no next step: "Follow Techiee India Daily for tomorrow's big tech story."
+  next_up: the same next step as an on-screen teaser for the end card, under 40 characters, digits and ₹ ("India price reveal: 10 Dec", "Sale starts 12 Dec", "India launch date: soon"); a coming event, never a status like "pending"; "" if the notes have no next step.
   No filler that adds no fact ("Let's find out", "Stay tuned"), no repeating.
   Flow example (an INVENTED story, only to show how lines connect; never reuse its facts): "Apple just cut iPhone prices in India this morning." / "But why now? The answer is in Chennai." / "Apple now builds the iPhone there, skipping a 20 percent import tax." / "So the base model drops to 69,900 rupees." / "Here's the catch: only the 128 GB version is cheaper." ...
   Bad (bullet style, don't do this): "SpaceX showed compliance to officials." / "It accepted all DoT conditions." / "Hundreds of antennas are installed." (each line stands alone, no story).
@@ -356,6 +359,12 @@ def reel_hook(post):
 
 def write_hook(post, d):
     open(os.path.join(d, "hook.txt"), "w").write(reel_hook(post) + "\n")
+    # End-card teaser naming the story's next step (open loop that a follow closes; Sagar, 2026-12-09)
+    nxt = os.path.join(d, "next.txt")
+    if (post.get("next_up") or "").strip():
+        open(nxt, "w").write(" ".join(post["next_up"].split())[:48] + "\n")
+    elif os.path.exists(nxt):
+        os.remove(nxt)
     note = os.path.join(d, "hook_note.txt")
     if post.get("_hook_note"):
         open(note, "w").write(post["_hook_note"] + "\n")
@@ -367,7 +376,7 @@ def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
     for f in os.listdir(d):
-        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt"):
+        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt"):
             os.remove(os.path.join(d, f))
 
 

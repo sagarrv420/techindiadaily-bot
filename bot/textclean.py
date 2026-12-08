@@ -180,7 +180,7 @@ def clean_post(post):
             for k in SCREEN_KEYS:
                 if s.get(k):
                     s[k] = clean(s[k], "screen", changes)
-        for k in ("reel_hook",):
+        for k in ("reel_hook", "next_up"):
             if post.get(k):
                 post[k] = clean(post[k], "screen", changes)
         if post.get("hook_options"):

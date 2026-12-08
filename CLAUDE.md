@@ -94,7 +94,7 @@ Switches:
 - **Hook first**: the first spoken line must be the hook (`make_story.say_hook_first` reads the on-screen hook aloud when line 1 doesn't say it), and the opening scene's stock footage must show the story's subject (`make_story.fix_generic_searches`), never a generic keyboard or hall. Gemini still tends to write plain first lines; keep an eye on it.
 - Backgrounds match each line's topic. Facts: ₹ price, India launch date, India impact.
 - Voice `en-IN-NeerjaNeural` (Sagar's pick, ~2.2 words/s), word-by-word captions, transitions, progress bar, original music beds, logo, same end card daily.
-- Follow line gives a reason ("so you never miss the India price and launch date 🔔"); reel ends "for tomorrow's big tech story".
+- **Follow conversion** (Sagar, 2026-12-09: "people are not following back"; 7 days: 428 reached, 12 profile visits): the series line shows "DAY N" (days since 2026-12-04); a "+ FOLLOW for India prices & launch dates" pill shows for 3 s mid-reel; the spoken last line starts "Follow Techiee India Daily" with a reason tied to the story's next step (`make_story.ensure_follow_line` adds the generic one if missing); the writer's `next_up` (draft folder `next.txt`) goes on the end card as "NEXT UP: ..." ("A new India tech story / every day" when empty); the line after the hook opens a loop answered in the middle chapter. Reel captions use the same follow reason.
 
 ## Hashtag rules (`bot/hashtags.py`)
 
