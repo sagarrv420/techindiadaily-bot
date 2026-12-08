@@ -7,11 +7,12 @@ INDIA TECH IN 30 SECONDS" series line, word-by-word captions, a saffron voice wa
 scenes.json: [{"line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"}, ...]
   kicker = chapter label (consecutive scenes with the same kicker form one chapter), fact = chapter headline,
   detail = small extra line under the headline, card (+ card_source) = optional fact card shown instead of the headline.
-hook.txt (optional) = headline of the first chapter. Writes DRAFT_DIR/reel.mp4.
+hook.txt (optional) = headline of the first chapter. next.txt (optional) = end-card teaser ("India price reveal: 10 Dec").
+Writes DRAFT_DIR/reel.mp4.
 
 Usage: python3 make_story.py DRAFT_DIR
 """
-import glob, json, os, random, re, sys, textwrap
+import datetime, glob, json, os, random, re, sys, textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -31,6 +32,24 @@ MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s o
 END = 2.0               # closing card
 XF = 0.45               # crossfade between scenes
 PAD = 0.22              # breath after each line
+# Follower conversion (Sagar, 2026-12-09: "people are not following back"). 7-day numbers: 428 reached, all non-followers,
+# 12 profile visits, ~1 follow. Viewers need a reason to come back, so every reel now carries a numbered series day,
+# a mid-reel follow reminder with a concrete benefit, a spoken follow line tied to the story's next step and an end
+# card that names that next step ("NEXT: India price reveal: 10 Dec").
+SERIES_START = datetime.date(2026, 12, 4)  # first post on @techindiadaily
+FOLLOW_PILL = "FOLLOW  for India prices & launch dates"
+FOLLOW_LINE = "Follow Techiee India Daily for tomorrow's big tech story."
+
+
+def series_day(today=None):
+    today = today or (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
+    return max(1, (today - SERIES_START).days + 1)
+
+
+def ensure_follow_line(scenes):
+    """The reel always ends on a spoken follow line; the writer is asked for one tied to the story's next step."""
+    if scenes and "follow" not in scenes[-1]["line"].lower():
+        scenes.append(dict(scenes[-1], line=FOLLOW_LINE, card="", card_source=""))
 
 
 def clean(t):
@@ -92,7 +111,7 @@ def box(x, y, w, h, colour, alpha, border=None):
     return f"{{\\pos({x},{y})\\an7\\p1\\1c{colour}&\\1a&H{alpha}&{b}\\shad0}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\\p0}}"
 
 
-def build_ass(chapters, path, spoken, source):
+def build_ass(chapters, path, spoken, source, nxt="", total=None):
     T = ms.ass_time
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -115,7 +134,24 @@ Style: Cap,Montserrat Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    ev = [f"Dialogue: 2,{T(0)},{T(spoken)},Series,,0,0,0,,{{\\pos(190,92)\\c{GREY}&}}TECHIEE INDIA DAILY  /  {{\\c&H00FFFFFF&}}{SERIES}"]
+    ev = [f"Dialogue: 2,{T(0)},{T(spoken)},Series,,0,0,0,,{{\\pos(190,92)\\c{GREY}&}}TECHIEE INDIA DAILY  /  {{\\c&H00FFFFFF&}}{SERIES}"
+          f"  {{\\c{ACC}&}}DAY {series_day()}"]
+    # mid-reel follow reminder (no voice, the story keeps going): from ~45% of the reel for 3 s
+    if spoken > 14:
+        f0 = round(spoken * 0.45, 2)
+        pw = 17 * len(FOLLOW_PILL) + 76
+        x = (W - pw) // 2
+        ev.append(f"Dialogue: 6,{T(f0)},{T(f0 + 3)},Shape,,0,0,0,,{{\\fad(200,200)}}" + box(x, 1440, pw, 76, PANEL, "20", ACC))
+        ev.append(f"Dialogue: 7,{T(f0)},{T(f0 + 3)},Label,,0,0,0,,{{\\fad(200,200)\\pos({x + 36},1458)\\c&H00FFFFFF&}}"
+                  f"{{\\c{ACC}&}}+ FOLLOW{{\\c&H00FFFFFF&}}{FOLLOW_PILL[6:]}")
+    # end card: name the story's next step so a follow has a payoff, else the daily promise
+    if total and total > spoken:
+        top, body = ("NEXT UP", clean(nxt)) if nxt else ("EVERY DAY", "A new India tech story")
+        e = f"{{\\an8\\fad(150,0)"
+        ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Label,,0,0,0,,{e}\\pos(540,1480)}}{top}")
+        ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Detail,,0,0,0,,{e}\\pos(540,1535)\\c{ACC}&}}"
+                  + "\\N".join(textwrap.wrap(body, 32)[:2]))
+        ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Label,,0,0,0,,{e}\\pos(540,1680)\\c&H00FFFFFF&}}Follow so you don't miss it")
     if source:
         ev.append(f"Dialogue: 2,{T(0)},{T(spoken)},Src,,0,0,0,,{{\\pos(70,1690)}}{source}")
     t, first = 0.0, True
@@ -209,6 +245,9 @@ def main():
     slides = sorted(glob.glob(os.path.join(d, "slide-*.png")) + glob.glob(os.path.join(d, "bg-*.png")))
 
     say_hook_first(scenes, hook)
+    ensure_follow_line(scenes)
+    nf = os.path.join(d, "next.txt")
+    nxt = open(nf).read().strip() if os.path.exists(nf) else ""
 
     # 1. voice per line; speed up a little if the whole thing would pass MAX_LEN
     for i, s in enumerate(scenes):
@@ -296,7 +335,7 @@ def main():
                 srcs.append(part.strip())
     source = ("Source: " + ", ".join(srcs))[:64] if srcs else ""
     ass = os.path.join(work, "story.ass")
-    build_ass(chapters, ass, spoken, source)
+    build_ass(chapters, ass, spoken, source, nxt, total)
 
     # 5. compose: crossfades, shade, logo, waveform, text, voice + music
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
