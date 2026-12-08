@@ -318,13 +318,25 @@ def ai_india_story(avoid, today, used_links=()):
     except Exception as e:
         print(f"AI India 2027: no AI headlines ({e})", flush=True)
         return None
+    fallback = None
     for st in cands:
         if st["leak"] or any(_norm_link(g["link"]) in used for g in st["group"]):
             continue
         notes, links = notes_for(st)
-        if notes:
-            return {"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links, "leak": False}
-    return None
+        if not notes:
+            continue
+        found = {"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links, "leak": False}
+        if india_facts(notes) >= 2:  # the series is about India: prefer a story whose articles say what India gets
+            return found
+        print(f"AI India 2027: little India detail, trying the next: {st['title']}", flush=True)
+        fallback = fallback or found
+    return fallback
+
+
+def india_facts(notes):
+    """How many lines of the notes say something about India (the "not announced" line doesn't count)."""
+    return sum(1 for l in notes.splitlines() if re.search(r"\bIndia|\bIndian|₹|rupee", l) and "not announced" not in l
+               and not l.strip().lower().startswith(("source", "**india angle", "india angle")))
 
 
 def _norm_link(u):
