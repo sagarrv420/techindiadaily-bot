@@ -11,7 +11,7 @@ Everything runs in the cloud on **GitHub Actions**, with no laptop. Telegram (bo
 Each batch:
 1. **Collect** last-24h headlines (official newsrooms, tech outlets, Indian tech sites, MediaNama) from RSS (`bot/free_llm.py`).
 2. **Shortlist**: score ~10 stories (big name, India impact, fresh, visual, shareability). Trust rule: official source or 2+ outlets. Keep the top 3. Stories 2-3 need score ≥ `MIN_SCORE` (6/10) or their slot stays empty.
-3. **Write**: story 1 becomes a reel script + carousel; stories 2-3 become 3-slide image posts (cover, details, FOR INDIA; `SINGLE_FORMAT=slides3`). Captions name the source, ask a question, carry hashtags. Facts only from the articles.
+3. **Write**: story 1 becomes a reel (reel only since 2026-12-08: no repeat carousel; the reel slot prefers a confirmed phone/gadget story, `draft.prefer_gadget_reel`); stories 2-4 become 3-slide image posts (cover, details, FOR INDIA; `SINGLE_FORMAT=slides3`). Captions name the source, ask a question, carry hashtags. Facts only from the articles.
 4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
 5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
 6. **Publish** at the slot times (`pipeline/publish.py`), then upload reels to YouTube Shorts (`pipeline/youtube.py`).
@@ -64,12 +64,12 @@ The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is mis
 
 ## Schedule and batches (IST)
 
-Quality over volume: 3 stories per batch = 4 posts. Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
+Quality over volume: 4 stories per batch = 4 posts (1 reel + 3 image posts). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
 
 | Batch | Drafted | Posts |
 |---|---|---|
-| Morning (`YYYY-MM-DD-am`) | 6:00 AM | reel 9:00 · story 2 12:30 · carousel 3:00 PM · story 3 5:00 PM |
-| Evening (`YYYY-MM-DD-pm`) | 3:00 PM | reel 6:00 PM · carousel 8:00 PM · story 2 9:30 PM · story 3 7:30 AM next day |
+| Morning (`YYYY-MM-DD-am`) | 6:00 AM | reel 9:00 · story 2 12:30 · story 3 3:00 PM · story 4 5:00 PM |
+| Evening (`YYYY-MM-DD-pm`) | 3:00 PM | reel 6:00 PM · story 2 8:00 PM · story 3 9:30 PM · story 4 7:30 AM next day |
 
 - **Temporary volume limit**: `ONE_BATCH_UNTIL = "2026-12-06"` (morning batch only after Instagram's anti-spam scare). Sagar lifted it on 7 Dec: both batches run daily. `/batch` from Sagar always works.
 - Never plan a day of leftovers only; fresh news daily.
@@ -90,7 +90,7 @@ Switches:
 
 - **About 30 s** (Sagar's choice 2026-12-06, PR 7; overrides the earlier ~50 s test). 6-7 lines, 65-75 words, 3-4 chapters, `MAX_LEN 35`, series line "INDIA TECH IN 30 SECONDS". Reels that ran 48-56 s held viewers only 2.7-5.4 s; the 29 s one held 7.6 s.
 - **Storytelling**, not key bullets: connected lines (setup, condition, proof, twist, what's next, question). Style reference Sagar likes: AI Pulse short `youtube.com/shorts/TYnE50ECOoA` (chapter labels, big headline, fact cards with source, series label).
-- **Hook first**: the first spoken line must be the hook, and the opening scene's stock footage must show the story's subject (`make_story.fix_generic_searches`), never a generic keyboard or hall. Gemini still tends to write plain first lines; keep an eye on it.
+- **Hook first**: the first spoken line must be the hook (`make_story.say_hook_first` reads the on-screen hook aloud when line 1 doesn't say it), and the opening scene's stock footage must show the story's subject (`make_story.fix_generic_searches`), never a generic keyboard or hall. Gemini still tends to write plain first lines; keep an eye on it.
 - Backgrounds match each line's topic. Facts: ₹ price, India launch date, India impact.
 - Voice `en-IN-NeerjaNeural` (Sagar's pick, ~2.2 words/s), word-by-word captions, transitions, progress bar, original music beds, logo, same end card daily.
 - Follow line gives a reason ("so you never miss the India price and launch date 🔔"); reel ends "for tomorrow's big tech story".
@@ -135,6 +135,7 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 ## Growth findings (Dec 2026)
 
 - ~4 followers, 23 posts on 2026-12-06. 7-day reach 279, all non-followers. **Reels drive all discovery** (25-107 reach each); carousels/image posts reach 0-2 at this size.
+- 2026-12-08: hardware reels (Starlink, Huawei, OPPO, iQOO) reached 85-107; app/policy/recap reels 1-38, so the reel slot prefers gadget stories (Sagar agreed).
 - Shorter reels with the subject on screen and a strong opening hold viewers longest (see Reel style).
 - Use `insights.yml` to read numbers; don't guess.
 - Ideas not built yet: replace an image post with a second daily reel; 125-char caption feed-window check; a brand voice file for the writer. Instagram trial reels not useful yet.
