@@ -18,7 +18,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
-      - name: AI India 2027 post (text only, input draft = ai2027)
+      - name: AI India 2027 weekly bulletin (text only, input draft = ai2027)
         if: inputs.draft == 'ai2027'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -27,13 +27,11 @@ jobs:
           import datetime, json, sys
           sys.path.insert(0, "bot")
           import draft, free_llm
-          st = draft.load_state()
-          ai = free_llm.ai_india_story(draft.recent_titles(st), datetime.datetime.now(draft.IST).strftime("%d %B %Y"),
-                                       used_links=draft.recent_links())
-          print("STORY:", ai and ai["title"], ai and ai["score"])
-          if ai:
-              print(ai["notes"])
-              post = draft.write(ai["notes"], draft.AI2027_EXTRA, single=True)
+          notes, links = free_llm.ai_bulletin(datetime.datetime.now(draft.IST).strftime("%d %B %Y"))
+          print("BULLETIN:", bool(notes), len(links))
+          if notes:
+              print(notes)
+              post = draft.write(notes, draft.AI2027_EXTRA, single=True)
               print(json.dumps({k: post[k] for k in post if k in ("title", "slides", "caption")}, indent=1, ensure_ascii=False))
           PY
       - name: Write + render the reel

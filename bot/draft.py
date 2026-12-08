@@ -392,20 +392,28 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     return draft_id
 
 
-AI2027_BATCH = "am"  # one "AI India 2027" post a day, in the morning batch's last image slot (5 PM)
+# Weekly "AI India 2027" bulletin (Sagar, 2026-12-08: a 7-day bulletin, not a single AI story a day): Saturday's morning
+# batch, last image slot (5 PM). Sunday already has the phone round-up and the recap reel. Other days are normal stories.
+AI2027_DAY = 5  # Saturday (Monday = 0); None switches the bulletin off
 AI2027_EXTRA = """
-This is the daily series post "AI India 2027": an AI development and what it will change for people in India as 2027 begins.
-Cover: tag = "AI INDIA 2027", big = the development itself (under 45 characters), mid = one short line with one emoji on why it matters
-for India, small = "Swipe: what changes for India". The last slide: tag = "FOR INDIA IN 2027", big = what Indian users, students,
-workers or businesses will get from it, small = 3-4 bullets of plain facts from the notes (India rollout, ₹ price, languages, dates,
-jobs). Only what the notes say: if they give no India date or plan, write "India plans: not announced yet", never guess the future.
-Caption: first line starts "🤖 AI India 2027:", then the usual Source line, question, a "Send this to a friend who ... 📲" line,
-the Follow line and hashtags (one of the 3 topic tags is #AIIndia).
+This is the weekly series post "AI India 2027: this week in AI" (the week's AI developments and what India gets as 2027 begins).
+Use 4 slides (3 if the notes have only 3 developments). Cover: tag = "AI INDIA 2027", big = e.g. "This week in AI, for India",
+mid = the biggest development in a short line with one emoji, small = "Swipe for the week's AI news".
+Middle slide(s): tag = "THIS WEEK", one bullet per development, "• <what happened> (<day>)" under 48 characters, most important first.
+Last slide: tag = "FOR INDIA IN 2027", big = the one change Indians will feel most, small = 3-4 bullets of plain "For India" facts
+from the notes (rollout, ₹ price, languages, jobs, government plans). Only what the notes say; never guess the future, and write
+"India plans: not announced yet" where the notes say so.
+Caption: first line "🤖 AI India 2027: this week in AI (<dates>)", then each development on its own short line, then the usual
+Source line, question, a "Send this to a friend who follows AI 📲" line, the Follow line and hashtags (one topic tag is #AIIndia).
 """
 
 
 def ai2027_due(batch):
-    return period_of(batch) == AI2027_BATCH
+    try:
+        day = datetime.date.fromisoformat(str(batch)[:10])
+    except ValueError:
+        return False
+    return AI2027_DAY is not None and day.weekday() == AI2027_DAY and period_of(batch) == "am" and not USE_CLAUDE
 
 
 ROUNDUP_DAY = 6  # Sunday morning batch: story 3 becomes "new phones launched in India this week" (Sagar said ok, 2026-12-05)
@@ -568,6 +576,11 @@ def new_batch(state, chat):
             free_llm.collect_phone_launches()
         except Exception as e:
             print(f"phone launch log skipped: {e}")
+        try:  # same for Saturday's AI India 2027 bulletin
+            import free_llm
+            free_llm.collect_ai_news()
+        except Exception as e:
+            print(f"AI news log skipped: {e}")
     stories = research_batch(recent_titles(state), BATCH_SIZE)
     stories = vary_reel_topic(state, stories)
     stories = prefer_gadget_reel(state, stories)
@@ -586,32 +599,28 @@ def new_batch(state, chat):
         except Exception as e:
             print(f"phone roundup skipped: {e}")
     ai = None
-    if ai2027_due(batch) and not USE_CLAUDE:
-        try:  # the daily AI India 2027 post takes the last image slot, so the post count stays the same
+    if ai2027_due(batch):
+        try:  # the weekly AI India 2027 bulletin takes the last image slot, so the post count stays the same
             import free_llm
-            taken = "\n".join(x.get("title", "") for x in stories)
-            ai = free_llm.ai_india_story(recent_titles(state) + "\n" + taken, datetime.datetime.now(IST).strftime("%d %B %Y"),
-                                         used_links=recent_links())
-            if ai and stories and _topic_words(ai["title"]) & _topic_words(stories[0].get("title")):
-                ai = None  # the reel already covers it
-            if ai:  # an image story on the same subject makes way for it
-                stories = stories[:1] + [x for x in stories[1:] if not (_topic_words(x.get("title")) & _topic_words(ai["title"]))]
+            ai, _ = free_llm.ai_bulletin(datetime.datetime.now(IST).strftime("%d %B %Y"))
             if ai:
-                ai["ai2027"] = True
-                cap = max(1, BATCH_SIZE - 1 - (1 if roundup else 0))
-                stories = stories[:cap] + [ai]
-                print(f"AI India 2027: {ai['title']}")
+                stories = stories[:max(1, BATCH_SIZE - 1 - (1 if roundup else 0))]
         except Exception as e:
-            print(f"AI India 2027 skipped: {e}")
+            print(f"AI India 2027 bulletin skipped: {e}")
     ids = []
     for rank, st in enumerate(stories, 1):
         try:
-            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch, leak=st.get("leak", False),
-                                 extra=AI2027_EXTRA if st.get("ai2027") else ""))
+            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch, leak=st.get("leak", False)))
         except Exception as e:
             print(f"story {rank} failed: {e}")
             if rank == 1:
                 raise
+    if ai:
+        try:
+            ids.append(make_post(state, ai, "single", len(stories) + 1, batch, extra=AI2027_EXTRA))
+        except Exception as e:
+            ai = None
+            print(f"AI India 2027 bulletin failed: {e}")
     roundup_id = None
     if roundup:
         try:
@@ -632,8 +641,7 @@ def new_batch(state, chat):
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     if ai:
-        lines.append("🤖 AI India 2027: today's AI story is the last image post before the roundup." if roundup_id
-                     else "🤖 AI India 2027: the last image post is today's AI story.")
+        lines.append("🤖 AI India 2027: the last image post is this week's AI bulletin.")
     lines.append("If you reject the reel story (or it fails a check), story 2 becomes the reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
