@@ -11,7 +11,7 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
+                    batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
                     RECAP_SLOT)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -565,6 +565,26 @@ def prefer_gadget_reel(state, stories, last=3):
     return stories
 
 
+def pick_second_reel(state, stories, last=3):
+    """Morning batch (REEL_RANKS): story 2 is a reel too. Put the best confirmed phone/gadget story there that is not about
+    the same company/product as story 1 or the last few reels; else the best confirmed story strong enough for a reel.
+    Returns (stories, True) when story 2 is to be a reel, (stories, False) when no story fits (story 2 stays an image post).
+    Leaks never take a reel slot (CLAUDE.md)."""
+    if len(stories) < 2:
+        return stories, False
+    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
+                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
+    seen = set().union(_topic_words(stories[0].get("title")), *[_topic_words(t) for _, t in reels])
+    ok = [(i, st) for i, st in enumerate(stories[1:], 1) if not st.get("leak") and st.get("score", 0) >= MIN_SCORE]
+    pick = (next((i for i, st in ok if is_gadget(st) and not (_topic_words(st.get("title")) & seen)), None)
+            or next((i for i, st in ok if not (_topic_words(st.get("title")) & seen)), None)
+            or next((i for i, _ in ok), None))
+    if pick is None:
+        return stories, False
+    print(f"second reel (12:30 PM): {stories[pick].get('title')}")
+    return stories[:1] + [stories[pick]] + stories[1:pick] + stories[pick + 1:], True
+
+
 def new_batch(state, chat):
     """Morning (6 AM) or evening (3 PM) run: top 4 -> #1 reel, #2-#4 image posts, each sent with its own buttons.
     Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
@@ -588,6 +608,10 @@ def new_batch(state, chat):
     stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
     for s in weak:
         print(f"skipped weak story (score {s.get('score')}): {s.get('title')}")
+    reels = (1,)
+    if 2 in reel_ranks(batch):
+        stories, second = pick_second_reel(state, stories)
+        reels = (1, 2) if second else (1,)
     roundup = None
     if roundup_due(batch):
         try:
@@ -610,7 +634,7 @@ def new_batch(state, chat):
     ids = []
     for rank, st in enumerate(stories, 1):
         try:
-            ids.append(make_post(state, st["notes"], "main" if rank == 1 else "single", rank, batch, leak=st.get("leak", False)))
+            ids.append(make_post(state, st["notes"], "main" if rank in reels else "single", rank, batch, leak=st.get("leak", False)))
         except Exception as e:
             print(f"story {rank} failed: {e}")
             if rank == 1:
@@ -635,14 +659,14 @@ def new_batch(state, chat):
     else:
         head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
                 "approved posts go out at these times (IST):")
-    lines = [head] + schedule_lines(batch, len(ids))
+    lines = [head] + schedule_lines(batch, len(ids), reels)
     if weak:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     if ai:
         lines.append("🤖 AI India 2027: the last image post is this week's AI bulletin.")
-    lines.append("If you reject the reel story (or it fails a check), story 2 becomes the reel.")
+    lines.append("If you reject a reel story (or it fails a check), the best image story becomes that reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
         send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
@@ -659,13 +683,14 @@ def new_draft(state, chat):
     print("DRAFT", draft_id)
 
 
-def promote(state, chat, spare_id):
-    """The reel story was rejected: the given single-image story becomes the reel."""
+def promote(state, chat, spare_id, rank=1):
+    """The reel story was rejected: the given single-image story becomes the reel. rank = the rejected reel's rank, so a
+    failed 12:30 PM reel is replaced in its own slot, not the 9 AM one."""
     info = state["drafts"][spare_id]
     notes = open(os.path.join(ROOT, "drafts", spare_id, "notes.md")).read()
     info["status"] = "promoted"
     save_state(state)
-    draft_id = make_post(state, notes, "main", 1, info.get("batch") or batch_id(),
+    draft_id = make_post(state, notes, "main", rank, info.get("batch") or batch_id(),
                          leak=info.get("leak", False))
     say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
@@ -703,6 +728,7 @@ def main():
     ap.add_argument("--if-missing", action="store_true",
                     help="with --batch: do nothing if this morning's/evening's batch was already made (GitHub's schedule can run late or twice)")
     ap.add_argument("--promote", metavar="DRAFT_ID")
+    ap.add_argument("--rank", type=int, default=1, help="with --promote: the reel slot (rank) it takes over")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
     ap.add_argument("--recap", action="store_true", help="Sunday: the weekly recap reel of the week's posted stories")
     a = ap.parse_args()
@@ -714,7 +740,7 @@ def main():
         if a.edit:
             edit_draft(state, chat, *a.edit)
         elif a.promote:
-            promote(state, chat, a.promote)
+            promote(state, chat, a.promote, a.rank)
         elif a.recap:
             new_recap(state, chat)
         elif a.batch:

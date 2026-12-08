@@ -10,14 +10,20 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 # Two batches a day so something goes out morning to night (Sagar, 2026-12-05). Quality over volume: each batch is
 # the top 3 stories = 4 posts (story 1 as reel + carousel, stories 2-3 as 3-slide image posts), 8 posts a day.
 # Times are IST, picked for peak Indian audience hours; nothing between 11 PM and 7 AM.
-# The evening batch's last post (7:30 AM) falls on the next morning.
+# The evening batch's last post moved from 7:30 AM next day to 10 PM the same evening, and story 3 from 9:30 to 9 PM to
+# keep the 45-min gap (Sagar approved Claude's schedule suggestions, 2026-12-09). Morning-before-noon pm slots would still
+# fall on the next day (slot_at).
 # Slots sit on :00/:30 because the poll workflow checks at those times.
 BATCHES = {
     "am": {"name": "Morning", "icon": "☀️", "draft": "06:00", "approve_by": "09:00",
            "slots": {"reel": "09:00", 2: "12:30", 3: "15:00", 4: "17:00", "carousel": "15:00"}},
     "pm": {"name": "Evening", "icon": "🌙", "draft": "15:00", "approve_by": "18:00",
-           "slots": {"reel": "18:00", 2: "20:00", 3: "21:30", 4: "07:30", "carousel": "20:00"}},
+           "slots": {"reel": "18:00", 2: "20:00", 3: "21:00", 4: "22:00", "carousel": "20:00"}},
 }
+# A third daily reel (Sagar approved, 2026-12-09): reels drive all discovery and image posts reach 0-2 accounts, so the
+# morning batch's story 2 (12:30 PM) is a reel too, preferably a phone/gadget story. It replaces that image post, so the
+# day still has 8 posts: reels at 9 AM, 12:30 PM and 6 PM. Ranks listed here are made and posted as reels.
+REEL_RANKS = {"am": (1, 2), "pm": (1,)}
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 # The reel's story is no longer reposted as a carousel: viewers saw the same story twice a day (Claude, from Sagar's
 # reel review, 2026-12-08). Its old carousel slot now carries a 4th story as an image post, so a batch is still 4 posts.
@@ -105,10 +111,17 @@ def is_recap(batch):
     return str(batch or "").endswith("-recap")
 
 
+def reel_ranks(batch):
+    """Story ranks of a batch that are reels (1 always; 2 too in the morning batch)."""
+    return (1,) if is_recap(batch) else REEL_RANKS.get(period_of(batch), (1,))
+
+
 def slot_hhmm(batch, what, rank=None):
     if is_recap(batch):
         return RECAP_SLOT
     slots = BATCHES[period_of(batch)]["slots"]
+    if what == "reel" and rank and rank != 1 and rank in slots:  # a second reel (REEL_RANKS) takes its rank's slot
+        return slots[rank]
     return slots[what] if what in ("reel", "carousel") else slots.get(rank, slots[max(k for k in slots if isinstance(k, int))])
 
 
@@ -126,14 +139,15 @@ def slot_at(batch, what, rank=None):
     return t
 
 
-def schedule_lines(batch, n=BATCH_SIZE):
+def schedule_lines(batch, n=BATCH_SIZE, reels=None):
     """Human-readable posting times of a batch, in posting order, for Telegram."""
     def when(what, rank=None):
         t = slot_at(batch, what, rank)
         nxt = " (next day)" if t.date() > datetime.date.fromisoformat(str(batch)[:10]) else ""
         return fmt_slot(slot_hhmm(batch, what, rank)) + nxt
-    posts = [(slot_at(batch, "reel"), f"1️⃣ Reel {when('reel')}")]
-    posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1)]
+    reels = reel_ranks(batch) if reels is None else reels
+    posts = [(slot_at(batch, "reel", r), f"{r}️⃣ Reel {when('reel', r)}") for r in reels if r <= max(n, 1)]
+    posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1) if r not in reels]
     return [line for _, line in sorted(posts)]
 
 
