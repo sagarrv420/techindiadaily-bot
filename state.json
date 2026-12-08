@@ -245,14 +245,17 @@
       }
     },
     "2026-12-08-am-2-doordash-data-breach-leak-2026": {
-      "status": "approved",
+      "status": "published",
       "title": "Leaked: DoorDash Data Breach Exposes 273 Million User Records",
       "kind": "single",
       "rank": 2,
       "batch": "2026-12-08-am",
       "created": "2026-12-08T05:28:55.996228+05:30",
       "leak": true,
-      "msg_id": 223
+      "msg_id": 223,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgra1arjDfn/"
+      }
     },
     "2026-12-08-am-3-tesla-spacex-merger-cancelled": {
       "status": "approved",
@@ -267,11 +270,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-08-am-2-doordash-data-breach-leak-2026",
-      "what": "image",
-      "at": "2026-12-08T12:30:00+05:30"
-    },
-    {
       "draft": "2026-12-08-am-1-google-photos-recap-2026",
       "what": "carousel",
       "at": "2026-12-08T15:00:00+05:30"
@@ -282,7 +280,7 @@
       "at": "2026-12-08T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-08T09:00:47.839948+05:30",
+  "last_publish": "2026-12-08T12:30:54.455055+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
