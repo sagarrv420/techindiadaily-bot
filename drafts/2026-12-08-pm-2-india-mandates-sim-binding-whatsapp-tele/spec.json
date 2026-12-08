@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GOVT RULES",
+   "big": "India mandates SIM-binding for 8 top apps",
+   "mid": "WhatsApp & Telegram affected 📲",
+   "small": "Swipe to see how it affects your phone...",
+   "foot": "Source: Livemint, The Hindu",
+   "prompt": "A close-up shot of a smartphone SIM card tray being ejected next to a modern smartphone on a clean wooden desk, bright daylight, sharp focus, no text",
+   "search": "smartphone SIM card"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "How SIM-binding works",
+   "small": "• DoT targets WhatsApp, Telegram & Signal\n• Covers Snapchat, ShareChat, Josh & JioChat\n• Apps must verify active SIM every 24 hours\n• Checks run even while connected to Wi-Fi\n• Meta proposal for 3-4% users rejected",
+   "foot": "Source: Livemint, The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Starts 1 January 2027",
+   "mid": "Will this make your apps safer? 👇",
+   "small": "• Compliance deadline set for 31 Dec 2026\n• Full enforcement starts on 1 Jan 2027\n• App locks if SIM card is removed or changed\n• Web & desktop sessions will not auto-logout",
+   "foot": "Source: Livemint, The Hindu",
+   "image": "none.png"
+  }
+ ]
+}

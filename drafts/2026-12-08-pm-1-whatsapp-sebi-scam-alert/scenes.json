@@ -1,0 +1,79 @@
+[
+ {
+  "line": "SEBI and WhatsApp have joined forces to stop investment scams in India.",
+  "kicker": "HOOK",
+  "fact": "SEBI & WhatsApp target scams",
+  "detail": "New collaboration against fraud",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian person holding smartphone in daytime setting, medium shot, clear lighting",
+  "search": "person holding smartphone",
+  "dur": 4.55
+ },
+ {
+  "line": "So Meta launched an optional Scam Alert feature inside WhatsApp today.",
+  "kicker": "HOOK",
+  "fact": "SEBI & WhatsApp target scams",
+  "detail": "New collaboration against fraud",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person interacting with a smartphone screen outdoors in daylight, broad daylight",
+  "search": "person using smartphone app",
+  "dur": 4.21
+ },
+ {
+  "line": "It uses an on-device model to flag suspicious messages automatically.",
+  "kicker": "THE DETAILS",
+  "fact": "On-device scam detection",
+  "detail": "No messages read by Meta",
+  "card": "Meta teamed up with SEBI to share insights on common stock market scams and fraudulent trading groups in India.",
+  "card_source": "Livemint",
+  "prompt": "Illuminated servers in a modern data center, medium shot, daytime illumination",
+  "search": "data center servers",
+  "dur": 4.49
+ },
+ {
+  "line": "When an unknown sender messages, you will see their details clearly.",
+  "kicker": "THE DETAILS",
+  "fact": "On-device scam detection",
+  "detail": "No messages read by Meta",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person looking at incoming smartphone notifications indoors, natural lighting",
+  "search": "person checking smartphone message",
+  "dur": 3.89
+ },
+ {
+  "line": "To turn it on, open Settings, tap Account, then enable Scam Alert.",
+  "kicker": "HOW TO USE",
+  "fact": "Settings > Account > Scam Alert",
+  "detail": "Manual activation required",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands holding modern smartphone in bright modern room setting",
+  "search": "person holding smartphone modern room",
+  "dur": 4.58
+ },
+ {
+  "line": "Will this feature protect your family from fake stock trading groups?",
+  "kicker": "OUR TAKE",
+  "fact": "Will this stop fake investment groups?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian family resting together in a bright living room, warm sunlight",
+  "search": "indian family sitting living room",
+  "dur": 3.73
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will this stop fake investment groups?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Mumbai city skyline bathed in bright afternoon sunlight, wide view",
+  "search": "mumbai skyline sunny day",
+  "dur": 3.31
+ }
+]

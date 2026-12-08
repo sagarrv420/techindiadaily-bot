@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SMARTPHONES",
+   "big": "Realme teases flagship Realme 17 Ultra",
+   "mid": "New slogan: Own Your Game 🎮",
+   "small": "Swipe for specs & India details",
+   "foot": "Source: Gadgets360, GSMArena",
+   "prompt": "A futuristic sleek gaming smartphone on a clean desk, studio lighting, sharp focus",
+   "search": "sleek gaming smartphone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE SPECS",
+   "big": "Snapdragon 8 Gen 5 power",
+   "small": "• Snapdragon 8 Gen 5 chip with 12GB RAM\n• Android 17-based ColorOS 17 preinstalled\n• 1.5K/2K OLED display at 185Hz rate\n• 200MP main camera with 50MP periscope\n• Built-in cooling fan & light ring",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "MORE DETAILS",
+   "big": "9,000 mAh battery & 100W",
+   "small": "• Massive 8,700 mAh to 9,000 mAh battery\n• 100W fast wired charging support\n• 50MP selfie camera with 4K@60FPS video\n• Supports 4K@120fps video & log video\n• Ultra Red and Ultra Silver color options",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "India launch coming soon",
+   "mid": "Will you buy this gaming flagship? 👇",
+   "small": "• Official India launch confirmed coming soon\n• Exact India launch date not announced yet\n• Indian price in ₹ not revealed yet\n• Supports 120 FPS BGMI & 165 FPS COD",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png"
+  }
+ ]
+}

@@ -232,7 +232,7 @@
       }
     },
     "2026-12-08-am-1-google-photos-recap-2026": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Photos Rolls Out 3rd Annual 2026 Recap Globally",
       "kind": "main",
       "rank": 1,
@@ -241,7 +241,8 @@
       "leak": false,
       "msg_id": 219,
       "links": {
-        "reel": "https://www.instagram.com/reel/DgrCz0dhNnX/"
+        "reel": "https://www.instagram.com/reel/DgrCz0dhNnX/",
+        "carousel": "https://www.instagram.com/p/DgrtU4ojgaM/"
       }
     },
     "2026-12-08-am-2-doordash-data-breach-leak-2026": {
@@ -266,21 +267,66 @@
       "created": "2026-12-08T05:29:25.734582+05:30",
       "leak": false,
       "msg_id": 228
+    },
+    "2026-12-08-pm-1-whatsapp-sebi-scam-alert": {
+      "status": "approved",
+      "title": "WhatsApp Partners with SEBI on Scam Alert Feature",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-08-pm",
+      "created": "2026-12-08T15:10:23.970269+05:30",
+      "leak": false,
+      "msg_id": 243
+    },
+    "2026-12-08-pm-2-india-mandates-sim-binding-whatsapp-tele": {
+      "status": "approved",
+      "title": "India Enforces Mandatory SIM-Binding Rules for WhatsApp, Telegram, Signal, and 5 Other Apps",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-08-pm",
+      "created": "2026-12-08T15:10:54.634001+05:30",
+      "leak": false,
+      "msg_id": 247
+    },
+    "2026-12-08-pm-3-realme-17-ultra-launch-teased": {
+      "status": "approved",
+      "title": "Realme Teases Flagship Realme 17 Ultra and Unveils 'Own Your Game' Brand Slogan",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-08-pm",
+      "created": "2026-12-08T15:11:51.735166+05:30",
+      "leak": false,
+      "msg_id": 252
     }
   },
   "queue": [
     {
-      "draft": "2026-12-08-am-1-google-photos-recap-2026",
-      "what": "carousel",
-      "at": "2026-12-08T15:00:00+05:30"
-    },
-    {
       "draft": "2026-12-08-am-3-tesla-spacex-merger-cancelled",
       "what": "image",
       "at": "2026-12-08T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-pm-1-whatsapp-sebi-scam-alert",
+      "what": "reel",
+      "at": "2026-12-08T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-pm-1-whatsapp-sebi-scam-alert",
+      "what": "carousel",
+      "at": "2026-12-08T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-pm-2-india-mandates-sim-binding-whatsapp-tele",
+      "what": "image",
+      "at": "2026-12-08T21:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-08-pm-3-realme-17-ultra-launch-teased",
+      "what": "image",
+      "at": "2026-12-09T07:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-08T12:30:54.455055+05:30",
+  "last_publish": "2026-12-08T15:12:05.558500+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",

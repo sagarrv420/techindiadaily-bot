@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "WHATSAPP · SEBI",
+   "big": "WhatsApp & SEBI team up on scams",
+   "mid": "New 'Scam Alert' feature live 🚨",
+   "small": "Swipe to see how to enable it.",
+   "foot": "8 Dec 2026",
+   "icon": "🚨",
+   "prompt": "Indian person holding a modern smartphone showing a chat screen in a bright modern cafe in Mumbai, vivid photo daylight",
+   "search": "person using smartphone cafe"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE FEATURE",
+   "big": "SETTINGS",
+   "mid": "Account > Scam Alert toggle",
+   "small": "Users can manually enable this optional feature in WhatsApp to receive contextual warnings whenever unknown numbers send suspicious messages.",
+   "foot": "Source: Meta",
+   "prompt": "Hands holding a smartphone indoors in bright daylight, crisp details and clear view",
+   "search": "person holding smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "INDIA ANGLE",
+   "big": "SEBI DATA",
+   "mid": "Flags fake stock tips & groups",
+   "small": "SEBI shared local fraud data with Meta to target unauthorized stock recommendations, fake investment groups, and promises of high returns.",
+   "foot": "Source: Livemint",
+   "prompt": "Indian financial district in Mumbai with modern glass high rise buildings under a bright sunny sky",
+   "search": "mumbai financial district skyline"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "PRIVACY",
+   "big": "100%",
+   "mid": "End-to-end encrypted warnings",
+   "small": "Meta claims the feature runs on an on-device AI model, ensuring your private messages remain end-to-end encrypted without Meta reading them.",
+   "foot": "Source: Meta (company claim)",
+   "prompt": "Data center server room corridor with clean white bright lighting and perspective view",
+   "search": "data center servers"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Will this stop WhatsApp scams?",
+   "mid": "Yes 🛡️ or no ❌? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🛡️",
+   "prompt": "Indian professional at a clean wooden desk with laptop and hot cup of tea in daylight",
+   "search": "person working laptop smartphone"
+  }
+ ]
+}
