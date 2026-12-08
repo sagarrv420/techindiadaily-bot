@@ -286,14 +286,17 @@
       }
     },
     "2026-12-08-pm-2-india-mandates-sim-binding-whatsapp-tele": {
-      "status": "approved",
+      "status": "published",
       "title": "India Enforces Mandatory SIM-Binding Rules for WhatsApp, Telegram, Signal, and 5 Other Apps",
       "kind": "single",
       "rank": 2,
       "batch": "2026-12-08-pm",
       "created": "2026-12-08T15:10:54.634001+05:30",
       "leak": false,
-      "msg_id": 247
+      "msg_id": 247,
+      "links": {
+        "image": "https://www.instagram.com/p/DgscFGIjZ9L/"
+      }
     },
     "2026-12-08-pm-3-realme-17-ultra-launch-teased": {
       "status": "approved",
@@ -308,17 +311,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-08-pm-2-india-mandates-sim-binding-whatsapp-tele",
-      "what": "image",
-      "at": "2026-12-08T21:30:00+05:30"
-    },
-    {
       "draft": "2026-12-08-pm-3-realme-17-ultra-launch-teased",
       "what": "image",
       "at": "2026-12-09T07:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-08T20:00:55.661961+05:30",
+  "last_publish": "2026-12-08T22:00:58.292898+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
