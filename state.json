@@ -387,14 +387,17 @@
       }
     },
     "2026-12-09-pm-3-youtube-ai-likeness-deepfake-detection": {
-      "status": "approved",
+      "status": "published",
       "title": "YouTube Expands AI Likeness & Deepfake Detection to All Users on Mobile",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-09-pm",
       "created": "2026-12-09T15:08:51.910608+05:30",
       "leak": false,
-      "msg_id": 300
+      "msg_id": 300,
+      "links": {
+        "image": "https://www.instagram.com/p/DgvA6WiIKrO/"
+      }
     },
     "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch": {
       "status": "approved",
@@ -409,17 +412,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-09-pm-3-youtube-ai-likeness-deepfake-detection",
-      "what": "image",
-      "at": "2026-12-09T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch",
       "what": "image",
       "at": "2026-12-09T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-09T21:01:03.622528+05:30",
+  "last_publish": "2026-12-09T22:01:09.549280+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
