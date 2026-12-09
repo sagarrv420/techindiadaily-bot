@@ -32,6 +32,10 @@ MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s o
 END = 2.0               # closing card
 XF = 0.45               # crossfade between scenes
 PAD = 0.22              # breath after each line
+# Music: real Pixabay tracks (no YouTube Content ID), loudness-normalised to -14 LUFS, replace the synth beds that
+# Sagar found dull (2026-12-09). Under the voice ~12 dB below it (the old beds sat ~17 dB below and were barely heard);
+# louder on the end card where nobody speaks.
+MUSIC_VOL, MUSIC_END = 0.16, 0.45
 # Follower conversion (Sagar, 2026-12-09: "people are not following back"). 7-day numbers: 428 reached, all non-followers,
 # 12 profile visits, ~1 follow. Viewers need a reason to come back, so every reel now carries a numbered series day,
 # a mid-reel follow reminder with a concrete benefit, a spoken follow line tied to the story's next step and an end
@@ -358,7 +362,8 @@ def main():
     if music:
         bed, start = stock.pick_music(sorted(music))  # rotate beds + random start (Sagar, 2026-12-08: no repeats)
         cmd += ["-stream_loop", "-1", "-ss", str(start), "-i", bed]
-        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{n + 4}:a]volume=0.08,afade=t=out:st={total - 1:.2f}:d=1[m];"
+        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{n + 4}:a]volume='if(lt(t,{spoken:.2f}),{MUSIC_VOL},{MUSIC_END})':eval=frame,"
+                  f"afade=t=out:st={total - 1:.2f}:d=1[m];"
                   "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:
         fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[a]")

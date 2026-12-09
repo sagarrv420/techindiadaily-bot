@@ -353,7 +353,7 @@ def main():
     if music:
         bed, start = stock.pick_music(sorted(music))  # rotate beds + random start (Sagar, 2026-12-08: no repeats)
         cmd += ["-stream_loop", "-1", "-ss", str(start), "-i", bed]
-        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{mi}:a]volume=0.10,afade=t=out:st={total - 0.8:.2f}:d=0.8[m];"
+        fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[vo];[{mi}:a]volume=0.16,afade=t=out:st={total - 0.8:.2f}:d=0.8[m];"
                   "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:
         fc.append(f"[{vi}:a]apad=whole_dur={total:.2f},volume=1.5[a]")
