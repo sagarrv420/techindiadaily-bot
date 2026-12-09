@@ -325,14 +325,17 @@
       }
     },
     "2026-12-09-am-2-canva-cora-ai-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Canva Launches Cora AI Design Agent Globally Following Layoffs",
       "kind": "main",
       "rank": 2,
       "batch": "2026-12-09-am",
       "created": "2026-12-09T06:16:39.202370+05:30",
       "leak": false,
-      "msg_id": 267
+      "msg_id": 267,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dgt_qk7sTzq/"
+      }
     },
     "2026-12-09-am-3-google-nano-banana-3": {
       "status": "approved",
@@ -357,17 +360,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-09-am-2-canva-cora-ai-launch",
-      "what": "reel",
-      "at": "2026-12-09T12:30:00+05:30"
-    },
-    {
       "draft": "2026-12-09-am-3-google-nano-banana-3",
       "what": "image",
       "at": "2026-12-09T15:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-09T09:01:03.395570+05:30",
+  "last_publish": "2026-12-09T12:31:03.515859+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
