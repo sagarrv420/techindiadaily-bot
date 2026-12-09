@@ -1,0 +1,79 @@
+[
+ {
+  "line": "16,800 rupeesAI earbuds with a tape case?",
+  "kicker": "HOOK",
+  "fact": "₹16,800 AI earbuds with a tape case?",
+  "detail": "Priced at $199 in the U.S.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding sleek wireless earbuds in an aluminum case outdoors, sunny daylight, sharp focus",
+  "search": "holding wireless earbuds case",
+  "dur": 3.44
+ },
+ {
+  "line": "Nothing just revealed the Ear note earbuds priced at one hundred ninety nine dollars.",
+  "kicker": "HOOK",
+  "fact": "₹16,800 AI earbuds with a tape case?",
+  "detail": "Priced at $199 in the U.S.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding sleek wireless earbuds in an aluminum case outdoors, sunny daylight, sharp focus",
+  "search": "holding wireless earbuds case",
+  "dur": 4.63
+ },
+ {
+  "line": "The aluminum case features a Super Mic that records audio from five meters away.",
+  "kicker": "THE SPECS",
+  "fact": "512 megabytes onboard encrypted memory",
+  "detail": "Stores up to 53 hours of audio",
+  "card": "The aluminum case includes 512 megabytes of encrypted memory to store up to 53 hours of recordings.",
+  "card_source": "TechCrunch",
+  "prompt": "Close-up of a sleek metal gadget case on a wooden table, bright natural light",
+  "search": "aluminum tech gadget",
+  "dur": 4.64
+ },
+ {
+  "line": "It packs five hundred twelve megabytes of encrypted memory storing fifty three hours of audio.",
+  "kicker": "THE SPECS",
+  "fact": "512 megabytes onboard encrypted memory",
+  "detail": "Stores up to 53 hours of audio",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person using a voice recorder app on a modern smartphone, indoor office setting",
+  "search": "smartphone voice recorder",
+  "dur": 5.2
+ },
+ {
+  "line": "The Essential software offers three hundred free transcription minutes every month.",
+  "kicker": "THE PLAN",
+  "fact": "300 free transcription minutes monthly",
+  "detail": "Pro tier costs $69.99 per year",
+  "card": "Nothing's Essential software offers a free tier with 300 transcription minutes per month.",
+  "card_source": "9to5Google",
+  "prompt": "Person reading transcription text on a smartphone screen in a bright modern room",
+  "search": "reading smartphone text screen",
+  "dur": 4.25
+ },
+ {
+  "line": "Sales start December fifteenth, but the India price and launch date are not announced yet.",
+  "kicker": "THE LAUNCH",
+  "fact": "Sales start on December 15",
+  "detail": "India price not announced yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "Calendar and modern wireless earbuds on a clean white desk, daylight",
+  "search": "person wearing earbuds outdoors",
+  "dur": 5.1
+ },
+ {
+  "line": "Would you buy these for meetings? Comment below and follow Techiee India Daily for India updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy AI note earbuds?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person smiling while wearing stylish wireless earbuds in a bright city park",
+  "search": "person wearing earbuds outdoors",
+  "dur": 5.77
+ }
+]

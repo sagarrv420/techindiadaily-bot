@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "CANVA · AI AGENT",
+   "big": "Canva launches Cora AI after 22% staff cuts",
+   "mid": "Design tech gets a major upgrade 🎨",
+   "small": "Swipe to see what changes in India.",
+   "foot": "8 Dec 2026",
+   "icon": "✨",
+   "prompt": "A vibrant digital graphic design workspace with colorful canvas on a bright modern screen, creative studio lighting, clear sharp focus",
+   "search": "graphic designer tablet stylus"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE CUTS",
+   "big": "22%",
+   "mid": "staff laid off before this launch",
+   "small": "Canva cut 22% of its workforce after pausing its earlier AI tools due to high costs, spending 8 months rebuilding its AI engine.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Modern tech startup studio with warm interior lighting, sleek desks and creative design equipment, daylight filling the space",
+   "search": "digital designer workspace"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE AI AGENT",
+   "big": "-90%",
+   "mid": "lower running costs claimed",
+   "small": "Cora replaces 12+ specialized agents with one core model. It integrates with Gmail, Slack, and Google Drive to handle design tasks in the cloud.",
+   "foot": "Source: Gadgets360 (company figures)",
+   "prompt": "Digital artist working on a modern desktop screen with colorful vector design software open, daylight studio setting",
+   "search": "graphic designer computer screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA ANGLE",
+   "big": "80M+",
+   "mid": "people using Canva AI features",
+   "small": "Cora launched in India on Dec 8 for both free and paid users. Specific Rupee pricing tiers were not announced, but it works on current plans.",
+   "foot": "Source: Gadgets360",
+   "prompt": "Young Indian creative professional working attentively on a laptop in a bright modern office workspace",
+   "search": "creator working laptop"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will AI agents replace graphic designers?",
+   "mid": "Yes 🎨 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Vibrant artistic background with soft glowing neon colors and high quality digital creative artwork style, warm lighting",
+   "search": "abstract colorful background"
+  }
+ ]
+}

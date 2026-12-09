@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "NOTHING · AI AUDIO",
+   "big": "$199 Nothing Ear (note) AI earbuds launched",
+   "mid": "With a tape-recorder-style case 🎙️",
+   "small": "Swipe to see specs and price.",
+   "foot": "8 Dec 2026",
+   "prompt": "Modern minimalist white wireless earbuds in an aluminum case on a clean wooden desk, bright studio lighting",
+   "search": "wireless earbuds charging case"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE PRICE",
+   "big": "$199",
+   "mid": "about ₹16,800 in the U.S.",
+   "small": "Sales start December 15. A hardware-and-unlimited-plan bundle retails for $249. India launch and price are not announced yet.",
+   "foot": "Source: Android Authority",
+   "prompt": "Stylish person wearing wireless earbuds while walking in a modern city street, daytime, sharp focus",
+   "search": "person walking wearing earbuds"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE SPECS",
+   "big": "512 MB",
+   "mid": "onboard encrypted memory",
+   "small": "Stores up to 53 hours of recordings. The Super Mic records audio from up to 5 meters away, paired with 45dB active noise cancellation.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Close up of aluminum metal texture on a modern gadget, industrial design, clean lighting",
+   "search": "aluminum gadget case"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE SOFTWARE",
+   "big": "300 mins",
+   "mid": "free transcription per month",
+   "small": "Paid plans include Pro at $69.99/year and Unlimited at $149.99/year. Early buyers get 1 free year of Unlimited Essential service.",
+   "foot": "Source: 9to5Google",
+   "prompt": "Person using a smartphone transcription app in a bright modern office meeting room, medium shot",
+   "search": "person using smartphone app"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy AI note earbuds?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Minimalist tech product setup on a clean white desk, bright lighting, professional photography",
+   "search": "minimalist desk setup tech"
+  }
+ ]
+}

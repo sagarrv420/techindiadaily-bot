@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Galaxy S28 battery leak surfaces",
+   "mid": "Bigger power cells on test 🔋",
+   "small": "Swipe for leak details ➡️",
+   "foot": "Source: GSMArena, Android Authority",
+   "prompt": "Close up of smartphone battery testing in a clean electronics laboratory daylight",
+   "search": "smartphone battery testing",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Bigger batteries in testing",
+   "small": "• S28 tests 100 mAh over S27 Ultra\n• S series capped under 5,000 mAh\n• S27 Ultra expected at 5,700 mAh\n• S27 Pro tipped with 5,200 mAh\n• S28 Ultra is primary candidate",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Midrange upgrades also leaked",
+   "small": "• Base S27 and S27+ keep sizes\n• Galaxy A38 tipped for 6,000 mAh\n• Galaxy A58 rumored at 6,000 mAh",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Not announced yet",
+   "mid": "Would you buy a 6,000 mAh S-series? 👇",
+   "small": "• India price not announced\n• India launch date not set\n• S28 is early in testing phase\n• Midrange A-series leaks apply globally",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

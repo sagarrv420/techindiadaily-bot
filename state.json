@@ -307,6 +307,46 @@
       "created": "2026-12-08T15:11:51.735166+05:30",
       "leak": false,
       "msg_id": 252
+    },
+    "2026-12-09-am-1-nothing-ear-note-earbuds": {
+      "status": "approved",
+      "title": "Nothing Unveils Ear (note) AI Note-Taking Earbuds for $199",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-09-am",
+      "created": "2026-12-09T06:14:12.234543+05:30",
+      "leak": false,
+      "msg_id": 265
+    },
+    "2026-12-09-am-2-canva-cora-ai-launch": {
+      "status": "approved",
+      "title": "Canva Launches Cora AI Design Agent Globally Following Layoffs",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-09-am",
+      "created": "2026-12-09T06:16:39.202370+05:30",
+      "leak": false,
+      "msg_id": 267
+    },
+    "2026-12-09-am-3-google-nano-banana-3": {
+      "status": "approved",
+      "title": "Google Launches Nano Banana 3 Image Model",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-09-am",
+      "created": "2026-12-09T06:17:16.858587+05:30",
+      "leak": false,
+      "msg_id": 272
+    },
+    "2026-12-09-am-4-samsung-galaxy-s28-battery-leak": {
+      "status": "skipped",
+      "title": "Samsung Galaxy S28 Battery Leak",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-09-am",
+      "created": "2026-12-09T06:17:54.008741+05:30",
+      "leak": true,
+      "msg_id": 277
     }
   },
   "queue": [
@@ -314,6 +354,21 @@
       "draft": "2026-12-08-pm-3-realme-17-ultra-launch-teased",
       "what": "image",
       "at": "2026-12-09T07:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-am-1-nothing-ear-note-earbuds",
+      "what": "reel",
+      "at": "2026-12-09T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-am-2-canva-cora-ai-launch",
+      "what": "reel",
+      "at": "2026-12-09T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-am-3-google-nano-banana-3",
+      "what": "image",
+      "at": "2026-12-09T15:00:00+05:30"
     }
   ],
   "last_publish": "2026-12-08T22:00:58.292898+05:30",

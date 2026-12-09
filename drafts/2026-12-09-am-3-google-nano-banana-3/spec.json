@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Google Launches Nano Banana 3",
+   "mid": "New AI model hits Gemini & Search 🍌",
+   "small": "Swipe for top specs and features →",
+   "foot": "Source: Android Authority",
+   "prompt": "Wide shot of a modern brightly lit office with glowing abstract visual art on monitors, sharp daylight, no text",
+   "search": "artificial intelligence office"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE SPECS",
+   "big": "Batch power and 8K upscaling",
+   "small": "• Launched by Google on December 8, 2026\n• Gemini creates up to 10 images at once\n• Google Flow batch edits 5 images\n• 8 new Flow tools for vector SVGs\n• Built-in 8K native upscaling feature",
+   "foot": "Source: Google Blog, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "Advanced editing and layers",
+   "small": "• Follows Nano Banana 2.1 from Nov 2026\n• Precise object segmentation included\n• Supports transparent background exports\n• Restricted to users aged 18 and older\n• Tap or doodle to edit single elements",
+   "foot": "Source: Google Blog, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "India rollout not announced",
+   "mid": "Will you use Nano Banana 3? 👇",
+   "small": "• India release date not announced yet\n• India pricing details not revealed\n• Available globally in Gemini and Search\n• Requires signed-in account to create",
+   "foot": "Source: Android Authority, Google Blog",
+   "image": "none.png"
+  }
+ ]
+}

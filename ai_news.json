@@ -1,0 +1,856 @@
+{
+ "https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/": {
+  "title": "Apple’s experimental AI model lets users interact with video as it is generated",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple researchers have developed a new family of AI video generation models called FastFrames, designed to allow real-time interaction with AI-generated video. Here are the details. more…",
+  "when": "2026-12-08T23:37:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/": {
+  "title": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Microsoft on Tuesday warned that AI has already gotten so out of control, agents have created their own language to communicate in ways humans can't understand. It is calling for immediate regulation ",
+  "when": "2026-12-08T23:07:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/": {
+  "title": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Mecka, which sells data to AI labs that helps them better design models that run robots, is on a fundraising tear.",
+  "when": "2026-12-08T22:55:19.459067+00:00"
+ },
+ "https://www.engadget.com/2340314/anthropic-bans-using-claude-to-break-widely-used-cryptography/": {
+  "title": "Anthropic bans using Claude to break widely used cryptography",
+  "source": "Engadget",
+  "official": false,
+  "summary": "The new rules follow a joint statement urging the adoption of post-quantum cryptography.",
+  "when": "2026-12-08T22:55:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/": {
+  "title": "OpenAI rolls out Dotmail email addresses for ChatGPT Dots, here’s how to set it up",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "OpenAI has announced Dotmail, giving ChatGPT Dots their own email addresses. The feature lets you send your assistant a task, forward a thread or attachment, or CC it on a conversation without connect",
+  "when": "2026-12-08T22:13:19.459067+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research": {
+  "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it's updating its usage policy in ",
+  "when": "2026-12-08T21:31:19.459067+00:00"
+ },
+ "https://www.theverge.com/tech/1052352/apple-robot-homeview": {
+  "title": "Apple’s robot HomeView may launch next year",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Apple launched its HomeView smart display earlier this year, and it's looking to release a robotic version in 2027, Bloomberg reports. The rumored robot version will share \"design elements\" with the c",
+  "when": "2026-12-08T21:25:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/": {
+  "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think th",
+  "when": "2026-12-08T20:31:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/": {
+  "title": "Interesting fact: Nvidia took Enron’s place on the S&P 500",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "For those who can't help comparing the Nvidia scandal to the Enron scandal of yesteryear, there's an interesting intersection between the two companies.",
+  "when": "2026-12-08T20:07:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/nobel-laureates-urge-ai-lab-employees-to-define-limits-of-ai-development-11796760087969.html": {
+  "title": "Nobel laureates urge AI lab employees to define limits of AI development",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "AI-SAFETY/:Nobel laureates urge AI lab employees to define limits of AI development",
+  "when": "2026-12-08T20:01:19.459067+00:00"
+ },
+ "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj": {
+  "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+  "source": "The Verge",
+  "official": false,
+  "summary": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York T",
+  "when": "2026-12-08T19:43:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/": {
+  "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Anthropic has introduced guardrails designed to stop Claude users from researching ways to try to break widely used encryption algorithms.",
+  "when": "2026-12-08T19:43:19.459067+00:00"
+ },
+ "https://www.engadget.com/2339856/doj-charges-exec-who-worked-with-megaspeed-for-allegedly-redirecting-nvidia-chips-to-china/": {
+  "title": "DOJ charges exec who worked with Megaspeed for allegedly redirecting NVIDIA chips to China",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Meanwhile, Alice Huang reportedly wasn't the only Megaspeed executive in contact with China's spy agency.",
+  "when": "2026-12-08T19:25:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/08/gemini-notebook-redesign/": {
+  "title": "Gemini Notebook for Android gets Neural Expressive redesign & ‘Comics’ generation",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Gemini Notebook on Android has been redesigned with Neural Expressive to match the Gemini app, while Nano Banana 3 today brings a comics generator. more…",
+  "when": "2026-12-08T18:55:19.459067+00:00"
+ },
+ "https://www.theverge.com/news/1052007/data-center-coalition-standards": {
+  "title": "A data center trade group set new standards for companies",
+  "source": "The Verge",
+  "official": false,
+  "summary": "The Data Center Coalition released a set of six standards it will hold members accountable to, yet another move the industry is taking in response to the fury data centers have sparked in communities ",
+  "when": "2026-12-08T18:49:19.459067+00:00"
+ },
+ "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety": {
+  "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he sai",
+  "when": "2026-12-08T18:19:19.459067+00:00"
+ },
+ "https://openai.com/index/vulnerability-response-with-ai": {
+  "title": "Scaling a coordinated response to critical vulnerabilities",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+  "when": "2026-12-08T18:01:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/": {
+  "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+  "when": "2026-12-08T18:01:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/": {
+  "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Canva is hoping to attract more users with its Cora assistant after growth slowdown",
+  "when": "2026-12-08T18:01:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/": {
+  "title": "Canva introduces Cora, its next-generation AI design agent",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Canva is completely overhauling its AI platform today with the introduction of Cora, a new AI agent that can create and edit entire projects across its apps. Here are the details. more…",
+  "when": "2026-12-08T18:01:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/canva-cora-ai-agent-india-launch-availability-capabilities-features-12434865": {
+  "title": "Canva Cora AI Agent Launched in India With Advanced Visual Reasoning for Complex Creative Tasks",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Canva Cora has been launched in India and other global markets, the company announced on Tuesday. The company has started rolling out Canva Cora to users globally and plans to grant wider access in ph",
+  "when": "2026-12-08T18:01:19.459067+00:00"
+ },
+ "https://www.androidauthority.com/nothing-ear-note-launch-3744085/": {
+  "title": "Nothing announces its Ear note AI note-taking earbuds for $199",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Ear note sales start December 15 with a free year of unlimited transcriptions.",
+  "when": "2026-12-08T17:31:19.459067+00:00"
+ },
+ "https://blog.google/innovation-and-ai/products/gemini-notebook/comic/": {
+  "title": "Create comics with Gemini Notebook.",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Turn your notes into comics with Google's Gemini Notebook and the Nano Banana 3 model. Customize styles and see how to create your own.",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/": {
+  "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Announcing Nano Banana 3 in the Gemini app, bringing style packs and precision editing controls to your visual workflows.",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://blog.google/company-news/outreach-and-initiatives/google-org/ai-collaboratives-updates/": {
+  "title": "Scaling AI solutions in accessibility, food security, health, and wildfires",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Scaling societal impact through AI Collaboratives for Accessibility, Food Security, Health, and Wildfires.",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/": {
+  "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/": {
+  "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "The men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/08/nano-banana-3-launch/": {
+  "title": "Google rolling out Nano Banana 3 with precise control, new Gemini app image editor",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "After launching frontier and audio models in recent weeks, Google is now rolling out Gemini Nano Banana 3. This image generation model focuses on boosting precision and providing more user control. mo",
+  "when": "2026-12-08T17:01:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/": {
+  "title": "Muse Ember 1.1 improves coding and AI agents, free through December 15",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Meta has released Muse Ember 1.1, promising better coding and AI agent performance at a lower cost. more…",
+  "when": "2026-12-08T16:49:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/": {
+  "title": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Formal, founded by Mokhtar Bacha, has wowed investors by clamping down on what AI agents are allowed to do at the network layer and rapidly signing big-name customers.",
+  "when": "2026-12-08T16:43:19.459067+00:00"
+ },
+ "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/": {
+  "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+  "source": "NVIDIA Newsroom",
+  "official": true,
+  "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent",
+  "when": "2026-12-08T16:13:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/": {
+  "title": "Nothing’s $199 notetaking earbuds are the company’s first bet at AI productivity",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them",
+  "when": "2026-12-08T16:01:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/": {
+  "title": "Nori launches an AI agent to help families manage their everyday lives",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "SuperNori can plan meals, order groceries, make phone calls, organize family documents, and more.",
+  "when": "2026-12-08T16:01:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/08/nothing-ear-note-and-essential-pair-high-quality-earbuds-with-an-ai-pin-like-device-starts-at-199/": {
+  "title": "Nothing Ear (note) and Essential pair high-quality earbuds with an AI pin-like device, starts at $199",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Nothing is launching its first productivity-focused hardware to rejuvenate the AI recorder market with something flashier. more…",
+  "when": "2026-12-08T16:01:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/": {
+  "title": "Nvidia keeps finding out about chip diversion from journalists",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Many senior executives seemed to have learned about the problems at Megaspeed from a New York Times piece on October 2025",
+  "when": "2026-12-08T15:49:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/": {
+  "title": "Roblox brings its AI game creation tool Build to the US",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Roblox says Build has been used by more than 1.3 million players who have used it create more than 300,000 games.",
+  "when": "2026-12-08T15:43:19.459067+00:00"
+ },
+ "https://www.thehindu.com/news/international/uk-pm-andy-burnham-openai-ceo-sam-altman-meeting/article71792066.ece": {
+  "title": "U.K. PM Burnham and OpenAI’s Altman discuss international AI safeguards",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "⁠OpenAI said Sam Altman reiterated the company’s view that safety ‌should always set the pace of AI development, and that humans must remain in control of that development",
+  "when": "2026-12-08T15:25:19.459067+00:00"
+ },
+ "https://inc42.com/buzz/ex-zetwerk-executives-startup-cbcatalyst-acquired-by-xometry/": {
+  "title": "Ex-Zetwerk Executive’s Startup CBCatalyst Acquired By Xometry",
+  "source": "Inc42",
+  "official": false,
+  "summary": "US manufacturing marketplace Xometry has acquired Bengaluru-based CBCatalyst, a startup that uses AI to match buyers with manufacturers capable of…",
+  "when": "2026-12-08T15:25:19.459067+00:00"
+ },
+ "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/": {
+  "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
+  "when": "2026-12-08T15:01:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/08/ios-27-3-makes-siri-better-in-three-ways-heres-whats-new/": {
+  "title": "iOS 27.3 makes Siri better in three ways, here’s what’s new",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Siri AI launched this fall in iOS 27, but Apple has been working to rapidly improve the assistant and expand it to more users. Here are three ways Siri will get better in iOS 27.3. more…",
+  "when": "2026-12-08T14:55:19.459067+00:00"
+ },
+ "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/": {
+  "title": "AI safety can’t wait — We need bold action now to protect the public",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post AI safety can’t wait — We need bold action now to protect the public appeared first on Source .",
+  "when": "2026-12-08T14:19:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/08/if-youve-ever-used-doordash-before-your-personal-info-probably-got-stolen-using-ai/": {
+  "title": "If you’ve ever used DoorDash before, your personal info probably got stolen using AI",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "The DoorDash breach included 274M unique email addresses, plus plenty of personal information attached to each. more…",
+  "when": "2026-12-08T14:19:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/whatsapp-third-party-ai-agent-feature-spotted-online-check-how-it-works-12435180": {
+  "title": "WhatsApp Could Soon Let Users Connect Third-Party AI Agents Using API Keys: Report",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "WhatsApp is testing a feature that could bring third-party agents into its messaging app. Recent screenshots offer a closer look at how users can add these services, manage their connections and start",
+  "when": "2026-12-08T13:49:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/microsoft-president-urges-mandatory-safety-testing-for-advanced-ai-11796736922040.html": {
+  "title": "Microsoft president urges mandatory safety testing for advanced AI",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "AI-MICROSOFT-SMITH:Microsoft president urges mandatory safety testing for advanced AI",
+  "when": "2026-12-08T13:37:19.459067+00:00"
+ },
+ "https://www.androidauthority.com/whatsapp-ai-free-up-storage-screenshots-apk-teardown-3743975/": {
+  "title": "WhatsApp is testing an on-device AI tool to clean up your storage, starting with screenshots",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "The app is also working on a ‘Media shared with you’ page in Settings.",
+  "when": "2026-12-08T12:43:19.459067+00:00"
+ },
+ "https://indianstartupnews.com/funding/lenskart-invests-in-ai-startup-comify-a-year-old-platform-it-already-uses-as-a-customer-12877032": {
+  "title": "Lenskart invests in AI startup Comify, a year-old platform it already uses as a customer",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "Eyewear giant Lenskart has invested an undisclosed amount in Comify, a startup that builds an AI-based customer engagement platform, as part of the startup's maiden funding round. Peyush Bansal-led co",
+  "when": "2026-12-08T12:43:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/infosys-partners-with-titan-group-on-ai-led-digital-transformation": {
+  "title": "Infosys Partners With Belgium's TITAN Group on AI Transformation",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Infosys' deal includes a global digital capability hub and AI deployments, as TITAN targets €100 million in efficiencies.",
+  "when": "2026-12-08T12:31:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/enterprises-got-serious-about-putting-ai-to-work-in-2026-14-deployments-that-prove-it": {
+  "title": "Enterprises Got Serious About Putting AI to Work in 2026: 14 Deployments That Prove It",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From banks and manufacturing floors to software engineering and agentic commerce, these deployments show how enterprises put AI into production in 2026.",
+  "when": "2026-12-08T12:31:19.459067+00:00"
+ },
+ "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group": {
+  "title": "slice raises $100M led by Goodwater Capital and Neo Group",
+  "source": "YourStory",
+  "official": false,
+  "summary": "slice will use this capital to strengthen its cybersecurity infrastructure as it aims to become an AI native bank.",
+  "when": "2026-12-08T12:07:19.459067+00:00"
+ },
+ "https://www.androidauthority.com/gemini-4-neon-explained-3743500/": {
+  "title": "Gemini 4 Neon explained: What it is, who gets it, and how it compares",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "A powerful model at a fraction of the cost.",
+  "when": "2026-12-08T12:01:19.459067+00:00"
+ },
+ "https://startuptalky.com/news/maharashtra-to-get-ai-data-centres/": {
+  "title": "Maharashtra to Get AI Data Centres Worth INR 60,000 Crore from Cortex",
+  "source": "StartupTalky",
+  "official": false,
+  "summary": "Cortex Datacenters would invest INR 60,000 crore to build AI data center campuses in Pune and the Mumbai Metropolitan Region with an aggregate capacity of over 510 MW. In the beginning, the campuses w",
+  "when": "2026-12-08T11:07:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/08/apple-work-podcast-hexnodes-apu-pavithran-on-trusting-ai-agents-to-run-it/": {
+  "title": "Apple @ Work Podcast: Hexnode’s Apu Pavithran on trusting AI agents to run IT",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple @ Work is exclusively brought to you by Mosyle , the only Apple Unified Platform. Mosyle is the only solution that integrates in a single professional-grade platform all the solutions necessary ",
+  "when": "2026-12-08T11:01:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/cryptocurrency/news/coinbase-funds-bitcoin-developers-to-prepare-for-ai-and-quantum-computing-threats-crypto-adoption-security-threats-recovery-12433997": {
+  "title": "Coinbase Funds Bitcoin Developers to Prepare for AI and Quantum Computing Threats",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Coinbase has pledged $1 million to Localhost Research to support work on quantum-resistant Bitcoin signatures and AI-assisted security testing. The funding will back research into post-quantum cryptog",
+  "when": "2026-12-08T11:01:19.459067+00:00"
+ },
+ "https://inc42.com/buzz/slice-raises-100-mn-at-570-mn-valuation-to-build-ai-native-bank/": {
+  "title": "slice Raises $100 Mn At $570 Mn Valuation To Build AI-Native Bank",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Small finance bank (SFB) slice has raised $100 Mn (about ₹925.6 Cr) in a round led by Goodwater Capital and…",
+  "when": "2026-12-08T10:49:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-highlights/dell-technologies-opens-registrations-for-agentic-ai-buildathon": {
+  "title": "Dell Technologies Opens Registrations for Agentic AI Buildathon",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Buildathon offers an opportunity to move beyond conceptualising AI applications and build functioning agents, with access to the hardware, technical expertise",
+  "when": "2026-12-08T10:37:19.459067+00:00"
+ },
+ "https://www.androidauthority.com/chatgpt-name-usage-fix-3743928/": {
+  "title": "ChatGPT didn’t want to address users by name, but OpenAI just rolled out a fix",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "OpenAI's efforts to tone down name usage went too far.",
+  "when": "2026-12-08T09:55:19.459067+00:00"
+ },
+ "https://www.thehindu.com/business/Industry/ai-advances-add-urgency-to-shift-towards-quantum-resistant-data-security/article71788637.ece": {
+  "title": "AI advances add urgency to shift towards quantum-resistant data security",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Cybercriminals’ ‘harvest now and decrypt later’ approach could expose sensitive business information, cautions storage systems provider Western Digital",
+  "when": "2026-12-08T09:37:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark": {
+  "title": "AIM Research Publishes the Indic Token Tax, a Benchmark of What Indian Languages Cost on AI Models",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "AIM Research benchmark: 19 AI tokenizer families on 12 Indian languages. Chariot Indic Shift 1.17x English, Param-1 7B 1.18x, GPT 1.84x, Claude 2.82x.",
+  "when": "2026-12-08T09:37:19.459067+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-ai-startup-comify-funding-lenskart-us/": {
+  "title": "AI startup Comify secures funding from Lenskart to expand in US",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "Head of Tech & Product at Lenskart, Ramneek Khurana who will be joining the Comify board as part of the funding deal said they backed Comify as they saw what \"one AI agent per customer could do for en",
+  "when": "2026-12-08T09:01:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/tcs-becomes-first-systems-integrator-to-build-solutions-with-mistrals-crash-ai": {
+  "title": "TCS Becomes First Systems Integrator to Build Solutions With Mistral's Crash AI",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The collaboration will test whether physics AI can accelerate automotive engineering simulations, starting with vehicle crash performance and safety.",
+  "when": "2026-12-08T09:01:19.459067+00:00"
+ },
+ "https://yourstory.com/2026/12/ai-applications-opening-new-doors-is-security-ready-whats-inside": {
+  "title": "AI applications are opening new doors. Is security ready for what's inside?",
+  "source": "YourStory",
+  "official": false,
+  "summary": "There is a lot of AI in your applications. Join Shilpa Raghunathan of Wiz in a webinar to learn how to spot the risks hiding in your stack, trace the attack paths, and stop threats at runtime.",
+  "when": "2026-12-08T08:25:19.459067+00:00"
+ },
+ "https://indianstartupnews.com/news/healthkois-raises-80-million-in-first-close-to-back-healthtech-medtech-and-ai-led-healthcare-startups-12876527": {
+  "title": "HealthKois raises $80 million in first close to back healthtech, medtech and AI-led healthcare startups",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "HealthKois, the healthcare investment platform set up by the former leadership of HealthQuad, has made the first close of its third fund at $80 million, and is now targeting a final close of $250 mill",
+  "when": "2026-12-08T08:13:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/from-radar-eyes-to-orbital-ai-indian-space-startups-that-reached-orbit-in-2026": {
+  "title": "From Radar Eyes to Orbital AI, Indian Space Startups That Reached Orbit in 2026",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Falcon 9 rideshares and Skyroot’s Vikram-1 carried Indian satellites and experiments demonstrating technologies in Earth imaging, thermal sensing, orbital",
+  "when": "2026-12-08T08:07:19.459067+00:00"
+ },
+ "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": {
+  "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+  "when": "2026-12-08T08:01:19.459067+00:00"
+ },
+ "https://startuptalky.com/news/comify-secures-investment-from-lenskart/": {
+  "title": "AI Startup Comify Secures Maiden Investment from Lenskart",
+  "source": "StartupTalky",
+  "official": false,
+  "summary": "Lenskart has made its first round of investments in an AI-powered client interaction start-up called Comify, however the value of the investment has not been disclosed. Founded in 2025, Comify is buil",
+  "when": "2026-12-08T08:01:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/apps/news/google-photos-recap-2026-rolling-out-android-ios-features-how-to-access-12433211": {
+  "title": "Google Photos Recap 2026 Announced With New Customisation Options, Gemini Integration: How to Access",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "As the year draws to a close, Google is bringing back its annual Recap feature in Google Photos. According to the Mountain View-based tech giant, it provides users with a personalised look at their ph",
+  "when": "2026-12-08T07:49:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/create-build-and-grow-online-with-hostingers-ai-powered-tools/articleshow/136551874.cms": {
+  "title": "Create, Build and Grow Online with Hostinger’s AI-powered tools",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Building a website, creating an app, or starting an online business no longer needs a team of experts and a budget that sometimes blows out of proportion. With AI-powered tools from Hostinger, individ",
+  "when": "2026-12-08T07:43:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/openai-acknowledges-chatgpt-app-redesign-issues-after-user-feedback-12433048": {
+  "title": "OpenAI Responds to ChatGPT Mobile App Redesign Complaints as Users Flag Navigation Issues",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "OpenAI's updated ChatGPT mobile interface has sparked complaints over the removal of the New chat shortcut, changes to Projects and missing customisation options. Users have also reported issues with ",
+  "when": "2026-12-08T07:31:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/emergent-launches-ai-agents-to-help-smbs-create-videos-and-manage-social-media": {
+  "title": "Emergent Launches AI Agents to Help SMBs Create Videos and Manage Social Media",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Video Agent is available through Emergent’s platform under the Video tab. Social Media Manager is available to users who have deployed an app on Emergent.",
+  "when": "2026-12-08T07:31:19.459067+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-madras-hc-ganesan-prabhus-personality-rights-ai/": {
+  "title": "Madras HC protects actor Ganesan Prabhu’s personality rights, directs Meta to maintain records of AI content",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "The Madras HC grants interim protection to actor Ganesan Prabhu’s personality rights against unauthorised AI-generated content and directs Meta to maintain records to help determine compensation. The ",
+  "when": "2026-12-08T06:55:19.459067+00:00"
+ },
+ "https://entrackr.com/snippets/mgs-ventures-invests-rs-325-cr-in-industrial-ai-startup-clarc-ai-12876209": {
+  "title": "MGS Ventures invests Rs 3.25 Cr in industrial AI startup CLARC AI",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "MGS Ventures, an early-stage investment firm founded by Mindgate Solutions founders George Sam and Guhan Muthuswamy, has invested Rs 3.25 crore in Bengaluru-based industrial AI startup CLARC AI in a p",
+  "when": "2026-12-08T06:43:19.459067+00:00"
+ },
+ "https://yourstory.com/2026/12/prettyjobs-uses-video-and-ai-to-rank-candidates-leaving-hiring-decisions-to-recruiters": {
+  "title": "PrettyJobs uses video and AI to rank candidates, leaving hiring decisions to recruiters",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Founded by Rahul Manuja, Dubai-based HRtech startup PrettyJobs combines video introductions with AI-assisted recruitment, giving employers insights into candidates without automating selection or reje",
+  "when": "2026-12-08T06:43:19.459067+00:00"
+ },
+ "https://inc42.com/buzz/60-funds-10-2-bn-deeptech-ai-emerge-as-clear-favourites-in-2026/": {
+  "title": "60 Funds, $10.2 Bn: Deeptech, AI Emerge As Clear Favourites in 2026",
+  "source": "Inc42",
+  "official": false,
+  "summary": "In 2026, India’s startup investment landscape saw 60 funds and investment vehicles launched or reach fundraising milestones, with a combined…",
+  "when": "2026-12-08T06:13:19.459067+00:00"
+ },
+ "https://inc42.com/buzz/shravin-bharti-mittals-unbound-closes-200-mn-fund-iii-for-ai-fintech-bets/": {
+  "title": "Shravin Bharti Mittal’s Unbound Closes $200 Mn Fund III For AI, Fintech Bets",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Growth investment firm Unbound, founded by Bharti Global MD Shravin Bharti Mittal, has closed its third fund at $200 Mn…",
+  "when": "2026-12-08T06:01:19.459067+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/canva-unveils-design-generating-ai-assistant-cora-to-take-on-frontier-rivals/article71790096.ece": {
+  "title": "Canva unveils design generating AI assistant Cora, to take on frontier rivals",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Canva’s pivot to focus on AI assistance via Cora comes after the graphic design platform announced it was laying off about 22% of its global workforce, or over 1,000 employees",
+  "when": "2026-12-08T05:25:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/openai-microsoft-nvidia-back-initiative-to-make-ai-agents-work-together": {
+  "title": "OpenAI, Microsoft, NVIDIA Back Initiative to Make AI Agents Work Together",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The initiative, called Interoperable Context, aims to develop common formats and protocols that let different AI agents access shared information.",
+  "when": "2026-12-08T05:25:19.459067+00:00"
+ },
+ "https://openai.com/index/millennium-expands-openai-access": {
+  "title": "Millennium expands access to OpenAI models and expertise",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+  "when": "2026-12-08T05:01:19.459067+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/nvidia-agreed-to-non-public-conditions-with-china-to-get-key-technology-testimony-shows/article71789897.ece": {
+  "title": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Nvidia agreed to “non public” conditions with Chinese regulators in order to get them to approve a key deal for the U.S. company",
+  "when": "2026-12-08T04:07:19.459067+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable/article71789883.ece": {
+  "title": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The companies have issued a letter inviting ‌others to join, though AI ​software makers can improve compatibility through an application programming ⁠interface without joining, according to Bloomberg ",
+  "when": "2026-12-08T03:43:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/simaai-says-it-can-cut-physical-ai-development-from-months-to-a-day": {
+  "title": "SiMa.ai Expands India Hiring to Slash Physical AI Development From Months to a Day",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The company is expanding the role of its Bengaluru team in global product development as it prepares a higher-compute chip platform for 2028.",
+  "when": "2026-12-08T03:25:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-agreed-to-non-public-conditions-with-china-to-get-key-technology-testimony-shows/articleshow/136546337.cms": {
+  "title": "Nvidia agreed to 'non public' conditions with China to get key technology, testimony shows",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "The transcript comes days before Nvidia CEO Jensen Huang is due back at Congress for another round of questions about the national security implications of an affair with Alice Huang, an executive who",
+  "when": "2026-12-08T02:55:19.459067+00:00"
+ },
+ "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api": {
+  "title": "Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API",
+  "source": "Android Developers",
+  "official": true,
+  "summary": "Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.",
+  "when": "2026-12-08T00:01:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/": {
+  "title": "Vibe coding platform Anything is shutting down, hosted apps to go offline soon",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "In an email to users over the weekend, Anything confirmed that it is shutting down its AI-powered app builder and will discontinue its hosting services in January, recommending that users migrate thei",
+  "when": "2026-12-07T23:19:19.459067+00:00"
+ },
+ "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/": {
+  "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+  "source": "NVIDIA Newsroom",
+  "official": true,
+  "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hi",
+  "when": "2026-12-07T23:07:19.459067+00:00"
+ },
+ "https://9to5mac.com/2026/12/07/ios-27-3-has-four-exciting-new-features-for-iphone-duo/": {
+  "title": "iOS 27.3 has four exciting new features for iPhone Duo",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "iOS 27.3 is full of new features for iPhone users, such as the redesigned Health app, new Siri AI and Apple Intelligence features, and a revamped StandBy experience. For iPhone Duo users specifically,",
+  "when": "2026-12-07T22:37:19.459067+00:00"
+ },
+ "https://blogs.nvidia.com/blog/neurips-open-models-research/": {
+  "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+  "source": "NVIDIA Newsroom",
+  "official": true,
+  "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open mode",
+  "when": "2026-12-07T22:07:19.459067+00:00"
+ },
+ "https://www.gsmarena.com/apple_is_considering_an_app_store_for_ai_agents-news-75805.php": {
+  "title": "Apple is considering an App Store for AI agents",
+  "source": "GSMArena",
+  "official": false,
+  "summary": "A few weeks ago, Bloomberg's Mark Gurman reported that Apple is building its own AI agent, meant to compete with Meta's Muse and OpenAI's Dots. Now, he is adding a new detail: the company has held int",
+  "when": "2026-12-07T20:01:19.459067+00:00"
+ },
+ "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/": {
+  "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+  "when": "2026-12-07T18:01:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/apple-may-change-how-iphone-users-download-apps-as-it-explores-a-new-app-store-model-for-ai-agents-report-11796664398119.html": {
+  "title": "Apple may change how iPhone users download apps as it explores a new App Store model for AI agents: Report",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Apple is reportedly exploring a new App Store model that could bundle AI agents with existing iPhone apps. The move could allow Siri to use these agents to complete tasks for users as Apple looks to s",
+  "when": "2026-12-07T17:43:19.459067+00:00"
+ },
+ "https://www.thehindu.com/business/ai-compute-voucher-model-has-met-with-limited-success-says-meity-secretary/article71786636.ece": {
+  "title": "AI compute voucher model has met with limited success, says MeitY Secretary",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Growing demand for computing capacity makes assured demand necessary to attract investments and keep capacity available for users; also flags data confidentiality and cybersecurity concerns as barrier",
+  "when": "2026-12-07T16:55:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/safeguards-for-autonomous-systems-must-advance-alongside-ai-capabilities-rbi-dy-guv-11796660404200.html": {
+  "title": "Safeguards for autonomous systems must advance alongside AI capabilities: RBI Dy Guv",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Safeguards for autonomous systems must advance alongside AI capabilities: RBI Dy Guv",
+  "when": "2026-12-07T16:19:19.459067+00:00"
+ },
+ "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/": {
+  "title": "Meet Muse: Your Personal AI Agent, Now in the EU",
+  "source": "Meta Newsroom",
+  "official": true,
+  "summary": "From booking a ski weekend in the French Alps to finding the fashion from your saved Reels in Milan, or sourcing handmade gifts at Berlin’s Christmas markets to suit the people on your list – Muse can",
+  "when": "2026-12-07T14:01:19.459067+00:00"
+ },
+ "https://indianstartupnews.com/funding/bits-pilani-to-usa-hesper-ai-raises-15-million-to-automate-insurance-claims-processing-12874519": {
+  "title": "‘BITS Pilani to USA’: Hesper AI raises $1.5 million to automate insurance claims processing",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "Hesper AI, a New York-based startup building AI agents to process and investigate insurance claims, has raised $1.5 million in a pre-seed funding round led by US venture capital firm Afore Capital. Af",
+  "when": "2026-12-07T13:31:19.459067+00:00"
+ },
+ "https://indianstartupnews.com/news/no-ai-wrappers-yournests-rs-1500-crore-fund-iv-will-invest-in-20-25-hardware-deeptech-startups-12874073": {
+  "title": "No AI wrappers: YourNest's Rs 1,500 crore Fund IV will invest in 20-25 hardware deeptech startups",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "Early-stage venture capital firm YourNest Venture Capital has launched its fourth fund , YourNest India VC Fund IV, with a target corpus of Rs 1,500 crore to back startups building hardware-led deepte",
+  "when": "2026-12-07T12:13:19.459067+00:00"
+ },
+ "https://entrackr.com/snippets/hesper-ai-raises-15-mn-in-pre-seed-round-led-by-afore-capital-12874308": {
+  "title": "Hesper AI raises $1.5 Mn in pre-seed round led by Afore Capital",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Hesper AI, an AI-powered insurance claims technology startup, has raised $1.5 million (around Rs 13.5 crore) in a pre-seed funding round led by US-based venture capital firm Afore Capital. Afore Capit",
+  "when": "2026-12-07T12:13:19.459067+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/article71785659.ece": {
+  "title": "U.S. NSA weighing restrictions on AI-powered cryptography work",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "“I think this is the kind of decision that the government correctly has said they get to make,” Sam Altman said on an episode of “The a16z Show”",
+  "when": "2026-12-07T12:07:19.459067+00:00"
+ },
+ "https://www.gadgets360.com/entertainment/news/spy-x-family-season-4-ott-release-date-cast-plot-when-where-to-watch-anime-online-12429462": {
+  "title": "SPY x FAMILY Season 4 OTT Release Confirmed for 2027; Official Teaser Trailer Released",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "The Forger family is set to return with another mission as SPY x FAMILY prepares for its fourth season. The popular anime, which follows a secret agent living undercover with a family unaware of his r",
+  "when": "2026-12-07T12:01:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/owning-ai-infrastructure-wont-win-indian-it-the-enterprise-ai-budget": {
+  "title": "Owning AI Infrastructure Won’t Win Indian IT the Enterprise AI Budget",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "TCS’ AI business runs at $3.1 billion a year. Yet, its data centre arm has no revenue. Analysts say the money sits in services above the compute.",
+  "when": "2026-12-07T12:01:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/vibe-coding-startup-anything-shuts-ai-app-builder-takes-hosted-apps-offline-on-january-4": {
+  "title": "Vibe Coding Startup Anything Shuts AI App Builder, To Take Hosted Apps Offline on January 4",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Founders Dhruv Amin and Marcus Lowe, along with investors including Footwork and Bessemer Venture Partners, raised $11 million at a $100 million valuation in",
+  "when": "2026-12-07T11:43:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/adani-group-to-invest-rs-1-lakh-crore-in-telangana-data-centres-over-five-years": {
+  "title": "Adani Group to Invest ₹1 Lakh Crore in Telangana Data Centres Over 5 Years",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Speaking at the Telangana Global Summit 2026, Jeet Adani said that as of September, the conglomerate has invested more than ₹16,000 crore in the state.",
+  "when": "2026-12-07T11:31:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/most-claude-models-trained-below-10-flops-says-anthropic-co-founder": {
+  "title": "Most Claude Models Did Not Need Supercomputer for Training",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The disclosure has implications for AI regulation, particularly California’s Senate Bill 53 (SB 53), which uses a threshold of 10²⁶ FLOPs to define frontier",
+  "when": "2026-12-07T11:31:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/anthropic-ceo-dario-amodei-says-ai-development-should-pause-only-if-china-also-agrees-11796641433744.html": {
+  "title": "Anthropic CEO Dario Amodei says AI development should pause only if China also agrees",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Anthropic CEO Dario Amodei has said that artificial intelligence (AI) development should not be stopped unilaterally by the United States or individual companies, arguing that any complete pause must ",
+  "when": "2026-12-07T11:01:19.459067+00:00"
+ },
+ "https://entrackr.com/snippets/lenskart-backs-ai-customer-engagement-startup-comify-in-maiden-funding-round-12874060": {
+  "title": "Lenskart backs AI customer engagement startup Comify in maiden funding round",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Lenskart has come on board as the strategic investor in the maiden funding round of AI-based customer engagement startup Comify. The funding amount and other financial details of the round remain undi",
+  "when": "2026-12-07T11:01:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/satya-nadella-says-ais-economic-value-matters-more-than-model-intelligence": {
+  "title": "Satya Nadella Says AI’s Economic Value Matters More Than Model Intelligence",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "According to Nadella, companies should not seek to maximise the intelligence used for every task but should identify the level of intelligence required to",
+  "when": "2026-12-07T09:49:19.459067+00:00"
+ },
+ "https://entrackr.com/snippets/pinsecai-appoints-former-fundsindia-ceo-girirajan-murugan-as-cto-and-founding-member-12873582": {
+  "title": "PinSec.Ai appoints former FundsIndia CEO Girirajan Murugan as CTO and founding member",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "PinSec.Ai, an enterprise AI infrastructure platform for wealth management, has appointed former FundsIndia CEO Girirajan Murugan as its chief technology officer (CTO) and founding team member. Murugan",
+  "when": "2026-12-07T09:01:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/hcltech-explores-500-million-ai-and-deeptech-investment-fund-report": {
+  "title": "HCLTech Explores $500 Million AI and Deeptech Investment Fund: Report",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The proposed vehicle comes as the IT major increases its exposure to AI startups, semiconductor technology and data centre infrastructure.",
+  "when": "2026-12-07T08:55:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/indian-enterprises-strong-in-ai-architecture-but-lag-in-scaling-business-impact-report-11796631963657.html": {
+  "title": "Indian enterprises strong in AI architecture but lag in scaling business impact: Report",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Indian enterprises have strong technological and organisational foundations for adopting agentic artificial intelligence (AI), however, they continue to face challenges in translating AI investments i",
+  "when": "2026-12-07T08:25:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/ai-is-making-software-cheap-it-firms-must-sell-something-else-says-nagarros-anurag-sahay": {
+  "title": "'AI is Making Software Cheap, IT Firms Must Sell Something Else,' Says Nagarro's Anurag Sahay",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Traditional IT service models are challenged as AI makes software development cheaper; firms must adapt by selling outcomes and strategic advice.",
+  "when": "2026-12-07T08:13:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/bitcoin-hovers-near-lowest-in-almost-3-years-hurt-by-ai-threat-to-encryption/articleshow/136515763.cms": {
+  "title": "Bitcoin hovers near lowest in almost 3 years, hurt by AI threat to encryption",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Bitcoin, the biggest cryptocurrency by market value, was choppy in Asian hours and last up 1% at $46,994 after slumping over the weekend to $40,952.89, its lowest since January 2024. Ether was 1.8% hi",
+  "when": "2026-12-07T05:25:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/tech-news/microsoft-copilot-users-face-new-weekly-limits-despite-extensive-usage-promise-what-subscribers-should-know-11796616835751.html": {
+  "title": "Microsoft Copilot users face new weekly limits despite 'extensive usage' promise: What subscribers should know",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Microsoft has introduced weekly usage limits for Copilot Cowork and Code for Microsoft 365 Premium and Pro subscribers in the US and Canada, effective 1 December.",
+  "when": "2026-12-07T04:43:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/ai-skills-gcc-job-ads-asked-for-in-2026": {
+  "title": "Agents Became the Most-Wanted AI Skill in India's GCC Job Ads in 2026",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Agents, RAG, MCP and AI governance led 2026's GCC job ads while deep learning, NLP and computer vision slipped. Data from 1.54 lakh ads.",
+  "when": "2026-12-07T04:31:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/governance-not-models-will-be-the-ai-moat-as-agents-scale-snowflake-ceo-sridhar-ramaswamy/articleshow/136513230.cms": {
+  "title": "Governance, not models, will be the AI moat as agents scale: Snowflake CEO Sridhar Ramaswamy",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "With model capabilities commoditising and the gap between open source and frontier systems narrowing, companies betting their AI strategy on proprietary model access are building on an eroding advanta",
+  "when": "2026-12-07T03:01:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/taiwan-working-with-us-to-investigate-transshipment-of-ai-servers-to-china/articleshow/136512824.cms": {
+  "title": "Taiwan working with US to investigate transshipment of AI servers to China",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Taiwan is cooperating with US authorities investigating possible illegal transshipment of AI servers to China via third countries, its economy ministry said late Sunday,",
+  "when": "2026-12-07T02:31:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/articleshow/136512785.cms": {
+  "title": "US NSA weighing restrictions on AI-powered cryptography work",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "The potential rules include requiring US government-issued security clearances for sensitive cryptography work by people in the AI industry and steps to limit the ability of commercial AI users to fin",
+  "when": "2026-12-07T02:31:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/articleshow/136512663.cms": {
+  "title": "New US chip curbs prompt tighter bank scrutiny of Asia AI data centre financing",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "The rules, effective November 19, require licences before certain advanced chips can be exported to Indonesia, Malaysia, Singapore, Thailand and Brazil - countries the US considers at higher risk of d",
+  "when": "2026-12-07T02:25:19.459067+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/openais-sam-altman-says-us-government-to-oversee-cryptography/articleshow/136512463.cms": {
+  "title": "OpenAI's Sam Altman says US government to oversee cryptography",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "OpenAI CEO Sam Altman said the US government wants to oversee the work leading artificial intelligence companies are doing on cryptography, according to a podcast posted online Sunday. The shift from ",
+  "when": "2026-12-07T02:07:19.459067+00:00"
+ },
+ "https://www.livemint.com/technology/china-unveiled-humanoid-robot-soldier-and-wolves-visuals-surface-check-its-ai-capabilities-features-in-battlefield-11796572953675.html": {
+  "title": "China unveiled humanoid robot soldier and wolves? Visuals surface. Check its AI capabilities, features in battlefield",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Human-like robotic soldiers were seen alongside four-legged robotic machines in a clip released by Chinese state broadcaster CCTV's military channel. This update comes ahead of Airshow China 2026.",
+  "when": "2026-12-06T16:43:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/": {
+  "title": "Gemini 4 Neon is a hit as the AI era spawns harrowing potential security threats",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "It’s abundantly clear that Google’s Gemini 4 Neon model has struck a chord across the industry, but it also comes at a time when things feel a bit more uneasy but in new, concerning ways. 9to5Google W",
+  "when": "2026-12-06T14:01:19.459067+00:00"
+ },
+ "https://www.thehindu.com/news/international/uk-mi6-spy-chief-warns-of-ai-peril-says-conflict-with-russia-not-inexorable/article71783299.ece": {
+  "title": "U.K. MI6 spy chief warns of AI peril, says conflict with Russia not 'inexorable'",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Blaise Metreweli, told a conference in Doha the peril from AI was real and, set against a backdrop of global tensions, might confront the world with “unprecedented danger”",
+  "when": "2026-12-06T07:43:19.459067+00:00"
+ },
+ "https://analyticsindiamag.com/ai-trends/no-wonder-slopaganda-was-oxfords-word-of-the-year-for-2026": {
+  "title": "No Wonder 'Slopaganda' is Oxford’s Word of the Year for 2026",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From talking vegetables and absurd AI videos to political memes and fabricated visuals, slopaganda is reshaping the content people encounter on social media.",
+  "when": "2026-12-06T07:01:19.459067+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/why-has-the-us-national-security-agency-advised-adoption-of-post-quantum-cryptography/article71780061.ece": {
+  "title": "Why has the U.S.’ National Security Agency advised adoption of ‘post quantum cryptography?’",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "What has the NSA said? Which AI development prompted this? Which mathematical problems are involved? Which AI development prompted this?",
+  "when": "2026-12-06T05:49:19.459067+00:00"
+ },
+ "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/": {
+  "title": "Google Antigravity resets Gemini quota & upgrades remote agents, now has 5M users",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "After sharing the latest Gemini 4 Neon metrics yesterday , Google on Saturday touted that Antigravity has reached 5 million weekly active users. more…",
+  "when": "2026-12-06T01:31:19.459067+00:00"
+ }
+}
