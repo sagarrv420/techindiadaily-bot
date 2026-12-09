@@ -27,6 +27,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "ðŸ
 | `bot/free_llm.py` | Free mode: RSS collection, Gemini writing/scoring (model fallback list), `phone_roundup` |
 | `bot/poll.py` | Runs every 30 min: Telegram commands/buttons/replies, autopilot, batch catch-up, publishing due slots, retries, YouTube upload. Flags `AUTO_STORY`, `AUTO_FACEBOOK` (both False), `YOUTUBE_KIT` |
 | `bot/hashtags.py` | Hashtag rules for Instagram and YouTube (see below) |
+| `bot/proofread.py` | Gemini spelling/grammar check of every post before rendering; a fix is kept only if numbers, â‚¹, hashtags, emojis and line breaks stay the same; re-splits one-line captions (Sagar, 2026-12-09) |
 | `bot/textclean.py` + `bot/slop.json` | Strips AI tells (em dashes, "game-changer", hidden chars) from all captions, voiceover and on-screen text |
 | `bot/hookscore.py` | Scores the writer's reel hooks, puts the best on screen |
 | `bot/insights.py` | Read-only Instagram numbers dump |

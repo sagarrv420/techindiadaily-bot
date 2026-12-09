@@ -294,6 +294,8 @@ Write the post as JSON. Put every source URL from the notes in "sources"."""
     post = shape_single(post) if single else post
     import textclean
     textclean.clean_post(post)  # strip AI tells (em dashes, stock phrases, hidden characters); never fails
+    import proofread
+    proofread.check(post)  # spelling/grammar fixes that never touch numbers, ₹, hashtags or emojis (Sagar, 2026-12-09)
     return post
 
 

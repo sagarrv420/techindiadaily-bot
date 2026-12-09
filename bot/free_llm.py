@@ -136,13 +136,13 @@ def _wait(sec):
     time.sleep(sec * SLEEP)
 
 
-def gemini(prompt, system=None, schema=None, tries=3):
+def gemini(prompt, system=None, schema=None, tries=3, temperature=0.7):
     """generateContent with retries. A model this key can't use (404/403) is dropped for good; a busy model (503/429/500)
     gets `tries` attempts with backoff, then the next model is tried; after all models, wait and go round again."""
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.7}}
+            "generationConfig": {"temperature": temperature}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if schema:
