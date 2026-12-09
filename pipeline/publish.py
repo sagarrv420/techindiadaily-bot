@@ -132,10 +132,19 @@ def publish_container(ig, cid, caption=""):
     """media_publish, but check the account before believing an error: on 5 Dec 2026 Instagram answered
     "action is blocked" (2207051) three times while the posts went live anyway, which made a duplicate."""
     started = time.time() - 120
-    try:
-        return call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
-    except SystemExit as e:
-        err = str(e)
+    err = ""
+    for attempt in range(5):
+        try:
+            return call("POST", f"{ig['id']}/media_publish", {"creation_id": cid})["id"]
+        except SystemExit as e:
+            err = str(e)
+        # 2207027 "media is not ready, please wait" came on 2026-12-09 for a carousel whose container already
+        # said FINISHED. Nothing goes live with that answer, so wait and publish the same container again.
+        if "2207027" not in err or attempt == 4:
+            break
+        print(f"Instagram says the media is not ready yet (try {attempt + 1} of 5); waiting 30 s.", flush=True)
+        time.sleep(30)
+    if err:
         key = " ".join((caption or "").split())[:60]
         for _ in range(4):
             time.sleep(15)

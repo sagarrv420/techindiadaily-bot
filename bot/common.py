@@ -172,12 +172,20 @@ def tg(method, params=None, files=None, timeout=60):
     else:
         req = urllib.request.Request(url, data=json.dumps(params or {}).encode(),
                                      headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.load(r)["result"]
-    except urllib.error.HTTPError as e:
-        print(f"Telegram {method} error {e.code}: {e.read().decode(errors='replace')[:300]}")
-        return None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)["result"]
+        except urllib.error.HTTPError as e:
+            print(f"Telegram {method} error {e.code}: {e.read().decode(errors='replace')[:300]}")
+            return None
+        except (urllib.error.URLError, OSError) as e:
+            # The runner's network dropped ("Network is unreachable") in getUpdates and crashed the whole
+            # 8 PM check on 2026-12-09, so a Telegram hiccup must never stop publishing: retry once, carry on.
+            print(f"Telegram {method} network error: {e}", flush=True)
+            if attempt == 0:
+                time.sleep(5)
+    return None
 
 
 def say(chat, text, buttons=None):
