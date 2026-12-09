@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SMARTPHONES",
+   "big": "Lava launches Bold N4 5G & N4 Pro",
+   "mid": "Huge batteries & Indian AI 📱",
+   "small": "Swipe for specs, prices & dates",
+   "foot": "Source: Mint, The Hindu",
+   "prompt": "Modern smartphone on a minimalist desk, daylight, sharp photo, no text",
+   "search": "smartphone minimalist desk daylight"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE SPECS",
+   "big": "7,000mAh battery & Vayu AI",
+   "small": "• Vayu AI supports 12+ Indian languages\n• N4 Pro packs 7,000mAh battery with 18W\n• N4 5G packs 6,000mAh battery with 18W\n• Both run ad-free Neo UI on Android 16\n• 13MP rear camera and 5MP front camera",
+   "foot": "Source: Mint, The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "MORE DETAILS",
+   "big": "Processors, display & build",
+   "small": "• N4 5G powered by Unisoc T8200 chip\n• N4 Pro powered by Unisoc T610 chip\n• 6.75-inch screen: 120Hz 5G, 90Hz Pro\n• 4GB RAM + 4GB virtual RAM, 64GB storage\n• MIL-STD-810H build; IP64 on 5G model",
+   "foot": "Source: Mint, The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Starts at ₹9,499 on Amazon",
+   "mid": "Will you buy a 7,000mAh phone? 👇",
+   "small": "• N4 Pro: ₹10,499 (₹9,499 offer on Dec 15)\n• N4 5G: ₹13,999 (₹12,499 offer Dec 18)\n• Sales at 12 PM exclusively on Amazon\n• 5G model gets 1 OS upgrade + 2 yrs security",
+   "foot": "Source: Mint, The Hindu",
+   "image": "none.png"
+  }
+ ]
+}

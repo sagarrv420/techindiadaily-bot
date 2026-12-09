@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "APPLE STORE",
+   "big": "Apple opening 1st store in Hyderabad",
+   "mid": "7th official store in India 🏬",
+   "small": "Swipe for location, date & features",
+   "foot": "Source: Apple Newsroom, Gadgets360",
+   "prompt": "Modern luxury architecture Apple retail store exterior daylight sunny wide shot clean design",
+   "search": "modern store exterior"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "Opens Dec 10 in Kukatpally",
+   "small": "• Opens Dec 10 at 5:00 p.m. IST\n• Located inside Lake Shore-Y Junction Mall\n• 1st store in Hyderabad, 7th in India\n• Joins stores in Mumbai, Delhi, Blr & Pune\n• 100% powered by renewable energy",
+   "foot": "Source: Apple Newsroom, Gadgets360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "STORE SPECS",
+   "big": "Universal design & new tech",
+   "small": "• 1st in India built with universal design\n• Varied table heights & assisted listening\n• Displays iPhone 18 Pro & MacBook Pro\n• Hyderabad Apple Music playlist released\n• Maps guide by photographer Joshua Karthik",
+   "foot": "Source: Apple Newsroom, Gadgets360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Opens 10 Dec at 5 PM IST",
+   "mid": "Will you visit the new store? 👇",
+   "small": "• In-store Apple Pickup & Apple Trade In\n• Technical support from Apple Geniuses\n• 3 and 6-month No Cost EMI options\n• UPI and RuPay payments accepted",
+   "foot": "Source: Apple Newsroom, Gadgets360",
+   "image": "none.png"
+  }
+ ]
+}

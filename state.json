@@ -338,14 +338,17 @@
       }
     },
     "2026-12-09-am-3-google-nano-banana-3": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Launches Nano Banana 3 Image Model",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-09-am",
       "created": "2026-12-09T06:17:16.858587+05:30",
       "leak": false,
-      "msg_id": 272
+      "msg_id": 272,
+      "links": {
+        "image": "https://www.instagram.com/p/DguRzyqoV84/"
+      }
     },
     "2026-12-09-am-4-samsung-galaxy-s28-battery-leak": {
       "status": "skipped",
@@ -356,16 +359,71 @@
       "created": "2026-12-09T06:17:54.008741+05:30",
       "leak": true,
       "msg_id": 277
+    },
+    "2026-12-09-pm-1-motorola-signature-27-india-launch": {
+      "status": "approved",
+      "title": "Motorola Signature 27 Launched in India with 2nm Snapdragon 8 Elite Extreme SoC",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-09-pm",
+      "created": "2026-12-09T15:08:11.725824+05:30",
+      "leak": false,
+      "msg_id": 290
+    },
+    "2026-12-09-pm-2-apple-store-hyderabad-dec-10": {
+      "status": "approved",
+      "title": "Apple to Open Its First Store in Hyderabad and 7th in India on December 10",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-09-pm",
+      "created": "2026-12-09T15:08:32.682601+05:30",
+      "leak": false,
+      "msg_id": 295
+    },
+    "2026-12-09-pm-3-youtube-ai-likeness-deepfake-detection": {
+      "status": "approved",
+      "title": "YouTube Expands AI Likeness & Deepfake Detection to All Users on Mobile",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-09-pm",
+      "created": "2026-12-09T15:08:51.910608+05:30",
+      "leak": false,
+      "msg_id": 300
+    },
+    "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch": {
+      "status": "approved",
+      "title": "Lava Launches Bold N4 5G with Vayu AI and Bold N4 Pro in India",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-09-pm",
+      "created": "2026-12-09T15:09:17.660872+05:30",
+      "leak": false,
+      "msg_id": 305
     }
   },
   "queue": [
     {
-      "draft": "2026-12-09-am-3-google-nano-banana-3",
+      "draft": "2026-12-09-pm-1-motorola-signature-27-india-launch",
+      "what": "reel",
+      "at": "2026-12-09T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-pm-2-apple-store-hyderabad-dec-10",
       "what": "image",
-      "at": "2026-12-09T15:00:00+05:30"
+      "at": "2026-12-09T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-pm-3-youtube-ai-likeness-deepfake-detection",
+      "what": "image",
+      "at": "2026-12-09T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch",
+      "what": "image",
+      "at": "2026-12-09T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-09T12:31:03.515859+05:30",
+  "last_publish": "2026-12-09T15:09:34.331478+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",

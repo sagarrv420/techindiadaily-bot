@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "ULTRA FLAGSHIP",
+   "big": "Motorola Signature 27 lands in India",
+   "mid": "First with 2nm Snapdragon chip ⚡",
+   "small": "Swipe to see specs and India price.",
+   "foot": "9 Dec 2026",
+   "icon": "📱",
+   "prompt": "Sleek dark titanium ultra flagship smartphone standing upright on a metallic table, high tech studio lighting, wide angle photo",
+   "search": "flagship smartphone metal body"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "₹1.35L",
+   "mid": "starting price in India",
+   "small": "The 12GB + 256GB variant costs ₹1,34,999, while the 512GB model is ₹1,49,999. Sales start Dec 12 via Flipkart and Reliance Digital.",
+   "foot": "Source: Gadgets 360",
+   "icon": "🏷️",
+   "prompt": "Premium mobile phone display inside a clean retail shop, soft indoor lighting, detailed photo",
+   "search": "smartphone retail display box"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SPECS LEAD",
+   "big": "2nm",
+   "mid": "Snapdragon 8 Elite Extreme SoC",
+   "small": "India's first phone with Qualcomm's 2nm processor. Includes a 6.78-inch 120Hz display with 12,000 nits peak brightness and 200MP zoom camera.",
+   "foot": "Source: GSMArena",
+   "icon": "⚡",
+   "prompt": "Microchip processor macro view with glowing copper tracks on a circuit board, high resolution photo",
+   "search": "processor chip circuit board"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SUPPORT",
+   "big": "7 Years",
+   "mid": "of Android OS upgrades pledged",
+   "small": "Motorola promises 7 years of OS and security updates. Packs a 7,000mAh battery with 90W wired and 50W wireless charging.",
+   "foot": "Source: The Hindu",
+   "icon": "🔋",
+   "prompt": "Close up of a modern smartphone plugged into a fast charger on a clean wooden desk, morning daylight",
+   "search": "mobile phone fast charging battery"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you spend ₹1.35L on Motorola?",
+   "mid": "Yes 📱 or no ❌ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Person holding a slim smartphone with a vibrant OLED screen in a modern room, bright natural lighting",
+   "search": "hands holding modern smartphone"
+  }
+ ]
+}

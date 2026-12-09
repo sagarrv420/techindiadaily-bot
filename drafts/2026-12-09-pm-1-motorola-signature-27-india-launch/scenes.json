@@ -1,0 +1,90 @@
+[
+ {
+  "line": "1.35 rupeesL for a Motorola phone?",
+  "kicker": "HOOK",
+  "fact": "₹1,34,999 Motorola phone launched",
+  "detail": "First 2nm Snapdragon 8 Elite Extreme",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person picking up a sleek dark smartphone from a wooden table, bright daylight photo",
+  "search": "flagship smartphone metal body",
+  "dur": 3.25
+ },
+ {
+  "line": "Motorola just launched a 1,34,999 rupee flagship in India.",
+  "kicker": "HOOK",
+  "fact": "₹1,34,999 Motorola phone launched",
+  "detail": "First 2nm Snapdragon 8 Elite Extreme",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person picking up a sleek dark smartphone from a wooden table, bright daylight photo",
+  "search": "flagship smartphone metal body",
+  "dur": 5.82
+ },
+ {
+  "line": "It packs world-first tech, but can it beat top rivals?",
+  "kicker": "HOOK",
+  "fact": "₹1,34,999 Motorola phone launched",
+  "detail": "First 2nm Snapdragon 8 Elite Extreme",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern smartphone displaying a bright screen on a clean counter, soft daylight",
+  "search": "flagship smartphone display screen",
+  "dur": 3.27
+ },
+ {
+  "line": "It is India's first phone with Qualcomm's 2-nanometer Snapdragon chip.",
+  "kicker": "THE SPECS",
+  "fact": "World-first 2nm Snapdragon chip",
+  "detail": "Snapdragon 8 Elite Extreme Gen 6",
+  "card": "Motorola Signature 27 features a 6.78-inch 120Hz Extreme AMOLED Duo display with 12,000 nits peak brightness.",
+  "card_source": "GSMArena",
+  "prompt": "Close up of a silicon processor chip mounted on a circuit board, sharp focus daylight photo",
+  "search": "processor chip circuit board",
+  "dur": 3.92
+ },
+ {
+  "line": "You get a huge 7,000 mAh battery and 7 OS upgrades.",
+  "kicker": "THE SPECS",
+  "fact": "World-first 2nm Snapdragon chip",
+  "detail": "Snapdragon 8 Elite Extreme Gen 6",
+  "card": "",
+  "card_source": "",
+  "prompt": "Mobile phone connected to a fast charging cable on a desk, warm morning sun",
+  "search": "mobile phone fast charging battery",
+  "dur": 4.37
+ },
+ {
+  "line": "Official sales start in India on December 12 on Flipkart.",
+  "kicker": "THE LAUNCH",
+  "fact": "Sales begin Dec 12 in India",
+  "detail": "Available on Flipkart and Reliance Digital",
+  "card": "",
+  "card_source": "",
+  "prompt": "Retail store shelves displaying modern mobile devices under bright shop lights",
+  "search": "smartphone retail display box",
+  "dur": 3.82
+ },
+ {
+  "line": "At 1.35 lakh rupees, would you pick Motorola over iPhone?",
+  "kicker": "OUR TAKE",
+  "fact": "Motorola or iPhone at ₹1.35L?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person examining a premium smartphone in hand outdoors, crisp daytime photo",
+  "search": "hands holding modern smartphone",
+  "dur": 4.41
+ },
+ {
+  "line": "Follow Techiee India Daily to know when sales go live on December 12.",
+  "kicker": "OUR TAKE",
+  "fact": "Motorola or iPhone at ₹1.35L?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a smartphone against a clean city background, daylight wide shot",
+  "search": "person looking at smartphone screen",
+  "dur": 4.16
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "YouTube expands AI deepfake alerts",
+   "mid": "Stop fake videos of yourself 🛑",
+   "small": "Swipe to see how it works",
+   "foot": "Source: Android Authority, Engadget",
+   "prompt": "A close up photo of a person holding a smartphone in daylight with natural lighting",
+   "search": "smartphone user mobile app"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "Now on Android and iPhone",
+   "small": "• 100% of signed-in users can now use the tool • Works even if you do not own a YouTube channel • Expanded from desktop Studio to mobile apps • Announced by creator liaison Rene Ritchie",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "HOW IT WORKS",
+   "big": "Verification & setup",
+   "small": "• Requires 1 government photo ID to verify • Requires 1 selfie video for face and voice • Currently flags altered or cloned faces • Audio deepfake protection coming in future • Menu: Settings > Likeness detection > Start",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "Free tool rolling out now",
+   "mid": "Have you seen deepfakes online? 👇",
+   "small": "• Rolled out globally on December 9, 2026 • Available for free to all account holders • India launch date not separately specified • YouTube notes tool is currently experimental",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  }
+ ]
+}
