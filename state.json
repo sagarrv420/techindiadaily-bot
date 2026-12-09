@@ -408,7 +408,8 @@
     {
       "draft": "2026-12-09-pm-2-apple-store-hyderabad-dec-10",
       "what": "image",
-      "at": "2026-12-09T20:00:00+05:30"
+      "at": "2026-12-09T20:52:46.618732+05:30",
+      "retry": 1
     },
     {
       "draft": "2026-12-09-pm-3-youtube-ai-likeness-deepfake-detection",
