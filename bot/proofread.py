@@ -16,6 +16,7 @@ SYSTEM = """You are the proofreader for an Indian-English tech news Instagram pa
 Fix ONLY: spelling mistakes, typos, wrong or missing letters, doubled words, wrong grammar (verb agreement, articles, tense),
 missing spaces after punctuation, and the official spelling and capitals of brands and products (iPhone, OnePlus, YouTube,
 WhatsApp, ChatGPT, iQOO, Snapdragon, MediaTek, Flipkart, Wi-Fi, UPI, ISRO, AI).
+The page's own name "Techiee India Daily" (double e) and handle @techindiadaily are spelled correctly: never change them.
 Never change facts, numbers, prices, ₹ amounts, dates, names of people, places or products, emojis, hashtags, @handles, links,
 line breaks, ALL-CAPS labels, or the style and wording. Indian number formats (₹1,34,999, 1.35L, crore, lakh) are correct.
 Return only the pieces you changed, each with its number and the whole corrected text. If nothing needs fixing, return an empty list."""
@@ -24,7 +25,8 @@ SCHEMA = {"type": "object", "properties": {"fixes": {"type": "array", "items": {
     "id": {"type": "integer"}, "text": {"type": "string"}, "why": {"type": "string", "description": "the words fixed, e.g. 'lanched -> launched'"}},
     "required": ["id", "text", "why"]}}}, "required": ["fixes"]}
 
-_KEEP = re.compile(r"[₹$€]?\d[\d,.]*|#\w+|@\w+|https?://\S+|[\U0001F000-\U0001FAFF☀-➿]")
+# Our own name is spelled "Techiee" on purpose; the first live test "fixed" it to "Techie" (2026-12-09).
+_KEEP = re.compile(r"[₹$€]?\d[\d,.]*|#\w+|@\w+|https?://\S+|[\U0001F000-\U0001FAFF☀-➿]|Techiee", re.I)
 
 
 def _keep(t):
