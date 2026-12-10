@@ -408,6 +408,16 @@
       "created": "2026-12-09T15:09:17.660872+05:30",
       "leak": false,
       "msg_id": 305
+    },
+    "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share": {
+      "status": "approved",
+      "title": "Nothing Phone (3) gains AirDrop support via Google Quick Share",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-10-am",
+      "created": "2026-12-10T05:55:31.185847+05:30",
+      "leak": false,
+      "msg_id": 318
     }
   },
   "queue": [
@@ -415,6 +425,11 @@
       "draft": "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch",
       "what": "image",
       "at": "2026-12-09T22:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share",
+      "what": "reel",
+      "at": "2026-12-10T09:00:00+05:30"
     }
   ],
   "last_publish": "2026-12-09T22:01:09.549280+05:30",

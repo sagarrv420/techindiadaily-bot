@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "NOTHING UPDATE",
+   "big": "AirDrop comes to Nothing Phone (3)",
+   "mid": "Share files directly with iPhones 📲",
+   "small": "Swipe to see how Quick Share works.",
+   "foot": "9 Dec 2026",
+   "icon": "📲",
+   "prompt": "Sleek transparent back smartphone with white glowing glyph interface on a minimalist white table, modern lighting, photo",
+   "search": "transparent smartphone back panel"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE NEWS",
+   "big": "0 apps",
+   "mid": "needed to send files to iPhones",
+   "small": "Nothing Phone (3) users can now send and receive photos, videos, and files directly with iPhones, iPads, and Macs via Google Quick Share.",
+   "foot": "Source: GSM Arena",
+   "icon": "⚡",
+   "prompt": "Two friends sitting at a cafe table sharing photos between an iPhone and an Android phone, daytime natural light",
+   "search": "two people sharing phones"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "HOW IT WORKS",
+   "big": "10 MIN",
+   "mid": "AirDrop window needed on iPhone",
+   "small": "Set iPhone AirDrop to Everyone for 10 minutes, then tap Receive inside Quick Share on the Phone (3). No third-party apps or QR codes required.",
+   "foot": "Source: 9to5Google",
+   "icon": "⏱️",
+   "prompt": "Person holding a metallic smartphone outdoors in bright daylight, clear focused camera shot",
+   "search": "person using smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "CHIPSET FIRST",
+   "big": "8s Gen 4",
+   "mid": "1st Snapdragon chip with the feature",
+   "small": "Nothing Phone (3) is the first device powered by Snapdragon 8s Gen 4 to gain native AirDrop support following Google's Quick Share integration.",
+   "foot": "Source: Android Authority",
+   "icon": "📱",
+   "prompt": "Modern flagship smartphone displayed on a sleek wooden desk next to a laptop, bright studio lighting",
+   "search": "smartphone next to laptop"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will AirDrop make you try Nothing?",
+   "mid": "Yes 📲 or no 📱 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Minimalist white smartphone lying on a stylish wooden desk next to small green plant, crisp sunlight",
+   "search": "smartphone clean desk aesthetic"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Can Android phones use AirDrop now?",
+  "kicker": "HOOK",
+  "fact": "AirDrop on Nothing Phone 3?",
+  "detail": "Software update rolled out 9 Dec",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up view of transparent smartphone back with LED lighting glowing in modern daylight room",
+  "search": "transparent smartphone back panel",
+  "dur": 2.27
+ },
+ {
+  "line": "You can now AirDrop files directly from Nothing Phone 3 to iPhones.",
+  "kicker": "HOOK",
+  "fact": "AirDrop on Nothing Phone 3?",
+  "detail": "Software update rolled out 9 Dec",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up view of transparent smartphone back with LED lighting glowing in modern daylight room",
+  "search": "transparent smartphone back panel",
+  "dur": 4.4
+ },
+ {
+  "line": "Nothing just enabled native Apple AirDrop compatibility, but there is a specific step.",
+  "kicker": "HOOK",
+  "fact": "AirDrop on Nothing Phone 3?",
+  "detail": "Software update rolled out 9 Dec",
+  "card": "Nothing Phone (3) is the first device on the Snapdragon 8s Gen 4 platform to add native Apple AirDrop support via Google Quick Share.",
+  "card_source": "Android Authority",
+  "prompt": "Two young adults standing together holding two different modern smartphones side by side indoors",
+  "search": "two people sharing phones",
+  "dur": 5.34
+ },
+ {
+  "line": "Google Quick Share now handles two-way transfers with iPhones, iPads, and Macs.",
+  "kicker": "THE NEWS",
+  "fact": "Two-way Apple file transfer",
+  "detail": "Works with iPhone, iPad, and Mac",
+  "card": "",
+  "card_source": "",
+  "prompt": "Silver laptop sitting next to a sleek modern smartphone on a clean light wooden table in daytime",
+  "search": "smartphone next to laptop",
+  "dur": 5.17
+ },
+ {
+  "line": "Set iPhone AirDrop to Everyone, then tap Receive inside Quick Share.",
+  "kicker": "THE DETAILS",
+  "fact": "Set AirDrop to 10 minutes",
+  "detail": "No 3rd party apps needed",
+  "card": "To transfer files, the Apple device must set AirDrop visibility to Everyone for 10 minutes while the receiver taps Quick Share.",
+  "card_source": "GSM Arena",
+  "prompt": "Person operating a sleek smartphone screen with thumb in a brightly lit coffee shop",
+  "search": "person using smartphone screen",
+  "dur": 4.53
+ },
+ {
+  "line": "Does AirDrop support make you want to switch to Nothing?",
+  "kicker": "OUR TAKE",
+  "fact": "Will you switch to Nothing?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern smartphone held in hand in natural morning light against clean backdrop",
+  "search": "smartphone clean desk aesthetic",
+  "dur": 2.92
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you switch to Nothing?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern tech studio desk with soft light and minimalist decorations",
+  "search": "smartphone clean desk aesthetic",
+  "dur": 3.31
+ }
+]
