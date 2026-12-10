@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "CYBERSECURITY · INDIA",
+   "big": "AI exposes flaws in standard encryption",
+   "mid": "India's data at risk 🔐",
+   "small": "Swipe to see how India is fighting back.",
+   "foot": "4 Dec 2026",
+   "icon": "🛡️",
+   "prompt": "Modern server racks glowing in a high security Indian data centre with blue light",
+   "search": "server room racks"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE WARNING",
+   "big": "3,897",
+   "mid": "exposed records at State Bank of India",
+   "small": "AI is already finding weaknesses in traditional encryption like RSA and ECC that secure banking and digital communications.",
+   "foot": "Source: Economic Times",
+   "icon": "⚠️",
+   "prompt": "Cybersecurity expert analyzing threat maps on multiple screens in a dark control room",
+   "search": "cybersecurity analyst screens"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "HOMEGROWN TECH",
+   "big": "20",
+   "mid": "quantum security products by C-DOT",
+   "small": "Communications Minister Jyotiraditya Scindia launched 14 of these quantum communication products on August 25.",
+   "foot": "Source: Livemint (C-DOT figures)",
+   "icon": "🇮🇳",
+   "prompt": "Advanced telecommunications hardware equipment in a secure government research laboratory",
+   "search": "telecom hardware laboratory"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "1",
+   "mid": "private bank order placed after trials",
+   "small": "Critical Indian infrastructure must prepare for post-quantum cryptography to prevent attackers from stealing data today to decrypt later.",
+   "foot": "Source: Economic Times",
+   "icon": "🏦",
+   "prompt": "Modern Indian bank branch interior with digital security systems and customers",
+   "search": "bank security systems"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Is your data safe from quantum hacks?",
+   "mid": "Yes 🔐 or no 🤔? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Secure digital padlock graphic overlay on abstract futuristic Indian cyber network background",
+   "search": "digital security lock"
+  }
+ ]
+}

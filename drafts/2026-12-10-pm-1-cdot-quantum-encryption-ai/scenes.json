@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Three thousand eight hundred ninety-seven records leaked at State Bank of India.",
+  "kicker": "HOOK",
+  "fact": "3,897 exposed records at State Bank of India?",
+  "detail": "Exposed on the dark web in October",
+  "card": "State Bank of India reported that customer records with personal information were exposed on the dark web.",
+  "card_source": "Economic Times",
+  "prompt": "Close up of digital security warning on a computer screen in a bank office",
+  "search": "server monitoring room",
+  "dur": 3.75
+ },
+ {
+  "line": "Artificial intelligence is already finding dangerous weaknesses in traditional digital encryption.",
+  "kicker": "THE THREAT",
+  "fact": "AI cracks standard RSA encryption",
+  "detail": "Algorithms like RSA and ECC at risk",
+  "card": "AI can now exploit traditional algorithms like RSA and Elliptic Curve Cryptography securing banking transactions.",
+  "card_source": "Livemint",
+  "prompt": "Futuristic abstract code and binary numbers glowing on computer displays",
+  "search": "code on screen",
+  "dur": 4.88
+ },
+ {
+  "line": "That leaves critical networks open to harvest now and decrypt later attacks.",
+  "kicker": "THE THREAT",
+  "fact": "AI cracks standard RSA encryption",
+  "detail": "Algorithms like RSA and ECC at risk",
+  "card": "",
+  "card_source": "",
+  "prompt": "Data center network engineer monitoring server traffic on large monitors",
+  "search": "server monitoring room",
+  "dur": 4.06
+ },
+ {
+  "line": "So C-DOT developed close to twenty indigenous quantum communication products.",
+  "kicker": "THE DEFENSE",
+  "fact": "20 indigenous quantum products ready",
+  "detail": "Led jointly with IIT Madras",
+  "card": "C-DOT has built close to twenty products covering Quantum Key Distribution and Post-Quantum Cryptography.",
+  "card_source": "C-DOT figures",
+  "prompt": "Engineers working on advanced optical fiber and quantum hardware in a lab",
+  "search": "fiber optic lab",
+  "dur": 4.06
+ },
+ {
+  "line": "Communications Minister Jyotiraditya Scindia launched fourteen of them on August twenty-five.",
+  "kicker": "THE DEFENSE",
+  "fact": "20 indigenous quantum products ready",
+  "detail": "Led jointly with IIT Madras",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian minister speaking at a major technology launch event on stage",
+  "search": "minister tech conference",
+  "dur": 4.59
+ },
+ {
+  "line": "One private bank has already placed an order after successful trials.",
+  "kicker": "THE ADOPTION",
+  "fact": "1 private bank order placed",
+  "detail": "Deployed with 2 to 3 agencies",
+  "card": "C-DOT's quantum key distribution solutions are already deployed with two to three strategic Indian agencies.",
+  "card_source": "Economic Times",
+  "prompt": "Modern Indian banking hall with secure digital kiosks and customers",
+  "search": "bank branch counter",
+  "dur": 3.8
+ },
+ {
+  "line": "Indian banks must upgrade before quantum computers arrive. Will your data be safe?",
+  "kicker": "OUR TAKE",
+  "fact": "Will your data be safe?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Secure digital padlock glowing over a modern Indian financial district skyline",
+  "search": "cyber security lock",
+  "dur": 4.94
+ },
+ {
+  "line": "Follow Techiee India Daily for updates on India's quantum security rollout.",
+  "kicker": "OUR TAKE",
+  "fact": "Will your data be safe?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Follow icon overlay on a clean tech background with modern servers",
+  "search": "server rack lights",
+  "dur": 4.02
+ }
+]

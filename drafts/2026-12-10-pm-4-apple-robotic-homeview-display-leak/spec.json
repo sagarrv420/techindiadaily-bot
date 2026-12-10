@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK",
+   "big": "Apple's AI robot screen leaks",
+   "mid": "A 9-inch screen on a robot arm 🤖",
+   "small": "Swipe for leaked specs & launch year",
+   "foot": "Source: Livemint, Gadgets360",
+   "prompt": "A clean modern living room table with natural lighting and minimal aesthetic photo",
+   "search": "smart home living room",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LEAK",
+   "big": "A 360° robotic display",
+   "small": "• Codenamed J595 with thin robotic arm\n• 9-inch display replaces 7-inch model\n• Rotates 360° silently around base\n• Moves horizontally & vertically\n• Targeting launch by end of 2027",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "iOS 28 & $1,000 pricing",
+   "small": "• Tested on internal FlashPalazzo OS\n• Software built on upcoming iOS 28\n• WWDC preview expected in June 2027\n• Price expected between $300 & $1,000\n• Smart camera J450 also in testing",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced",
+   "mid": "Would you buy a robotic home screen? 👇",
+   "small": "• India price & date not announced yet\n• Global launch targeted for late 2027\n• Current base HomeView costs $299\n• Features new silent motorized arm",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

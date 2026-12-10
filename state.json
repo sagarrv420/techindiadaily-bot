@@ -424,9 +424,65 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DgwMa4tuHZS/"
       }
+    },
+    "2026-12-10-pm-1-cdot-quantum-encryption-ai": {
+      "status": "approved",
+      "title": "AI exposes encryption weaknesses: C-DOT warns India needs quantum-safe security",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-10-pm",
+      "created": "2026-12-10T15:08:28.807306+05:30",
+      "leak": false,
+      "msg_id": 326
+    },
+    "2026-12-10-pm-2-chatgpt-dots-phone-calling-test": {
+      "status": "approved",
+      "title": "OpenAI Tests ChatGPT Dots Feature to Make Phone Calls on Users' Behalf",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-10-pm",
+      "created": "2026-12-10T15:08:59.743718+05:30",
+      "leak": false,
+      "msg_id": 330
+    },
+    "2026-12-10-pm-3-xiaomi-18-pro-india-launch-battery-leak": {
+      "status": "skipped",
+      "title": "Xiaomi 18 Pro India Launch Announced Alongside Global Battery Leak",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-10-pm",
+      "created": "2026-12-10T15:09:34.725567+05:30",
+      "leak": true,
+      "msg_id": 335
+    },
+    "2026-12-10-pm-4-apple-robotic-homeview-display-leak": {
+      "status": "approved",
+      "title": "Apple Preparing AI-Powered Robotic HomeView Display for 2027 Launch",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-10-pm",
+      "created": "2026-12-10T15:09:57.436361+05:30",
+      "leak": true,
+      "msg_id": 340
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-10-pm-1-cdot-quantum-encryption-ai",
+      "what": "reel",
+      "at": "2026-12-10T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-10-pm-2-chatgpt-dots-phone-calling-test",
+      "what": "image",
+      "at": "2026-12-10T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-10-pm-4-apple-robotic-homeview-display-leak",
+      "what": "image",
+      "at": "2026-12-10T22:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-10T09:00:59.961579+05:30",
   "weekly": {
     "followers": 3,

@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "ChatGPT can now make phone calls for you",
+   "mid": "OpenAI is testing AI calling 📞",
+   "small": "Swipe for complete details",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "prompt": "A modern smartphone lying on a wooden desk next to a notebook, daylight shot",
+   "search": "smartphone calling desk tech"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "ChatGPT makes calls for you",
+   "small": "• Samir Ahmed from OpenAI announced test on X • ChatGPT Dots place calls for small test group • Dots will always identify as an AI on calls • Android app code revealed feature 1 month ago • Tested 1 week after Dots reached Plus users",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "India launch not announced",
+   "mid": "Would you let AI answer your calls? 👇",
+   "small": "• India launch date and price not announced yet • Dotmail gave Dots personal email 1 day prior • Code hints show msg & screen controls coming • Rival to Google Call For Me & Meta Muse AI",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "image": "none.png"
+  }
+ ]
+}

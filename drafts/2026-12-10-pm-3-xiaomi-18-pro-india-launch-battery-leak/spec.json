@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Xiaomi 18 Pro India date & leaks",
+   "mid": "First Pro phone since 13 Pro 📱",
+   "small": "Swipe for specs, launch date & battery leaks",
+   "foot": "Source: Gadgets360, GSMArena",
+   "prompt": "A modern premium glass back smartphone on a wooden tabletop daylight shot high resolution photography",
+   "search": "premium smartphone tabletop",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Snapdragon 8 Elite Extreme",
+   "small": "• 2nm octa-core chip reaching 5.01GHz speed\n• 2 prime + 3 performance + 3 efficiency cores\n• Officially launching in India on Jan 7, 2027\n• 3 colors: Cosmic Blue, Velvet Red & White",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "BATTERY LEAK",
+   "big": "Global vs China Battery",
+   "small": "• China variant gets 7,250mAh battery\n• Leaked global model has 6,120mAh capacity\n• Represents a 16% drop from China model\n• Global model supports 100W fast charging",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Launching on 7 Jan 2027",
+   "mid": "Will you buy the Xiaomi 18 Pro? 👇",
+   "small": "• Official launch date: January 7, 2027\n• Official India pricing not announced yet\n• First Pro model in India since Xiaomi 13 Pro\n• Pro Max model omitted from Indian microsite",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}
