@@ -462,24 +462,21 @@
       "msg_id": 335
     },
     "2026-12-10-pm-4-apple-robotic-homeview-display-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Apple Preparing AI-Powered Robotic HomeView Display for 2027 Launch",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-10-pm",
       "created": "2026-12-10T15:09:57.436361+05:30",
       "leak": true,
-      "msg_id": 340
+      "msg_id": 340,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgxlu-dGPUO/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-10-pm-4-apple-robotic-homeview-display-leak",
-      "what": "image",
-      "at": "2026-12-10T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-10T20:01:10.945262+05:30",
+  "queue": [],
+  "last_publish": "2026-12-10T22:01:17.848579+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
