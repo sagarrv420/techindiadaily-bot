@@ -426,14 +426,17 @@
       }
     },
     "2026-12-10-pm-1-cdot-quantum-encryption-ai": {
-      "status": "approved",
+      "status": "published",
       "title": "AI exposes encryption weaknesses: C-DOT warns India needs quantum-safe security",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-10-pm",
       "created": "2026-12-10T15:08:28.807306+05:30",
       "leak": false,
-      "msg_id": 326
+      "msg_id": 326,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgxKg9eBzWj/"
+      }
     },
     "2026-12-10-pm-2-chatgpt-dots-phone-calling-test": {
       "status": "approved",
@@ -468,11 +471,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-10-pm-1-cdot-quantum-encryption-ai",
-      "what": "reel",
-      "at": "2026-12-10T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-10-pm-2-chatgpt-dots-phone-calling-test",
       "what": "image",
       "at": "2026-12-10T20:00:00+05:30"
@@ -483,7 +481,7 @@
       "at": "2026-12-10T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-10T09:00:59.961579+05:30",
+  "last_publish": "2026-12-10T18:01:08.235300+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
