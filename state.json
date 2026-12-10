@@ -400,14 +400,17 @@
       }
     },
     "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Lava Launches Bold N4 5G with Vayu AI and Bold N4 Pro in India",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-09-pm",
       "created": "2026-12-09T15:09:17.660872+05:30",
       "leak": false,
-      "msg_id": 305
+      "msg_id": 305,
+      "links": {
+        "image": "https://www.instagram.com/p/Dgv-tHglJfZ/"
+      }
     },
     "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share": {
       "status": "approved",
@@ -422,17 +425,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-09-pm-4-lava-bold-n4-5g-pro-india-launch",
-      "what": "image",
-      "at": "2026-12-09T22:00:00+05:30"
-    },
-    {
       "draft": "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share",
       "what": "reel",
       "at": "2026-12-10T09:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-09T22:01:09.549280+05:30",
+  "last_publish": "2026-12-10T07:01:02.127604+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
