@@ -413,24 +413,21 @@
       }
     },
     "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share": {
-      "status": "approved",
+      "status": "published",
       "title": "Nothing Phone (3) gains AirDrop support via Google Quick Share",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-10-am",
       "created": "2026-12-10T05:55:31.185847+05:30",
       "leak": false,
-      "msg_id": 318
+      "msg_id": 318,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgwMa4tuHZS/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-10-am-1-nothing-phone-3-airdrop-quick-share",
-      "what": "reel",
-      "at": "2026-12-10T09:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-10T07:01:02.127604+05:30",
+  "queue": [],
+  "last_publish": "2026-12-10T09:00:59.961579+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
