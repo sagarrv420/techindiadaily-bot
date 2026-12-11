@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Google launches new Gemini Transcribe models",
+   "mid": "Real-time and batch speech AI 🎙️",
+   "small": "Swipe for accuracy specs and language counts",
+   "foot": "Source: Android Authority",
+   "prompt": "Professional microphone in a modern audio recording studio, daylight, photorealistic",
+   "search": "studio microphone audio"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE SPECS",
+   "big": "88 languages and 2.6% error rate",
+   "small": "• Launched on December 10, 2026 by Google\n• Transcribe Live 1 supports 88 languages\n• Transcribe 1 handles 93 languages\n• Live model achieved 2.6% streaming WER\n• Batch model achieved 2.2% non-streaming WER",
+   "foot": "Source: The Verge",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "8-hour audio processing limit",
+   "small": "• Transcribe 1 processes 8 hours of audio\n• 30% faster than Gemini 3.5 Transcribe\n• Supports up to 8 speakers under 15 mins\n• Takes 1,000 custom terms per request\n• Rolling out to YouTube, Chrome and APIs",
+   "foot": "Source: Google DeepMind",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "India release not announced yet",
+   "mid": "Will this improve Hindi captions? 👇",
+   "small": "• India price and launch date not announced\n• Models target YouTube and Chrome features\n• Custom terms can aid Indian regional jargon\n• Rolling out globally via Gemini API",
+   "foot": "Source: Android Authority",
+   "image": "none.png"
+  }
+ ]
+}

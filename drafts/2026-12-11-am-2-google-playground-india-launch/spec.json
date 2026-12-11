@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI GAMES · INDIA",
+   "big": "Build games in seconds with just words",
+   "mid": "Google's Playground lands in India 🎮",
+   "small": "Swipe to see how it works.",
+   "foot": "10 Dec 2026",
+   "prompt": "Diverse young Indian adults sitting together in a cafe smiling while looking at a smartphone screen showing colourful game art, bright daylight",
+   "search": "people playing mobile game"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA LAUNCH",
+   "big": "10 Dec",
+   "mid": "Google Playground is live in India",
+   "small": "Google expanded its AI game-creation platform to India and over 30 countries on December 10, 2026.",
+   "foot": "Source: Google Blog",
+   "prompt": "A modern Indian office worker typing on a sleek laptop by a large window with city view in Mumbai, natural daylight",
+   "search": "person typing laptop outdoors"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "NO CODE",
+   "big": "40+",
+   "mid": "languages supported worldwide",
+   "small": "Users can build games without writing any code simply by describing their creative concept in supported languages.",
+   "foot": "Source: Google Blog",
+   "prompt": "An Indian teenager smiling brightly while using a tablet computer to design digital art in a brightly lit room",
+   "search": "teenager using tablet computer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "FEATURES",
+   "big": "Web",
+   "mid": "browser-based and mobile friendly",
+   "small": "Runs seamlessly on mobile and desktop devices. Share games instantly via web links and play community hits.",
+   "foot": "Source: Google Blog",
+   "prompt": "Close up of a smartphone displaying vibrant video game graphics held by an Indian person in a sunny park",
+   "search": "smartphone video game display"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will you build your own game today?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "An Indian software developer smiling in a bright co-working space surrounded by green plants and natural light",
+   "search": "happy developer smiling"
+  }
+ ]
+}

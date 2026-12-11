@@ -473,9 +473,70 @@
       "links": {
         "image": "https://www.instagram.com/p/Dgxlu-dGPUO/"
       }
+    },
+    "2026-12-11-am-1-india-eases-sim-binding-mandate": {
+      "status": "approved",
+      "title": "India Eases SIM Binding Mandate for WhatsApp and Other Messaging Platforms",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-11-am",
+      "created": "2026-12-11T06:06:37.574273+05:30",
+      "leak": false,
+      "msg_id": 352
+    },
+    "2026-12-11-am-2-google-playground-india-launch": {
+      "status": "approved",
+      "title": "Google Expands AI No-Code Game Creation Tool 'Playground' to India and Over 30 Countries",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-11-am",
+      "created": "2026-12-11T06:09:26.717687+05:30",
+      "leak": false,
+      "msg_id": 354
+    },
+    "2026-12-11-am-3-google-gemini-transcribe-models": {
+      "status": "approved",
+      "title": "Google Launches Gemini Transcribe Live 1 and Gemini Transcribe 1 AI Speech-to-Text Models",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-11-am",
+      "created": "2026-12-11T06:10:35.387687+05:30",
+      "leak": false,
+      "msg_id": 359
+    },
+    "2026-12-11-am-4-apple-homeview-27-3": {
+      "status": "approved",
+      "title": "Apple Releases HomeView 27.3 Update",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-11-am",
+      "created": "2026-12-11T06:11:28.566291+05:30",
+      "leak": false,
+      "msg_id": 364
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-11-am-1-india-eases-sim-binding-mandate",
+      "what": "reel",
+      "at": "2026-12-11T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-11-am-2-google-playground-india-launch",
+      "what": "reel",
+      "at": "2026-12-11T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-11-am-3-google-gemini-transcribe-models",
+      "what": "image",
+      "at": "2026-12-11T15:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-11-am-4-apple-homeview-27-3",
+      "what": "image",
+      "at": "2026-12-11T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-10T22:01:17.848579+05:30",
   "weekly": {
     "followers": 3,

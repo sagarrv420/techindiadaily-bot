@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Your WhatsApp will not shut down if you remove your SIM.",
+  "kicker": "HOOK",
+  "fact": "India drops strict SIM lock rule",
+  "detail": "Telecom Ministry issues new directive",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of an Indian user holding a smartphone with a messaging app open while a nano SIM card lies on the table next to it",
+  "search": "sim card smartphone slot",
+  "dur": 3.04
+ },
+ {
+  "line": "India has eased its strict SIM binding rule for messaging apps.",
+  "kicker": "HOOK",
+  "fact": "India drops strict SIM lock rule",
+  "detail": "Telecom Ministry issues new directive",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern smartphone showing message notifications in an urban setting during daytime",
+  "search": "mobile messaging phone screen",
+  "dur": 3.54
+ },
+ {
+  "line": "The mandate aimed to stop scams by locking apps to SIMs.",
+  "kicker": "THE MANDATE",
+  "fact": "₹22,495 crore lost to cyber fraud",
+  "detail": "Original deadline was Dec 31 2026",
+  "card": "The original mandate required messaging apps to stop working if the registered SIM card was removed from the device.",
+  "card_source": "Telecom Ministry",
+  "prompt": "Digital security lock graphics protecting a mobile phone device shown in sharp focus",
+  "search": "cyber security digital concept",
+  "dur": 3.5
+ },
+ {
+  "line": "Meta argued this was impractical for its 500 million Indian users.",
+  "kicker": "THE MANDATE",
+  "fact": "₹22,495 crore lost to cyber fraud",
+  "detail": "Original deadline was Dec 31 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian professional checking WhatsApp messages on a smartphone outdoors",
+  "search": "person messaging on phone",
+  "dur": 4.51
+ },
+ {
+  "line": "Now accounts registered by December 2026 can run without physical SIMs.",
+  "kicker": "THE CHANGE",
+  "fact": "Graded approach replaces SIM lock",
+  "detail": "Registered by Dec 31 2026 safe",
+  "card": "Users registered on messaging platforms by December 31, 2026 can continue using services even without the physical SIM present.",
+  "card_source": "Inc42",
+  "prompt": "Dual SIM card setup inside a sleek modern smartphone held by an Indian user",
+  "search": "dual sim smartphone user",
+  "dur": 5.23
+ },
+ {
+  "line": "Will a graded security approach be enough to stop cyber fraud?",
+  "kicker": "OUR TAKE",
+  "fact": "Will graded security stop cyber scams?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A glowing shield icon on a smartphone display representing digital privacy and safety",
+  "search": "digital security lock phone",
+  "dur": 3.68
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will graded security stop cyber scams?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian commuter using a smartphone happily at a city bus stop in soft sunlight",
+  "search": "indian person using phone outdoors",
+  "dur": 3.31
+ }
+]

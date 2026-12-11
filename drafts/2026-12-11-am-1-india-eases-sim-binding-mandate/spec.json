@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "POLICY · INDIA",
+   "big": "Govt drops strict WhatsApp SIM mandate",
+   "mid": "Big relief for 500M+ users 📱",
+   "small": "Swipe to see what changes for you.",
+   "foot": "10 Dec 2026",
+   "icon": "📱",
+   "prompt": "An Indian smartphone screen displaying green messaging chat icons with a nano SIM card resting beside the phone on a clean wooden table in natural daylight",
+   "search": "sim card smartphone table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE USERS",
+   "big": "500M+",
+   "mid": "WhatsApp users in India saved",
+   "small": "Under the original plan, apps would shut down if the registered SIM card was removed from the device.",
+   "foot": "Source: Telecom Ministry",
+   "prompt": "An Indian youth standing outdoors on a bright day checking messages on a modern smartphone in a street scene",
+   "search": "person holding smartphone outdoor"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE CHANGE",
+   "big": "Graded",
+   "mid": "approach replaces strict SIM lock",
+   "small": "Users registered on messaging platforms by December 31, 2026 can continue using apps even without the SIM inside.",
+   "foot": "Source: Inc42",
+   "prompt": "Detailed view of a dual SIM card tray being placed into a sleek modern smartphone in bright daytime lighting",
+   "search": "sim card slot phone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "CYBER FRAUD",
+   "big": "₹22,495Cr",
+   "mid": "lost to cyber fraud in 2025",
+   "small": "The mandate aimed to curb online scams. Meta argued strict SIM binding was impractical and offered 3% to 4% coverage.",
+   "foot": "Source: Ministry of Home Affairs",
+   "prompt": "Digital security lock concept visible on a mobile screen held by an Indian user in a modern office building",
+   "search": "cyber security mobile phone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Is graded SIM binding enough to stop scams?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Sunset over a modern Indian city skyline featuring mobile network towers against a warm evening sky",
+   "search": "telecom tower sunset city"
+  }
+ ]
+}
