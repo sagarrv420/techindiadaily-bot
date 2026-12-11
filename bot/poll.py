@@ -25,7 +25,7 @@ import datetime, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, POST_HOURS, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
-                    owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode, RECAP_DAY, RECAP_MAKE_FROM,
+                    owner, tg, say, run, TG_LAST_ERROR, batch_id, has_batch, batch_scheduled, auto_mode, RECAP_DAY, RECAP_MAKE_FROM,
                     RECAP_SLOT)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
 import youtube  # noqa: E402  (YouTube Shorts upload, pipeline/youtube.py)
@@ -507,6 +507,15 @@ def main():
     state = load_state()
     updates = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": 0,
                                 "allowed_updates": ["message", "callback_query"]}) or []
+    if TG_LAST_ERROR.get("getUpdates") == 409:
+        # 409 = another app set a webhook on this bot token, so getUpdates reads nothing: commands and button taps
+        # are silently ignored while posting carries on (from 10 Dec 2026). sendMessage still works, so warn once a day.
+        day = now().strftime("%Y-%m-%d")
+        if state.get("webhook_alert") != day and owner(state):
+            say(owner(state), "⚠️ I can't read your Telegram messages or button taps: another app has set a webhook on "
+                              "this bot. Posting carries on, but /pause, /manual and Approve won't reach me. Give the other "
+                              "app its own bot, then clear this bot's webhook.")
+            state["webhook_alert"] = day
     actions = []
     for u in updates:
         state["offset"] = u["update_id"] + 1

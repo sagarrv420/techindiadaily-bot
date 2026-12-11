@@ -177,6 +177,9 @@ def owner(state):
 
 
 # ---------- Telegram ----------
+TG_LAST_ERROR = {}  # method -> last Telegram HTTP error code in this run (poll.py reads it to warn about a webhook conflict)
+
+
 def tg(method, params=None, files=None, timeout=60):
     url = f"{TG}/{method}"
     if files:
@@ -197,6 +200,7 @@ def tg(method, params=None, files=None, timeout=60):
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)["result"]
         except urllib.error.HTTPError as e:
+            TG_LAST_ERROR[method] = e.code
             print(f"Telegram {method} error {e.code}: {e.read().decode(errors='replace')[:300]}")
             return None
         except (urllib.error.URLError, OSError) as e:
