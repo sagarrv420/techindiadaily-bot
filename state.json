@@ -527,14 +527,17 @@
       }
     },
     "2026-12-11-pm-1-microsoft-emergency-windows-server-patch": {
-      "status": "approved",
+      "status": "published",
       "title": "Microsoft Issues Emergency Security Fix for Actively Exploited Windows Server Flaw",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-11-pm",
       "created": "2026-12-11T15:10:10.652882+05:30",
       "leak": false,
-      "msg_id": 376
+      "msg_id": 376,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DgzvBP7ikVw/"
+      }
     },
     "2026-12-11-pm-2-meta-bans-instinct-whatsapp-ai": {
       "status": "approved",
@@ -549,17 +552,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-11-pm-1-microsoft-emergency-windows-server-patch",
-      "what": "reel",
-      "at": "2026-12-11T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-11-pm-2-meta-bans-instinct-whatsapp-ai",
       "what": "image",
       "at": "2026-12-11T20:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-11T17:00:56.662330+05:30",
+  "last_publish": "2026-12-11T18:00:57.306175+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
