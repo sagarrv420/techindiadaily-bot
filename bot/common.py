@@ -16,7 +16,7 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 # Slots sit on :00/:30 because the poll workflow checks at those times.
 BATCHES = {
     "am": {"name": "Morning", "icon": "☀️", "draft": "06:00", "approve_by": "09:00",
-           "slots": {"reel": "09:00", 2: "12:30", 3: "15:00", 4: "17:00", "carousel": "15:00"}},
+           "slots": {"reel": "09:00", 2: "12:30", 3: "15:00", 4: "17:00", 5: "16:00", "carousel": "15:00"}},
     "pm": {"name": "Evening", "icon": "🌙", "draft": "15:00", "approve_by": "18:00",
            "slots": {"reel": "18:00", 2: "20:00", 3: "21:00", 4: "22:00", "carousel": "20:00"}},
 }
@@ -24,6 +24,9 @@ BATCHES = {
 # morning batch's story 2 (12:30 PM) is a reel too, preferably a phone/gadget story. It replaces that image post, so the
 # day still has 8 posts: reels at 9 AM, 12:30 PM and 6 PM. Ranks listed here are made and posted as reels.
 REEL_RANKS = {"am": (1, 2), "pm": (1,)}
+# Saturday's morning batch has one more post (Sagar, 2026-12-11: "for the 5 pm post add a reel also on the same topic"):
+# the AI India 2027 bulletin goes out as a reel at 5 PM (rank 4's slot) and as its carousel at 4 PM (rank 5), so the
+# afternoon runs 3, 4, 5, 6 PM, one hour apart. Rank 5 exists only on Saturdays.
 SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 # The reel's story is no longer reposted as a carousel: viewers saw the same story twice a day (Claude, from Sagar's
 # reel review, 2026-12-08). Its old carousel slot now carries a 4th story as an image post, so a batch is still 4 posts.

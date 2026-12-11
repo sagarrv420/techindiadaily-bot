@@ -110,8 +110,8 @@ def check_draft(state, draft_id):
             dur = _duration(reel)
             if dur is not None and not 8 <= dur <= 90:
                 problems.append(f"the reel is {dur:.0f} s long (expected 8-90 s)")
-    if info.get("kind") == "recap":
-        return problems  # the recap retells the week's posted stories by design, so the repeat checks below don't apply
+    if info.get("kind") == "recap" or info.get("series"):
+        return problems  # the recap and weekly series posts retell the week's posted stories by design, so the repeat checks below don't apply
     # Never post the same story twice: compare with everything already posted or queued in the last 7 days.
     cutoff = now() - datetime.timedelta(days=7)
     title = info.get("title", "")
@@ -167,6 +167,9 @@ def auto_approve(state, chat):
         if info.get("kind") == "recap":
             drop(state, k, "skipped")
             say(chat, f"🤖 Not posting this week's recap ({k}): {why}.")
+        elif info.get("series"):  # the AI India 2027 reel/carousel: just skip it, never hand its slot to another story
+            drop(state, k, "skipped")
+            say(chat, f"🤖 Not posting {k} (weekly series): {why}.")
         elif info.get("kind", "main") == "main":
             drop(state, k, "rejected")
             spare = spare_story(state, info.get("batch"))
@@ -211,7 +214,7 @@ def drop(state, draft_id, status):
 def spare_story(state, batch):
     """Best remaining single-image story of the same batch (not yet published)."""
     c = [(bool(v.get("leak")), v.get("rank", 9), k) for k, v in state["drafts"].items()
-         if v.get("batch") == batch and v.get("kind") == "single" and v["status"] in ("pending", "approved")]
+         if v.get("batch") == batch and v.get("kind") == "single" and not v.get("series") and v["status"] in ("pending", "approved")]
     return min(c)[2] if c else None
 
 
@@ -589,7 +592,7 @@ def main():
             if not info or info["status"] not in ("pending", "approved"):
                 say(chat, f"{arg} can't be rejected now (status: {info and info['status']})."); continue
             drop(state, arg, "rejected")
-            spare = spare_story(state, info.get("batch"))
+            spare = None if info.get("series") else spare_story(state, info.get("batch"))
             if spare:
                 drop(state, spare, "promoted")
                 say(chat, "❌ Rejected. Making the next story into the reel, give me a few minutes...")

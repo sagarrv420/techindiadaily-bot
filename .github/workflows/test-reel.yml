@@ -23,7 +23,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python bot/proofread.py "Oneplus lanched the Pad Go 2r in Inida for ₹26,999 with a 11,000mAh batery and the the stylus 📱"
-      - name: AI India 2027 weekly bulletin (text only, input draft = ai2027)
+      - name: AI India 2027 weekly bulletin (carousel text + reel, input draft = ai2027)
         if: inputs.draft == 'ai2027'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -38,7 +38,23 @@ jobs:
               print(notes)
               post = draft.write(notes, draft.AI2027_EXTRA, single=True)
               print(json.dumps({k: post[k] for k in post if k in ("title", "slides", "caption")}, indent=1, ensure_ascii=False))
+              # the same week's AI news as a reel (Saturday 5 PM)
+              import os
+              d = "test-out"
+              os.makedirs(d, exist_ok=True)
+              reel = draft.write(notes, draft.AI2027_REEL_EXTRA)
+              scenes = [s for s in reel["scenes"] if s.get("line", "").strip()]
+              json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
+              draft.write_hook(reel, d)
+              print(json.dumps({"hook": reel.get("reel_hook"), "next_up": reel.get("next_up"), "caption": reel.get("caption"),
+                                "scenes": scenes}, indent=1, ensure_ascii=False))
+              print("words:", sum(len(s["line"].split()) for s in scenes))
           PY
+          if [ -f test-out/scenes.json ]; then
+            python pipeline/make_story.py test-out
+            ffmpeg -loglevel error -y -i test-out/reel.mp4 -vf scale=540:960 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k test-out/preview.mp4
+            echo "PREVIEW-B64-START"; base64 -w0 test-out/preview.mp4; echo; echo "PREVIEW-B64-END"
+          fi
       - name: Write + render the reel
         if: inputs.draft != 'ai2027'
         env:
