@@ -382,7 +382,7 @@ def clean(d):
             os.remove(os.path.join(d, f))
 
 
-def make_post(state, notes, kind, rank, batch, extra="", leak=False):
+def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None):
     """Write + render one post. kind: main (reel; its slides are no longer posted as a carousel), single (image post) or recap (weekly recap reel)."""
     post = write(notes, extra, single=(kind == "single"))
     post["_notes"] = notes
@@ -399,6 +399,8 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
     render(d, reel=(kind != "single"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
+    if series:  # a weekly series post (AI India 2027): never handed to another story, never blocked as a repeat of its twin
+        state["drafts"][draft_id]["series"] = series
     save_state(state)
     return draft_id
 
@@ -406,6 +408,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False):
 # Weekly "AI India 2027" bulletin (Sagar, 2026-12-08: a 7-day bulletin, not a single AI story a day): Saturday's morning
 # batch, last image slot (5 PM). Sunday already has the phone round-up and the recap reel. Other days are normal stories.
 AI2027_DAY = 5  # Saturday (Monday = 0); None switches the bulletin off
+AI2027_REEL_RANK, AI2027_CAROUSEL_RANK = 4, 5  # reel at 5 PM (rank 4's slot), carousel at 4 PM (common.BATCHES am slot 5)
 AI2027_EXTRA = """
 This is the weekly series post "AI India 2027: this week in AI" (the week's AI developments and what India gets as 2027 begins).
 Use 4 slides (3 if the notes have only 3 developments). Cover: tag = "AI INDIA 2027", big = e.g. "This week in AI, for India",
@@ -416,6 +419,26 @@ from the notes (rollout, ₹ price, languages, jobs, government plans). Only wha
 "India plans: not announced yet" where the notes say so.
 Caption: first line "🤖 AI India 2027: this week in AI (<dates>)", then each development on its own short line, then the usual
 Source line, question, a "Send this to a friend who follows AI 📲" line, the Follow line and hashtags (one topic tag is #AIIndia).
+"""
+
+
+# The same bulletin as a reel (Sagar, 2026-12-11): reels reach new people, carousels reach almost nobody at our size.
+AI2027_REEL_EXTRA = """
+This is the weekly series reel "AI India 2027: this week in AI" (the week's AI developments and what India gets as 2027 begins).
+The notes hold this week's AI developments, most important first. Never add a development or a fact that is not in the notes.
+Reel (scenes): still about 30 seconds, 7-8 lines, at most 80 spoken words in total.
+- HOOK (1 line): the week's most striking AI number, ₹ amount or consequence for Indians, said out loud. reel_hook = a 3-7 word
+  on-screen hook leading with that number or a sharp question; hook_options in the same style.
+- Then one chapter per development (3-4 of them, in the order of the notes), 1 line each (8-12 words, one fact with its number,
+  ₹ or date and what it means for Indians). kicker = a short ALL-CAPS label naming the company or topic ("OPENAI", "GOOGLE",
+  "INDIA AI"); fact = that development in 3-6 words; detail = an extra fact from the notes; search = the physical subject
+  (e.g. "robot arm factory", "person using phone app", "server room"), never abstract words.
+  Lines link the developments ("Then...", "Meanwhile...", "And the big one for India...") so it sounds like one story of the week.
+- OUR TAKE: one line asking which AI change matters most to the viewer, then the follow line "Follow Techiee India Daily for
+  next week's AI India 2027 update." next_up = "AI India 2027: next Saturday".
+Slides: the usual 5 (they are not posted). Caption: first line "🤖 AI India 2027: this week in AI (<dates>)", then each
+development on its own short line, then the usual Source line, question, a "Send this to a friend who follows AI 📲" line,
+"Follow @techindiadaily for the AI India 2027 update every Saturday 🔔" and hashtags (one topic tag is #AIIndia).
 """
 
 
@@ -652,10 +675,14 @@ def new_batch(state, chat):
                 raise
     if ai:
         try:
-            ids.append(make_post(state, ai, "single", len(stories) + 1, batch, extra=AI2027_EXTRA))
+            ids.append(make_post(state, ai, "single", AI2027_CAROUSEL_RANK, batch, extra=AI2027_EXTRA, series="ai2027"))
         except Exception as e:
-            ai = None
             print(f"AI India 2027 bulletin failed: {e}")
+        try:  # the same week's AI news as a reel at 5 PM (Sagar, 2026-12-11)
+            ids.append(make_post(state, ai, "main", AI2027_REEL_RANK, batch, extra=AI2027_REEL_EXTRA, series="ai2027"))
+            reels = tuple(reels) + (AI2027_REEL_RANK,)
+        except Exception as e:
+            print(f"AI India 2027 reel failed: {e}")
     roundup_id = None
     if roundup:
         try:
@@ -670,13 +697,13 @@ def new_batch(state, chat):
     else:
         head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
                 "approved posts go out at these times (IST):")
-    lines = [head] + schedule_lines(batch, len(ids), reels)
+    lines = [head] + schedule_lines(batch, max([len(ids)] + [state["drafts"][i].get("rank", 0) for i in ids]), reels)
     if weak:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     if ai:
-        lines.append("🤖 AI India 2027: the last image post is this week's AI bulletin.")
+        lines.append("🤖 AI India 2027: this week's AI bulletin goes out as a carousel at 4 PM and as a reel at 5 PM.")
     lines.append("If you reject a reel story (or it fails a check), the best image story becomes that reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
@@ -714,6 +741,8 @@ def edit_draft(state, chat, draft_id, request):
     single = info.get("kind") == "single"
     if info.get("kind") == "recap":
         request += "\n" + RECAP_EXTRA
+    if info.get("series") == "ai2027":
+        request += "\n" + (AI2027_EXTRA if single else AI2027_REEL_EXTRA)
     notes = open(os.path.join(d, "notes.md")).read() if os.path.exists(os.path.join(d, "notes.md")) else ""
     current = {"spec": open(os.path.join(d, "spec.json")).read(), "caption": open(os.path.join(d, "caption.txt")).read()}
     post = write(notes, f"\nCurrent draft:\n{json.dumps(current, ensure_ascii=False)}\n\nThe page owner asked for this change: {request}\n"

@@ -74,7 +74,7 @@ Quality over volume: 4 stories per batch = 4 posts. 3 reels a day (2026-12-09: m
 
 - **Temporary volume limit**: `ONE_BATCH_UNTIL = "2026-12-06"` (morning batch only after Instagram's anti-spam scare). Sagar lifted it on 7 Dec: both batches run daily. `/batch` from Sagar always works.
 - Never plan a day of leftovers only; fresh news daily.
-- **AI India 2027 weekly bulletin** (Sagar, 2026-12-08: a 7-day bulletin, not a daily single post): Saturday morning batch, last image post (5 PM), a 4-slide carousel of the week's AI developments for India (`free_llm.ai_bulletin`, `draft.AI2027_EXTRA`). Every batch logs AI headlines to `ai_news.json` (8 days). Test text with test-reel.yml input `draft=ai2027`.
+- **AI India 2027 weekly bulletin** (Sagar, 2026-12-08: a 7-day bulletin, not a daily single post): Saturday morning batch: a 4-slide carousel of the week's AI developments for India at 4 PM (rank 5, `draft.AI2027_EXTRA`) and the same news as a reel at 5 PM (rank 4, `draft.AI2027_REEL_EXTRA`; Sagar, 2026-12-11), so Saturday has 9 posts. Both carry `series: ai2027` in state: no repeat check, never promoted or replaced by another story (`free_llm.ai_bulletin`). Every batch logs AI headlines to `ai_news.json` (8 days). Test text with test-reel.yml input `draft=ai2027`.
 - Sunday morning batch: story 3 = "New phones launched in India this week" when ≥3 India launches with ₹ price exist (`phone_launches.json` logs launches for 8 days).
 - A slot that already passed is posted at once (still respecting the 45-min gap); a late batch posts its first overdue item immediately.
 
