@@ -501,14 +501,17 @@
       }
     },
     "2026-12-11-am-3-google-gemini-transcribe-models": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Launches Gemini Transcribe Live 1 and Gemini Transcribe 1 AI Speech-to-Text Models",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-11-am",
       "created": "2026-12-11T06:10:35.387687+05:30",
       "leak": false,
-      "msg_id": 359
+      "msg_id": 359,
+      "links": {
+        "image": "https://www.instagram.com/p/DgzbmZNDE4m/"
+      }
     },
     "2026-12-11-am-4-apple-homeview-27-3": {
       "status": "approved",
@@ -519,21 +522,46 @@
       "created": "2026-12-11T06:11:28.566291+05:30",
       "leak": false,
       "msg_id": 364
+    },
+    "2026-12-11-pm-1-microsoft-emergency-windows-server-patch": {
+      "status": "approved",
+      "title": "Microsoft Issues Emergency Security Fix for Actively Exploited Windows Server Flaw",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-11-pm",
+      "created": "2026-12-11T15:10:10.652882+05:30",
+      "leak": false,
+      "msg_id": 376
+    },
+    "2026-12-11-pm-2-meta-bans-instinct-whatsapp-ai": {
+      "status": "approved",
+      "title": "Meta Bans Rival AI Assistant Instinct from WhatsApp Globally",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-11-pm",
+      "created": "2026-12-11T15:11:18.509590+05:30",
+      "leak": false,
+      "msg_id": 381
     }
   },
   "queue": [
     {
-      "draft": "2026-12-11-am-3-google-gemini-transcribe-models",
-      "what": "image",
-      "at": "2026-12-11T15:00:00+05:30"
-    },
-    {
       "draft": "2026-12-11-am-4-apple-homeview-27-3",
       "what": "image",
       "at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-11-pm-1-microsoft-emergency-windows-server-patch",
+      "what": "reel",
+      "at": "2026-12-11T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-11-pm-2-meta-bans-instinct-whatsapp-ai",
+      "what": "image",
+      "at": "2026-12-11T20:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-11T12:31:28.016546+05:30",
+  "last_publish": "2026-12-11T15:11:26.164264+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",

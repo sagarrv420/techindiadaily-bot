@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SECURITY FIX",
+   "big": "Emergency Microsoft fix for Windows Server flaw",
+   "mid": "3,000+ servers targeted 🚨",
+   "small": "Swipe to see how it affects systems.",
+   "foot": "10 Dec 2026",
+   "prompt": "High tech computer server rack with glowing indicator lights in a dark room, detailed photography",
+   "search": "glowing server rack lights"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE ATTACK",
+   "big": "3,004",
+   "mid": "servers actively exploited",
+   "small": "Cybersecurity firm Huntress observed active attacks hitting 3,004 servers across 2,724 organizations worldwide before the patch.",
+   "foot": "Source: Huntress, via The Hindu",
+   "prompt": "Data center corridor with illuminated server cabinets, wide angle shot, high clarity",
+   "search": "data center server aisle"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE FLAW",
+   "big": "IIS",
+   "mid": "web server bug patched",
+   "small": "Microsoft released an out-of-schedule update for CVE-2026-105519. Unauthenticated attackers could bypass checks to steal data or run malware.",
+   "foot": "Source: Microsoft, via Analytics India Mag",
+   "prompt": "Modern server hardware panel with networking cables connected, sharp focus daylight",
+   "search": "ethernet cables server switch"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHY IT MATTERS",
+   "big": "337",
+   "mid": "exploited flaws listed in 2026",
+   "small": "CISA added 337 vulnerabilities to its known list in 2026, up from 233 in 2025. Attackers used this flaw for credential theft and crypto mining.",
+   "foot": "Source: CISA, via Analytics India Mag",
+   "prompt": "IT support professional inspecting computer screens in a brightly lit modern office",
+   "search": "network engineer computer screens"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Are critical servers updated in time?",
+   "mid": "Yes 🛡️ or no ⚠️ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Clean modern tech office workspace with glowing monitor, daytime ambient light",
+   "search": "modern tech office daytime"
+  }
+ ]
+}

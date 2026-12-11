@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Meta bans rival AI from WhatsApp",
+   "mid": "Dec 14 deadline for Instinct 🚫",
+   "small": "Swipe to see how this impacts users",
+   "foot": "Source: Engadget, Analytics India Mag, TechCrunch",
+   "prompt": "A smartphone sitting on a desk displaying a messaging application interface daylight high detail product photography",
+   "search": "smartphone messenger chat app"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "WhatsApp API ban begins",
+   "small": "• Meta blocking general AI agents on WhatsApp\n• Ban takes effect on 14 December 2026\n• Startup Instinct banned in US & most countries\n• EU, Brazil & Turkey exempt by regulatory order",
+   "foot": "Source: Engadget, Analytics India Mag, TechCrunch",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "KEY NUMBERS",
+   "big": "Instinct vs Meta Muse",
+   "small": "• Instinct raised $1B at $10B value in Sept 2026\n• Founder Noah Shinn shifting to Signal & Telegram\n• Meta Muse has 35M downloads, 6.9M daily users\n• Rival Twin given 30 days to leave WhatsApp\n• Instinct targeting 20-30% transaction cuts",
+   "foot": "Source: Engadget, Analytics India Mag, TechCrunch",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Affects Indian WhatsApp Users",
+   "mid": "Will you switch apps for AI chatbots? 👇",
+   "small": "• India has no regulatory exemption like EU\n• Third-party AI agents blocked on 14 Dec 2026\n• Indian users must switch to app, Signal or RCS\n• Meta pushing native Muse AI to WhatsApp users",
+   "foot": "Source: Engadget, Analytics India Mag, TechCrunch",
+   "image": "none.png"
+  }
+ ]
+}

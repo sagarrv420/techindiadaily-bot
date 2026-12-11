@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Over 3,000 servers were hacked through a hidden Windows flaw.",
+  "kicker": "HOOK",
+  "fact": "3,000+ servers hacked overnight",
+  "detail": "Emergency patch released Dec 10",
+  "card": "",
+  "card_source": "",
+  "prompt": "Computer server room illuminated with blue LED status lights, wide shot",
+  "search": "computer server network lights",
+  "dur": 3.48
+ },
+ {
+  "line": "Microsoft rushed an emergency patch, but the danger is real.",
+  "kicker": "HOOK",
+  "fact": "3,000+ servers hacked overnight",
+  "detail": "Emergency patch released Dec 10",
+  "card": "",
+  "card_source": "",
+  "prompt": "Abstract digital cyber security network visual display on monitor",
+  "search": "cybersecurity code screen display",
+  "dur": 4.06
+ },
+ {
+  "line": "Attackers bypassed IIS web server logins without needing any passwords.",
+  "kicker": "THE THREAT",
+  "fact": "No password required",
+  "detail": "CVE-2026-105519 unauthenticated flaw",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person sitting at dark desk analyzing lines of computer code",
+  "search": "data center server racks",
+  "dur": 4.87
+ },
+ {
+  "line": "Security researchers found 2,724 organizations actively targeted right now.",
+  "kicker": "THE THREAT",
+  "fact": "No password required",
+  "detail": "CVE-2026-105519 unauthenticated flaw",
+  "card": "Cybersecurity firm Huntress observed active exploitation targeting 3,004 servers across 2,724 organizations worldwide.",
+  "card_source": "Huntress",
+  "prompt": "Rows of tall server racks inside a modern corporate data center",
+  "search": "data center server racks",
+  "dur": 6.37
+ },
+ {
+  "line": "Microsoft released patches for Windows 10, 11, and Server.",
+  "kicker": "THE FIX",
+  "fact": "Patches available now",
+  "detail": "Covers Windows 10, 11, Server",
+  "card": "",
+  "card_source": "",
+  "prompt": "Laptop screen showing system update progress bar on office desk",
+  "search": "windows laptop updating screen",
+  "dur": 4.34
+ },
+ {
+  "line": "Is your organization updating its Windows servers today?",
+  "kicker": "OUR TAKE",
+  "fact": "Are your servers safe?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "IT engineer checking rack server connections in bright modern server room",
+  "search": "it engineer checking server",
+  "dur": 3.28
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss critical security updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Are your servers safe?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern office space with tech professionals working collaboratively",
+  "search": "cybersecurity code screen display",
+  "dur": 4.24
+ }
+]

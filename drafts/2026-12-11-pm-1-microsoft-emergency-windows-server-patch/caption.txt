@@ -1,0 +1,9 @@
+Microsoft releases emergency patch for critical Windows Server vulnerability 🚨
+Over 3,000 servers across 2,724 organizations were targeted before the patch was released.
+Source: The Hindu, Analytics India Mag
+
+Has your organization patched its Windows servers yet?
+Send this to a friend who works in IT or systems administration 📲
+Follow @techindiadaily so you never miss critical cybersecurity updates 🔔
+
+#Microsoft #WindowsServer #CyberSecurity #TechNews #TechNewsIndia
