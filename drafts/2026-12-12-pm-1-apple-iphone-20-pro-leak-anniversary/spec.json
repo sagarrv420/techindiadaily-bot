@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK · IPHONE 20",
+   "big": "4 iPhone 20 Pro models leaked for 2027 launch",
+   "mid": "20th anniversary redesign 📱",
+   "small": "Swipe to see quad-curved screens and sizes.",
+   "foot": "Reported leak",
+   "icon": "📱",
+   "prompt": "Sleek metallic smartphone prototype lying on a pristine modern desk surface, warm ambient lighting, realistic photo",
+   "search": "futuristic smartphone concept",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE REPORT",
+   "big": "4 MODELS",
+   "mid": "2 curved & 2 flat Pro variants",
+   "small": "Supply chain leaks report Apple is planning 4 iPhone 20 Pro models for its 20th anniversary launch in the second half of 2027.",
+   "foot": "Source: ETNews via Livemint",
+   "icon": "⚡",
+   "prompt": "Modern electronics manufacturing line with robotic arms operating on high tech components, sharp focus, bright daylight",
+   "search": "smartphone factory production line",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE DISPLAYS",
+   "big": "OLED",
+   "mid": "ultra-thin bezels & curved glass",
+   "small": "Samsung and LG are reportedly making quad-curved OLED screens alongside 6.27-inch and 6.86-inch flat screen models.",
+   "foot": "Source: 9to5Mac / Digital Chat Station",
+   "icon": "✨",
+   "prompt": "Extreme close up of a curved glass panel illuminated by vivid blue light, high precision reflection, macro photo",
+   "search": "curved screen display close up",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "INDIA ANGLE",
+   "big": "2027",
+   "mid": "India price & launch not confirmed",
+   "small": "As Apple expands its e-series with iPhone 16e and 17e, anniversary Pro models remain unconfirmed for official India pricing.",
+   "foot": "Source: Livemint",
+   "icon": "🇮🇳",
+   "prompt": "Exterior view of a modern bright glass retail store front in Mumbai with people walking by, natural daytime lighting",
+   "search": "apple store india retail",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a quad-curved iPhone?",
+   "mid": "Yes 📱 or no ❌? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "Hands holding a sleek dark titanium smartphone outdoors against a scenic background, natural sunlight, cinematic",
+   "search": "holding premium smartphone hands",
+   "leak": true
+  }
+ ]
+}

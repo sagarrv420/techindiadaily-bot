@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Four iPhone 20 Pro models leaked for Apple's twentieth anniversary.",
+  "kicker": "HOOK",
+  "fact": "4 iPhone 20 Pro models leaked?",
+  "detail": "Reported launch for 20th anniversary in 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "High tech smartphone assembly line in a clean automated facility with modern lighting",
+  "search": "smartphone production line",
+  "dur": 4.19
+ },
+ {
+  "line": "And supply chain reports show two will get quad-curved screens.",
+  "kicker": "HOOK",
+  "fact": "4 iPhone 20 Pro models leaked?",
+  "detail": "Reported launch for 20th anniversary in 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of smooth curved smartphone screen edge glowing under studio lights",
+  "search": "curved smartphone screen display",
+  "dur": 3.63
+ },
+ {
+  "line": "Samsung and LG are building edge-to-edge displays with ultra-thin bezels.",
+  "kicker": "THE SPECS",
+  "fact": "Quad-curved OLED screens",
+  "detail": "Samsung & LG building ultra-thin bezel screens",
+  "card": "",
+  "card_source": "",
+  "prompt": "Precision OLED panel glass being inspected under bright lab lights",
+  "search": "display manufacturing factory",
+  "dur": 4.19
+ },
+ {
+  "line": "Flat options come in six point two seven and six point eight six inches.",
+  "kicker": "THE SPECS",
+  "fact": "Quad-curved OLED screens",
+  "detail": "Samsung & LG building ultra-thin bezel screens",
+  "card": "Supply chain leaks reveal Apple is working on 2 quad-curved and 2 flat display options for its anniversary iPhone 20 Pro lineup.",
+  "card_source": "ETNews / Livemint",
+  "prompt": "Digital caliper measuring the glass edge of a phone display on a work bench",
+  "search": "measuring smartphone screen size",
+  "dur": 4.53
+ },
+ {
+  "line": "Targeted for late 2027, the series gets a titanium redesign.",
+  "kicker": "THE SPECS",
+  "fact": "Quad-curved OLED screens",
+  "detail": "Samsung & LG building ultra-thin bezel screens",
+  "card": "",
+  "card_source": "",
+  "prompt": "Dark titanium metal frame of a modern smartphone resting on a neutral background",
+  "search": "titanium phone chassis manufacturing",
+  "dur": 4.89
+ },
+ {
+  "line": "Would you choose a quad-curved screen over a flat display?",
+  "kicker": "OUR TAKE",
+  "fact": "Quad-curved or flat iPhone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a metallic smartphone against a warm daylight city backdrop",
+  "search": "person holding modern smartphone",
+  "dur": 3.22
+ },
+ {
+  "line": "Follow Techiee India Daily so you know when it reaches India.",
+  "kicker": "OUR TAKE",
+  "fact": "Quad-curved or flat iPhone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern tech store exterior in a busy Indian market place during daytime",
+  "search": "mobile phone store india",
+  "dur": 3.42
+ }
+]
