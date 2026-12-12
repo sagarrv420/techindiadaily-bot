@@ -592,7 +592,7 @@
       }
     },
     "2026-12-12-am-5-ai-india-2027-weekly-bulletin": {
-      "status": "approved",
+      "status": "published",
       "title": "AI India 2027: This week in AI",
       "kind": "single",
       "rank": 5,
@@ -600,7 +600,10 @@
       "created": "2026-12-12T06:16:57.562343+05:30",
       "leak": false,
       "series": "ai2027",
-      "msg_id": 402
+      "msg_id": 402,
+      "links": {
+        "image": "https://www.instagram.com/p/Dg2GI5hjE8T/"
+      }
     },
     "2026-12-12-am-4-ai-india-2027-dec-12": {
       "status": "approved",
@@ -626,11 +629,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-12-am-5-ai-india-2027-weekly-bulletin",
-      "what": "image",
-      "at": "2026-12-12T16:00:00+05:30"
-    },
-    {
       "draft": "2026-12-12-am-4-ai-india-2027-dec-12",
       "what": "reel",
       "at": "2026-12-12T17:00:00+05:30"
@@ -641,7 +639,7 @@
       "at": "2026-12-12T18:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-12T15:14:17.759946+05:30",
+  "last_publish": "2026-12-12T16:01:38.592685+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
