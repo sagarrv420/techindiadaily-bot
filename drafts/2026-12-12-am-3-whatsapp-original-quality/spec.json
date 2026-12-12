@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "WHATSAPP",
+   "big": "WhatsApp tests original quality media sharing",
+   "mid": "No more compression for paid users 📸",
+   "small": "Swipe for details on the new feature ➔",
+   "foot": "Source: 9to5Mac, GSMArena",
+   "prompt": "A modern smartphone displaying a messaging app in daylight",
+   "search": "smartphone messaging app"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "WhatsApp Plus gets 3rd option",
+   "small": "• Found in Android beta 2.26.49.4\n• Replaces manual document sending\n• 3rd choice alongside Standard & HD\n• Media displays a Max label in chat\n• Set as default for all your chats",
+   "foot": "Source: 9to5Mac, GSMArena",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Auto-download live in India",
+   "mid": "Will you pay for original quality? 👇",
+   "small": "• India price & launch: Not announced\n• Auto-download original quality is live\n• Non-subscribers receive files free\n• Sent via WhatsApp Plus subscribers",
+   "foot": "Source: 9to5Mac, GSMArena",
+   "image": "none.png"
+  }
+ ]
+}

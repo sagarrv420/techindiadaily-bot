@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Will Indian developers switch to GPT-6.3?",
+  "kicker": "HOOK",
+  "fact": "AI model runs for 24 hours straight?",
+  "detail": "Runs for over 24 hours on complex tasks",
+  "card": "",
+  "card_source": "",
+  "prompt": "Software developer looking intently at multiple lines of computer code on a brightly lit screen",
+  "search": "server room lights blinking",
+  "dur": 2.87
+ },
+ {
+  "line": "OpenAI just launched GPT-6.3 Astra with twenty-four hour persistent execution time.",
+  "kicker": "HOOK",
+  "fact": "AI model runs for 24 hours straight?",
+  "detail": "Runs for over 24 hours on complex tasks",
+  "card": "OpenAI officially launched its new flagship AI model, GPT-6.3 Astra, featuring advanced persistent execution modes.",
+  "card_source": "OpenAI",
+  "prompt": "Software developer looking intently at multiple lines of computer code on a brightly lit screen",
+  "search": "mobile AI chat interface",
+  "dur": 5.23
+ },
+ {
+  "line": "But how much does it cost to run heavy coding benchmarks now?",
+  "kicker": "THE COST",
+  "fact": "Cost drops to $4.40 per task",
+  "detail": "One-tenth the cost of Claude Fable 5.2",
+  "card": "OpenAI claims GPT-6.3 Astra scores higher on Terminal-Bench 4.1 at $4.40 per task compared to $49.98 for rivals.",
+  "card_source": "Android Authority",
+  "prompt": "Modern financial charts and graphs displayed brightly on a computer monitor in an office",
+  "search": "financial charts monitor",
+  "dur": 3.19
+ },
+ {
+  "line": "And subscribers get three times higher usage limits compared to previous models.",
+  "kicker": "THE UPGRADE",
+  "fact": "Three times higher usage limits",
+  "detail": "For ChatGPT Plus, Pro, and Business",
+  "card": "OpenAI increased usage limits by 3x for ChatGPT Plus, Pro, and Business subscribers compared to GPT-6.2 Astra.",
+  "card_source": "9to5Mac",
+  "prompt": "Close up of a smartphone displaying a modern artificial intelligence chat application interface",
+  "search": "mobile AI chat interface",
+  "dur": 4.31
+ },
+ {
+  "line": "API speeds also jumped twenty-five percent while standard pricing remains unchanged today.",
+  "kicker": "THE SPECS",
+  "fact": "API serving speeds increased by 25%",
+  "detail": "Standard pricing unchanged from GPT-6.2",
+  "card": "API serving speeds were increased by 25%, with standard pricing unchanged at $8.00 per million input tokens.",
+  "card_source": "OpenAI",
+  "prompt": "Close up of high speed data server lights blinking in a modern technology datacenter",
+  "search": "server room lights blinking",
+  "dur": 4.7
+ },
+ {
+  "line": "Audio perception also matched human judgment on over two hundred test clips.",
+  "kicker": "THE SPECS",
+  "fact": "Native audio matches human judgment",
+  "detail": "Correctly evaluated 30 compressed clips",
+  "card": "In an audio evaluation covering 215 clips, Astra's native perception matched human judgment on 204 clips.",
+  "card_source": "Android Authority",
+  "prompt": "Person wearing headphones listening to audio files on a modern laptop computer",
+  "search": "person listening headphones laptop",
+  "dur": 4.0
+ },
+ {
+  "line": "Indian pricing and official local rollout dates have not been announced yet.",
+  "kicker": "OUR TAKE",
+  "fact": "India price and launch date: not announced",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian tech enthusiast using a modern laptop in a bright contemporary co-working space",
+  "search": "indian tech user laptop",
+  "dur": 3.8
+ },
+ {
+  "line": "Will you test this model for coding? Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you test this model for coding?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smiling Indian software engineer working on a laptop in a vibrant modern tech office",
+  "search": "smiling indian developer laptop",
+  "dur": 5.18
+ }
+]

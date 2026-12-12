@@ -1,0 +1,34 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI INDIA 2027",
+   "big": "This week in AI, for India",
+   "mid": "WhatsApp AI restrictions & GPT-6.3 🚀",
+   "small": "Swipe for the week's AI news",
+   "foot": "Source: Gadgets 360, RBI, Analytics India Mag, The Verge",
+   "prompt": "Abstract artificial intelligence concept art, glowing network lines, dark blue background, professional tech aesthetic",
+   "search": "artificial intelligence technology"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THIS WEEK",
+   "big": "Key AI developments",
+   "small": "• WhatsApp restricts Instinct AI on Dec 14\n• RBI issued RAAI Guidance 2026 for finance\n• OpenAI launched GPT-6.3 Astra on Dec 11\n• Foxconn explores India AI server builds",
+   "foot": "Source: Gadgets 360, RBI, Analytics India Mag, The Verge",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA IN 2027",
+   "big": "WhatsApp AI & voice rollouts",
+   "small": "• WhatsApp AI bots cut off from Dec 14\n• Regional voice AI services expand in 2026\n• AI server manufacturing explored by Foxconn\n• GPT-6.3 India price: not announced yet",
+   "foot": "Source: Gadgets 360, RBI, Analytics India Mag, The Verge",
+   "image": "none.png"
+  }
+ ]
+}

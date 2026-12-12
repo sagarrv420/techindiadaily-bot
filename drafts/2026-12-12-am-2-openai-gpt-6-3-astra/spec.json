@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI · OPENAI",
+   "big": "OpenAI drops GPT-6.3 Astra model",
+   "mid": "Running tasks for over 24 hours 🤖",
+   "small": "Swipe to see the upgrades.",
+   "foot": "11 Dec 2026",
+   "icon": "🤖",
+   "prompt": "Futuristic software engineer working with advanced artificial intelligence neural networks on multiple screens in a bright tech office",
+   "search": "futuristic software engineer office"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "TASK COST",
+   "big": "$4.40",
+   "mid": "per task on coding benchmarks",
+   "small": "OpenAI claims GPT-6.3 Astra scores higher than rivals at one-tenth the cost of Claude Fable 5.2 ($49.98 per task). (Company figures)",
+   "foot": "Source: Android Authority",
+   "icon": "💸",
+   "prompt": "Detailed financial data analytics dashboard displayed on a modern computer monitor in a bright room",
+   "search": "analytics dashboard monitor"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "USAGE LIMITS",
+   "big": "3x",
+   "mid": "higher limits for subscribers",
+   "small": "OpenAI increased usage limits threefold for ChatGPT Plus, Pro, and Business subscribers compared to the previous GPT-6.2 model. (Company figures)",
+   "foot": "Source: 9to5Mac",
+   "icon": "📈",
+   "prompt": "Close up of a modern smartphone showing usage growth statistics in a well lit room",
+   "search": "smartphone usage statistics"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "PERSISTENT RUN",
+   "big": "24+ h",
+   "mid": "uninterrupted execution time",
+   "small": "Under a new persistent mode in Codex and the Responses API, the model can run independently for hours on complex tasks like game simulations. (Company figures)",
+   "foot": "Source: OpenAI",
+   "icon": "⏱️",
+   "prompt": "Advanced computer processor chip glowing with blue light on a modern circuit board",
+   "search": "glowing computer processor"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will you upgrade your AI subscription?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Friendly Indian software developer smiling while looking at computer screen in a modern co-working space",
+   "search": "indian software developer"
+  }
+ ]
+}

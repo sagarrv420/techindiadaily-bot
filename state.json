@@ -551,9 +551,87 @@
       "links": {
         "image": "https://www.instagram.com/p/Dgz8vbGDLr5/"
       }
+    },
+    "2026-12-12-am-1-android-auto-cielo-redesign-beta": {
+      "status": "approved",
+      "title": "Google Rolls Out Major Android Auto Cielo Redesign to Beta Users",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-12-am",
+      "created": "2026-12-12T06:07:01.538404+05:30",
+      "leak": false,
+      "msg_id": 392
+    },
+    "2026-12-12-am-2-openai-gpt-6-3-astra": {
+      "status": "approved",
+      "title": "OpenAI Launches GPT-6.3 Astra with Native Audio and Video Perception",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-12-am",
+      "created": "2026-12-12T06:14:24.404308+05:30",
+      "leak": false,
+      "msg_id": 394
+    },
+    "2026-12-12-am-3-whatsapp-original-quality": {
+      "status": "approved",
+      "title": "WhatsApp tests Original Quality media sharing",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-12-am",
+      "created": "2026-12-12T06:15:47.364187+05:30",
+      "leak": false,
+      "msg_id": 398
+    },
+    "2026-12-12-am-5-ai-india-2027-weekly-bulletin": {
+      "status": "approved",
+      "title": "AI India 2027: This week in AI",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-12-am",
+      "created": "2026-12-12T06:16:57.562343+05:30",
+      "leak": false,
+      "series": "ai2027",
+      "msg_id": 402
+    },
+    "2026-12-12-am-4-ai-india-2027-dec-12": {
+      "status": "approved",
+      "title": "AI India 2027: this week in AI developments",
+      "kind": "main",
+      "rank": 4,
+      "batch": "2026-12-12-am",
+      "created": "2026-12-12T06:21:23.543754+05:30",
+      "leak": false,
+      "series": "ai2027",
+      "msg_id": 404
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-12-am-1-android-auto-cielo-redesign-beta",
+      "what": "reel",
+      "at": "2026-12-12T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-12-am-2-openai-gpt-6-3-astra",
+      "what": "reel",
+      "at": "2026-12-12T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-12-am-3-whatsapp-original-quality",
+      "what": "image",
+      "at": "2026-12-12T15:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-12-am-5-ai-india-2027-weekly-bulletin",
+      "what": "image",
+      "at": "2026-12-12T16:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-12-am-4-ai-india-2027-dec-12",
+      "what": "reel",
+      "at": "2026-12-12T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-11T20:01:03.223168+05:30",
   "weekly": {
     "followers": 3,

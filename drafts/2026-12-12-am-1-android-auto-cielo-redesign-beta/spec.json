@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "ANDROID AUTO · UPDATE",
+   "big": "Google's major Android Auto overhaul",
+   "mid": "The 'Cielo' redesign is here 🚗",
+   "small": "Swipe to see what changes for your car.",
+   "foot": "Beta Live Now",
+   "icon": "🚗",
+   "prompt": "Modern vehicle interior showing bright central dashboard touchscreen screen in daylight cinematic photo",
+   "search": "car touchscreen navigation"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BETA UNLOCKED",
+   "big": "v18.3",
+   "mid": "required version for new interface",
+   "small": "Google removed the user cap on Google Play, allowing any driver to join the beta program and test the new UI early without waiting lists.",
+   "foot": "Source: 9to5Google",
+   "icon": "📱",
+   "prompt": "Person holding modern smartphone inside high end modern car interior daylight",
+   "search": "smartphone in car interior"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "NEW FEATURES",
+   "big": "3 Modes",
+   "mid": "Light, Dark, and Auto theme toggles",
+   "small": "Google Maps now runs edge-to-edge. The status bar adds stacked dual-SIM signal indicators, battery percentage, and non-blocking Gemini AI controls.",
+   "foot": "Source: Android Authority",
+   "icon": "🗺️",
+   "prompt": "Car dashboard showing GPS map navigation running on high resolution display screen daytime wide shot",
+   "search": "car dashboard navigation"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA IMPACT",
+   "big": "Touch",
+   "mid": "touchscreen display required",
+   "small": "Indian drivers with touchscreen infotainment systems can try the beta today. Non-touch setups and rotary dials are not supported in this initial rollout.",
+   "foot": "Source: 9to5Google",
+   "icon": "🇮🇳",
+   "prompt": "Modern car dashboard in a vehicle driving on a paved highway daylight photo",
+   "search": "car interior daylight driving"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you try the Android Auto beta?",
+   "mid": "Yes 🚗 or no 🛑 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Sleek automotive headlight view of modern vehicle parked at sunset smooth lighting",
+   "search": "modern car dashboard design"
+  }
+ ]
+}

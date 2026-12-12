@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google just unlocked its biggest Android Auto update since 2023.",
+  "kicker": "HOOK",
+  "fact": "Biggest Android Auto update since 2023?",
+  "detail": "Server-side beta rollout on Google Play",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern vehicle dashboard with bright touchscreen displaying GPS map system",
+  "search": "car dashboard touchscreen",
+  "dur": 4.99
+ },
+ {
+  "line": "Anyone can now join the beta testing program on Google Play.",
+  "kicker": "HOOK",
+  "fact": "Biggest Android Auto update since 2023?",
+  "detail": "Server-side beta rollout on Google Play",
+  "card": "Google removed the user cap for joining the Android Auto beta program on Google Play.",
+  "card_source": "9to5Google",
+  "prompt": "Hand holding a modern smartphone in a bright car interior daylight",
+  "search": "smartphone in car interior",
+  "dur": 3.67
+ },
+ {
+  "line": "Maps goes edge to edge with new dual SIM status indicators.",
+  "kicker": "THE UPDATE",
+  "fact": "Edge-to-edge maps and new toggles",
+  "detail": "Dual-SIM indicators and battery % added",
+  "card": "",
+  "card_source": "",
+  "prompt": "Driver viewpoint inside modern car with navigation displayed on touchscreen display screen",
+  "search": "car dashboard navigation",
+  "dur": 3.66
+ },
+ {
+  "line": "Plus Gemini AI gets compact controls that will not hide maps.",
+  "kicker": "THE UPDATE",
+  "fact": "Edge-to-edge maps and new toggles",
+  "detail": "Dual-SIM indicators and battery % added",
+  "card": "Gemini voice waveform glow moves to the navigation bar to keep map screens visible.",
+  "card_source": "Android Authority",
+  "prompt": "Clean modern automotive touchscreen display screen inside a car dashboard",
+  "search": "car screen navigation system",
+  "dur": 4.29
+ },
+ {
+  "line": "Here is the catch, it currently requires a car touchscreen.",
+  "kicker": "THE CATCH",
+  "fact": "Touchscreen displays required",
+  "detail": "Rotary dial setups not supported yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close side perspective of a modern car central console dashboard",
+  "search": "car console screen",
+  "dur": 3.85
+ },
+ {
+  "line": "Will this new UI make your daily drive easier?",
+  "kicker": "OUR TAKE",
+  "fact": "Will this new UI make driving easier?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Car moving smoothly along a scenic modern highway during daylight",
+  "search": "car driving highway daylight",
+  "dur": 2.72
+ },
+ {
+  "line": "Follow Techiee India Daily to know when the public rollout hits India.",
+  "kicker": "OUR TAKE",
+  "fact": "Will this new UI make driving easier?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide highway shot of modern cars driving in bright sunlight",
+  "search": "cars driving road daylight",
+  "dur": 3.87
+ }
+]

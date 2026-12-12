@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI INDIA 2027",
+   "big": "WhatsApp to block third-party AI tools in India",
+   "mid": "This week in Indian AI 🤖",
+   "small": "Swipe to see what changed.",
+   "foot": "12 December 2026",
+   "icon": "🤖",
+   "prompt": "Futuristic server room with blue neon lighting and rack servers in a modern Indian technology park",
+   "search": "futuristic data center racks"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "WHATSAPP",
+   "big": "14 Dec",
+   "mid": "Deadline to restrict AI assistants",
+   "small": "Meta's revised WhatsApp policy restricts third-party AI assistants like Instinct AI across India starting December 14.",
+   "foot": "Source: Gadgets 360",
+   "icon": "📱",
+   "prompt": "Close up of person holding smartphone chatting on messaging app in bright office environment",
+   "search": "person using messaging app"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "FINANCE AI",
+   "big": "2026",
+   "mid": "RBI guidance for responsible AI",
+   "small": "The Reserve Bank of India published the RAAI Guidance framework following the FREE-AI committee established in December 2024.",
+   "foot": "Source: Reserve Bank of India",
+   "icon": "🏦",
+   "prompt": "Modern glass bank building facade in Mumbai financial district with reflection of clouds during daytime",
+   "search": "modern bank building exterior"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "FOXCONN",
+   "big": "AI",
+   "mid": "Server manufacturing exploration",
+   "small": "Foxconn is exploring AI server production in India as surging global demand for data centre hardware reshapes manufacturing.",
+   "foot": "Source: Analytics India Magazine",
+   "icon": "⚙️",
+   "prompt": "Advanced electronics manufacturing assembly line with robotic arms in large industrial facility",
+   "search": "electronics manufacturing assembly line"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Which AI update matters most to you?",
+   "mid": "Comment below 👇",
+   "small": "Follow @techindiadaily for the AI India 2027 update every Saturday.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Diverse group of young Indian tech professionals collaborating around a glowing conference table",
+   "search": "tech professionals collaborating office"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "line": "WhatsApp is cutting off third-party AI assistants like Instinct AI across India on December 14.",
+  "kicker": "HOOK",
+  "fact": "WhatsApp cutting off AI bots on December 14?",
+  "detail": "Meta revised its global platform policy",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smartphone typing urgent message on messaging application interface",
+  "search": "person typing smartphone message",
+  "dur": 5.94
+ },
+ {
+  "line": "Meanwhile, the Reserve Bank of India just released its responsible AI guidance framework for finance.",
+  "kicker": "RBI RULES",
+  "fact": "2026 framework for responsible AI finance",
+  "detail": "Built upon the FREE-AI committee report",
+  "card": "The Reserve Bank of India published the Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector, 2026.",
+  "card_source": "Reserve Bank of India",
+  "prompt": "Indian banker reviewing financial data on modern computer monitor in corporate office",
+  "search": "banker reviewing computer monitor",
+  "dur": 5.97
+ },
+ {
+  "line": "Then, Foxconn started exploring AI server manufacturing in India to meet surging global hardware demand.",
+  "kicker": "FOXCONN",
+  "fact": "Exploring AI server production in India",
+  "detail": "Expanding beyond iPhone assembly operations",
+  "card": "",
+  "card_source": "",
+  "prompt": "Large industrial factory floor with high tech machinery and automated robotic equipment",
+  "search": "industrial factory floor machinery",
+  "dur": 5.87
+ },
+ {
+  "line": "Voice AI also expanded across regional Indian languages through new government services and open models.",
+  "kicker": "VOICE AI",
+  "fact": "Expanding across regional Indian languages",
+  "detail": "Powered by indigenous speech models",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person speaking into smartphone microphone in vibrant Indian city street setting",
+  "search": "person speaking smartphone microphone",
+  "dur": 5.8
+ },
+ {
+  "line": "Which of these developments will change how you use AI this year? Tell us below.",
+  "kicker": "OUR TAKE",
+  "fact": "Which AI update matters most to you?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian software engineer working on laptop computer in bright modern co-working space",
+  "search": "content creator smiling camera",
+  "dur": 4.71
+ },
+ {
+  "line": "Follow Techiee India Daily for the AI India 2027 update next Saturday.",
+  "kicker": "OUR TAKE",
+  "fact": "Which AI update matters most to you?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Portrait of young Indian tech creator smiling in front of computer setup in studio",
+  "search": "content creator smiling camera",
+  "dur": 4.74
+ }
+]
