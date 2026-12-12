@@ -620,24 +620,21 @@
       }
     },
     "2026-12-12-pm-1-apple-iphone-20-pro-leak-anniversary": {
-      "status": "approved",
+      "status": "published",
       "title": "Apple Reportedly Developing Four iPhone 20 Pro Models for 20th Anniversary",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-12-pm",
       "created": "2026-12-12T15:14:12.475074+05:30",
       "leak": true,
-      "msg_id": 417
+      "msg_id": 417,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg2T2OxTgbZ/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-12-pm-1-apple-iphone-20-pro-leak-anniversary",
-      "what": "reel",
-      "at": "2026-12-12T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-12T17:01:11.363408+05:30",
+  "queue": [],
+  "last_publish": "2026-12-12T18:01:20.039449+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
