@@ -606,7 +606,7 @@
       }
     },
     "2026-12-12-am-4-ai-india-2027-dec-12": {
-      "status": "approved",
+      "status": "published",
       "title": "AI India 2027: this week in AI developments",
       "kind": "main",
       "rank": 4,
@@ -614,7 +614,10 @@
       "created": "2026-12-12T06:21:23.543754+05:30",
       "leak": false,
       "series": "ai2027",
-      "msg_id": 404
+      "msg_id": 404,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg2M92swWqg/"
+      }
     },
     "2026-12-12-pm-1-apple-iphone-20-pro-leak-anniversary": {
       "status": "approved",
@@ -629,17 +632,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-12-am-4-ai-india-2027-dec-12",
-      "what": "reel",
-      "at": "2026-12-12T17:00:00+05:30"
-    },
-    {
       "draft": "2026-12-12-pm-1-apple-iphone-20-pro-leak-anniversary",
       "what": "reel",
       "at": "2026-12-12T18:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-12T16:01:38.592685+05:30",
+  "last_publish": "2026-12-12T17:01:11.363408+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
