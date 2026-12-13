@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Indians lost 22,000 crore rupees to cyber scams in 2025.",
+  "kicker": "HOOK",
+  "fact": "₹22,000 Cr cyber fraud?",
+  "detail": "Home Ministry fraud report 2025",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian police officials sitting in a modern cyber crime monitoring center, wide shot, bright daylight lighting",
+  "search": "smartphone SIM card tray",
+  "dur": 5.14
+ },
+ {
+  "line": "Now the government is ordering messaging apps to mandate SIM binding.",
+  "kicker": "HOOK",
+  "fact": "₹22,000 Cr cyber fraud?",
+  "detail": "Home Ministry fraud report 2025",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person holding a modern metallic SIM ejector tool next to a smartphone, daylight, wide angle",
+  "search": "smartphone SIM card tray",
+  "dur": 3.68
+ },
+ {
+  "line": "By December 2026, apps must link accounts to inserted SIM cards.",
+  "kicker": "THE MANDATE",
+  "fact": "Mandatory SIM binding",
+  "detail": "Deadline set for 31 Dec 2026",
+  "card": "Government directs platforms like WhatsApp and Telegram to tie user accounts directly to active SIM cards inside devices.",
+  "card_source": "Livemint",
+  "prompt": "A tall cellular telecom antenna tower set against a clear blue sky, bright sunlight, wide shot",
+  "search": "cellular antenna tower sunset",
+  "dur": 5.13
+ },
+ {
+  "line": "From January 2027, new accounts will strictly require active SIMs.",
+  "kicker": "THE MANDATE",
+  "fact": "Mandatory SIM binding",
+  "detail": "Deadline set for 31 Dec 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian user holding a sleek modern smartphone outdoors during daytime, crisp focus, clear daylight",
+  "search": "hand holding modern smartphone",
+  "dur": 5.44
+ },
+ {
+  "line": "Without the SIM inside, existing accounts face restrictions and logouts.",
+  "kicker": "THE IMPACT",
+  "fact": "No SIM, no access",
+  "detail": "Phased logouts for missing SIMs",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian tech worker using a laptop on a clean wooden desk with a smartphone nearby, bright daytime interior",
+  "search": "laptop messaging screen",
+  "dur": 4.55
+ },
+ {
+  "line": "Do you think strict SIM binding will actually stop digital fraud?",
+  "kicker": "OUR TAKE",
+  "fact": "Will SIM binding work?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian professional smiling while looking at a smartphone screen in a well-lit coffee shop, daytime",
+  "search": "person checking smartphone",
+  "dur": 3.55
+ },
+ {
+  "line": "Follow Techiee India Daily to stay updated on new tech regulations.",
+  "kicker": "OUR TAKE",
+  "fact": "Will SIM binding work?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Exterior view of a modern glass office building in an Indian tech park under a bright clear sky, daytime lighting",
+  "search": "police cyber security center",
+  "dur": 3.89
+ }
+]

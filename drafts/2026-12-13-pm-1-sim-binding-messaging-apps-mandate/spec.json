@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GOVT MANDATE",
+   "big": "No SIM inside? No WhatsApp",
+   "mid": "India mandates SIM binding 📱",
+   "small": "Swipe to see what changes for your accounts.",
+   "foot": "Source: Ministry of Communications",
+   "icon": "🔒",
+   "prompt": "A modern Indian telecom office setup with smartphone devices on a bright clean wooden counter, wide angle, daylight, high detail, photorealistic",
+   "search": "smartphone sim card tray"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "CYBER FRAUD",
+   "big": "₹22,495Cr",
+   "mid": "lost to cyber fraud in 2025",
+   "small": "Home Ministry data reveals massive financial losses. NHRC reports over ₹52,000 Cr lost in six years, prompting strict new safety directives.",
+   "foot": "Source: MHA / NHRC / Livemint",
+   "prompt": "Indian police officers sitting at modern workstations in a well-lit cyber crime monitoring control center, wide shot, natural lighting",
+   "search": "cyber security monitoring room"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE DEADLINE",
+   "big": "1 Jan 2027",
+   "mid": "strict SIM rules for new accounts",
+   "small": "Apps like WhatsApp and Telegram must implement SIM binding by 31 Dec 2026. From 2027, new accounts require an active SIM inside the phone.",
+   "foot": "Source: Inc42",
+   "prompt": "A wide angle shot of a cell phone tower standing tall against a bright blue sky in an Indian city, clear daytime lighting",
+   "search": "telecom tower blue sky"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHAT CHANGES",
+   "big": "1 Device",
+   "mid": "per active physical SIM card",
+   "small": "Existing accounts missing the active SIM face automated checks, usage restrictions and logouts. Desktop web versions will still work if linked.",
+   "foot": "Source: Livemint",
+   "prompt": "An Indian professional working on a laptop at a bright lit wooden desk with a modern smartphone placed beside it, daytime lighting",
+   "search": "laptop and smartphone desk"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will SIM binding reduce digital scams?",
+   "mid": "Yes 🔒 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🔒",
+   "prompt": "A cheerful Indian person holding a smartphone outdoors in a brightly lit park, clean composition, vibrant daylight",
+   "search": "person using smartphone outdoors"
+  }
+ ]
+}
