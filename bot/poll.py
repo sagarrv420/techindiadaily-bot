@@ -503,10 +503,32 @@ def make_draft(extra=None):
     subprocess.run(cmd, cwd=ROOT)
 
 
+def webhook_warning(state):
+    """Since 10 Dec ~11 AM IST another app has set a webhook on the Telegram bot, so getUpdates answers 409 and every
+    command, button and reply from Sagar is ignored (posting itself still works). Log where it points (host only, the
+    URL can hold a secret) and tell Sagar once a day; the bot never deletes someone else's webhook (Claude, 2026-12-13)."""
+    info = tg("getWebhookInfo") or {}
+    url = info.get("url") or ""
+    if not url:
+        return
+    host = re.sub(r"^https?://([^/:?#]+).*$", r"\1", url)
+    print(f"Telegram webhook is set (host {host}): commands and buttons can't reach the bot", flush=True)
+    today = now().date().isoformat()
+    if owner(state) and state.get("webhook_warned") != today:
+        state["webhook_warned"] = today
+        say(str(owner(state)), f"⚠️ Another app ({host}) is connected to this Telegram bot, so I can't read your commands, "
+                               "buttons or replies (/pause, ❌, edits). Posting still runs on autopilot. "
+                               "To fix it, switch off that app's Telegram trigger or give it its own bot.")
+        save_state(state)
+
+
 def main():
     state = load_state()
     updates = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": 0,
-                                "allowed_updates": ["message", "callback_query"]}) or []
+                                "allowed_updates": ["message", "callback_query"]})
+    if updates is None:
+        webhook_warning(state)
+    updates = updates or []
     actions = []
     for u in updates:
         state["offset"] = u["update_id"] + 1
@@ -632,15 +654,25 @@ def main():
             make_draft(["--edit", d, text])
 
     state = load_state()
-    # Safety net: GitHub's schedule can run hours late or not at all (the 6 AM batch never started on 5 Dec), so a check
-    # between 6 AM and noon, or 3 PM and 8 PM, makes the morning/evening batch if it is still missing.
+    # Post what is due BEFORE making a batch: making one takes 10-20 min, and the 3 PM post went out at 3:10-3:14 PM
+    # on 9, 11 and 12 Dec because it waited behind the evening batch (Claude, 2026-12-13).
+    if owner(state) and "--now" not in sys.argv:
+        auto_approve(load_state(), str(owner(state)))
+        publish_due(load_state(), str(owner(state)))
+        state = load_state()
+    # The 6:00 AM and 3:00 PM checks from the outside timer (cron-job.org) are what normally make the batches; GitHub's
+    # own draft.yml schedule is only a backup and usually runs 15-90 min late. A check between 6 AM and noon, or
+    # 3 PM and 8 PM, makes the morning/evening batch if it is still missing.
     t = now()
     bid = batch_id(t)
     due = 6 <= t.hour < 12 or 15 <= t.hour < 20
     if "--no-catchup" not in sys.argv and owner(state) and due and not has_batch(state, bid) and batch_scheduled(bid):
         b = BATCHES[period_of(bid)]
-        say(str(owner(state)), f"{b['icon']} The {b['name'].lower()} batch didn't start on time, so I'm making it now. "
-                               "It takes 10-20 minutes...")
+        start = datetime.datetime.combine(t.date(), datetime.time.fromisoformat(b["draft"]), t.tzinfo)
+        if t - start > datetime.timedelta(minutes=45):  # only a really late batch is worth a warning (it said "didn't
+            # start on time" every day at 6:00 and 3:00, the normal start; Sagar, 2026-12-13: "not starting on time")
+            say(str(owner(state)), f"{b['icon']} The {b['name'].lower()} batch is late (it starts at {b['draft']}), so I'm "
+                                   "making it now. It takes 10-20 minutes...")
         make_draft(["--batch", "--if-missing"])
         state = load_state()
     if "--no-catchup" not in sys.argv and owner(state):
