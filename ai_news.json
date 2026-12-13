@@ -3183,5 +3183,33 @@
   "official": false,
   "summary": "USA-AI/MATH (PIX, TV):AI upends mathematics as machines tackle problems once reserved for humans",
   "when": "2026-12-12T11:01:32.057210+00:00"
+ },
+ "https://www.livemint.com/technology/uk-unveils-draft-ai-safety-standards-ahead-of-g20-summit-11797143027064.html": {
+  "title": "UK unveils draft AI safety standards ahead of G20 Summit",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Ahead of the G20 talks, UK's AI Security Institute (AISI), a government body that tests the safety of advanced artificial intelligence (AI) models, has unveiled the first drafts of voluntary standards",
+  "when": "2026-12-13T06:25:20.886758+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/india-needs-a-world-ai-mission": {
+  "title": "'India Needs a World AI Mission'",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Smallest AI CEO says India’s efforts to develop domestic AI capabilities are important, but the country risks falling behind if it focuses too heavily on local",
+  "when": "2026-12-13T05:31:20.886758+00:00"
+ },
+ "https://yourstory.com/2026/12/finance-ai-health-business-creativity-entrepreneur-quiz": {
+  "title": "Finance, AI, health: Test your business creativity with Edition 262 of our weekly quiz!",
+  "source": "YourStory",
+  "official": false,
+  "summary": "This insightful feature from YourStory tests and strengthens your business acumen! Here are 5 questions to kick off this 262nd quiz. Ready?",
+  "when": "2026-12-13T02:31:20.886758+00:00"
+ },
+ "https://www.engadget.com/2338754/nvidia-gpu-closest-to-xbox-series-x/": {
+  "title": "Which NVIDIA GPU is closest to the Xbox Series X? The answer isn't that simple",
+  "source": "Engadget",
+  "official": false,
+  "summary": "The Series X has matched an RTX 2080 in one game and lost to an RTX 2060 Super in another.",
+  "when": "2026-12-13T00:43:20.886758+00:00"
  }
 }
