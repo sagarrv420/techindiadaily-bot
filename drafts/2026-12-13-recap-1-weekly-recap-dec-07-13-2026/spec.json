@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THIS WEEK",
+   "big": "This week in tech for India",
+   "mid": "7 Dec - 13 Dec 2026 🗓",
+   "small": "Swipe for the stories that matter.",
+   "foot": "Weekly Recap",
+   "icon": "🗓",
+   "prompt": "A modern tech news desk setup with clean blue background lights and smooth reflections, daylight studio",
+   "search": "technology news broadcast"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "ONEPLUS",
+   "big": "11,000",
+   "mid": "OnePlus Pad Go 2r launched Dec 9",
+   "small": "Features a 12.61-inch 2.4K display and 45W charging. Comes bundled with a Smart Stylus in the box.",
+   "foot": "Source: Livemint",
+   "prompt": "A sleek metallic tablet placed on a desk next to a digital stylus pen, soft studio lighting",
+   "search": "tablet stylus drawing"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHATSAPP",
+   "big": "SEBI",
+   "mid": "WhatsApp & SEBI team up on scams",
+   "small": "Optional feature flags suspicious chats from unknown numbers. Turn it on in Settings > Account > Scam Alert.",
+   "foot": "Source: SEBI / Livemint",
+   "prompt": "Indian person holding a modern smartphone displaying a secure chat app interface, daytime setting",
+   "search": "person using smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "NOTHING",
+   "big": "$199",
+   "mid": "Nothing Ear (note) AI earbuds",
+   "small": "Features a tape-recorder style case with a Super Mic, 512MB local storage, and AI meeting transcriptions.",
+   "foot": "Source: TechCrunch",
+   "prompt": "A futuristic aluminum wireless earbuds case resting on a polished dark surface, premium lighting",
+   "search": "wireless earbuds charging case"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Which story matters most to you?",
+   "mid": "Comment your pick below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Warm glowing background with soft abstract technology shapes, clean minimalist design",
+   "search": "smartphone notification screen"
+  }
+ ]
+}

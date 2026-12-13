@@ -1,0 +1,90 @@
+[
+ {
+  "line": "11,000mAh battery to WhatsApp scam alerts",
+  "kicker": "HOOK",
+  "fact": "Your week in tech",
+  "detail": "07 Dec to 13 Dec 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of an Indian news presenter in a modern well-lit tech studio, professional camera angle",
+  "search": "person typing smartphone message",
+  "dur": 3.38
+ },
+ {
+  "line": "Here are four big tech stories you missed in India this week.",
+  "kicker": "HOOK",
+  "fact": "Your week in tech",
+  "detail": "07 Dec to 13 Dec 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of an Indian news presenter in a modern well-lit tech studio, professional camera angle",
+  "search": "person using tablet",
+  "dur": 3.18
+ },
+ {
+  "line": "First, OnePlus launched the Pad Go 2r with an 11,000mAh battery.",
+  "kicker": "ONEPLUS",
+  "fact": "11,000mAh battery tablet",
+  "detail": "Launches Dec 9, sales Dec 16",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a person using a metallic tablet with a digital stylus pen on a wooden desk",
+  "search": "tablet stylus drawing",
+  "dur": 4.89
+ },
+ {
+  "line": "Then, Google Photos rolled out its 2026 Recap for 1.7 billion users.",
+  "kicker": "GOOGLE",
+  "fact": "1.7B user photo recap",
+  "detail": "Rolling out globally on iOS and Android",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of an Indian person scrolling through a colorful photo gallery on a smartphone screen",
+  "search": "person browsing photo gallery",
+  "dur": 5.54
+ },
+ {
+  "line": "Meanwhile, WhatsApp and SEBI paired up to flag investment scam chats.",
+  "kicker": "WHATSAPP",
+  "fact": "SEBI scam alert feature",
+  "detail": "Settings > Account > Scam Alert",
+  "card": "SEBI and WhatsApp collaborated to identify, detect, and block fraudulent investment groups across India.",
+  "card_source": "SEBI statement",
+  "prompt": "Indian user holding a smartphone in daylight while checking messaging app settings",
+  "search": "person typing smartphone message",
+  "dur": 4.48
+ },
+ {
+  "line": "And Nothing revealed 199 dollar AI note-taking earbuds with offline storage.",
+  "kicker": "NOTHING",
+  "fact": "$199 AI note earbuds",
+  "detail": "Sales start Dec 15 with Super Mic",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern transparent earbuds resting inside an aluminum charging case on a studio desk",
+  "search": "wireless earbuds charging case",
+  "dur": 5.17
+ },
+ {
+  "line": "Which of these four updates changes your daily tech routine most?",
+  "kicker": "OUR TAKE",
+  "fact": "Which story matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian person looking thoughtfully at a smartphone screen in a bright room",
+  "search": "person using smartphone outdoor",
+  "dur": 3.3
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Which story matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of a smartphone displaying a social media bell notification icon in bright daylight",
+  "search": "smartphone screen notification",
+  "dur": 3.1
+ }
+]
