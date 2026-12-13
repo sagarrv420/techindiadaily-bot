@@ -633,24 +633,21 @@
       }
     },
     "2026-12-13-am-1-youtube-mobile-data-usage-test": {
-      "status": "approved",
+      "status": "published",
       "title": "YouTube Mobile Data Usage Test & Video Quality Impact",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-13-am",
       "created": "2026-12-13T06:09:10.236404+05:30",
       "leak": false,
-      "msg_id": 428
+      "msg_id": 428,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg37GPqJ2G5/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-13-am-1-youtube-mobile-data-usage-test",
-      "what": "reel",
-      "at": "2026-12-13T09:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-12T18:01:20.039449+05:30",
+  "queue": [],
+  "last_publish": "2026-12-13T09:01:07.857500+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
