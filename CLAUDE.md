@@ -61,7 +61,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "ðŸ
 
 GitHub's own schedules almost never fire for this private repo (2 runs in ~38 h). Since 2026-12-05 an **outside timer at cron-job.org** (Sagar's free account, job "Tech India Daily check") POSTs `workflow_dispatch` for `poll.yml` on `ref: main`, crontab `*/30 6-23 * * *` in Asia/Kolkata (6:00 AM-11:30 PM IST). It authenticates with a fine-grained PAT ("cron-job.org bot timer", this repo only, Actions read/write) that **expires 2027-12-04**: remind Sagar to renew it in Nov 2027. Runs show as `workflow_dispatch` by sagarrv420.
 
-The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is missing in its window (6 AM-noon, 3-8 PM IST) it makes it, so the timer alone runs everything. Posts go out within ~30 min of their slot.
+The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is missing in its window (6 AM-noon, 3-8 PM IST) it makes it, so the timer alone runs everything. Posts go out within ~30 min of their slot. Each check posts what is due *before* making a missing batch (so the 3 PM post doesn't wait 10-20 min behind the evening batch), and the "batch is late" Telegram warning only appears 45+ min after 6:00/3:00. A batch with fewer than 4 stories from the last 24 h looks back 36 h for the rest (same trust rule and `MIN_SCORE`). If another app sets a webhook on the Telegram bot, getUpdates answers 409 and commands are ignored: `poll.webhook_warning` logs the host and tells Sagar once a day (2026-12-13).
 
 ## Schedule and batches (IST)
 

@@ -227,7 +227,7 @@ and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip 
 {focus}
 Headlines:
 {listing}""", schema=SCORE_SCHEMA))["stories"]
-    ranked, used = [], set()
+    ranked, used, untrusted = [], set(), []
     for s in got:
         idx = [i for i in [s["index"]] + s.get("also", []) if 0 <= i < len(items)]
         if not idx or idx[0] in used:
@@ -237,6 +237,7 @@ Headlines:
         official = any(g["official"] for g in group)
         outlets = {g["source"] for g in group}
         if not official and len(outlets) < 2:  # trust rule: official source or 2+ trusted outlets
+            untrusted.append(items[idx[0]]["title"])
             continue
         age = min(g["age_h"] for g in group if g["age_h"] is not None) if any(g["age_h"] is not None for g in group) else 24
         fresh = 2 if age <= 12 else 1
@@ -245,6 +246,8 @@ Headlines:
         used.update(idx)
         ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group, "leak": leak})
     ranked.sort(key=lambda r: -r["score"])
+    print(f"shortlist ({hours}h, {len(items)} headlines): {len(got)} scored, {len(ranked)} pass the trust rule"
+          + (f"; single-source, dropped: {'; '.join(t[:60] for t in untrusted)}" if untrusted else ""), flush=True)
     return ranked[:n]
 
 
@@ -279,18 +282,32 @@ def research_batch(avoid, today, n=5, used_links=()):
     used_links: article URLs behind recent posts; a story built on one of them is a repeat and is skipped
     (Sagar, 2026-12-08: no repeated content; the title check alone missed re-worded headlines)."""
     out, used_links = [], {_norm_link(u) for u in used_links}
-    for st in shortlist(avoid, today, n + 7):  # all ~10 scored stories, so a few unreadable sites can't sink the batch
-        if any(_norm_link(g["link"]) in used_links for g in st["group"]):
-            print(f"skipped repeat (same article as a recent post): {st['title']}", flush=True)
-            continue
-        notes, links = notes_for(st)
-        if notes:
-            if st["leak"]:
-                notes = LEAK_NOTE + notes
-            out.append({"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links,
-                        "leak": st["leak"]})
-        if len(out) == n:
-            break
+
+    def take(stories):
+        for st in stories:
+            if len(out) == n:
+                return
+            if any(_norm_link(g["link"]) in used_links for g in st["group"]):
+                print(f"skipped repeat (same article as a recent post): {st['title']}", flush=True)
+                continue
+            used_links.update(_norm_link(g["link"]) for g in st["group"])
+            notes, links = notes_for(st)
+            if notes:
+                if st["leak"]:
+                    notes = LEAK_NOTE + notes
+                out.append({"title": st["title"], "score": st["score"], "why": st["why"], "notes": notes, "sources": links,
+                            "leak": st["leak"]})
+
+    take(shortlist(avoid, today, n + 7))  # all ~10 scored stories, so a few unreadable sites can't sink the batch
+    if len(out) < n:
+        # Thin batch: the evening run skips the morning's stories and the trust rule drops single-source ones, so on
+        # 10-12 Dec three of six batches came back with 1-2 stories and the 8-10 PM slots stayed empty. Look back
+        # 36 h for the missing stories (same trust rule and MIN_SCORE) instead of leaving the slots empty (Claude, 2026-12-13).
+        print(f"only {len(out)} of {n} stories from the last 24 h; looking back 36 h for more", flush=True)
+        try:
+            take(shortlist("\n".join(filter(None, [avoid] + [x["title"] for x in out])), today, n + 7, hours=36))
+        except Exception as e:
+            print(f"36 h top-up skipped: {e}", flush=True)
     if not out:
         raise RuntimeError("Could not read any of the shortlisted articles")
     confirmed = [x for x in out if not x["leak"]]
