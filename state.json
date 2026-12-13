@@ -646,14 +646,17 @@
       }
     },
     "2026-12-13-pm-1-sim-binding-messaging-apps-mandate": {
-      "status": "approved",
+      "status": "published",
       "title": "Government Mandates SIM Binding for Messaging Apps to Curb Cyber Fraud",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-13-pm",
       "created": "2026-12-13T15:47:42.478784+05:30",
       "leak": false,
-      "msg_id": 436
+      "msg_id": 436,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg48HwKqrxf/"
+      }
     },
     "2026-12-13-recap-1-weekly-recap-dec-07-13-2026": {
       "status": "approved",
@@ -668,18 +671,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-13-pm-1-sim-binding-messaging-apps-mandate",
-      "what": "reel",
-      "at": "2026-12-13T18:31:02.889996+05:30",
-      "retry": 1
-    },
-    {
       "draft": "2026-12-13-recap-1-weekly-recap-dec-07-13-2026",
       "what": "reel",
       "at": "2026-12-13T19:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-13T09:01:07.857500+05:30",
+  "last_publish": "2026-12-13T18:31:40.903267+05:30",
   "weekly": {
     "followers": 3,
     "sent": "2026-12-05T21:38:13.715922+05:30",
