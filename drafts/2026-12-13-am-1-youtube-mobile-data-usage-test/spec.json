@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "DATA TEST · YOUTUBE",
+   "big": "How much data does YouTube actually eat?",
+   "mid": "Real-world mobile data test 📊",
+   "small": "Swipe to see how to save your daily mobile plan.",
+   "foot": "12 Dec 2026",
+   "icon": "📊",
+   "prompt": "A young Indian person sitting on a sofa watching videos on a smartphone in a modern room with natural indoor lighting",
+   "search": "person watching smartphone video"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "DATA SPIKE",
+   "big": "8x MORE",
+   "mid": "data consumed in 4K vs 1080p",
+   "small": "A 5-minute video in 4K eats 8 times more data than 1080p. Streaming in 2K uses 3 times more data than full HD.",
+   "foot": "Source: Android Authority",
+   "prompt": "A sleek modern smartphone displayed on a wooden table streaming a sharp video in bright daylight",
+   "search": "smartphone streaming video"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SMART SAVINGS",
+   "big": "67% LESS",
+   "mid": "data used by switching 2K to 1080p",
+   "small": "Dropping resolution from 1080p to 720p saves 20% data. On a 1GB daily plan, 1080p streaming cuts watch time by 1 full hour compared to Auto mode.",
+   "foot": "Source: Android Authority",
+   "prompt": "An Indian student using a mobile phone at a cafe table with a beverage nearby in soft daylight",
+   "search": "person using phone cafe"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE TRICK",
+   "big": "90% SAVED",
+   "mid": "data saved with audio-only mode",
+   "small": "YouTube Data Saver mode gave inconsistent test results, but switching to audio-only on YouTube Music saves up to 90% mobile data.",
+   "foot": "Source: Android Authority",
+   "prompt": "An Indian commuter listening to audio on wireless headphones while holding a smartphone in bright daylight",
+   "search": "person wearing headphones phone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "What resolution do you stream YouTube on?",
+   "mid": "720p 📱 or 1080p 🎬? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "📱",
+   "prompt": "A bright modern workspace with a smartphone resting on a wooden surface with a clean aesthetic",
+   "search": "smartphone on table desk"
+  }
+ ]
+}

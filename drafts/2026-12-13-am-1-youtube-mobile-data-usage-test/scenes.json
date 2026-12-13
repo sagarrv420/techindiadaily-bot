@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Does YouTube 4K waste 8x data?",
+  "kicker": "HOOK",
+  "fact": "4K eats 8x more data?",
+  "detail": "5-minute clip tested on 4G network",
+  "card": "",
+  "card_source": "",
+  "prompt": "A young Indian man watching video on a modern smartphone outdoors in daylight with sharp detail",
+  "search": "man watching video smartphone",
+  "dur": 2.6
+ },
+ {
+  "line": "Streaming YouTube in four K uses eight times more data than full HD.",
+  "kicker": "HOOK",
+  "fact": "4K eats 8x more data?",
+  "detail": "5-minute clip tested on 4G network",
+  "card": "",
+  "card_source": "",
+  "prompt": "A young Indian man watching video on a modern smartphone outdoors in daylight with sharp detail",
+  "search": "man watching video smartphone",
+  "dur": 4.59
+ },
+ {
+  "line": "That can drain a one gigabyte plan one hour faster.",
+  "kicker": "HOOK",
+  "fact": "4K eats 8x more data?",
+  "detail": "5-minute clip tested on 4G network",
+  "card": "Streaming at 1080p yields roughly 1 hour less watch time on a 1GB plan compared to Auto quality.",
+  "card_source": "Android Authority",
+  "prompt": "An Indian college student looking at mobile screen showing data notifications in natural outdoor light",
+  "search": "student using mobile phone",
+  "dur": 3.03
+ },
+ {
+  "line": "Tests show switching from two K to ten eighty p saves sixty-seven percent.",
+  "kicker": "THE TEST",
+  "fact": "720p saves 20% data",
+  "detail": "2K to 1080p cuts data by 67%",
+  "card": "",
+  "card_source": "",
+  "prompt": "A sleek mobile device playing HD video on a table in a modern room with clear daytime lighting",
+  "search": "mobile phone playing video",
+  "dur": 4.28
+ },
+ {
+  "line": "Dropping to seven twenty p saves another twenty percent mobile data.",
+  "kicker": "THE TEST",
+  "fact": "720p saves 20% data",
+  "detail": "2K to 1080p cuts data by 67%",
+  "card": "Lowering playback resolution from 1080p to 720p saves roughly 20 percent of your mobile data allowance.",
+  "card_source": "Android Authority",
+  "prompt": "Hands holding a smartphone indoors while watching an online clip in sharp camera view",
+  "search": "hands holding phone video",
+  "dur": 3.9
+ },
+ {
+  "line": "Surprisingly, YouTube Data Saver was inconsistent and sometimes doubled data usage.",
+  "kicker": "THE TRICK",
+  "fact": "Data saver inconsistent",
+  "detail": "Audio mode saves up to 90% data",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian girl wearing wireless headphones indoors looking at her phone in soft sunlight",
+  "search": "girl wearing headphones smartphone",
+  "dur": 5.56
+ },
+ {
+  "line": "Will you lower your stream quality to save mobile data?",
+  "kicker": "OUR TAKE",
+  "fact": "Lower quality for data?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of an Indian user holding a smartphone showing video app icons in a modern bright setting",
+  "search": "user holding smartphone outdoors",
+  "dur": 3.01
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Lower quality for data?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern Indian office desk setup with smartphone resting on a wooden surface in natural lighting",
+  "search": "smartphone on wooden desk",
+  "dur": 3.31
+ }
+]
