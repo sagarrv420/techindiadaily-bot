@@ -98,6 +98,8 @@ jobs:
         if: inputs.draft != 'ai2027'
         with:
           name: test-reel
+          # Short keep: 90-day previews filled the 500 MB artifact quota and broke insights.yml (2026-12-14)
+          retention-days: 3
           path: |
             test-out/reel.mp4
             test-out/scenes.json
