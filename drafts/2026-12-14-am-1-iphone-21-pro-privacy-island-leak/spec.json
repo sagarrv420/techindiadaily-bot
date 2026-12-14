@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK · IPHONE 2028",
+   "big": "iPhone 21 Pro leak: Privacy Island?",
+   "mid": "New display feature leaked for 2028 📱",
+   "small": "Swipe to see how it works.",
+   "foot": "2 Mar 2026",
+   "icon": "📱",
+   "prompt": "A close up view of a futuristic smartphone being held in hand with dynamic screen visual effects, soft studio lighting, ultra detailed",
+   "search": "person holding modern smartphone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE LEAK",
+   "big": "2028",
+   "mid": "target year for Privacy Island",
+   "small": "Tipster Ice Universe shared leaked concepts showing an expanded Dynamic Island that hides your screen from side angles.",
+   "foot": "Source: GSM Arena / Weibo",
+   "icon": "🕵️",
+   "prompt": "Conceptual render of a dark sleek smartphone screen glowing in a modern dark room, high tech aesthetic",
+   "search": "smartphone display screen",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "HOW IT WORKS",
+   "big": "Side-Off",
+   "mid": "blocks viewing from side angles",
+   "small": "The display stays clear head-on but turns black when viewed from an angle, removing the need for physical privacy screen guards.",
+   "foot": "Source: Livemint",
+   "icon": "🔒",
+   "prompt": "A person looking straight at a smartphone screen with privacy filter effect in an urban setting, crisp daylight photography",
+   "search": "privacy screen protector phone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE TECH",
+   "big": "Samsung",
+   "mid": "tech pioneered on Galaxy devices",
+   "small": "Samsung debuted pixel-level light control in 2026. Apple is waiting for supplier LG Display to catch up. India price is unannounced.",
+   "foot": "Source: Livemint / GSM Arena",
+   "icon": "⚡",
+   "prompt": "Modern OLED smartphone panel component glowing under precision laboratory lights, clean professional shot",
+   "search": "samsung galaxy smartphone",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Would you use built-in privacy?",
+   "mid": "Yes 🔒 or no 🫣 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "An Indian professional holding a futuristic smartphone on a modern city street at dusk, vibrant soft city lights",
+   "search": "person using smartphone metro",
+   "leak": true
+  }
+ ]
+}

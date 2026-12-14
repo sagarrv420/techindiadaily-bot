@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Privacy Island on iPhone leaked?",
+  "kicker": "HOOK",
+  "fact": "Privacy Island on iPhone leaked?",
+  "detail": "Leaked via tipster Ice Universe on Weibo",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian youth holding a high-end smartphone on a crowded metro train in Delhi, natural daytime lighting",
+  "search": "person holding iphone",
+  "dur": 2.17
+ },
+ {
+  "line": "Could future iPhones hide your screen from side peepers automatically?",
+  "kicker": "HOOK",
+  "fact": "Privacy Island on iPhone leaked?",
+  "detail": "Leaked via tipster Ice Universe on Weibo",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian youth holding a high-end smartphone on a crowded metro train in Delhi, natural daytime lighting",
+  "search": "person holding iphone",
+  "dur": 4.0
+ },
+ {
+  "line": "Leaked reports say Apple plans a Privacy Island display for 2028.",
+  "kicker": "HOOK",
+  "fact": "Privacy Island on iPhone leaked?",
+  "detail": "Unconfirmed report targets 2028 release",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern dark smartphone lying on a dark metallic table with ambient rim light",
+  "search": "smartphone screen leak",
+  "dur": 5.13
+ },
+ {
+  "line": "The display turns black from side angles without any screen protector.",
+  "kicker": "THE TECH",
+  "fact": "Blacked out from side view",
+  "detail": "Pixel-level light control tech",
+  "card": "Leaked concepts show Apple's Dynamic Island expanding to turn the screen completely dark from side angles while keeping head-on view clear.",
+  "card_source": "GSM Arena",
+  "prompt": "Side view angle of a mobile screen showing blacked out anti-peeping display tech",
+  "search": "privacy screen protector smartphone",
+  "dur": 4.29
+ },
+ {
+  "line": "It uses pixel light controls first built for Samsung Galaxy devices.",
+  "kicker": "THE TECH",
+  "fact": "Blacked out from side view",
+  "detail": "Based on Samsung privacy display tech",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of a sleek flagship smartphone screen glowing with colorful icons",
+  "search": "samsung galaxy flagship smartphone",
+  "dur": 4.69
+ },
+ {
+  "line": "Apple is waiting until 2028 while key supplier LG catches up.",
+  "kicker": "THE SUPPLIER",
+  "fact": "Targeted launch for 2028",
+  "detail": "LG Display working on privacy panels",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean robotic arm in automated electronics screen factory, high tech industrial scene",
+  "search": "oled display manufacturing factory",
+  "dur": 4.64
+ },
+ {
+  "line": "Would built-in screen privacy save your private chats on metros?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you use built-in privacy?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A commuter using a mobile phone inside a modern city train carriage",
+  "search": "passenger using smartphone metro train",
+  "dur": 3.74
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss the India price and launch date.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you use built-in privacy?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person holding a premium smartphone against a soft blurred cityscape background",
+  "search": "hand holding modern smartphone",
+  "dur": 4.29
+ }
+]
