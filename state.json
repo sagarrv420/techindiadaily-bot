@@ -672,24 +672,21 @@
       }
     },
     "2026-12-14-am-1-iphone-21-pro-privacy-island-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "iPhone 21 Pro Leaked to Get 'Privacy Island' Display in 2028",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-14-am",
       "created": "2026-12-14T06:06:53.750246+05:30",
       "leak": true,
-      "msg_id": 451
+      "msg_id": 451,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg6fn8wR--Q/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-14-am-1-iphone-21-pro-privacy-island-leak",
-      "what": "reel",
-      "at": "2026-12-14T09:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-13T19:19:24.581711+05:30",
+  "queue": [],
+  "last_publish": "2026-12-14T09:01:11.994303+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
