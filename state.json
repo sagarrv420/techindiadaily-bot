@@ -711,14 +711,17 @@
       }
     },
     "2026-12-14-pm-3-kotak-mahindra-bank-outage": {
-      "status": "approved",
+      "status": "published",
       "title": "Kotak Mahindra Bank Faces Nationwide Digital Outage Following Scheduled Maintenance",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-14-pm",
       "created": "2026-12-14T15:19:16.858506+05:30",
       "leak": false,
-      "msg_id": 466
+      "msg_id": 466,
+      "links": {
+        "image": "https://www.instagram.com/p/Dg7yA42FXFi/"
+      }
     },
     "2026-12-14-pm-4-samsung-galaxy-buds-4-sleep-detection-le": {
       "status": "approved",
@@ -733,17 +736,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-14-pm-3-kotak-mahindra-bank-outage",
-      "what": "image",
-      "at": "2026-12-14T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-14-pm-4-samsung-galaxy-buds-4-sleep-detection-le",
       "what": "image",
       "at": "2026-12-14T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-14T20:01:31.992738+05:30",
+  "last_publish": "2026-12-14T21:01:07.352856+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
