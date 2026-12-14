@@ -96,6 +96,8 @@ jobs:
         if: always()
         with:
           name: test-ai-visuals
+          # Short keep: 90-day previews filled the 500 MB artifact quota and broke insights.yml (2026-12-14)
+          retention-days: 3
           path: |
             test-out/reel.mp4
             test-out/compare.mp4
