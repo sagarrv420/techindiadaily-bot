@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH",
+   "big": "Kotak Bank hit by nationwide outage",
+   "mid": "UPI and app services down 🚨",
+   "small": "Swipe for full details on the disruption ➡️",
+   "foot": "Source: YourStory, Inc42",
+   "prompt": "Wide shot of a digital banking app loading screen on a mobile phone",
+   "search": "mobile banking error"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "THE DETAILS",
+   "big": "Downdetector logs 627 complaints",
+   "small": "• Outage hit UPI, net banking and ATMs\n• 627 peak complaints at 08:30 IST\n• 45% issues tied to mobile apps\n• 27% users faced fund transfer fails\n• Followed Dec 13 scheduled maintenance",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FOR INDIA",
+   "big": "Services restored by engineering team",
+   "mid": "Did your UPI payments fail today? 👇",
+   "small": "• RBI lifted 2024 IT ban in Feb 2025\n• KotakCares confirmed full outage on X\n• No exact timeline given for fix\n• SBI earlier flagged 3,897 dark web rows",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  }
+ ]
+}

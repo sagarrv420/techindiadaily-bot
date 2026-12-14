@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Did your WhatsApp stop working today?",
+  "kicker": "HOOK",
+  "fact": "WhatsApp & Instagram crash",
+  "detail": "Outage hit at 9:00 AM IST",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of an Indian youth tapping on a phone screen with a frustrated expression in a bright cafe",
+  "search": "person looking at smartphone screen",
+  "dur": 2.15
+ },
+ {
+  "line": "Did your WhatsApp and Instagram freeze around nine AM this morning?",
+  "kicker": "HOOK",
+  "fact": "WhatsApp & Instagram crash",
+  "detail": "Outage hit at 9:00 AM IST",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of an Indian youth tapping on a phone screen with a frustrated expression in a bright cafe",
+  "search": "person looking at smartphone screen",
+  "dur": 4.04
+ },
+ {
+  "line": "Meta suffered a massive global outage, leaving millions of Indians disconnected.",
+  "kicker": "HOOK",
+  "fact": "WhatsApp & Instagram crash",
+  "detail": "Outage hit at 9:00 AM IST",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a busy Indian city street with people holding smartphones during morning hours",
+  "search": "indian city street crowd smartphone",
+  "dur": 4.71
+ },
+ {
+  "line": "Over thirty-two thousand reports flooded Downdetector as servers crashed worldwide.",
+  "kicker": "THE OUTAGE",
+  "fact": "32,900+ outage reports",
+  "detail": "Peak reports on Downdetector",
+  "card": "Instagram reports surpassed 32,900 users worldwide, with WhatsApp complaints spiking at 9:11 AM IST in India.",
+  "card_source": "Downdetector",
+  "prompt": "A clean view of server racks glowing with green and red LED indicators in a modern datacenter",
+  "search": "datacenter server racks",
+  "dur": 4.68
+ },
+ {
+  "line": "In India, nearly seventy percent of WhatsApp complaints were failed messages.",
+  "kicker": "THE IMPACT",
+  "fact": "69% failed message reports",
+  "detail": "WhatsApp & Instagram affected",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian commuter checking a chat application on a smartphone inside a bright metro train",
+  "search": "person texting on smartphone metro",
+  "dur": 4.39
+ },
+ {
+  "line": "Even Meta Ads Manager and WhatsApp Business tools broke during morning hours.",
+  "kicker": "THE IMPACT",
+  "fact": "69% failed message reports",
+  "detail": "WhatsApp & Instagram affected",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian entrepreneur sitting at an office desk looking at a laptop monitor, daytime lighting",
+  "search": "indian business owner smartphone",
+  "dur": 4.49
+ },
+ {
+  "line": "With two global crashes this year, can Indian businesses rely on Meta?",
+  "kicker": "OUR TAKE",
+  "fact": "Can businesses rely on Meta?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian small business owner standing outside a shop holding a mobile phone in afternoon sun",
+  "search": "indian business owner smartphone",
+  "dur": 4.15
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Can businesses rely on Meta?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A bright studio setup with news graphic lighting and clean modern decor",
+  "search": "modern tech studio",
+  "dur": 3.31
+ }
+]

@@ -825,34 +825,6 @@
   "summary": "It’s abundantly clear that Google’s Gemini 4 Neon model has struck a chord across the industry, but it also comes at a time when things feel a bit more uneasy but in new, concerning ways. 9to5Google W",
   "when": "2026-12-06T14:01:19.459067+00:00"
  },
- "https://www.thehindu.com/news/international/uk-mi6-spy-chief-warns-of-ai-peril-says-conflict-with-russia-not-inexorable/article71783299.ece": {
-  "title": "U.K. MI6 spy chief warns of AI peril, says conflict with Russia not 'inexorable'",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Blaise Metreweli, told a conference in Doha the peril from AI was real and, set against a backdrop of global tensions, might confront the world with “unprecedented danger”",
-  "when": "2026-12-06T07:43:19.459067+00:00"
- },
- "https://analyticsindiamag.com/ai-trends/no-wonder-slopaganda-was-oxfords-word-of-the-year-for-2026": {
-  "title": "No Wonder 'Slopaganda' is Oxford’s Word of the Year for 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "From talking vegetables and absurd AI videos to political memes and fabricated visuals, slopaganda is reshaping the content people encounter on social media.",
-  "when": "2026-12-06T07:01:19.459067+00:00"
- },
- "https://www.thehindu.com/sci-tech/why-has-the-us-national-security-agency-advised-adoption-of-post-quantum-cryptography/article71780061.ece": {
-  "title": "Why has the U.S.’ National Security Agency advised adoption of ‘post quantum cryptography?’",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "What has the NSA said? Which AI development prompted this? Which mathematical problems are involved? Which AI development prompted this?",
-  "when": "2026-12-06T05:49:19.459067+00:00"
- },
- "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/": {
-  "title": "Google Antigravity resets Gemini quota & upgrades remote agents, now has 5M users",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "After sharing the latest Gemini 4 Neon metrics yesterday , Google on Saturday touted that Antigravity has reached 5 million weekly active users. more…",
-  "when": "2026-12-06T01:31:19.459067+00:00"
- },
  "https://news.samsung.com/global/samsung-advances-ai-ran-in-korea-on-the-road-to-6g": {
   "title": "Samsung Advances AI RAN in Korea on the Road to 6G",
   "source": "Samsung Newsroom",
@@ -3274,5 +3246,124 @@
   "official": false,
   "summary": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
   "when": "2026-12-13T15:01:33.899157+00:00"
+ },
+ "https://news.samsung.com/in/samsung-india-and-intel-india-collaborate-to-empower-indian-youth-with-ai-skills-through-galaxy-book": {
+  "title": "Samsung India and Intel India Collaborate to Empower Indian Youth with AI Skills through Galaxy Book",
+  "source": "Samsung Newsroom India",
+  "official": true,
+  "summary": "Samsung India and Intel India today announced a strategic collaboration to enhance AI-readiness skills among Indian youth through the integration of Intel’s Digital Readiness Micro-Learning Programs w",
+  "when": "2026-12-14T12:07:34.425598+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/openai-unveils-gpt-63-astra-as-it-seeks-to-keep-pace-with-anthropic/article71812680.ece": {
+  "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The model, GPT-6.3 Astra, has a new “persistent mode” that allows it to grind more than a day on a single problem.",
+  "when": "2026-12-14T09:19:34.425598+00:00"
+ },
+ "https://www.thehindu.com/news/national/andhra-pradesh/modi-checks-on-google-data-centre-in-vizag-during-miami-meeting-with-sundar-pichai/article71813055.ece": {
+  "title": "Modi checks on Google data centre in Vizag during Miami meeting with Sundar Pichai",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The Google CEO calls the Vizag project one of the most advanced data centre projects anywhere in the world",
+  "when": "2026-12-14T09:01:34.425598+00:00"
+ },
+ "https://yourstory.com/2026/12/constl-raises-60m-in-equity-from-360-one-asset": {
+  "title": "Constl raises $60M in equity from 360 One Asset",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Constl said it will use the funding to expand its pan-India network infrastructure and meet the growing connectivity needs of hyperscalers, data centres and cloud platforms.",
+  "when": "2026-12-14T08:19:34.425598+00:00"
+ },
+ "https://entrackr.com/snippets/melento-acquires-enterprise-ai-startup-onecap-12906729": {
+  "title": "Melento acquires enterprise AI startup OneCap",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Bengaluru-based enterprise workflow automation platform Melento, formerly SignDesk, has acquired OneCap, an AI startup focused on automating financial operations. OneCap was founded by Sandeep Nambiar",
+  "when": "2026-12-14T08:01:34.425598+00:00"
+ },
+ "https://www.thehindu.com/news/national/kerala/ai-driven-cyberattacks-could-trigger-global-digital-outages-experts-warn/article71803501.ece": {
+  "title": "AI-driven cyberattacks could trigger global digital outages, experts warn",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "A series of high-profile digital disruptions, spanning Microsoft services, banking networks and air travel systems, has highlighted the vulnerabilities that accompany an increasingly technology-driven",
+  "when": "2026-12-14T07:37:34.425598+00:00"
+ },
+ "https://www.gadgets360.com/laptops/news/apple-ai-server-siri-intelligence-2027-mark-gurman-power-on-12460655": {
+  "title": "Apple Tipped to Upgrade Private Cloud Compute Servers in 2027 to Power New Siri, Apple Intelligence Features",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Apple is said to launch more powerful Apple Intelligence Private Cloud Compute servers next year. This infrastructure will reportedly allow the company to roll out new Apple Intelligence and Siri AI f",
+  "when": "2026-12-14T07:13:34.425598+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/black-box-bags-500-million-data-centre-order-from-global-hyperscaler-in-us": {
+  "title": "Black Box Bags $500 Million Data Centre Order from Global Hyperscaler in US",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Black Box has a presence across the US, Europe, India, Asia Pacific, the Middle East and Latin America, with a workforce of around 4,000 professionals.",
+  "when": "2026-12-14T06:37:34.425598+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/openai-plans-ai-computing-data-centre-investment-roadmap-for-telangana": {
+  "title": "OpenAI Eyes Telangana for Major AI Data Centre Push",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The next formal meeting between the two parties is scheduled to take place in Davos in January 2027, to finalise and sign agreements.",
+  "when": "2026-12-14T06:37:34.425598+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-australia-cyberattacks-list-incidents/": {
+  "title": "Australia hit by a series of cyberattacks: Here’s a list of major incidents",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "Australia is battling a wave of cyberattacks exposing millions of people's data. The government links the growing threat to AI and plans new AI standards, privacy reforms and stronger cyber defences. ",
+  "when": "2026-12-14T06:31:34.425598+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/noidas-alphadroid-enters-warehouse-automation-with-five-indian-made-robots": {
+  "title": "Noida's Alphadroid Enters Warehouse Automation With 5 Indian-Made Robots",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The Noida-based robotics company is expanding beyond healthcare and hospitality, with its autonomous robots already deployed across Indian retailers and",
+  "when": "2026-12-14T06:31:34.425598+00:00"
+ },
+ "https://entrackr.com/news/constl-raises-60-mn-led-by-360-one-asset-to-expand-ai-ready-network-infrastructure-12906281": {
+  "title": "Constl raises $60 Mn led by 360 ONE Asset to expand AI-ready network infrastructure",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Constl, a subsidiary of Space World Group, has raised approximately $60 million in an equity investment led by 360 ONE Asset. The fresh capital will be deployed towards strengthening pan-India AI-read",
+  "when": "2026-12-14T06:13:34.425598+00:00"
+ },
+ "https://entrackr.com/decoding/decoding-eloelo-founder-retains-1607-stake-as-valuation-jumps-44x-to-490-mn-in-series-c-12906081": {
+  "title": "Decoding: EloElo founder retains 16.07% stake as valuation jumps 4.4X to $490 Mn in Series C",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Consumer AI and entertainment startup EloElo Group has recently raised $80 million in its Series C funding round, led by new investors Hornbill Capital and NBCUniversal, with participation from MIT In",
+  "when": "2026-12-14T05:13:34.425598+00:00"
+ },
+ "https://www.livemint.com/technology/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals-11797224990109.html": {
+  "title": "South Korea to launch free homegrown AI service in challenge to foreign rivals",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "SOUTHKOREA-AI/ (PIX, TV):South Korea to launch free homegrown AI service in challenge to foreign rivals",
+  "when": "2026-12-14T05:07:34.425598+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/enterprise-ai-agents-had-their-breakout-year-now-comes-the-hard-part": {
+  "title": "Enterprise AI Agents Had Their Breakout Year. Now Comes the Hard Part",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "In 2026, enterprises started relying on AI agents to handle tasks that once required many hands on deck. But many organisations also got a reality check.",
+  "when": "2026-12-14T04:31:34.425598+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/australia-pm-to-tell-ai-leaders-humans-must-stay-in-control/articleshow/136714817.cms": {
+  "title": "Australia PM to tell AI leaders humans must stay in control",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Humans must remain in control of artificial intelligence, Australia's Prime Minister Anthony Albanese said on Sunday, ahead of meetings with tech leaders on the sidelines of G20 talks. \"Humans must re",
+  "when": "2026-12-14T03:37:34.425598+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-ceo-dario-amodei-warns-we-dont-know-how-ai-models-work/articleshow/136714236.cms": {
+  "title": "Anthropic CEO Dario Amodei warns 'we don't know how' AI models work",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Anthropic CEO Dario Amodei said the artificial intelligence giant does not know what happens inside AI models, telling CBS News program \"60 Minutes\" the technology is \"unpredictable.\" The issue is tha",
+  "when": "2026-12-14T02:55:34.425598+00:00"
  }
 }

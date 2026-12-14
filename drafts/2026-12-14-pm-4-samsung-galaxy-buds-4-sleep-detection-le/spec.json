@@ -1,0 +1,39 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · AUDIO",
+   "big": "Galaxy Buds 4 leak hints at sleep mode",
+   "mid": "Auto-pauses audio when you sleep 😴",
+   "small": "Swipe for leaked features and requirements",
+   "foot": "Source: Gadgets360, GSMArena",
+   "icon": "🎧",
+   "prompt": "A pair of modern sleek wireless earbuds resting on a wooden nightstand beside a glass of water in soft morning bedroom light, realistic photo, no text",
+   "search": "wireless earbuds nightstand",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "WHAT'S NEW",
+   "big": "Music pauses when you snooze",
+   "small": "• Found for Galaxy Buds 4 and Buds 4 Pro\n• Leaked inside Samsung's Buds Manager app\n• Code: pause_media_when_you_are_asleep\n• Connected Galaxy phone detects sleep state\n• May require One UI 9 or later on phone",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced",
+   "mid": "Do you sleep with earbuds on? 👇",
+   "small": "• India launch date and price not revealed yet\n• Samsung has made 0 official announcements\n• Earbuds lack built-in sleep tracking sensors\n• Samsung Galaxy Buds On already pause audio",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

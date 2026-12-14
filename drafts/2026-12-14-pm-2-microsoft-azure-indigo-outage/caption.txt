@@ -1,0 +1,8 @@
+Microsoft Azure outage grounds over 250 IndiGo flights in India with 51,264 passengers affected ✈️
+Microsoft reported the Azure failure lasted nearly 6 hours from Dec 13 at 17:20 UTC to Dec 14 at 04:30 UTC. The technical cause was linked to failures in the Host Agent software managing Azure Storage servers, with no cyberattack found.
+Source: The Hindu
+Were you stuck at the airport due to this major cloud crash?
+Send this to a friend who travels with IndiGo every week 📲
+Follow @techindiadaily so you never miss the India price and launch date 🔔
+
+#Microsoft #IndiGo #Azure #TechNews #TechNewsIndia

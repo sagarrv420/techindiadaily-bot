@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GLOBAL OUTAGE",
+   "big": "WhatsApp & Insta DOWN in India",
+   "mid": "Meta faces global outage 🚨",
+   "small": "Swipe to see the numbers.",
+   "foot": "14 Dec 2026",
+   "icon": "🚨",
+   "prompt": "A close medium shot of an Indian smartphone screen displaying error icons and social media apps, bright indoor daylight",
+   "search": "smartphone social media error"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE IMPACT",
+   "big": "32,900+",
+   "mid": "Downdetector reports at peak",
+   "small": "Outage began around 9:00 AM IST. Instagram, WhatsApp, Facebook and Threads faced massive service disruptions worldwide.",
+   "foot": "Source: Downdetector / Android Authority",
+   "prompt": "An Indian professional staring in surprise at a mobile phone screen in a modern office, sharp focus, natural daylight",
+   "search": "person looking at smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA ANGLE",
+   "big": "69%",
+   "mid": "WhatsApp complaints on sending",
+   "small": "In India, issues started at 9:11 AM IST. Users couldn't send messages or media, while Meta Ads Manager also crashed.",
+   "foot": "Source: Downdetector India / Livemint",
+   "prompt": "An Indian shopkeeper trying to check WhatsApp business messages on a smartphone inside a bright modern store",
+   "search": "indian shopkeeper using smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHY IT MATTERS",
+   "big": "2nd time",
+   "mid": "major Meta global outage in 2026",
+   "small": "Following a similar global crash on June 12, this outage hit both personal chats and critical WhatsApp Business tools across India.",
+   "foot": "Source: Meta Status / Livemint",
+   "prompt": "Modern server room with glowing blue and green indicator lights along neat equipment racks, wide shot",
+   "search": "datacenter server racks"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Did WhatsApp work for you today?",
+   "mid": "Yes 👍 or no 👎? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "A young Indian student holding a smartphone outdoors in a city park during bright daylight, friendly expression",
+   "search": "indian youth smartphone park"
+  }
+ ]
+}

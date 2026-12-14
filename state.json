@@ -683,9 +683,70 @@
       "links": {
         "reel": "https://www.instagram.com/reel/Dg6fn8wR--Q/"
       }
+    },
+    "2026-12-14-pm-1-meta-global-outage-dec-2026": {
+      "status": "approved",
+      "title": "Meta Outage Hits WhatsApp, Instagram and Facebook Globally",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-14-pm",
+      "created": "2026-12-14T15:13:24.785089+05:30",
+      "leak": false,
+      "msg_id": 457
+    },
+    "2026-12-14-pm-2-microsoft-azure-indigo-outage": {
+      "status": "approved",
+      "title": "Microsoft Azure outage grounds 250 IndiGo flights in India",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-14-pm",
+      "created": "2026-12-14T15:15:04.979563+05:30",
+      "leak": false,
+      "msg_id": 462
+    },
+    "2026-12-14-pm-3-kotak-mahindra-bank-outage": {
+      "status": "approved",
+      "title": "Kotak Mahindra Bank Faces Nationwide Digital Outage Following Scheduled Maintenance",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-14-pm",
+      "created": "2026-12-14T15:19:16.858506+05:30",
+      "leak": false,
+      "msg_id": 466
+    },
+    "2026-12-14-pm-4-samsung-galaxy-buds-4-sleep-detection-le": {
+      "status": "approved",
+      "title": "Samsung Galaxy Buds 4 and Galaxy Buds 4 Pro Tipped to Get Sleep Detection Feature",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-14-pm",
+      "created": "2026-12-14T15:21:50.800572+05:30",
+      "leak": true,
+      "msg_id": 470
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-14-pm-1-meta-global-outage-dec-2026",
+      "what": "reel",
+      "at": "2026-12-14T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-14-pm-2-microsoft-azure-indigo-outage",
+      "what": "image",
+      "at": "2026-12-14T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-14-pm-3-kotak-mahindra-bank-outage",
+      "what": "image",
+      "at": "2026-12-14T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-14-pm-4-samsung-galaxy-buds-4-sleep-detection-le",
+      "what": "image",
+      "at": "2026-12-14T22:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-14T09:01:11.994303+05:30",
   "weekly": {
     "followers": 6,

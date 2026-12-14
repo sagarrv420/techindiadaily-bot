@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "CLOUD OUTAGE",
+   "big": "Azure crash grounds IndiGo flights",
+   "mid": "Over 250 flights hit in India ✈️",
+   "small": "Swipe for impact numbers and recovery details",
+   "foot": "Source: The Hindu",
+   "prompt": "Wide shot of commercial airplane on airport tarmac under clear daylight sky, modern airport terminal in background",
+   "search": "airplane airport tarmac"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "How the outage hit India",
+   "small": "• Dec 14, 2026 Azure cloud failure\n• 287 IndiGo flights cancelled\n• 51,264 total passengers hit\n• 12% of daily airline ops",
+   "foot": "Source: The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "MORE DETAILS",
+   "big": "Cancellations and recovery",
+   "small": "• Delhi airport saw 17% cancelled\n• Bengaluru had 65 flights hit\n• 31,134 rebooked on flights\n• 3,497 took full refunds",
+   "foot": "Source: The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Systems restored by 6:30 AM",
+   "mid": "Were your travel plans affected? 👇",
+   "small": "• Price/Launch: Not applicable\n• Backup active by 12:30 AM\n• Fully stabilized by 6:30 AM\n• Microsoft blames RDAgent bug",
+   "foot": "Source: The Hindu",
+   "image": "none.png"
+  }
+ ]
+}
