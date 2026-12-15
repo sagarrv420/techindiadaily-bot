@@ -815,24 +815,21 @@
       }
     },
     "2026-12-15-pm-4-motorola-razr-flex-27-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Motorola Teases Razr Flex 27 Book-Style Foldable Ahead of CES 2027 Debut",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-15-pm",
       "created": "2026-12-15T15:12:23.356018+05:30",
       "leak": true,
-      "msg_id": 517
+      "msg_id": 517,
+      "links": {
+        "image": "https://www.instagram.com/p/Dg-dzH0jkBc/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-15-pm-4-motorola-razr-flex-27-leak",
-      "what": "image",
-      "at": "2026-12-15T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-15T21:02:12.191327+05:30",
+  "queue": [],
+  "last_publish": "2026-12-15T22:02:03.173211+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
