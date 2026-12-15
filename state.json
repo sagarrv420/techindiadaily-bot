@@ -776,14 +776,17 @@
       }
     },
     "2026-12-15-pm-1-nvidia-lt-ai-compute": {
-      "status": "approved",
+      "status": "published",
       "title": "NVIDIA acquires 14.04% stake in L&T subsidiary LTN Compute for ₹218.6 crore",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-15-pm",
       "created": "2026-12-15T15:10:06.692966+05:30",
       "leak": false,
-      "msg_id": 502
+      "msg_id": 502,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg-CSpao7fC/"
+      }
     },
     "2026-12-15-pm-2-anthropic-claude-ai-home-screen-widgets": {
       "status": "approved",
@@ -818,11 +821,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-15-pm-1-nvidia-lt-ai-compute",
-      "what": "reel",
-      "at": "2026-12-15T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-15-pm-2-anthropic-claude-ai-home-screen-widgets",
       "what": "image",
       "at": "2026-12-15T20:00:00+05:30"
@@ -838,7 +836,7 @@
       "at": "2026-12-15T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-15T15:01:39.826183+05:30",
+  "last_publish": "2026-12-15T18:01:48.912562+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
