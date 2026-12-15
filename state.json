@@ -750,14 +750,17 @@
       }
     },
     "2026-12-15-am-2-google-gemini-agent-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Launches Free AI-Powered Gemini Agent to Automate Daily Tasks",
       "kind": "main",
       "rank": 2,
       "batch": "2026-12-15-am",
       "created": "2026-12-15T06:12:14.431064+05:30",
       "leak": false,
-      "msg_id": 485
+      "msg_id": 485,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg9cYhVTc0J/"
+      }
     },
     "2026-12-15-am-3-apple-ios-27-3-release": {
       "status": "approved",
@@ -772,17 +775,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-15-am-2-google-gemini-agent-launch",
-      "what": "reel",
-      "at": "2026-12-15T12:30:00+05:30"
-    },
-    {
       "draft": "2026-12-15-am-3-apple-ios-27-3-release",
       "what": "image",
       "at": "2026-12-15T15:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-15T09:01:45.522592+05:30",
+  "last_publish": "2026-12-15T12:30:35.025690+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
