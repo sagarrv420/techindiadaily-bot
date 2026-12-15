@@ -737,14 +737,17 @@
       }
     },
     "2026-12-15-am-1-openai-skydive-mac-automation": {
-      "status": "approved",
+      "status": "published",
       "title": "OpenAI Launches Skydive Voice-Controlled Mac Automation Tool",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-15-am",
       "created": "2026-12-15T06:09:54.596488+05:30",
       "leak": false,
-      "msg_id": 483
+      "msg_id": 483,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg9EfGAMLjt/"
+      }
     },
     "2026-12-15-am-2-google-gemini-agent-launch": {
       "status": "approved",
@@ -769,17 +772,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-15-am-1-openai-skydive-mac-automation",
-      "what": "reel",
-      "at": "2026-12-15T09:00:00+05:30"
-    },
-    {
       "draft": "2026-12-15-am-2-google-gemini-agent-launch",
       "what": "reel",
       "at": "2026-12-15T12:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-14T22:01:17.097781+05:30",
+  "last_publish": "2026-12-15T09:01:45.522592+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
