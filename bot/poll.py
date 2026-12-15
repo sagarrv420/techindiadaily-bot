@@ -76,8 +76,12 @@ def _words(t):
 
 
 def _similar(a, b):
+    """Same story = mostly the same words AND at least 2 shared real words. Version numbers alone don't count:
+    "apple ios 27 3" matched "apple homeview 27 3" and the iOS 27.3 post was dropped as a repeat (2026-12-15)."""
     a, b = _words(a), _words(b)
-    return bool(a and b) and len(a & b) / len(a | b) >= 0.6
+    shared = a & b
+    return (bool(a and b) and len(shared) / len(a | b) >= 0.6
+            and sum(1 for w in shared if not w.isdigit()) >= 2)
 
 
 def check_draft(state, draft_id):
