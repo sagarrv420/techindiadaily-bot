@@ -760,7 +760,7 @@
       "msg_id": 485
     },
     "2026-12-15-am-3-apple-ios-27-3-release": {
-      "status": "skipped",
+      "status": "pending",
       "title": "Apple Releases iOS 27.3 with New Features",
       "kind": "single",
       "rank": 3,
