@@ -802,14 +802,17 @@
       }
     },
     "2026-12-15-pm-3-apple-delays-watch-ai-privacy": {
-      "status": "approved",
+      "status": "published",
       "title": "Apple Delays Always-On AI Features ‘Siri Recap’ and ‘Live Rewind’ for Smartwatches Over Privacy Concerns",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-15-pm",
       "created": "2026-12-15T15:11:29.841100+05:30",
       "leak": false,
-      "msg_id": 512
+      "msg_id": 512,
+      "links": {
+        "image": "https://www.instagram.com/p/Dg-W76iDfkA/"
+      }
     },
     "2026-12-15-pm-4-motorola-razr-flex-27-leak": {
       "status": "approved",
@@ -824,17 +827,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-15-pm-3-apple-delays-watch-ai-privacy",
-      "what": "image",
-      "at": "2026-12-15T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-15-pm-4-motorola-razr-flex-27-leak",
       "what": "image",
       "at": "2026-12-15T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-15T20:01:54.395025+05:30",
+  "last_publish": "2026-12-15T21:02:12.191327+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
