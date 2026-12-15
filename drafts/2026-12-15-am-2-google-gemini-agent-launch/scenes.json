@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Google just launched a new free Gemini Agent to handle your daily tasks.",
+  "kicker": "HOOK",
+  "fact": "Google launches free AI Gemini Agent",
+  "detail": "Free rollout begins today",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person looking at a smartphone displaying a virtual assistant interface in a bright room",
+  "search": "person using ai assistant phone",
+  "dur": 4.39
+ },
+ {
+  "line": "It connects directly across six apps like Gmail, Calendar, and Drive.",
+  "kicker": "THE FEATURES",
+  "fact": "Google launches free AI Gemini Agent",
+  "detail": "Works across 6+ native apps",
+  "card": "The agent connects across Gmail, Calendar, Drive, Photos, Password Manager, and Android Messages.",
+  "card_source": "Android Authority",
+  "prompt": "Person swiping through files and emails on a sleek touchscreen laptop",
+  "search": "person browsing email laptop",
+  "dur": 4.81
+ },
+ {
+  "line": "Right now, it is rolling out for free in four countries including the US.",
+  "kicker": "THE ROLLOUT",
+  "fact": "Google launches free AI Gemini Agent",
+  "detail": "US Canada Australia South Korea",
+  "card": "The tool starts rolling out in the US, Canada, Australia, and South Korea, with more regions in 2027.",
+  "card_source": "Google Blog",
+  "prompt": "Wide view of a modern tech office with workers collaborating around a large table",
+  "search": "person holding phone looking window",
+  "dur": 4.51
+ },
+ {
+  "line": "So what does this mean for Indian users waiting for the update?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you let AI run your tasks?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person sitting near a window holding a phone and looking out thoughtfully",
+  "search": "person holding phone looking window",
+  "dur": 3.41
+ },
+ {
+  "line": "Google has not announced any India launch date or local pricing yet.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you let AI run your tasks?",
+  "detail": "",
+  "card": "Google has not yet announced an official launch date or availability for Indian users.",
+  "card_source": "Engadget",
+  "prompt": "Close up of a smartphone resting on a wooden desk with soft daylight",
+  "search": "smartphone resting on desk",
+  "dur": 4.27
+ },
+ {
+  "line": "Follow Techiee India Daily to know the day it reaches India.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you let AI run your tasks?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean minimalist desk setup with a modern laptop and a cup of coffee",
+  "search": "person browsing email laptop",
+  "dur": 3.3
+ }
+]

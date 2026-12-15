@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI · GOOGLE",
+   "big": "Google launches new free Gemini Agent",
+   "mid": "Automates tasks across your apps 🤖",
+   "small": "Swipe to see what it can do.",
+   "foot": "14 Dec 2026",
+   "prompt": "Person using a modern tablet computer sitting on a bright living room couch, soft daylight, wide shot",
+   "search": "person using tablet computer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE LAUNCH",
+   "big": "4 countries",
+   "mid": "get it first starting today",
+   "small": "The free Gemini Agent rolls out in the US, Canada, Australia, and South Korea, with expansion planned for early 2027.",
+   "foot": "Source: Google Blog",
+   "prompt": "Modern office interior with bright natural light and indoor plants, wide angle view",
+   "search": "modern office desk computer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE FEATURES",
+   "big": "6+ apps",
+   "mid": "connected in one conversation",
+   "small": "It works across Gmail, Calendar, Drive, Photos, Password Manager, and Android Messages to handle daily tasks.",
+   "foot": "Source: Android Authority",
+   "prompt": "Close up of person interacting with digital tablet showing various app icons in clean light",
+   "search": "tablet screen app icons"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA ANGLE",
+   "big": "Not yet",
+   "mid": "announced for Indian users",
+   "small": "Google has not yet shared an India launch date or local pricing for the new Gemini Agent features.",
+   "foot": "Source: Engadget",
+   "prompt": "Person looking thoughtfully at smartphone screen in an open bright room",
+   "search": "person looking at phone"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you let AI run your daily tasks?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Peaceful home workspace with a laptop open on a wooden table, warm sunlight",
+   "search": "laptop on wooden table"
+  }
+ ]
+}

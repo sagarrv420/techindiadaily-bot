@@ -811,20 +811,6 @@
   "summary": "OpenAI CEO Sam Altman said the US government wants to oversee the work leading artificial intelligence companies are doing on cryptography, according to a podcast posted online Sunday. The shift from ",
   "when": "2026-12-07T02:07:19.459067+00:00"
  },
- "https://www.livemint.com/technology/china-unveiled-humanoid-robot-soldier-and-wolves-visuals-surface-check-its-ai-capabilities-features-in-battlefield-11796572953675.html": {
-  "title": "China unveiled humanoid robot soldier and wolves? Visuals surface. Check its AI capabilities, features in battlefield",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Human-like robotic soldiers were seen alongside four-legged robotic machines in a clip released by Chinese state broadcaster CCTV's military channel. This update comes ahead of Airshow China 2026.",
-  "when": "2026-12-06T16:43:19.459067+00:00"
- },
- "https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/": {
-  "title": "Gemini 4 Neon is a hit as the AI era spawns harrowing potential security threats",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "It’s abundantly clear that Google’s Gemini 4 Neon model has struck a chord across the industry, but it also comes at a time when things feel a bit more uneasy but in new, concerning ways. 9to5Google W",
-  "when": "2026-12-06T14:01:19.459067+00:00"
- },
  "https://news.samsung.com/global/samsung-advances-ai-ran-in-korea-on-the-road-to-6g": {
   "title": "Samsung Advances AI RAN in Korea on the Road to 6G",
   "source": "Samsung Newsroom",
@@ -3365,5 +3351,523 @@
   "official": false,
   "summary": "Anthropic CEO Dario Amodei said the artificial intelligence giant does not know what happens inside AI models, telling CBS News program \"60 Minutes\" the technology is \"unpredictable.\" The issue is tha",
   "when": "2026-12-14T02:55:34.425598+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/": {
+  "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "A driverless big rig is carrying goods daily for Ikea on a stretch of highway in Texas without a human safety operator behind the wheel.",
+  "when": "2026-12-14T23:13:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/claude-widget-generator-3746353/": {
+  "title": "Claude can now make widgets for your Android home screen",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Don’t have Gemini's Create My Widget? You can now have Claude make widgets for you.",
+  "when": "2026-12-14T22:07:20.329252+00:00"
+ },
+ "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas": {
+  "title": "Kodiak launches daily driverless freight runs in Texas",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaug",
+  "when": "2026-12-14T22:01:20.329252+00:00"
+ },
+ "https://www.engadget.com/2345940/claude-can-build-widgets-for-ios-and-android-devices/": {
+  "title": "Claude can build widgets for iOS and Android devices",
+  "source": "Engadget",
+  "official": false,
+  "summary": "The feature is in beta, but its utility may vary depending on your plan's usage limits.",
+  "when": "2026-12-14T21:19:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/xcode-27-3-adds-github-copilot-to-its-built-in-coding-assistant/": {
+  "title": "Xcode 27.3 adds GitHub Copilot support, expands agentic coding tools and skills, more",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple today released Xcode 27.3 with multiple new features, chief among them an expansion of its built-in coding assistant to support GitHub Copilot, alongside new capabilities for AI coding agents. H",
+  "when": "2026-12-14T21:01:20.329252+00:00"
+ },
+ "https://www.gsmarena.com/ios_273_is_out_with_face_unlock_for_the_iphone_duo_and_a_new_health_app-news-75908.php": {
+  "title": "iOS 27.3 is out with face unlock for the iPhone Duo and a new Health app",
+  "source": "GSMArena",
+  "official": false,
+  "summary": "Apple released iOS 27.3, iPadOS 27.3, and macOS 27.3 today, along with watchOS 27.3, tvOS 27.3, visionOS 27.3, and updates for HomePod and Apple HomeView. The free updates expand Siri AI so it can hel",
+  "when": "2026-12-14T21:01:20.329252+00:00"
+ },
+ "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/": {
+  "title": "Court docs detail Meta's plans to buy millions of dollars worth of books for AI training",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Project Vellum shows Meta's wide-ranging efforts to buy and scan published works.",
+  "when": "2026-12-14T20:55:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/": {
+  "title": "Perplexity raises at $35B valuation with participation from Nvidia",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Perplexity's pivot to enterprise AI is working.",
+  "when": "2026-12-14T20:43:20.329252+00:00"
+ },
+ "https://commandline.microsoft.com/small-models-real-time-frames-bringing-streaming-super-resolution-to-windows-11-pcs/": {
+  "title": "Small AI models sharpen video on Windows PCs, even with limited bandwidth",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post Small AI models sharpen video on Windows PCs, even with limited bandwidth appeared first on Source .",
+  "when": "2026-12-14T20:37:20.329252+00:00"
+ },
+ "https://www.livemint.com/technology/a-saturday-night-warning-fuels-burnhams-global-ai-push-11797279665819.html": {
+  "title": "A Saturday night warning fuels Burnhams global AI push",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "G20-SUMMIT/BRITAIN-AI (PIX):A Saturday night warning fuels Burnham's global AI push",
+  "when": "2026-12-14T20:19:20.329252+00:00"
+ },
+ "https://openai.com/index/norad-tracks-santa-2026": {
+  "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+  "when": "2026-12-14T20:01:20.329252+00:00"
+ },
+ "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news?utm_source=rss": {
+  "title": "Amazon data center communities: Here’s what’s happening near data centers across the US in 2026",
+  "source": "Amazon News",
+  "official": true,
+  "summary": "Get the latest updates on how Amazon supports small businesses, creates jobs, sets up sustainability initiatives, and develops educational programs near AWS data centers.",
+  "when": "2026-12-14T19:49:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/": {
+  "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
+  "when": "2026-12-14T19:37:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/": {
+  "title": "Apple says Siri Recap and Live Rewind won’t ship with its latest software update",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Apple says it’s continuing to refine its Audio Intelligence features while rolling out new Siri AI tools across its apps and devices.",
+  "when": "2026-12-14T19:31:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/": {
+  "title": "OpenAI launches Skydive, a new way to control your Mac by voice with ChatGPT",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Following this morning’s “Dive in” teaser , OpenAI has unveiled Skydive, a new feature in ChatGPT for Mac. OpenAI says Skydive can often get to work before you’ve even finished telling it what to do. ",
+  "when": "2026-12-14T19:31:20.329252+00:00"
+ },
+ "https://www.livemint.com/technology/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit-11797276382494.html": {
+  "title": "The need for AI guardrails brings some early consensus among world leaders at the G20 summit",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "The need for AI guardrails brings some early consensus among world leaders at the G20 summit",
+  "when": "2026-12-14T19:25:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/": {
+  "title": "ClickHouse raises $500M at $25B valuation from Goldman Sachs",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "With this latest raise, ClickHouse, a database-for-agents startup, has seen its valuation leap from $15 billion to $25 billion in about a year.",
+  "when": "2026-12-14T19:19:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/": {
+  "title": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Fission startup Antares Nuclear just announced a $465 million Series D, fueling its plans to build small modular reactors for the U.S. military.",
+  "when": "2026-12-14T19:13:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/google-gemini-agent-launch-3746276/": {
+  "title": "Google takes on ChatGPT Dots and Claude Duet with its free Gemini Agent",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Google's ecosystem is its biggest advantage.",
+  "when": "2026-12-14T19:13:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/gemini-live-agentic-3746274/": {
+  "title": "Gemini Live can now keep working on tasks you’ve assigned after you put your phone away",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Gemini Live adds free agentic task support, with notifications when work is done.",
+  "when": "2026-12-14T19:07:20.329252+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use": {
+  "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+  "source": "The Verge",
+  "official": false,
+  "summary": "OpenAI is rolling out a big upgrade to ChatGPT's macOS desktop app, saying it can now control your computer to get things done \"in a fraction of the time it would take a human.\" It's calling the speed",
+  "when": "2026-12-14T19:01:20.329252+00:00"
+ },
+ "https://www.engadget.com/2345672/apples-redesigned-health-app-is-here-as-ios-273-goes-live/": {
+  "title": "Apple's redesigned Health app is here as iOS 27.3 goes live",
+  "source": "Engadget",
+  "official": false,
+  "summary": "With AI-powered insights, Apple's aiming to help you make more sense of your health data.",
+  "when": "2026-12-14T19:01:20.329252+00:00"
+ },
+ "https://www.engadget.com/2345641/chatgpt-can-now-use-your-computer-while-you-tell-it-what-to-do/": {
+  "title": "ChatGPT can now use your computer while you tell it what to do",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Skydive allows the chatbot to respond nearly instantaneously to commands.",
+  "when": "2026-12-14T19:01:20.329252+00:00"
+ },
+ "https://www.thehindu.com/opinion/lead/ais-immense-promise-is-matched-by-its-growing-perils/article71814993.ece": {
+  "title": "AI’s immense promise is matched by its growing perils",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Artificial Intelligence (AI) promises transformative benefits but raises grave concerns over cybersecurity, human control and existential risks",
+  "when": "2026-12-14T19:01:20.329252+00:00"
+ },
+ "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/": {
+  "title": "Google is taking a page from the Muse playbook with its new Gemini Agent",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Gemini Agent is a \"personal, proactive and powerful way to get things done in one continuous conversation.\"",
+  "when": "2026-12-14T18:55:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/apple-shares-10-things-to-try-with-siri-ai-after-updating-to-ios-27-3/": {
+  "title": "Apple shares 10 things to try with Siri AI after updating to iOS 27.3",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Alongside today’s release of iOS 27.3 to the public , Apple has shared a list of 10 things to try with Siri AI. “With the software updates available today, Siri AI becomes even more helpful, making it",
+  "when": "2026-12-14T18:49:20.329252+00:00"
+ },
+ "https://www.apple.com/in/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/": {
+  "title": "Apple expands Siri AI to be even more helpful with 27.3 software updates",
+  "source": "Apple Newsroom India",
+  "official": true,
+  "summary": "Available today, the 27.3 software updates make Siri AI even more capable, allowing it to help with more complex tasks across Apple apps and offering support for more languages.",
+  "when": "2026-12-14T18:31:20.329252+00:00"
+ },
+ "https://www.apple.com/in/newsroom/2026/12/things-to-try-with-siri-ai/": {
+  "title": "10 things to try with Siri AI",
+  "source": "Apple Newsroom India",
+  "official": true,
+  "summary": "With the 27.3 software updates available today, Siri AI becomes even more helpful, making it easier than ever to get things done across Apple products.",
+  "when": "2026-12-14T18:31:20.329252+00:00"
+ },
+ "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability": {
+  "title": "Apple’s iOS 27.3 update expands Siri AI",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Apple has just released iOS 27.3, introducing expanded capabilities for Siri AI alongside additional updates to the Safari, Health, and Apple TV apps on iPhones. It's another big software update since",
+  "when": "2026-12-14T18:31:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/ios-27-3-release-notes/": {
+  "title": "Here are Apple’s full iOS 27.3 release notes for iPhone",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple has released iOS 27.3 for iPhone with a redesigned Health app, Vertical Tabs in Safari, and a long list of new tricks for Siri AI. Here are Apple’s full iOS 27.3 release notes. more…",
+  "when": "2026-12-14T18:25:20.329252+00:00"
+ },
+ "https://www.thehindu.com/opinion/op-ed/tackling-edtechs-engagement-problem/article71815332.ece": {
+  "title": "Tackling EdTech’s engagement problem",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "AI has an unusual opportunity: to enable learning products to respond dynamically to a learner’s fast-changing understanding and preferences rather than simply delivering predetermined content",
+  "when": "2026-12-14T18:25:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/ios-27-3-new-iphone-features/": {
+  "title": "iOS 27.3 is out, and some of its most useful changes are easy to miss",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple has released iOS 27.3 for iPhone. Alongside the redesigned Health app and new Siri AI features, the update brings smaller changes that could make everyday use easier, including more reachable Ca",
+  "when": "2026-12-14T18:13:20.329252+00:00"
+ },
+ "https://openai.com/index/meet-skydive": {
+  "title": "Meet Skydive",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+  "when": "2026-12-14T18:01:20.329252+00:00"
+ },
+ "https://openai.com/index/is-insurance-the-answer": {
+  "title": "Is insurance the answer?",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+  "when": "2026-12-14T18:01:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/claude-custom-iphone-home-screen-widgets/": {
+  "title": "Claude has a clever new trick for your iPhone Home Screen",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Anthropic has a new way to customize your iPhone and iPad Home Screen. You can now describe a widget to Claude and have the AI chatbot make it for you. more…",
+  "when": "2026-12-14T17:55:20.329252+00:00"
+ },
+ "https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview": {
+  "title": "Apple CEO John Ternus says he uses AI ‘many times a day,’ and not just Siri",
+  "source": "The Verge",
+  "official": false,
+  "summary": "If you ask John Ternus, Apple isn't \"passive\" on AI - it just doesn't want to \"ship technology for technology's sake.\" Apple's sluggish roll-out of its AI features was one of the biggest problems faci",
+  "when": "2026-12-14T17:37:20.329252+00:00"
+ },
+ "https://inc42.com/buzz/nvidia-to-pick-up-14-stake-in-lts-ai-infra-arm-for-%e2%82%b9219-cr/": {
+  "title": "NVIDIA To Pick Up 14% Stake In L&T’s AI Infra Arm For ₹219 Cr",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Chipmaking giant NVIDIA has signed an agreement to acquire up to a 14.04% stake in LTN Compute, a subsidiary of…",
+  "when": "2026-12-14T17:37:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/roborock-qrevo-2-pro-deal-3746227/": {
+  "title": "Save $350 on the Roborock Qrevo 2 Pro robot vacuum and mop",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "The Roborock Qrevo 2 Pro is 44% off on Amazon, matching its lowest price so far.",
+  "when": "2026-12-14T17:25:20.329252+00:00"
+ },
+ "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/": {
+  "title": "Meet the new Gemini agent, built to stay steps ahead",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "We're bringing new agentic capabilities to Gemini Live globally at no cost, and introducing the new Gemini agent in select countries.",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/": {
+  "title": "The biggest upgrade to Gemini Live yet",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Gemini Live is transforming from a helpful voice assistant to a proactive personal agent.",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/": {
+  "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+  "source": "NVIDIA Newsroom",
+  "official": true,
+  "summary": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applicat",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://www.theverge.com/tech/1055733/google-gemini-ai-agent": {
+  "title": "Gemini AI is getting a Muse-like agentic makeover",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Google is giving Gemini a big revamp that makes it look and work more similarly to buzzy AI agents like Meta's Muse. Google is playing a little catch-up here. While Google arguably beat Meta to AI age",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/": {
+  "title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Cooling AI chips has become one of the industry’s most stubborn and expensive bottlenecks.",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/": {
+  "title": "Google’s new Gemini agent takes on Muse and Instinct",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://9to5google.com/2026/12/14/gemini-live-agentic-google-messages/": {
+  "title": "Gemini agent will soon get Google Messages access as Gemini Live goes agentic",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Besides the Gemini agent , Google is announcing agentic capabilities for Gemini Live on Android and iOS today. more…",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://9to5google.com/2026/12/14/gemini-app-agent/": {
+  "title": "‘Gemini agent’ in the Gemini app is a new continuous chat that proactively messages you",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Following last week’s enterprise announcement , Google today introduced its agent for personal use. The Gemini app is adding a new “Gemini agent” that serves as a continuous, proactive chat. more…",
+  "when": "2026-12-14T17:01:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/": {
+  "title": "A fresh wave of AI-led hacks hit dozens of US government websites",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "A newly discovered security flaw in Microsoft-made web servers allows hackers to break into vulnerable government domains and websites with ease. Researchers say there are hundreds of exposed systems.",
+  "when": "2026-12-14T16:37:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/ios-27-4-will-expand-this-advanced-siri-ai-feature-per-leak/": {
+  "title": "iOS 27.4 will expand this Siri AI feature to more users, per leak",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple is expected to launch the first iOS 27.4 beta this week, and per a new leak spotted by pdfu , it seems the update will bring Siri AI’s expressive voices feature to more users. more…",
+  "when": "2026-12-14T16:37:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/openai-teases-mysterious-livestream-announcement-today-dive-in/": {
+  "title": "OpenAI teases mysterious Skydive announcement today: ‘Dive in’",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "OpenAI is teasing a mysterious livestream announcement for today at 11 am PT. It’s currently not known what the company plans to reveal. more…",
+  "when": "2026-12-14T16:37:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/google-gemini-voice-speed-control-3746185/": {
+  "title": "Google adds speed controls to Gemini voice settings",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "This redesign also introduces a swipe-based interface for previewing voices.",
+  "when": "2026-12-14T16:25:20.329252+00:00"
+ },
+ "https://yourstory.com/2026/12/elevenlabs-sets-up-its-first-india-office-to-support-1000-karnataka-startups": {
+  "title": "ElevenLabs sets up its first India office to support 1,000 Karnataka startups",
+  "source": "YourStory",
+  "official": false,
+  "summary": "ElevenLabs has inaugurated its first India office in Bengaluru and signed an MoU with the Karnataka government to support up to 1,000 startups with access to its Voice AI platform.",
+  "when": "2026-12-14T16:19:20.329252+00:00"
+ },
+ "https://yourstory.com/2026/12/india-new-unicorns-2026-list": {
+  "title": "India's unicorn creation hits a four-year high in 2026",
+  "source": "YourStory",
+  "official": false,
+  "summary": "India minted 10 unicorns in 2026, its most since 2022, led by AI and fintech, with its first spacetech and defence tech unicorns.",
+  "when": "2026-12-14T15:19:20.329252+00:00"
+ },
+ "https://9to5mac.com/2026/12/14/john-ternus-highlights-two-things-he-uses-siri-ai-for/": {
+  "title": "John Ternus highlights two things he uses Siri AI for",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "John Ternus recently sat down for a wide-ranging interview with the German OMR Podcast , here’s what he said about Apple’s role in AI and his own personal Siri AI use. more…",
+  "when": "2026-12-14T14:43:20.329252+00:00"
+ },
+ "https://inc42.com/buzz/a-faster-route-to-scale-antler-backed-onecaps-founder-on-selling-to-melento/": {
+  "title": "A Faster Route To Scale: Antler-Backed OneCap’s Founder On Selling To Melento",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Building an AI product is one part of selling to enterprises. Getting inside these businesses, earning their trust, and becoming…",
+  "when": "2026-12-14T13:31:20.329252+00:00"
+ },
+ "https://inc42.com/buzz/openai-apac-md-kiran-mani-quits-within-six-months-of-joining/": {
+  "title": "OpenAI’s APAC MD Kiran Mani Quits Within Six Months Of Joining",
+  "source": "Inc42",
+  "official": false,
+  "summary": "OpenAI’s managing director for Asia Pacific & Japan Kiran Mani has quit the company within six months of joining. The…",
+  "when": "2026-12-14T13:25:20.329252+00:00"
+ },
+ "https://www.livemint.com/technology/ai-needs-public-trust-to-make-a-profit-bank-of-englands-bailey-says-11797254279333.html": {
+  "title": "AI needs public trust to make a profit, Bank of Englands Bailey says",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "BRITAIN-BOE/BAILEY:AI needs public trust to make a profit, Bank of England's Bailey says",
+  "when": "2026-12-14T13:19:20.329252+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/south-korea-free-homegrown-ai-service-foreign-rivals-12462583": {
+  "title": "South Korea to Launch Free Homegrown AI Service Taking on Foreign Rivals",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "South Korea unveiled details of a free, government-backed artificial intelligence service that will be available from Tuesday, pitching it as a homegrown alternative to foreign AI services such as Ope",
+  "when": "2026-12-14T13:13:20.329252+00:00"
+ },
+ "https://indianstartupnews.com/news/elevenlabs-opens-its-first-ever-india-office-in-bengaluru-to-support-1000-startups-with-free-credits-12907410": {
+  "title": "ElevenLabs opens its first-ever India office in Bengaluru, to support 1,000 startups with free credits",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "London-based voice AI giant ElevenLabs has opened its first-ever India office in Bengaluru and signed a second MoU with the Karnataka government. Under the MoU it will support 1,000 startups in the st",
+  "when": "2026-12-14T13:13:20.329252+00:00"
+ },
+ "https://inc42.com/buzz/elevenlabs-opens-first-india-office-in-bengaluru/": {
+  "title": "ElevenLabs Opens First India Office In Bengaluru",
+  "source": "Inc42",
+  "official": false,
+  "summary": "London-based voice AI major ElevenLabs has opened its first India office in Bengaluru and signed a MoU with the Karnataka…",
+  "when": "2026-12-14T13:07:20.329252+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-cbi-ai-cyberattack-fintech/": {
+  "title": "CBI arrests three in alleged AI-cyberattack on a fintech",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "The CBI arrested three people and froze a cryptocurrency wallet while probing an alleged AI-enabled cyberattack that cost a fintech firm over Rs 26 crore. The agency did not name the company. The post",
+  "when": "2026-12-14T12:19:20.329252+00:00"
+ },
+ "https://openai.com/index/preserving-human-understanding": {
+  "title": "Preserving human understanding in the age of superintelligence",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+  "when": "2026-12-14T12:01:20.329252+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/samsung-considers-major-investment-in-ai-chipmaker-rebellions-report-12462067": {
+  "title": "Samsung Reportedly Eyes Investment in AI Chipmaker Rebellions to Strengthen Semiconductor Business",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Samsung Electronics is considering an equity investment in Rebellions through its US-based subsidiary, according to a report. The proposed deal could give the South Korean AI chipmaker a valuation of ",
+  "when": "2026-12-14T11:37:20.329252+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/what-anthropics-cryptography-breakthrough-really-means-for-the-internet": {
+  "title": "AI Found Shortcut Through Classic Encryption—And the Internet Isn’t Ready",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Researchers broadly agree with Anthropic that the findings represent a notable theoretical advance rather than an immediate threat to deployed encryption.",
+  "when": "2026-12-14T11:37:20.329252+00:00"
+ },
+ "https://www.livemint.com/technology/apples-2027-bonanza-iphone-20-ai-smart-glasses-and-camera-equipped-airpods-what-else-is-coming-11797244782886.html": {
+  "title": "Apple’s 2027 bonanza: iPhone 20, AI smart glasses and camera-equipped AirPods: What else is coming?",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Apple could have a busy 2027 as it marks 20 years of the iPhone. Its reported plans include the iPhone 20, AI-powered smart glasses, AirPods with cameras, a home robot and new MacBooks, iPads and Appl",
+  "when": "2026-12-14T11:07:20.329252+00:00"
+ },
+ "https://www.androidauthority.com/chatgpt-dots-explained-3746009/": {
+  "title": "What are ChatGPT Dots, and how do you actually use them?",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Your ChatGPT Dot can be much more than just another chat window.",
+  "when": "2026-12-14T11:01:20.329252+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/south-korea-rolls-out-nationwide-agentic-ai-service-for-citizens": {
+  "title": "South Korea Rolls Out Nationwide Agentic AI Service for Citizens",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The service will become available from December 15, giving around 52 million citizens access to AI agents without having to download any third-party apps.",
+  "when": "2026-12-14T10:43:20.329252+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/tcs-opens-first-european-gemini-experience-centre-in-london": {
+  "title": "TCS Opens First European Gemini Experience Centre in London",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The London facility will focus on five industries, including financial services and healthcare, as TCS expands its Google Cloud collaboration in Europe.",
+  "when": "2026-12-14T10:37:20.329252+00:00"
+ },
+ "https://yourstory.com/2026/12/devsparks-delhi-new-developer-moat-responsive-kunal-shrestha": {
+  "title": "Knowing what to build is the new developer moat, says Responsive’s Kunal Shrestha",
+  "source": "YourStory",
+  "official": false,
+  "summary": "At DevSparks Delhi, Responsive's VP of Product Kunal Shrestha said developers will distinguish themselves by how well they validate ideas, assess AI-generated output, and learn from users rather than ",
+  "when": "2026-12-14T10:31:20.329252+00:00"
+ },
+ "https://yourstory.com/2026/12/devsparks-delhi-ai-can-write-code-but-engineering-still-matters-zoho-gautam-varma": {
+  "title": "AI can write code, but engineering still matters: Zoho's Gautam Varma",
+  "source": "YourStory",
+  "official": false,
+  "summary": "At DevSparks Delhi, Gautam Varma, Head of Business Development and Partnerships at Catalyst by Zoho, explained why getting AI-built applications production-ready still requires human review, secure in",
+  "when": "2026-12-14T10:31:20.329252+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/elevenlabs-opens-bengaluru-office-pledges-55-mn-in-ai-credits-for-1000-karnataka-startups": {
+  "title": "ElevenLabs Opens Bengaluru Office, Pledges $5.5 Mn in AI Credits for Startups",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Karnataka will receive access to ElevenLabs’ AI platform, alongside capacity building, knowledge exchange, and support for developing AI applications.",
+  "when": "2026-12-14T10:13:20.329252+00:00"
+ },
+ "https://inc42.com/buzz/constl-raises-60-mn-to-scale-fibre-connectivity-for-ai-data-centres/": {
+  "title": "Constl Raises $60 Mn To Scale Fibre Connectivity For AI, Data Centres",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Constl, a subsidiary of Space World Group, has netted $60 (about ₹553 Cr) in equity funding round from 360 ONE…",
+  "when": "2026-12-14T09:25:20.329252+00:00"
+ },
+ "https://openai.com/business/customer-stories/mixi-codex": {
+  "title": "How teams across MIXI build software with Codex",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+  "when": "2026-12-14T00:01:20.329252+00:00"
+ },
+ "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/": {
+  "title": "There’s more to the AI Viking slop that’s circulating on the internet",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
+  "when": "2026-12-13T16:01:20.329252+00:00"
+ },
+ "https://www.microsoft.com/en-us/research/event/neurips-2026/": {
+  "title": "Making AI smarter, more efficient and more reliable: New research from Microsoft",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post Making AI smarter, more efficient and more reliable: New research from Microsoft appeared first on Source .",
+  "when": "2026-12-12T01:31:20.329252+00:00"
  }
 }

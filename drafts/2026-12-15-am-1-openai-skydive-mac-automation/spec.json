@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "NEW LAUNCH · AI",
+   "big": "Control your Mac using just your voice",
+   "mid": "OpenAI launches Skydive 🎙️",
+   "small": "Swipe to see how fast it clicks.",
+   "foot": "14 Dec 2026",
+   "icon": "🎙️",
+   "prompt": "A modern silver laptop resting on a clean wooden desk with ambient sunlight in a bright minimalist office, wide shot",
+   "search": "macbook computer on desk"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE SPEED",
+   "big": "17x",
+   "mid": "faster computer automation",
+   "small": "OpenAI claims Skydive operates 17x faster on Default tier and 26x faster on Fastest tier using GPT-6.1 Terra.",
+   "foot": "Source: OpenAI (company figures)",
+   "prompt": "A stylish workspace in modern India with a laptop glowing brightly on a table, vibrant soft lighting",
+   "search": "laptop screen fast animation"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE ACTIONS",
+   "big": "300",
+   "mid": "clicks per minute in Fastest mode",
+   "small": "Skydive streams live video and audio to perform tasks in 2 minutes instead of 11 minutes on OSWorld benchmarks.",
+   "foot": "Source: TechCrunch (company figures)",
+   "prompt": "Detailed view of a sleek silver computer on an organised work desk in daylight, bright clean room",
+   "search": "computer cursor clicking screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA ANGLE",
+   "big": "$100/mo",
+   "mid": "starts at Pro tier (about ₹8,400/mo)",
+   "small": "Rolled out to Pro and Business Premium users globally except EEA/UK. Official India pricing for Skydive add-on is not separately announced.",
+   "foot": "Source: 9to5Mac",
+   "prompt": "An Indian professional working on a sleek laptop in a modern brightly lit studio, warm daylight",
+   "search": "person working on macbook"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you let AI control your laptop screen?",
+   "mid": "Yes 💻 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💻",
+   "prompt": "A high-tech minimalist office desk with a silver laptop open in morning sun, peaceful mood",
+   "search": "person using laptop daytime"
+  }
+ ]
+}

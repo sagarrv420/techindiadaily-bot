@@ -735,9 +735,50 @@
       "links": {
         "image": "https://www.instagram.com/p/Dg745kfoLNS/"
       }
+    },
+    "2026-12-15-am-1-openai-skydive-mac-automation": {
+      "status": "approved",
+      "title": "OpenAI Launches Skydive Voice-Controlled Mac Automation Tool",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-15-am",
+      "created": "2026-12-15T06:09:54.596488+05:30",
+      "leak": false,
+      "msg_id": 483
+    },
+    "2026-12-15-am-2-google-gemini-agent-launch": {
+      "status": "approved",
+      "title": "Google Launches Free AI-Powered Gemini Agent to Automate Daily Tasks",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-15-am",
+      "created": "2026-12-15T06:12:14.431064+05:30",
+      "leak": false,
+      "msg_id": 485
+    },
+    "2026-12-15-am-3-apple-ios-27-3-release": {
+      "status": "skipped",
+      "title": "Apple Releases iOS 27.3 with New Features",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-15-am",
+      "created": "2026-12-15T06:13:23.470384+05:30",
+      "leak": false,
+      "msg_id": 490
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-15-am-1-openai-skydive-mac-automation",
+      "what": "reel",
+      "at": "2026-12-15T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-15-am-2-google-gemini-agent-launch",
+      "what": "reel",
+      "at": "2026-12-15T12:30:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-14T22:01:17.097781+05:30",
   "weekly": {
     "followers": 6,
@@ -745,5 +786,5 @@
     "week": "2026-W50"
   },
   "recap_tried": "2026-12-13",
-  "webhook_warned": "2026-12-14"
+  "webhook_warned": "2026-12-15"
 }

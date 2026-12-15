@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Would you let AI operate your Mac?",
+  "kicker": "HOOK",
+  "fact": "300 clicks per minute by voice?",
+  "detail": "OpenAI launches Skydive on macOS",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person sitting at a bright desk using a laptop computer in a sunlit room",
+  "search": "person using macbook computer",
+  "dur": 1.99
+ },
+ {
+  "line": "OpenAI launched Skydive to control your Mac by live voice.",
+  "kicker": "HOOK",
+  "fact": "300 clicks per minute by voice?",
+  "detail": "OpenAI launches Skydive on macOS",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person sitting at a bright desk using a laptop computer in a sunlit room",
+  "search": "person using macbook computer",
+  "dur": 3.8
+ },
+ {
+  "line": "It clicks three hundred times per minute, but access is not cheap.",
+  "kicker": "HOOK",
+  "fact": "300 clicks per minute by voice?",
+  "detail": "OpenAI launches Skydive on macOS",
+  "card": "",
+  "card_source": "",
+  "prompt": "A close view of a laptop computer operating on a table in daylight",
+  "search": "computer cursor moving fast",
+  "dur": 3.77
+ },
+ {
+  "line": "OpenAI says it runs seventeen times faster than previous computer models.",
+  "kicker": "THE SPEED",
+  "fact": "17x faster than before",
+  "detail": "Powered by GPT-6.1 Terra model",
+  "card": "OpenAI reports Skydive completes desktop benchmark tasks in 2 minutes compared to 11 minutes previously.",
+  "card_source": "OpenAI",
+  "prompt": "A glowing modern laptop resting on a clean wooden desk",
+  "search": "live video streaming laptop",
+  "dur": 4.46
+ },
+ {
+  "line": "It streams live desktop video instead of taking step-by-step screenshots.",
+  "kicker": "THE SPEED",
+  "fact": "17x faster than before",
+  "detail": "Powered by GPT-6.1 Terra model",
+  "card": "",
+  "card_source": "",
+  "prompt": "A laptop screen playing high quality smooth video in a bright workspace",
+  "search": "live video streaming laptop",
+  "dur": 4.52
+ },
+ {
+  "line": "It costs one hundred dollars monthly, but India details remain unannounced.",
+  "kicker": "THE COST",
+  "fact": "Starts at $100 per month",
+  "detail": "India price not announced yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian professional reviewing work on a laptop computer in a bright office",
+  "search": "hands closing laptop computer",
+  "dur": 4.84
+ },
+ {
+  "line": "Would you trust AI to control your laptop screen hands-free?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you trust AI on your Mac?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person looking at a silver laptop on a clean wooden table in daylight",
+  "search": "person operating laptop computer",
+  "dur": 3.41
+ },
+ {
+  "line": "Follow Techiee India Daily to know when it reaches India.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you trust AI on your Mac?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands closing a laptop on a wooden desk in a modern room",
+  "search": "hands closing laptop computer",
+  "dur": 3.17
+ }
+]

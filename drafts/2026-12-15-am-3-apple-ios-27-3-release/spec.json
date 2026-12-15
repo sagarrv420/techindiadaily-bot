@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SMARTPHONES",
+   "big": "Apple drops iOS 27.3 update",
+   "mid": "New iPhone Duo & Siri AI 🚀",
+   "small": "Swipe for full breakdown",
+   "foot": "Source: GSMArena, 9to5Mac",
+   "prompt": "Wide shot of a modern minimalist desk with Apple devices in daylight",
+   "search": "apple devices minimalist desk"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "Major AI and Siri upgrades",
+   "small": "• iPhone Duo apps reached 500,000\n• Siri handles 1,000 items in bulk\n• Added 4 new languages for Siri AI\n• Siri on Apple TV got 5 languages\n• Updates rolled out for iOS & macOS",
+   "foot": "Source: GSMArena, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "MORE DETAILS",
+   "big": "Security and Fitness features",
+   "small": "• Face unlock locks after 45 mins idle\n• Requires Touch ID or passcode then\n• Apple Fitness+ launched Gym Strength\n• Gym Strength has 4-week plans\n• Released free for compatible devices",
+   "foot": "Source: GSMArena, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Available now for free",
+   "mid": "Are you updating your Apple device? 👇",
+   "small": "• India price: Free update\n• Available to download right now\n• India launch date: Out today\n• All global features apply in India",
+   "foot": "Source: GSMArena, 9to5Mac",
+   "image": "none.png"
+  }
+ ]
+}
