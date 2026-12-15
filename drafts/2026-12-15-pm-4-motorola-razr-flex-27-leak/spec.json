@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK",
+   "big": "Motorola Razr Flex 27 foldable leaks",
+   "mid": "CES 2027 debut teased 📱",
+   "small": "Swipe for leaked specs and details",
+   "foot": "Source: GSMArena, Android Authority",
+   "prompt": "Wide shot of a sleek modern smartphone studio setup with futuristic soft lighting, macro perspective, daylight, photorealistic, cinematic depth of field, no text",
+   "search": "foldable smartphone luxury",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Snapdragon 8 Gen 5 power",
+   "small": "• Official debut set for Jan 6, 2027 at CES\n• 6.92-inch inner foldable screen reported\n• 4.97-inch outer cover display leaked\n• Powered by Snapdragon 8 Gen 5 chip\n• 5,000mAh battery rumored under hood",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED DESIGN",
+   "big": "Smaller than iPhone Duo",
+   "small": "• Leaked Reddit photos show shorter frame\n• Dual 50MP rear cameras in pill island\n• Silver frame with white textured back\n• Cover display features ultra-thin bezels\n• Reportedly launching in 3 color options",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Price not announced yet",
+   "mid": "Would you buy a book-style Razr? 👇",
+   "small": "• India launch date and price not out yet\n• Global unveiling set for 6 January 2027\n• Designed to rival Galaxy Z Fold8\n• Expected in India following global event",
+   "foot": "Source: GSMArena, Android Authority",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

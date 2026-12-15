@@ -1,0 +1,90 @@
+[
+ {
+  "line": "NVIDIA puts 218 rupeesCr into India AI?",
+  "kicker": "HOOK",
+  "fact": "NVIDIA puts ₹218 Cr into India AI?",
+  "detail": "All-cash deal for 14.04% stake",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of high-tech data centre filled with glowing blue server racks, modern tech interior",
+  "search": "data centre server rack",
+  "dur": 3.63
+ },
+ {
+  "line": "NVIDIA just invested 218 crore rupees into Indian AI infrastructure.",
+  "kicker": "HOOK",
+  "fact": "NVIDIA puts ₹218 Cr into India AI?",
+  "detail": "All-cash deal for 14.04% stake",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of high-tech data centre filled with glowing blue server racks, modern tech interior",
+  "search": "data centre server rack",
+  "dur": 5.24
+ },
+ {
+  "line": "They took a 14 percent stake, but L&T keeps majority control.",
+  "kicker": "HOOK",
+  "fact": "NVIDIA puts ₹218 Cr into India AI?",
+  "detail": "All-cash deal for 14.04% stake",
+  "card": "NVIDIA acquired a 14.04% stake in LTN Compute for ₹218.6 crore in an all-cash deal.",
+  "card_source": "MediaNama",
+  "prompt": "Wide shot of a modern corporate glass building exterior in India during bright daylight",
+  "search": "engineer inspecting server hardware",
+  "dur": 4.01
+ },
+ {
+  "line": "L&T's arm Vyoma added over 1,200 crore rupees to the deal.",
+  "kicker": "THE DEAL",
+  "fact": "₹1,238 Cr from L&T arm",
+  "detail": "Vyoma holds 85.96% majority stake",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of an engineer inspecting server cabinets inside a clean modern data centre facility",
+  "search": "engineer inspecting server hardware",
+  "dur": 4.34
+ },
+ {
+  "line": "Together, they plan to build gigawatt-scale AI factories across India.",
+  "kicker": "THE DEAL",
+  "fact": "₹1,238 Cr from L&T arm",
+  "detail": "Vyoma holds 85.96% majority stake",
+  "card": "L&T states the platform will roll out GW-scale-ready AI Factory infrastructure for Indian enterprises.",
+  "card_source": "Analytics India Mag",
+  "prompt": "Wide perspective view of high-performance computing hardware in a futuristic facility",
+  "search": "supercomputer server facility",
+  "dur": 4.4
+ },
+ {
+  "line": "This comes as India's data capacity hits two gigawatts in 2026.",
+  "kicker": "WHY IT MATTERS",
+  "fact": "India data capacity: ~2 GW",
+  "detail": "RBI mandates domestic data storage",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide landscape view of satellite dish antennas under a bright daylight sky in India",
+  "search": "satellite antenna dish array",
+  "dur": 4.74
+ },
+ {
+  "line": "Will local AI servers lower costs for Indian tech startups?",
+  "kicker": "OUR TAKE",
+  "fact": "Will local AI lower startup costs?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of high tech automated industrial facility with machinery in India",
+  "search": "robotics industrial automation",
+  "dur": 3.52
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Will local AI lower startup costs?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide exterior shot of futuristic technology campus building in Bangalore under clear blue sky",
+  "search": "data centre server rack",
+  "dur": 3.18
+ }
+]

@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "NVIDIA · L&T",
+   "big": "NVIDIA buys ₹218 Cr stake in L&T",
+   "mid": "Building AI infrastructure in India 🤖",
+   "small": "Swipe to see the deal details.",
+   "foot": "14 Dec 2026",
+   "icon": "🤖",
+   "prompt": "Wide shot of a massive modern data centre server room with glowing blue lights and advanced cooling systems, clean futuristic aesthetic, sharp detail",
+   "search": "server room data centre"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE DEAL",
+   "big": "₹218.6Cr",
+   "mid": "NVIDIA's investment for 14.04% stake",
+   "small": "NVIDIA bought 2,186 shares at ₹10 lakh each in LTN Compute. L&T arm Vyoma holds 85.96% with ₹1,238.5 crore.",
+   "foot": "Source: MediaNama",
+   "prompt": "Wide shot of high tech server rack enclosures illuminated with bright blue indicators inside a server room",
+   "search": "server rack processors"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE INFRASTRUCTURE",
+   "big": "GW-Scale",
+   "mid": "AI Factory infrastructure for India",
+   "small": "L&T plans to supply high-performance compute access directly to Indian enterprises, neoclouds, and labs.",
+   "foot": "Source: Analytics India Mag",
+   "prompt": "Detailed wide shot of microchip silicon wafers on a modern semiconductor manufacturing line, bright daylight illumination",
+   "search": "microchip silicon wafer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA ANGLE",
+   "big": "~2 GW",
+   "mid": "India data storage capacity in 2026",
+   "small": "Domestic data storage is projected at 2 GW. RBI rules also mandate keeping payment data inside India.",
+   "foot": "Source: Parliamentary Report",
+   "prompt": "Wide exterior shot of a large modern data centre campus in India under a clear daylight sky",
+   "search": "data centre building exterior"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will local AI chips boost Indian tech?",
+   "mid": "Yes 🤖 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Wide shot of a modern technology park campus in India with green glass buildings under bright morning sun",
+   "search": "modern tech park campus"
+  }
+ ]
+}

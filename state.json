@@ -763,24 +763,82 @@
       }
     },
     "2026-12-15-am-3-apple-ios-27-3-release": {
-      "status": "approved",
+      "status": "published",
       "title": "Apple Releases iOS 27.3 with New Features",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-15-am",
       "created": "2026-12-15T06:13:23.470384+05:30",
       "leak": false,
-      "msg_id": 490
+      "msg_id": 490,
+      "links": {
+        "image": "https://www.instagram.com/p/Dg9trDsF-cX/"
+      }
+    },
+    "2026-12-15-pm-1-nvidia-lt-ai-compute": {
+      "status": "approved",
+      "title": "NVIDIA acquires 14.04% stake in L&T subsidiary LTN Compute for ₹218.6 crore",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-15-pm",
+      "created": "2026-12-15T15:10:06.692966+05:30",
+      "leak": false,
+      "msg_id": 502
+    },
+    "2026-12-15-pm-2-anthropic-claude-ai-home-screen-widgets": {
+      "status": "approved",
+      "title": "Anthropic Launches AI-Generated Home Screen Widgets for Claude",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-15-pm",
+      "created": "2026-12-15T15:10:48.386552+05:30",
+      "leak": false,
+      "msg_id": 507
+    },
+    "2026-12-15-pm-3-apple-delays-watch-ai-privacy": {
+      "status": "approved",
+      "title": "Apple Delays Always-On AI Features ‘Siri Recap’ and ‘Live Rewind’ for Smartwatches Over Privacy Concerns",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-15-pm",
+      "created": "2026-12-15T15:11:29.841100+05:30",
+      "leak": false,
+      "msg_id": 512
+    },
+    "2026-12-15-pm-4-motorola-razr-flex-27-leak": {
+      "status": "approved",
+      "title": "Motorola Teases Razr Flex 27 Book-Style Foldable Ahead of CES 2027 Debut",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-15-pm",
+      "created": "2026-12-15T15:12:23.356018+05:30",
+      "leak": true,
+      "msg_id": 517
     }
   },
   "queue": [
     {
-      "draft": "2026-12-15-am-3-apple-ios-27-3-release",
+      "draft": "2026-12-15-pm-1-nvidia-lt-ai-compute",
+      "what": "reel",
+      "at": "2026-12-15T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-15-pm-2-anthropic-claude-ai-home-screen-widgets",
       "what": "image",
-      "at": "2026-12-15T15:00:00+05:30"
+      "at": "2026-12-15T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-15-pm-3-apple-delays-watch-ai-privacy",
+      "what": "image",
+      "at": "2026-12-15T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-15-pm-4-motorola-razr-flex-27-leak",
+      "what": "image",
+      "at": "2026-12-15T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-15T12:30:35.025690+05:30",
+  "last_publish": "2026-12-15T15:01:39.826183+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",

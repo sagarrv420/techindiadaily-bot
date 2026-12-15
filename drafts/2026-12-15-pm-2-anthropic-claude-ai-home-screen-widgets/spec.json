@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "CLAUDE AI",
+   "big": "Claude can now build custom phone widgets",
+   "mid": "Type a prompt, get a widget 📱",
+   "small": "Swipe to see specs, requirements & costs",
+   "foot": "Source: Android Authority, Engadget",
+   "prompt": "A close-up shot of a smartphone lying on a clean wooden table showing a vibrant home screen, daylight",
+   "search": "smartphone home screen wallpaper"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "AI widgets for your screen",
+   "small": "• Beta update lets Claude make custom widgets\n• Prompt with natural language to build them\n• Auto-updates every 15 to 60 minutes\n• Works even when the Claude app is closed\n• Requires Android 12 or iOS 26.4+",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE SPECS",
+   "big": "Requirements and usage limits",
+   "small": "• Requires paid Pro, Max, or Ultra tier\n• Connects to 1 permitted app or site\n• Background updates consume usage credits\n• Pauses updates after 7 days inactive\n• Android gets typing & wallpaper matching",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Launch date not announced",
+   "mid": "Will you try AI home screen widgets? 👇",
+   "small": "• India price & launch date not announced\n• Feature is currently rolling out in beta\n• Requires paid Pro, Max or Ultra tier\n• Google's rival tool only in 5 countries",
+   "foot": "Source: Android Authority, Engadget",
+   "image": "none.png"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "APPLE WATCH",
+   "big": "Apple delays watch AI over privacy",
+   "mid": "Siri was recording strangers 🤫",
+   "small": "Swipe to see what went wrong...",
+   "foot": "Source: GSM Arena, The Hindu, Economic Times",
+   "prompt": "A close-up shot of a modern sleek smartwatch on a wooden table daylight no text no money",
+   "search": "smartwatch on desk"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "2 key AI features delayed",
+   "small": "• Delayed for Watch Series 12 & Ultra 4\n• Live Rewind transcribes past 15 seconds\n• Siri Recap transcribes all-day audio\n• Planned launch was 15 December 2026",
+   "foot": "Source: GSM Arena, The Hindu, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT WENT WRONG",
+   "big": "Flaws in third-party tests",
+   "small": "• 404 Media: Recorded cafe strangers\n• The Verge: Mistook TikTok for real audio\n• US DOJ reviewing privacy consent laws\n• Apple: S11 chip processes data locally",
+   "foot": "Source: GSM Arena, The Hindu, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "India release delayed",
+   "mid": "Would you trust continuous watch AI? 👇",
+   "small": "• India launch date not announced yet\n• Apple Watch Series 12 update on hold\n• Features remain in developer beta only\n• Apple claims no audio is stored",
+   "foot": "Source: GSM Arena, The Hindu, Economic Times",
+   "image": "none.png"
+  }
+ ]
+}
