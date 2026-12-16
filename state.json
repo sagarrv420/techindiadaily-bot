@@ -854,14 +854,17 @@
       }
     },
     "2026-12-16-am-3-nvidia-shield-tv-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "New NVIDIA Shield TV Leak in YouTube Code",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-16-am",
       "created": "2026-12-16T06:23:03.468044+05:30",
       "leak": true,
-      "msg_id": 537
+      "msg_id": 537,
+      "links": {
+        "image": "https://www.instagram.com/p/DhASjXejODG/"
+      }
     },
     "2026-12-16-am-4-google-gemini-desktop-updates": {
       "status": "approved",
@@ -872,21 +875,76 @@
       "created": "2026-12-16T06:24:23.848433+05:30",
       "leak": false,
       "msg_id": 542
+    },
+    "2026-12-16-pm-1-meta-muse-ai-launch-whatsapp-india": {
+      "status": "approved",
+      "title": "Meta Launches Muse AI Agent on WhatsApp in India Amid Competition Probes",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-16-pm",
+      "created": "2026-12-16T15:10:42.211924+05:30",
+      "leak": false,
+      "msg_id": 554
+    },
+    "2026-12-16-pm-2-npci-myupi-integration-12-apps-gpay-excl": {
+      "status": "approved",
+      "title": "NPCI Integrates AI Platform MyUPI with 12 Payment Apps, Excludes Google Pay, Amazon Pay, and CRED",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-16-pm",
+      "created": "2026-12-16T15:11:44.595241+05:30",
+      "leak": false,
+      "msg_id": 559
+    },
+    "2026-12-16-pm-3-russian-firm-ai-recruitment-scam": {
+      "status": "approved",
+      "title": "Russian Software Firm Misused AI to Lure Foreign Men to Fight in Ukraine",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-16-pm",
+      "created": "2026-12-16T15:13:26.167339+05:30",
+      "leak": false,
+      "msg_id": 564
+    },
+    "2026-12-16-pm-4-flipkart-shopsy-shutdown-phonepe-lending": {
+      "status": "approved",
+      "title": "LEAK: Flipkart Considers Shutting Down Shopsy as PhonePe Pivots to Lending",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-16-pm",
+      "created": "2026-12-16T15:15:22.766487+05:30",
+      "leak": true,
+      "msg_id": 569
     }
   },
   "queue": [
     {
-      "draft": "2026-12-16-am-3-nvidia-shield-tv-leak",
-      "what": "image",
-      "at": "2026-12-16T15:00:00+05:30"
-    },
-    {
       "draft": "2026-12-16-am-4-google-gemini-desktop-updates",
       "what": "image",
       "at": "2026-12-16T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-pm-1-meta-muse-ai-launch-whatsapp-india",
+      "what": "reel",
+      "at": "2026-12-16T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-pm-2-npci-myupi-integration-12-apps-gpay-excl",
+      "what": "image",
+      "at": "2026-12-16T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-pm-3-russian-firm-ai-recruitment-scam",
+      "what": "image",
+      "at": "2026-12-16T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-pm-4-flipkart-shopsy-shutdown-phonepe-lending",
+      "what": "image",
+      "at": "2026-12-16T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-16T12:31:58.602282+05:30",
+  "last_publish": "2026-12-16T15:02:26.649003+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",

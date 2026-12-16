@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI MISUSE",
+   "big": "Russian firm used AI to recruit fighters",
+   "mid": "Scam targeted Asia & Africa ⚠️",
+   "small": "Swipe to see how AI giants caught the scam",
+   "foot": "Source: The Hindu, Economic Times",
+   "prompt": "Wide shot of modern corporate office building facade, daylight, high tech, clear blue sky, photorealistic",
+   "search": "modern corporate building daylight"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "Fake job ads for foreign men",
+   "small": "• Skala used AI models from Meta & OpenAI\n• Targeted men across 20 countries on 60 sites\n• Promised noncombat jobs & high monthly salaries\n• Meta started removing scam ads in early 2026\n• OpenAI & Anthropic banned linked accounts",
+   "foot": "Source: The Hindu, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "KEY NUMBERS",
+   "big": "190 lured in September 2026",
+   "small": "• OpenAI claims ~70 total recruits since 2025\n• Anthropic found 190 in pipeline in Sept 2026\n• 61 got visas, 15 reached Russia, 1 enlisted\n• Skala denied charges, claiming legal software",
+   "foot": "Source: The Hindu, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "Asian & African men targeted",
+   "mid": "What should AI firms do to stop this? 👇",
+   "small": "• Scam targeted men from Asia and South America\n• Men were sent to combat without promised pay\n• Fake news sites were built to deceive targets\n• India launch date: Not Applicable",
+   "foot": "Source: The Hindu, Economic Times",
+   "image": "none.png"
+  }
+ ]
+}

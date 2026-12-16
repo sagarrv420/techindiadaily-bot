@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK: E-COMMERCE",
+   "big": "Flipkart reported to shut Shopsy",
+   "mid": "Orders drop 83% as strategy shifts 📉",
+   "small": "Swipe for Flipkart and PhonePe details",
+   "foot": "Source: MediaNama, Inc42",
+   "prompt": "Modern office building exterior with glass facade in daylight wide shot",
+   "search": "modern office building",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Orders collapse as burn cut",
+   "small": "• Shopsy orders fell 83% to 50k per day\n• Walmart cut burn target to $70M-$80M\n• Growth target revised down to 11-12%\n• FY26 revenue rose 18% to ₹1,45,880 cr\n• Consolidated net loss was ₹8,468 crore",
+   "foot": "Source: MediaNama, Inc42",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "PhonePe pivot & competitor data",
+   "small": "• PhonePe bought Flipkart Finance Dec 2026\n• PhonePe targets $15B IPO by March 2027\n• Meesho placed 819M orders in Q2 FY27\n• Food delivery launch delayed by 2 months\n• Flipkart paused IPO for FY27 breakeven",
+   "foot": "Source: MediaNama, Inc42",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Targeting breakeven in FY27",
+   "mid": "Will you miss Shopsy deals? 👇",
+   "small": "• Marketplace revenue fell 44% to ₹6,719 cr\n• Zero seller fees on items under ₹1,000\n• PhonePe lending targets 500M+ users\n• Shopsy shut report is not confirmed yet",
+   "foot": "Source: MediaNama, Inc42",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

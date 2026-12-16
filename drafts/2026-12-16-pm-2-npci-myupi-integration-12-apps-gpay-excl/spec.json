@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH",
+   "big": "NPCI links MyUPI to 12 apps, skips GPay",
+   "mid": "Google Pay & CRED excluded 💳",
+   "small": "Swipe to see which apps got the new AI features",
+   "foot": "Source: MediaNama",
+   "prompt": "A close-up daylight photo of a smartphone scanning a QR code at an Indian retail shop counter",
+   "search": "digital payment phone QR code"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "THE DETAILS",
+   "big": "12 apps get new MyUPI AI",
+   "small": "• Built on NPCI in-house AI model named FiMI\n• PhonePe, Paytm, BHIM & MobiKwik included\n• GPay, Amazon Pay, WhatsApp & CRED left out\n• Features include instant automated chargebacks\n• NPCI banned commercialising user MyUPI data",
+   "foot": "Source: MediaNama",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "KEY NUMBERS",
+   "big": "Excluded apps lead market",
+   "small": "• PhonePe led Nov 2026 with 11.10B transactions\n• PhonePe held 44.93% UPI market share in Nov\n• Excluded GPay did 7.76B transactions in Nov\n• GPay held 31.41% share despite exclusion\n• WhatsApp Pay hit 216.45M, MobiKwik 86.93M",
+   "foot": "Source: MediaNama",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FOR INDIA",
+   "big": "Live since 23 Sept 2026",
+   "mid": "Which UPI app do you use daily? 👇",
+   "small": "• Launched on 23 Sept 2026 across 12 UPI apps\n• Adds UPI Safety Switch to block transactions\n• App-only features: no web access permitted\n• GPay & CRED users miss out on MyUPI tools",
+   "foot": "Source: MediaNama",
+   "image": "none.png"
+  }
+ ]
+}

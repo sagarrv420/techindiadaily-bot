@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI AGENT · INDIA",
+   "big": "Meta's AI agent 'Muse' comes to WhatsApp",
+   "mid": "Order Swiggy & Blinkit in chat 🤖",
+   "small": "Swipe to see what changes for you.",
+   "foot": "16 Dec 2026",
+   "icon": "🤖",
+   "prompt": "A young Indian adult smiling at a smartphone showing a green messaging app interface in a modern cafe, bright daylight, cinematic focus",
+   "search": "person messaging smartphone cafe"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE LAUNCH",
+   "big": "500M+",
+   "mid": "WhatsApp users in India get Muse AI",
+   "small": "Meta launched personal AI agent Muse on iOS and WhatsApp in India, linking with Zomato, Swiggy, Blinkit, and MakeMyTrip for in-chat tasks.",
+   "foot": "Source: Meta announcement",
+   "prompt": "Delivery executive delivering groceries to an Indian house on a bright sunny afternoon, sharp photo focus",
+   "search": "delivery driver delivering food"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA PRICE",
+   "big": "₹1,799?",
+   "mid": "leaked tier price reported by media",
+   "small": "Meta offers a free tier with usage limits. Reports suggest paid tiers could cost up to ₹8,999, though official pricing is not announced yet.",
+   "foot": "Source: The Hindu / MediaNama",
+   "prompt": "Close up of an Indian smartphone screen with payment app icons, bright daylight indoor setting",
+   "search": "shopping supermarket smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE LAWSUIT",
+   "big": "5%",
+   "mid": "potential UK fine over rival AI ban",
+   "small": "WhatsApp banned external AI bots like Instinct. UK regulators launched an antitrust probe, and an Indian user filed a complaint with CCI.",
+   "foot": "Source: UK CMA & MediaNama",
+   "prompt": "Exterior of modern glass corporate office building in Bengaluru under a bright blue summer sky",
+   "search": "corporate office building"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you use Meta's AI on WhatsApp?",
+   "mid": "Yes 🤖 or no 🚫 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🤖",
+   "prompt": "Clean minimal wooden desk with a modern smartphone displaying chat interface next to indoor plants, soft sunlight",
+   "search": "desk smartphone plants daylight"
+  }
+ ]
+}
