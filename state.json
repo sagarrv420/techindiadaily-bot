@@ -828,14 +828,17 @@
       }
     },
     "2026-12-16-am-1-tesla-eu-assisted-driving": {
-      "status": "approved",
+      "status": "published",
       "title": "Tesla Wins EU Approval for Assisted Driving Across 27 Countries",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-16-am",
       "created": "2026-12-16T06:15:00.812784+05:30",
       "leak": false,
-      "msg_id": 530
+      "msg_id": 530,
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dg_pZZiPjpP/"
+      }
     },
     "2026-12-16-am-2-google-lyria-4-ai-music": {
       "status": "approved",
@@ -870,11 +873,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-16-am-1-tesla-eu-assisted-driving",
-      "what": "reel",
-      "at": "2026-12-16T09:00:00+05:30"
-    },
-    {
       "draft": "2026-12-16-am-2-google-lyria-4-ai-music",
       "what": "reel",
       "at": "2026-12-16T12:30:00+05:30"
@@ -890,7 +888,7 @@
       "at": "2026-12-16T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-15T22:02:03.173211+05:30",
+  "last_publish": "2026-12-16T09:02:44.417629+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
