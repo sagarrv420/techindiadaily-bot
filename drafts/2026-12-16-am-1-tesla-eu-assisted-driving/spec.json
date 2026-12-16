@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "TESLA · EUROPE",
+   "big": "Tesla gets green light across 27 countries",
+   "mid": "Hands-free driving approved 🚗",
+   "small": "Swipe to see the strict rules.",
+   "foot": "15 Dec 2026",
+   "icon": "🚗",
+   "prompt": "A red Tesla electric sedan driving smoothly down a wide modern European highway during golden hour daylight, clear wide shot",
+   "search": "electric car highway"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "THE APPROVAL",
+   "big": "27",
+   "mid": "EU countries grant green light",
+   "small": "All 27 EU member states voted to allow Tesla Assisted Driving on any road. Full European Commission rollout begins in January.",
+   "foot": "Source: Engadget",
+   "prompt": "Modern electric car driving through a European city street in bright daylight, clear exterior shot",
+   "search": "electric car driving city"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "THE RULES",
+   "big": "+10%",
+   "mid": "max speed limit offset in Europe",
+   "small": "Unlike the US where Tesla allows 50% over speed limits, Europe restricts it to 10% and bans aggressive profiles like Mad Max.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Dashboard camera perspective inside an electric car showing a clear paved highway ahead in daytime",
+   "search": "car dashboard view highway"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "INDIA ANGLE",
+   "big": "TBD",
+   "mid": "India launch not announced yet",
+   "small": "Tesla is the first automaker approved in Europe for hands-free driving on any road. An India launch timeline remains unconfirmed.",
+   "foot": "Source: TechCrunch",
+   "prompt": "An electric vehicle fast charging station with a sleek car plugged in, daytime, clean modern background",
+   "search": "electric vehicle charging station"
+  },
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "YOUR TAKE",
+   "big": "Would you trust hands-free Tesla driving?",
+   "mid": "Yes 🚗 or no 🛑 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🚗",
+   "prompt": "A silver electric car parked on a coastal road overlooking the ocean at sunrise",
+   "search": "electric vehicle scenic road"
+  }
+ ]
+}

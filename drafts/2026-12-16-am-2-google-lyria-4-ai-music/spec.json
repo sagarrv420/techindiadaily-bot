@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI MUSIC · GOOGLE",
+   "big": "5-minute AI tracks with Google Lyria 4",
+   "mid": "Make music with just a hum 🎵",
+   "small": "Swipe to see what's new.",
+   "foot": "15 Dec 2026",
+   "icon": "🎵",
+   "prompt": "Musician working in a modern recording studio with mixing consoles and glowing audio wave monitors, warm studio lighting",
+   "search": "recording studio mixing console"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "TRACK LENGTH",
+   "big": "5 mins",
+   "mid": "up from 3 minutes previously",
+   "small": "Google's Lyria 4 generates full musical tracks ranging from 45 seconds up to 5 minutes, rendering in 48kHz audio quality with enhanced vocal delivery.",
+   "foot": "Source: The Verge",
+   "icon": "⏱️",
+   "prompt": "Close-up of audio editing software timeline on a computer screen displaying colourful sound waves, professional setup",
+   "search": "audio waveform editing software"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INPUT FEATURES",
+   "big": "6 langs",
+   "mid": "lyric translation support",
+   "small": "Users can upload drum loops, hummed melodies or 20-second style anchors. The model translates lyrics across English, Spanish, French, Italian, Portuguese and Japanese.",
+   "foot": "Source: Google DeepMind Blog",
+   "icon": "🌐",
+   "prompt": "Sound engineer adjusting sound levels on a mixing desk in a professional recording studio, focused expression",
+   "search": "sound engineer mixing audio"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "ACCESS",
+   "big": "4 apps",
+   "mid": "Google Flow Music and API",
+   "small": "Available across Google Flow Music, Google AI Studio, Gemini API and the Gemini app for Google AI Ultra subscribers, featuring built-in SynthID watermarks.",
+   "foot": "Source: Google Labs Blog",
+   "icon": "📱",
+   "prompt": "Musician playing electronic synthesizer keyboard in a dimly lit studio with colourful ambient lighting, creative process",
+   "search": "musician playing synthesizer"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will AI music replace studio artists?",
+   "mid": "Yes 🎵 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "Cozy music production home studio setup with a microphone, guitar, and glowing desk lamp in the evening",
+   "search": "home recording studio setup"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "HARDWARE LEAK",
+   "big": "New NVIDIA Shield TV leaked in code",
+   "mid": "First new streaming box since 2019 📺",
+   "small": "Swipe for RAM, OS and Dolby Vision specs",
+   "prompt": "Wide shot of a modern living room television streaming media in daylight, sharp focus, no text",
+   "search": "living room tv streaming",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Leaked specs and new codename",
+   "small": "• Codenamed darcy_nova and Shield 2 in code\n• 4GB RAM, upgrading from 3GB on 2019 Pro\n• Running Android 16 on a 64-bit processor\n• First hardware update since 2019 release",
+   "foot": "Source: Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Video features and past models",
+   "small": "• Tested for Dolby Vision and AV1 support\n• Follows darcy naming pattern from 2017/2019\n• 2019 Pro model priced at $299.99 currently\n• 2023 poll showed 60% wanted better CPU",
+   "foot": "Source: 9to5Google",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced yet",
+   "mid": "Will you upgrade your TV setup? 👇",
+   "small": "• India price and launch date not announced\n• 2019 Shield models had limited India sales\n• Android 16 upgrade brings long-term support\n• AV1 Dolby Vision support improves streaming",
+   "foot": "Source: Android Authority",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

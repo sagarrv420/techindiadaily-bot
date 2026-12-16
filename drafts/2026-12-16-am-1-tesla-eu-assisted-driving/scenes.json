@@ -1,0 +1,79 @@
+[
+ {
+  "line": "27 EU states approve Tesla driving?",
+  "kicker": "HOOK",
+  "fact": "27 EU countries approve Tesla",
+  "detail": "Tesla Assisted Driving approved across EU",
+  "card": "",
+  "card_source": "",
+  "prompt": "Red electric car cruising smoothly on a wide multi-lane European freeway under bright sunshine",
+  "search": "electric car highway driving",
+  "dur": 2.98
+ },
+ {
+  "line": "27 European countries just approved Tesla's hands-free driving software.",
+  "kicker": "HOOK",
+  "fact": "27 EU countries approve Tesla",
+  "detail": "Tesla Assisted Driving approved across EU",
+  "card": "",
+  "card_source": "",
+  "prompt": "Red electric car cruising smoothly on a wide multi-lane European freeway under bright sunshine",
+  "search": "electric car highway driving",
+  "dur": 4.74
+ },
+ {
+  "line": "Over-the-air updates start next month, but with major catches.",
+  "kicker": "HOOK",
+  "fact": "27 EU countries approve Tesla",
+  "detail": "Tesla Assisted Driving approved across EU",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close shot of a modern car steering wheel turning automatically on a paved clear road",
+  "search": "electric vehicle steering wheel",
+  "dur": 3.9
+ },
+ {
+  "line": "European software is capped at ten percent above posted speed limits.",
+  "kicker": "THE LIMITS",
+  "fact": "+10% speed offset cap",
+  "detail": "US settings allow up to 50% speed offset",
+  "card": "European regulatory rules mandate that Tesla software cannot exceed speed limits by more than 10 percent.",
+  "card_source": "TechCrunch",
+  "prompt": "View of a clean open road from driver seat perspective during clear morning daylight",
+  "search": "car speedometer highway",
+  "dur": 4.5
+ },
+ {
+  "line": "Aggressive driving modes like Mad Max are banned across all twenty-seven states.",
+  "kicker": "THE LIMITS",
+  "fact": "+10% speed offset cap",
+  "detail": "US settings allow up to 50% speed offset",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern car navigating a smooth curve on an urban roadway with light traffic",
+  "search": "car driving city traffic",
+  "dur": 4.74
+ },
+ {
+  "line": "Tesla is the first automaker approved for any European road.",
+  "kicker": "THE MILESTONE",
+  "fact": "First cleared on any road",
+  "detail": "Surpasses Ford highway-only clearance",
+  "card": "",
+  "card_source": "",
+  "prompt": "Front view of a modern electric car driving down a wide suburban road",
+  "search": "electric car front road",
+  "dur": 3.75
+ },
+ {
+  "line": "Follow Techiee India Daily to know the day Tesla brings this to India.",
+  "kicker": "OUR TAKE",
+  "fact": "India launch date TBD",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An electric car charging at a public charging station under bright afternoon sunlight",
+  "search": "electric vehicle charging port",
+  "dur": 3.95
+ }
+]

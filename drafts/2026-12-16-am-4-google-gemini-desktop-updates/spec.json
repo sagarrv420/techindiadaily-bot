@@ -1,0 +1,43 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Google's Gemini Computer Use is now free",
+   "mid": "Mac app gets free AI control 💻",
+   "small": "Swipe for details and India availability ->",
+   "prompt": "Modern office workspace with laptop showing clean desktop interface in daylight",
+   "search": "laptop modern desk daylight"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "Mac and Windows updates",
+   "small": "• Released on Dec 15, 2026\n• Free for users aged 18 and older\n• Alt + G shortcut for Windows app\n• 5 Apple apps integrated on Mac\n• Windows app updated since Sept 2026",
+   "foot": "Source: The Verge, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "New features and limits",
+   "small": "• OpenAI claims GPT-6.1 Skydive is faster\n• Excludes EEA, UK, Switzerland, Nigeria\n• Requires paid tier previously for 1 month",
+   "foot": "Source: The Verge, 9to5Google",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Free for users in India",
+   "mid": "Are you testing Gemini computer use? 👇",
+   "small": "• India price: Free for personal accounts\n• Available since Dec 15, 2026 update\n• English language users aged 18+\n• Specific app integration dates unannounced",
+   "foot": "Source: The Verge, Android Authority",
+   "image": "none.png"
+  }
+ ]
+}

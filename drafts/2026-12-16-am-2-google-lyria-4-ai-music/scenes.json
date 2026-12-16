@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google just launched Lyria 4 to generate full songs up to five minutes long.",
+  "kicker": "HOOK",
+  "fact": "5-minute AI songs from a hum?",
+  "detail": "Tracks render in 48kHz audio quality.",
+  "card": "Google launched Lyria 4 on December 15, 2026, expanding track lengths from 3 minutes to 5 minutes with enhanced vocal delivery.",
+  "card_source": "The Verge",
+  "prompt": "Person speaking directly to camera in a brightly lit modern room with minimalist decor, friendly expression",
+  "search": "person speaking to camera",
+  "dur": 4.73
+ },
+ {
+  "line": "You can upload a hummed melody or drum loop as your style anchor.",
+  "kicker": "THE FEATURES",
+  "fact": "Upload hums or drum loops",
+  "detail": "Supports English, Spanish, French and more.",
+  "card": "Users can upload 5-to-20-second audio clips, style anchors or hummed melodies to build original arrangements around.",
+  "card_source": "Google DeepMind Blog",
+  "prompt": "Close-up hands playing a musical keyboard synthesizer in a modern music studio with soft ambient light",
+  "search": "music production timeline screen",
+  "dur": 3.67
+ },
+ {
+  "line": "Before generating audio, the model creates a detailed timestamped outline of your track.",
+  "kicker": "THE FEATURES",
+  "fact": "Upload hums or drum loops",
+  "detail": "Translates lyrics across 6 languages.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Computer screen showing music production software timeline with detailed timestamps and audio tracks",
+  "search": "music production timeline screen",
+  "dur": 5.08
+ },
+ {
+  "line": "Producer Patrick Jordan Patrikios even used it to develop a full album called Hallucinations.",
+  "kicker": "THE ROLLOUT",
+  "fact": "Available across 4 Google apps",
+  "detail": "SynthID audio watermark in 100% of outputs.",
+  "card": "Electronic duo Mathame and producer Patrick Jordan-Patrikios tested early access to build full albums using the new model.",
+  "card_source": "Google Labs",
+  "prompt": "Musician wearing headphones in a recording studio adjusting audio sliders on a mixing console",
+  "search": "musician wearing headphones studio",
+  "dur": 5.75
+ },
+ {
+  "line": "You can access it now through Google Flow Music, AI Studio, and Gemini API.",
+  "kicker": "THE ROLLOUT",
+  "fact": "Available across 4 Google apps",
+  "detail": "India pricing and launch date not announced.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person tapping smartphone screen in a modern cafe with warm wooden interior and natural daylight",
+  "search": "person using smartphone cafe",
+  "dur": 5.1
+ },
+ {
+  "line": "Would you listen to an album created entirely by artificial intelligence?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you listen to AI music?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Thoughtful person looking out a window in a bright modern living room with indoor plants, calm atmosphere",
+  "search": "person looking out window",
+  "dur": 4.22
+ },
+ {
+  "line": "Follow Techiee India Daily to know when Lyria reaches Indian music creators.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you listen to AI music?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smiling person holding a smartphone and nodding at the camera in a brightly lit modern office space",
+  "search": "person smiling holding smartphone",
+  "dur": 4.43
+ }
+]

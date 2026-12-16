@@ -826,9 +826,70 @@
       "links": {
         "image": "https://www.instagram.com/p/Dg-dzH0jkBc/"
       }
+    },
+    "2026-12-16-am-1-tesla-eu-assisted-driving": {
+      "status": "approved",
+      "title": "Tesla Wins EU Approval for Assisted Driving Across 27 Countries",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-16-am",
+      "created": "2026-12-16T06:15:00.812784+05:30",
+      "leak": false,
+      "msg_id": 530
+    },
+    "2026-12-16-am-2-google-lyria-4-ai-music": {
+      "status": "approved",
+      "title": "Google Launches Lyria 4 AI Music Model with 5-Minute Tracks",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-16-am",
+      "created": "2026-12-16T06:21:44.913034+05:30",
+      "leak": false,
+      "msg_id": 532
+    },
+    "2026-12-16-am-3-nvidia-shield-tv-leak": {
+      "status": "approved",
+      "title": "New NVIDIA Shield TV Leak in YouTube Code",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-16-am",
+      "created": "2026-12-16T06:23:03.468044+05:30",
+      "leak": true,
+      "msg_id": 537
+    },
+    "2026-12-16-am-4-google-gemini-desktop-updates": {
+      "status": "approved",
+      "title": "Google Gemini Computer Use is now free on Mac and Windows app gets Alt + G shortcut",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-16-am",
+      "created": "2026-12-16T06:24:23.848433+05:30",
+      "leak": false,
+      "msg_id": 542
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-16-am-1-tesla-eu-assisted-driving",
+      "what": "reel",
+      "at": "2026-12-16T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-am-2-google-lyria-4-ai-music",
+      "what": "reel",
+      "at": "2026-12-16T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-am-3-nvidia-shield-tv-leak",
+      "what": "image",
+      "at": "2026-12-16T15:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-16-am-4-google-gemini-desktop-updates",
+      "what": "image",
+      "at": "2026-12-16T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-15T22:02:03.173211+05:30",
   "weekly": {
     "followers": 6,
