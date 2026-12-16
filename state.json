@@ -880,14 +880,17 @@
       }
     },
     "2026-12-16-pm-1-meta-muse-ai-launch-whatsapp-india": {
-      "status": "approved",
+      "status": "published",
       "title": "Meta Launches Muse AI Agent on WhatsApp in India Amid Competition Probes",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-16-pm",
       "created": "2026-12-16T15:10:42.211924+05:30",
       "leak": false,
-      "msg_id": 554
+      "msg_id": 554,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhAnY1rz2XF/"
+      }
     },
     "2026-12-16-pm-2-npci-myupi-integration-12-apps-gpay-excl": {
       "status": "approved",
@@ -922,11 +925,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-16-pm-1-meta-muse-ai-launch-whatsapp-india",
-      "what": "reel",
-      "at": "2026-12-16T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-16-pm-2-npci-myupi-integration-12-apps-gpay-excl",
       "what": "image",
       "at": "2026-12-16T20:00:00+05:30"
@@ -942,7 +940,7 @@
       "at": "2026-12-16T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-16T17:02:24.345019+05:30",
+  "last_publish": "2026-12-16T18:02:03.200724+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
