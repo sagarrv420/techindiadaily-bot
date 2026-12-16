@@ -919,24 +919,21 @@
       }
     },
     "2026-12-16-pm-4-flipkart-shopsy-shutdown-phonepe-lending": {
-      "status": "approved",
+      "status": "published",
       "title": "LEAK: Flipkart Considers Shutting Down Shopsy as PhonePe Pivots to Lending",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-16-pm",
       "created": "2026-12-16T15:15:22.766487+05:30",
       "leak": true,
-      "msg_id": 569
+      "msg_id": 569,
+      "links": {
+        "image": "https://www.instagram.com/p/DhBCnMvD4_y/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-16-pm-4-flipkart-shopsy-shutdown-phonepe-lending",
-      "what": "image",
-      "at": "2026-12-16T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-16T21:02:07.616003+05:30",
+  "queue": [],
+  "last_publish": "2026-12-16T22:02:21.472289+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
