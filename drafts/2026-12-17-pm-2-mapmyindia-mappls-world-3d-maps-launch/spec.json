@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI MAPS",
+   "big": "MapmyIndia launches 3D Mappls World",
+   "mid": "India's own 3D map platform 🗺️",
+   "small": "Swipe for features, cities and access",
+   "foot": "Source: Livemint, Analytics India Magazine",
+   "prompt": "A modern 3D digital city navigation map showing realistic buildings and streets in bright daylight, wide angle view, no text",
+   "search": "3d digital navigation map"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "AI 3D maps and navigation",
+   "small": "• Built by CE Info Systems (MapmyIndia)\n• Powered by the new Mappls World Model AI\n• Currently live via invite beta on web\n• Apps in testing for iOS, Android and TV\n• Offers translations in 31 languages",
+   "foot": "Source: Livemint, Analytics India Magazine",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE FEATURES",
+   "big": "Weather and 3D simulation",
+   "small": "• 3D views for Delhi, Mumbai and Bengaluru\n• Global 3D for London, NYC, Paris and Tokyo\n• Simulates rain, snow, fog, dawn to night\n• Routing for cars, bikes, trucks and walking\n• SDKs ready for Swift, Kotlin and JS",
+   "foot": "Source: Livemint, Analytics India Magazine",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Web beta live for testing",
+   "mid": "Will you switch from Google Maps? 👇",
+   "small": "• India pricing is not announced yet\n• Public app launch date is not announced\n• Sign up for invite beta on mappls.world\n• Indian devs can embed via one access key",
+   "foot": "Source: Livemint, Analytics India Magazine",
+   "image": "none.png"
+  }
+ ]
+}

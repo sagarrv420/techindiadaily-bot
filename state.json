@@ -956,9 +956,65 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhCmM0ahVbx/"
       }
+    },
+    "2026-12-17-pm-1-apple-self-service-repair-india": {
+      "status": "approved",
+      "title": "Apple Launches Self Service Repair Programme in India",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-17-pm",
+      "created": "2026-12-17T15:23:30.528138+05:30",
+      "leak": false,
+      "msg_id": 594
+    },
+    "2026-12-17-pm-2-mapmyindia-mappls-world-3d-maps-launch": {
+      "status": "approved",
+      "title": "MapmyIndia Launches Mappls World 3D AI Platform",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-17-pm",
+      "created": "2026-12-17T15:32:16.502274+05:30",
+      "leak": false,
+      "msg_id": 599
+    },
+    "2026-12-17-pm-3-vivo-v80-fe-india-launch": {
+      "status": "approved",
+      "title": "Vivo V80 FE Launched in India with Dimensity Processor and Sony Sensor",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-17-pm",
+      "created": "2026-12-17T15:35:14.708130+05:30",
+      "leak": false,
+      "msg_id": 603
+    },
+    "2026-12-17-pm-4-openai-gpt-6-3-astra-pin-leak": {
+      "status": "skipped",
+      "title": "OpenAI's GPT-6.3 Astra Guessed Phone PINs Without Seeing Screen",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-17-pm",
+      "created": "2026-12-17T15:36:57.741497+05:30",
+      "leak": false,
+      "msg_id": 608
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-17-pm-1-apple-self-service-repair-india",
+      "what": "reel",
+      "at": "2026-12-17T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-17-pm-2-mapmyindia-mappls-world-3d-maps-launch",
+      "what": "image",
+      "at": "2026-12-17T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-17-pm-3-vivo-v80-fe-india-launch",
+      "what": "image",
+      "at": "2026-12-17T21:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-17T12:32:24.716109+05:30",
   "weekly": {
     "followers": 6,

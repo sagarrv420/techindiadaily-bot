@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SMARTPHONES",
+   "big": "Vivo V80 FE launched in India",
+   "mid": "Packed with a 7,000mAh battery 🔋",
+   "small": "Swipe for price and specs ➡️",
+   "foot": "Source: The Hindu, Gadgets 360",
+   "prompt": "Sleek modern smartphone on a clean surface in daylight",
+   "search": "smartphone product shot"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE SPECS",
+   "big": "ZEISS optics & 7000mAh battery",
+   "small": "• 6.59-inch 1.5K AMOLED 120Hz display\n• MediaTek Dimensity 7400 Turbo chip\n• 50MP Sony IMX766 ZEISS main camera\n• 7,000mAh battery with 90W charging\n• IP68 and IP69 dust & water rating",
+   "foot": "Source: The Hindu, Gadgets 360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Starts at ₹52,999 on Dec 23",
+   "mid": "Will you buy this new Vivo phone? 👇",
+   "small": "• ₹52,999 for the 8GB + 128GB variant\n• ₹59,999 for the 8GB + 256GB variant\n• Available from December 23, 2026\n• 4 OS upgrades and 6 years updates",
+   "foot": "Source: The Hindu, Gadgets 360",
+   "image": "none.png"
+  }
+ ]
+}

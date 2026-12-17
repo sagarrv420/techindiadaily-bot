@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "GPT-6.3 Astra guesses phone PINs",
+   "mid": "Found out without seeing the screen 🔓",
+   "small": "Swipe for test details and results ➡️",
+   "foot": "Source: Gadgets360, Android Authority",
+   "prompt": "A modern smartphone resting on a wooden desk with blurred background daylight",
+   "search": "smartphone on desk"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "How the audio-visual test worked",
+   "small": "• Tested by startup Intelligence on video clips\n• OpenAI GPT-6.3 Astra hit 4 out of 5 codes\n• Google Gemini 4 Neon got only 1 out of 5\n• Anthropic Claude Opus 5.5 got 0 right\n• Codes were 4-digit numeric random PINs",
+   "foot": "Source: Gadgets360, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "Behind the benchmark setup",
+   "small": "• Videos filmed on 2024 MacBook Pro webcam\n• Phone filmed from straight, left, and right\n• Models ranked top 10 codes in 1 response\n• Videos included audio of PIN inputs\n• Models used code execution for frames",
+   "foot": "Source: Gadgets360, Android Authority",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "India launch not announced",
+   "mid": "Could audio leaks bypass phone security? 👇",
+   "small": "• India price and launch not announced\n• Tests raise serious privacy concerns\n• Audio traces analyzed despite denials\n• Highlights audio vulnerability risks",
+   "foot": "Source: Gadgets360, Android Authority",
+   "image": "none.png"
+  }
+ ]
+}

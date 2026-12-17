@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "APPLE · INDIA",
+   "big": "Fix your iPhone yourself in India",
+   "mid": "Official Apple parts are here 🔧",
+   "small": "Swipe to see what you can buy.",
+   "foot": "17 Dec 2026",
+   "icon": "🔧",
+   "prompt": "A clean workshop bench with precision screwdrivers, suction cups, and open smartphone components under bright daylight, wide shot, no text",
+   "search": "smartphone repair tools workbench"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE PROGRAMME",
+   "big": "4",
+   "mid": "supported Apple device categories",
+   "small": "Apple now sells genuine parts, tools, and repair manuals for iPhone, iPad, Mac, and Studio Display directly via distributor Servify.",
+   "foot": "Source: Apple Newsroom",
+   "prompt": "A technician carefully aligning an electronic display screen on an assembly mat with precision tools, bright daytime workshop",
+   "search": "technician replacing phone screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA REACH",
+   "big": "70%+",
+   "mid": "Indians within 45 mins of repair",
+   "small": "Over 70% of Indian users are now within a 45-minute drive of an Apple Store or authorised service provider (company figures).",
+   "foot": "Source: Apple Newsroom",
+   "prompt": "Customers browsing modern technology products inside an expansive, brightly lit flagship store with glass panels, daytime",
+   "search": "modern electronics retail store"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "RETAIL EXPANSION",
+   "big": "7th",
+   "mid": "official Apple Store in India",
+   "small": "Apple opened its seventh store at Kukatpally in Hyderabad last week, alongside expanding genuine parts to local third-party repair shops.",
+   "foot": "Source: Livemint",
+   "prompt": "Exterior facade of a modern retail store in an Indian urban mall with glass doors and shoppers walking past in daylight",
+   "search": "modern glass storefront shopping"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you repair your own iPhone?",
+   "mid": "Yes 🛠️ or no 🙅‍♂️? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "A neat workbench with disassembled smartphone parts and precision tweezers laid out carefully in natural morning light",
+   "search": "smartphone components workbench"
+  }
+ ]
+}

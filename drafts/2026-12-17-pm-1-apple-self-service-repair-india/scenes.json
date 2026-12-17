@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Can you now repair your broken iPhone screen yourself in India?",
+  "kicker": "HOOK",
+  "fact": "Can you fix your own iPhone?",
+  "detail": "Self Service Repair arrives in India",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person holding a cracked mobile phone in an electronic repair shop, natural daylight, wide angle",
+  "search": "cracked smartphone screen",
+  "dur": 3.54
+ },
+ {
+  "line": "Apple just launched its official Self Service Repair programme nationwide this week.",
+  "kicker": "HOOK",
+  "fact": "Can you fix your own iPhone?",
+  "detail": "Self Service Repair arrives in India",
+  "card": "",
+  "card_source": "",
+  "prompt": "Neat electronic repair kit with screwdrivers and prying tools laid out on a clean wooden table, bright daylight",
+  "search": "electronics repair kit tools",
+  "dur": 4.91
+ },
+ {
+  "line": "Anyone can now order genuine components, manuals, and tools through Servify.",
+  "kicker": "GENUINE PARTS",
+  "fact": "Official parts on sale",
+  "detail": "Tools and manuals sold via Servify",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian electronics technician working on a disassembled smartphone using micro screwdrivers on an antistatic mat",
+  "search": "technician fixing smartphone",
+  "dur": 4.9
+ },
+ {
+  "line": "Independent Indian repair shops can also source official parts directly.",
+  "kicker": "GENUINE PARTS",
+  "fact": "Official parts on sale",
+  "detail": "Tools and manuals sold via Servify",
+  "card": "Apple launched its Self Service Repair and Genuine Parts Distributor programmes in India, covering iPhone, iPad, Mac, and Studio Display.",
+  "card_source": "Livemint",
+  "prompt": "A street-level Indian mobile repair shop counter with technicians repairing phones in daylight",
+  "search": "local phone repair shop",
+  "dur": 4.41
+ },
+ {
+  "line": "Genuine parts mean longer phone lifespan, but would you try DIY fixes?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you risk DIY repairs?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian person thoughtfully examining a smartphone at a desk with repair tools nearby, bright natural daylight",
+  "search": "person inspecting smartphone",
+  "dur": 4.7
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss India tech updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you risk DIY repairs?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A busy Indian city tech market street with people walking past electronics shops during a bright afternoon",
+  "search": "electronics market street",
+  "dur": 3.56
+ }
+]

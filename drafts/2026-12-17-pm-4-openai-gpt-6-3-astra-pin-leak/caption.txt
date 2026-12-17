@@ -1,0 +1,8 @@
+OpenAI GPT-6.3 Astra successfully guessed phone PINs without seeing screens in tests by startup Intelligence 🤖
+Tested by researcher John Fish using a 2024 MacBook Pro webcam, OpenAI hit 4 of 5 PINs while Google Gemini 4 Neon scored 1 and Anthropic Claude Opus 5.5 failed completely.
+Source: Gadgets360, Android Authority
+Would you trust AI near your phone passcode?
+Send this to a friend who uses voice assistants every day 📲
+Follow @techindiadaily so you never miss the India price and launch date 🔔
+
+#OpenAI #GPT63 #ArtificialIntelligence #TechNews #TechNewsIndia
