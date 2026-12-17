@@ -984,14 +984,17 @@
       }
     },
     "2026-12-17-pm-3-vivo-v80-fe-india-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Vivo V80 FE Launched in India with Dimensity Processor and Sony Sensor",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-17-pm",
       "created": "2026-12-17T15:35:14.708130+05:30",
       "leak": false,
-      "msg_id": 603
+      "msg_id": 603,
+      "links": {
+        "image": "https://www.instagram.com/p/DhDgjrzDZ7m/"
+      }
     },
     "2026-12-17-pm-4-openai-gpt-6-3-astra-pin-leak": {
       "status": "skipped",
@@ -1004,14 +1007,8 @@
       "msg_id": 608
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-17-pm-3-vivo-v80-fe-india-launch",
-      "what": "image",
-      "at": "2026-12-17T21:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-17T20:02:42.788917+05:30",
+  "queue": [],
+  "last_publish": "2026-12-17T21:02:36.499333+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
