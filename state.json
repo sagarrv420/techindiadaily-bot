@@ -945,24 +945,21 @@
       }
     },
     "2026-12-17-am-2-google-ftc-settlement-schools-ai": {
-      "status": "approved",
+      "status": "published",
       "title": "Google Settles FTC Privacy Claims for $1 Billion",
       "kind": "main",
       "rank": 2,
       "batch": "2026-12-17-am",
       "created": "2026-12-17T06:23:00.824413+05:30",
       "leak": false,
-      "msg_id": 585
+      "msg_id": 585,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhCmM0ahVbx/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-17-am-2-google-ftc-settlement-schools-ai",
-      "what": "reel",
-      "at": "2026-12-17T12:30:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-17T09:02:16.789058+05:30",
+  "queue": [],
+  "last_publish": "2026-12-17T12:32:24.716109+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
