@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "GOOGLE VIDS",
+   "big": "Google gives 25 free AI videos a month",
+   "mid": "Create videos with AI till Jan 31 🎬",
+   "small": "Swipe to see how to claim your free limit.",
+   "foot": "Source: Google Blog",
+   "icon": "🎬",
+   "prompt": "A modern creative studio setup with a sleek laptop showing a digital video project workspace, soft warm desk lighting, professional aesthetic",
+   "search": "video creator editing laptop"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE LIMIT",
+   "big": "25/mo",
+   "mid": "up from 4 free videos per month",
+   "small": "Google increased the free AI video generation limit for personal and Workspace accounts, giving 6x more free credits until January 31.",
+   "foot": "Source: Android Authority",
+   "prompt": "A clean shot of a digital workspace with a laptop screen displaying video tracks and timeline icons, brightly lit room",
+   "search": "digital video editing software"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE TECH",
+   "big": "Omni 2.1",
+   "mid": "powered by Gemini & Lyria 3.5",
+   "small": "Google Vids uses Omni 2.1 Flash and Lyria 3.5 AI models to turn plain text prompts into full video clips automatically.",
+   "foot": "Source: Google Blog",
+   "prompt": "A futuristic software interface visualization on a high resolution laptop display with glowing abstract waveform graphics",
+   "search": "ai visual computer interface"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "HOW TO USE",
+   "big": "vids.new",
+   "mid": "free on desktop till 31 Jan 2027",
+   "small": "Open vids.new on any desktop web browser and click Create AI videos to use your 25 free monthly video generations.",
+   "foot": "Source: Google Blog",
+   "prompt": "Hands typing on a minimalist laptop keyboard with a web browser displayed on screen, clean daylight environment",
+   "search": "web browser laptop screen"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will you try Google Vids for free?",
+   "mid": "Yes 🎬 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🎬",
+   "prompt": "A young Indian creator smiling in front of a laptop inside a brightly lit home studio space, natural morning daylight",
+   "search": "young creator smiling laptop"
+  }
+ ]
+}

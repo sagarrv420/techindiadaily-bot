@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Google just agreed to a massive one billion dollar settlement with the FTC.",
+  "kicker": "HOOK",
+  "fact": "1 billion dollar fine for Google?",
+  "detail": "Record COPPA child privacy penalty",
+  "card": "Google agreed to a $1 billion settlement with the FTC over putting Gemini AI on children's devices without consent.",
+  "card_source": "TechCrunch",
+  "prompt": "Wide view of a modern computer lab in a school with students working",
+  "search": "school computer lab students",
+  "dur": 4.52
+ },
+ {
+  "line": "That penalty shatters TikTok's previous four hundred million dollar record for privacy violations.",
+  "kicker": "THE PENALTY",
+  "fact": "Largest privacy penalty in history",
+  "detail": "Beats TikTok's $400M record",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close shot of a digital display showing security data in an office",
+  "search": "teacher explaining to students",
+  "dur": 5.76
+ },
+ {
+  "line": "And it forced Google to completely reverse its policy on school search tools.",
+  "kicker": "THE POLICY",
+  "fact": "Schools can disable AI features",
+  "detail": "AI Overviews can be removed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Teacher explaining a lesson to students in a bright modern classroom",
+  "search": "teacher explaining to students",
+  "dur": 4.52
+ },
+ {
+  "line": "Administrators can now turn off Gemini AI and keep only standard web search tabs.",
+  "kicker": "THE CONTROLS",
+  "fact": "Standard web search returns",
+  "detail": "Family Link parental controls",
+  "card": "Schools and parents can remove AI Overviews and Lens, leaving standard web, image, and news tabs.",
+  "card_source": "The Verge",
+  "prompt": "Student browsing a clean web browser page on a classroom computer",
+  "search": "student using web browser",
+  "dur": 5.64
+ },
+ {
+  "line": "That is a huge win for parents fighting forced artificial intelligence in classrooms.",
+  "kicker": "OUR TAKE",
+  "fact": "A major win for parents",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Parents walking with children outside a modern school building",
+  "search": "parents children outside school",
+  "dur": 4.88
+ },
+ {
+  "line": "Would you disable AI on your child's school computer? Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "A major win for parents",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of a sunny green school campus with children playing",
+  "search": "school playground sunny day",
+  "dur": 7.19
+ }
+]

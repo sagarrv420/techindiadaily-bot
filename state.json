@@ -930,9 +930,40 @@
       "links": {
         "image": "https://www.instagram.com/p/DhBCnMvD4_y/"
       }
+    },
+    "2026-12-17-am-1-google-vids-25-free-ai-videos": {
+      "status": "approved",
+      "title": "Google Increases Free Monthly AI Video Limit in Google Vids to 25 Until January 31",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-17-am",
+      "created": "2026-12-17T06:19:05.659009+05:30",
+      "leak": false,
+      "msg_id": 583
+    },
+    "2026-12-17-am-2-google-ftc-settlement-schools-ai": {
+      "status": "approved",
+      "title": "Google Settles FTC Privacy Claims for $1 Billion",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-17-am",
+      "created": "2026-12-17T06:23:00.824413+05:30",
+      "leak": false,
+      "msg_id": 585
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-17-am-1-google-vids-25-free-ai-videos",
+      "what": "reel",
+      "at": "2026-12-17T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-17-am-2-google-ftc-settlement-schools-ai",
+      "what": "reel",
+      "at": "2026-12-17T12:30:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-16T22:02:21.472289+05:30",
   "weekly": {
     "followers": 6,

@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "BIG TECH · POLICY",
+   "big": "$1 billion to settle child privacy claims",
+   "mid": "Google's massive FTC penalty ⚖️",
+   "small": "Swipe to see what changes for schools.",
+   "foot": "16 Dec 2026",
+   "prompt": "Wide shot of a modern brightly lit classroom with computers and students sitting at desks, daylight",
+   "search": "school children using computers"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE SETTLEMENT",
+   "big": "$1 Billion",
+   "mid": "paid by Google to the US FTC",
+   "small": "Google agreed to the record payout after accusations of rolling out Gemini AI to children under 13 without parental consent.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Wide shot of a corporate office building exterior with glass windows, clear daytime sky",
+   "search": "corporate headquarters building exterior"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "RECORD PENALTY",
+   "big": "#1",
+   "mid": "largest COPPA penalty in history",
+   "small": "The billion-dollar payout easily beats TikTok's previous $400 million record for violating children's online privacy laws.",
+   "foot": "Source: Android Authority",
+   "prompt": "Close shot of a digital tablet screen displaying charts in a brightly lit office",
+   "search": "digital tablet screen analytics"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE POLICY",
+   "big": "Off",
+   "mid": "schools can now turn off AI search",
+   "small": "Google reversed its rule and will let K-12 administrators remove AI Overviews and Gemini, leaving only standard web search tabs.",
+   "foot": "Source: The Verge",
+   "prompt": "Wide view of students sitting together in a library reading books, natural daylight",
+   "search": "students studying in library"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Should schools ban AI search?",
+   "mid": "Yes 🏫 or no 🤖 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Peaceful sunny school courtyard with trees and green grass, wide cinematic view",
+   "search": "empty school hallway daylight"
+  }
+ ]
+}

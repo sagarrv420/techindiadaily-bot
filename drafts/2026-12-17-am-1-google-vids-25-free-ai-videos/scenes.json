@@ -1,0 +1,90 @@
+[
+ {
+  "line": "6x free AI videos from Google?",
+  "kicker": "HOOK",
+  "fact": "25 free AI videos a month",
+  "detail": "Limit raised from 4 to 25 videos per month",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a digital media workspace with a open laptop showing video timeline tracks, modern room lighting",
+  "search": "smartphone beside laptop desk",
+  "dur": 2.45
+ },
+ {
+  "line": "Google just raised its free AI video limit to 25 monthly.",
+  "kicker": "HOOK",
+  "fact": "25 free AI videos a month",
+  "detail": "Limit raised from 4 to 25 videos per month",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a digital media workspace with a open laptop showing video timeline tracks, modern room lighting",
+  "search": "video editor timeline software",
+  "dur": 4.19
+ },
+ {
+  "line": "That is six times normal, but only until January 31st.",
+  "kicker": "HOOK",
+  "fact": "25 free AI videos a month",
+  "detail": "6x increase available for 46 days",
+  "card": "",
+  "card_source": "",
+  "prompt": "A desk setup showing a digital calendar display on a computer screen, clean daylight studio",
+  "search": "person using laptop computer",
+  "dur": 4.37
+ },
+ {
+  "line": "All personal Google accounts get this free deal without paying.",
+  "kicker": "THE OFFER",
+  "fact": "Free until Jan 31",
+  "detail": "Available for personal and Workspace accounts",
+  "card": "Google has temporarily increased the monthly video generation cap in Google Vids to 25 videos at no cost through January 31, 2027.",
+  "card_source": "Google Blog",
+  "prompt": "An Indian student working on a laptop at a clean study desk in daylight",
+  "search": "person using laptop computer",
+  "dur": 3.63
+ },
+ {
+  "line": "It runs on Google's Omni 2.1 Flash and Lyria 3.5 models.",
+  "kicker": "THE SPECS",
+  "fact": "Powered by Gemini & Lyria",
+  "detail": "Uses Omni 2.1 Flash and Lyria 3.5 models",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern laptop screen showing complex video creation controls and AI prompt box, bright ambient lights",
+  "search": "computer video project screen",
+  "dur": 4.9
+ },
+ {
+  "line": "You can start creating by visiting vids dot new on desktop.",
+  "kicker": "HOW TO ACCESS",
+  "fact": "Access at vids.new",
+  "detail": "Desktop browser only via Create AI videos",
+  "card": "Users can access the tool on desktop by opening vids.new and clicking Create AI videos.",
+  "card_source": "Android Authority",
+  "prompt": "Close-up of hands typing a web address into a desktop browser address bar, bright morning studio light",
+  "search": "video editor timeline software",
+  "dur": 3.58
+ },
+ {
+  "line": "Will you test Google Vids before the free offer ends?",
+  "kicker": "OUR TAKE",
+  "fact": "Will you try Google Vids?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian content creator reviewing video edits on a laptop in a daylight studio, natural smile",
+  "search": "video editor timeline software",
+  "dur": 2.92
+ },
+ {
+  "line": "Follow Techiee India Daily, we will share every free AI deal.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you try Google Vids?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A smartphone resting beside a laptop on a wooden desk showing a notification icon, warm daylight",
+  "search": "smartphone beside laptop desk",
+  "dur": 3.95
+ }
+]
