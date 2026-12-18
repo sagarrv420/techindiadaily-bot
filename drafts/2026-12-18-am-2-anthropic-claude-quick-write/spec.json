@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI · CLAUDE",
+   "big": "Dictate into any app with Claude's new shortcut",
+   "mid": "Anthropic's big update 🎙️",
+   "small": "Swipe to see what's new.",
+   "foot": "17 Dec 2026",
+   "prompt": "Person speaking into a microphone headset while typing on a modern laptop computer, brightly lit creative office, wide shot",
+   "search": "person typing laptop office"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "QUICK WRITE",
+   "big": "60",
+   "mid": "languages supported for dictation",
+   "small": "Anthropic expanded dictation support from 23 to 60 languages on Windows, Mac, and Linux desktop apps.",
+   "foot": "Source: The Verge",
+   "prompt": "Close-up of fingers typing on a mechanical keyboard with soft natural light streaming through a window, clean desk",
+   "search": "typing mechanical keyboard"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "LIVE TRANSLATION",
+   "big": "50",
+   "mid": "languages for voice mode",
+   "small": "Plus a new live spoken translation beta for iOS and Android, letting two people share one phone to talk.",
+   "foot": "Source: Engadget",
+   "prompt": "Two diverse colleagues talking and smiling while looking at a smartphone screen together in a bright cafe, wide shot",
+   "search": "people talking smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "PRIVACY",
+   "big": "0",
+   "mid": "screenshots or audio stored",
+   "small": "Anthropic states Quick Write listens only while the key is held and does not use dictated text to train AI models.",
+   "foot": "Source: Economic Times (company figures)",
+   "prompt": "Security lock icon glowing softly on a sleek computer monitor screen in a modern workspace, natural lighting",
+   "search": "computer screen security lock"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will you use voice dictation for your daily work?",
+   "mid": "Yes 🎙️ or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Person sitting at a wooden desk with a laptop and coffee cup, warm morning sunlight, peaceful workspace, wide angle",
+   "search": "person working laptop"
+  }
+ ]
+}

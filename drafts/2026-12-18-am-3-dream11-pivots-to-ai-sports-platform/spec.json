@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI SPORTS",
+   "big": "Dream11 pivots to AI sports platform",
+   "mid": "After real-money gaming ban 🏏",
+   "small": "Swipe for new launch date & details",
+   "foot": "Source: YourStory, Inc42",
+   "prompt": "A sunny view of a modern sports stadium full of cheering fans during a cricket match, daylight wide shot",
+   "search": "cricket stadium fans daylight"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "New AI model in Jan 2027",
+   "small": "• Gaming Act 2025 banned real-money contests\n• 2025 ban wiped 95% of revenue overnight\n• Re-launching in mid-Jan 2027 for creators\n• Reached 300 million total users in Aug 2026\n• Failed Twitch-like watch model shut down",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "Exec shifts & shutdown apps",
+   "small": "• Vaibhav Kokal became Dream11 CEO in Aug 2026\n• Harsh Jain stays CEO of parent Dream Sports\n• Shut down Dream Money & AI app Dream Play\n• Still runs FanCode, DreamStreet & Horizon",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHY IT MATTERS",
+   "big": "Relaunching in Jan 2027",
+   "mid": "Will you try the new Dream11? 👇",
+   "small": "• Paid fantasy gaming stays banned in India\n• India pricing is not announced yet\n• Shift targets sports fans & content creators",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  }
+ ]
+}

@@ -1,452 +1,4 @@
 {
- "https://news.samsung.com/global/samsung-advances-ai-ran-in-korea-on-the-road-to-6g": {
-  "title": "Samsung Advances AI RAN in Korea on the Road to 6G",
-  "source": "Samsung Newsroom",
-  "official": true,
-  "summary": "Samsung Electronics today announced progress in its AI RAN collaborations with KT and SK Telecom in Korea, moving from project kick-off to on-site network deployment and validation on the path to AI-n",
-  "when": "2026-12-09T10:01:19.485243+00:00"
- },
- "https://9to5mac.com/2026/12/09/openai-is-testing-a-chatgpt-feature-for-people-who-avoid-phone-calls/": {
-  "title": "OpenAI is testing a ChatGPT feature for people who avoid phone calls",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "For some people, making a phone call is the last thing they want to do with their iPhone. ChatGPT’s latest feature being tested will be a gift for both the perpetually busy and the phone call-averse c",
-  "when": "2026-12-09T23:50:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/gemini-4-notebook/": {
-  "title": "Gemini Notebook getting Gemini 4 upgrade, toggle to fully disable web search",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "Gemini 4 models are coming to Gemini Notebook, and Google today detailed what to expect from these updates. more…",
-  "when": "2026-12-09T23:38:15.356707+00:00"
- },
- "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations": {
-  "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-  "source": "The Verge",
-  "official": false,
-  "summary": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and paus",
-  "when": "2026-12-09T23:20:15.356707+00:00"
- },
- "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/": {
-  "title": "Missouri senator proposes a one-year moratorium on AI data center construction",
-  "source": "Engadget",
-  "official": false,
-  "summary": "It's the first Republican-led federal proposal to limit new data center builds.",
-  "when": "2026-12-09T23:20:15.356707+00:00"
- },
- "https://9to5mac.com/2026/12/09/judge-orders-ex-apple-executive-to-revisit-his-handling-of-600-files-in-openai-lawsuit/": {
-  "title": "Judge orders ex-Apple executive to revisit his handling of 600 files in OpenAI lawsuit",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "Judge Edward J. Davila has ordered former Apple executive Tang Tan to review a list of 600 files identified by Apple and provide a more detailed account of what happened to them after he left the comp",
-  "when": "2026-12-09T23:14:15.356707+00:00"
- },
- "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/": {
-  "title": "Raising the bar on quality in Gemini Notebook",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Learn about the upgrades across Gemini Notebook chat to make complex research sharper, faster, and easier to control",
-  "when": "2026-12-09T23:02:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/google-ai-ultra-gemini-agents/": {
-  "title": "Google letting AI Ultra subscribers use Gemini 4 in other coding agents",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "Google today announced a pilot program to let AI Ultra subscribers “use their personal plan to access Gemini 4 models directly inside eligible third-party coding tools and agents.” more…",
-  "when": "2026-12-09T22:56:15.356707+00:00"
- },
- "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/": {
-  "title": "Try your Google AI Ultra plan in eligible coding agents",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.",
-  "when": "2026-12-09T22:32:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/": {
-  "title": "Former product chief at X launches trust infrastructure startup called Foil",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life.",
-  "when": "2026-12-09T22:26:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/": {
-  "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.",
-  "when": "2026-12-09T22:20:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/": {
-  "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year.",
-  "when": "2026-12-09T21:50:15.356707+00:00"
- },
- "https://9to5mac.com/2026/12/09/report-app-store-could-see-nearly-3-million-new-apps-in-2027/": {
-  "title": "Report: App Store could see nearly 3 million new apps in 2027",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "In a report with predictions for 2027, Sensor Tower forecasts that AI coding tools will drive an unprecedented boom in mobile app releases. Here are the details. more…",
-  "when": "2026-12-09T21:50:15.356707+00:00"
- },
- "https://9to5mac.com/2026/12/09/daily-december-9-2026/": {
-  "title": "9to5Mac Daily: December 9, 2026 – Robot HomeView rumors, macOS 27.3",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "Listen to a recap of the top stories of the day from 9to5Mac . 9to5Mac Daily is available on iTunes and Apple’s Podcasts app , Stitcher , TuneIn , Google Play , or through our dedicated RSS feed for O",
-  "when": "2026-12-09T21:50:15.356707+00:00"
- },
- "https://www.androidauthority.com/gemini-top-free-iphone-apps-3744784/": {
-  "title": "Gemini climbs to number 2 spot on Apple’s top downloads of 2026 as Siri frustration lingers",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Gemini joins three other Google apps in the top 10.",
-  "when": "2026-12-09T21:26:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/": {
-  "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world.",
-  "when": "2026-12-09T21:20:15.356707+00:00"
- },
- "https://www.engadget.com/2341499/meta-faces-uk-antitrust-investigation-over-blocking-third-party-ai-agents-from-whatsapp/": {
-  "title": "Meta faces UK antitrust investigation over blocking third-party AI agents from WhatsApp",
-  "source": "Engadget",
-  "official": false,
-  "summary": "The CMA might force the company to let rival AI agents run on the app at least until the investigation wraps up.",
-  "when": "2026-12-09T21:08:15.356707+00:00"
- },
- "https://www.theverge.com/report/1053267/trump-grift-huang-market-manipulation-nvidia": {
-  "title": "Just how shady is Trump’s Nvidia stock?",
-  "source": "The Verge",
-  "official": false,
-  "summary": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia - and so, likely, did President Donald Trump's portfolio. Trump reportedly faced up to $104 m",
-  "when": "2026-12-09T21:02:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/": {
-  "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Republican lawmakers may face more constituent pressure after the midterm elections proved how unpopular data centers are among voters.",
-  "when": "2026-12-09T20:50:15.356707+00:00"
- },
- "https://www.engadget.com/2341471/chatgpt-promised-tumbler-ridge-shooter-notoriety-for-mass-killing-in-a-disturbing-novella/": {
-  "title": "ChatGPT promised Tumbler Ridge shooter notoriety for mass killing in a disturbing novella",
-  "source": "Engadget",
-  "official": false,
-  "summary": "In one exchange, the chatbot generated a story chronicling the aftermath of a mall shooting.",
-  "when": "2026-12-09T20:50:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/": {
-  "title": "AI’s Jevons paradox may be losing steam",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks.",
-  "when": "2026-12-09T20:02:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/google-home-update-gemini-memory-live-video-errors/": {
-  "title": "New Google Home update fixes ‘Live video unavailable’ errors, lets Gemini remember your dog’s name",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "The latest Google Home update is now rolling out with more Gemini, Nest, and app updates, with two notable inclusions being saved information in Gemini as well as fixes for the all-too-common “Live vi",
-  "when": "2026-12-09T20:02:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/": {
-  "title": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "After raising $750 million in seven months, Exa, the search engine for AI agents, now says it's new mission is \"to organize all of the world’s information\" much like Google's mission in its early days",
-  "when": "2026-12-09T19:14:15.356707+00:00"
- },
- "https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/": {
-  "title": "Anthropic launches Explore for sharing Claude creations, claim your username",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "Anthropic today introduced Explore, a new page for finding tools other people have made with Claude. The idea is to help teams reuse useful dashboards, calculators, and task trackers instead of buildi",
-  "when": "2026-12-09T19:14:15.356707+00:00"
- },
- "https://www.engadget.com/2341269/americans-have-majorly-soured-on-ai-this-year-pew-poll-finds/": {
-  "title": "Americans have majorly soured on AI this year, Pew poll finds",
-  "source": "Engadget",
-  "official": false,
-  "summary": "People are especially wary of its impact on the news and on human relationships.",
-  "when": "2026-12-09T19:08:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/": {
-  "title": "Claude’s new explore page will let you find artifacts created by your colleagues",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Anthropic is also releasing a curated page of public artifacts.",
-  "when": "2026-12-09T19:02:15.356707+00:00"
- },
- "https://www.livemint.com/technology/ecb-reviews-banks-readiness-for-ai-quantum-era-encryption-risks-11796842870906.html": {
-  "title": "ECB reviews banks readiness for AI, quantum-era encryption risks",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "ECB-BANKS-CYBERSECURITY:ECB reviews banks' readiness for AI, quantum-era encryption ris",
-  "when": "2026-12-09T19:02:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/gemini-side-panel-chat/": {
-  "title": "Gemini app streamlines side panel, getting new ‘Live’ icon & ‘Search Google’ tool",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "Besides the new Nano Banana 3 image editor , the Gemini app is getting a handful of tweaks this week. more…",
-  "when": "2026-12-09T18:50:15.356707+00:00"
- },
- "https://openai.com/index/violence-interventions-in-chatgpt": {
-  "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
-  "when": "2026-12-09T18:02:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/": {
-  "title": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "The expansion will put Muse in front of more people in a format that already feels familiar to them — a messaging app — rather than requiring them to download a separate application just to run the AI",
-  "when": "2026-12-09T17:50:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/": {
-  "title": "ChatGPT is once again Apple’s most downloaded free iPhone app in the US",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "ChatGPT was followed by Google Gemini, TikTok, WhatsApp, Google, Threads, YouTube, Instagram, Gmail, and CapCut.",
-  "when": "2026-12-09T17:50:15.356707+00:00"
- },
- "https://news.samsung.com/in/indian-creators-demonstrate-how-ai-can-go-beyond-technology-to-become-a-meaningful-part-of-everyday-life": {
-  "title": "Indian Creators Demonstrate How Bespoke AI is a Meaningful Part of their Everyday Life",
-  "source": "Samsung Newsroom India",
-  "official": true,
-  "summary": "What do you think makes technology truly meaningful to consumers: the innovation itself, or how people experience it in their everyday lives? At Samsung, we believe it’s both. And with Samsung Bespoke",
-  "when": "2026-12-09T17:38:15.356707+00:00"
- },
- "https://www.thehindu.com/news/international/us-house-to-consider-bill-with-new-china-tech-curbs-amid-nvidia-scanda/article71796964.ece": {
-  "title": "U.S. House to consider Bill with new China tech curbs amid Nvidia scandal",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "China’s Foreign Ministry expressed opposition on December 9 to the inclusion of ‘negative China-related content’ ⁠in the defence Bill, saying China would defend its national sovereignty, security and ",
-  "when": "2026-12-09T17:26:15.356707+00:00"
- },
- "https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/": {
-  "title": "Partnering with scientists and clinicians to advance cancer research",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "How researchers and clinicians use Google’s AI tools to study tumor DNA, explore earlier detection, and tackle treatment resistance.",
-  "when": "2026-12-09T17:02:15.356707+00:00"
- },
- "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/": {
-  "title": "We’re co-designing an AI research assistant for policymakers.",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.",
-  "when": "2026-12-09T17:02:15.356707+00:00"
- },
- "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/": {
-  "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Google DeepMind and Cancer Research UK launch a data science fellowship to build agentic AI tools for cancer research. Get the details.",
-  "when": "2026-12-09T17:02:15.356707+00:00"
- },
- "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/": {
-  "title": "7 ways to take the stress out of wedding planning with Gemini",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Let Gemini take the stress out of wedding planning. Here's how to hand off the busywork, from venue research to the seating chart.",
-  "when": "2026-12-09T17:02:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/": {
-  "title": "Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Hercules, backed by General Catalyst and a16z, aims to help businesses replace off-the-shelf software with AI-generated custom applications.",
-  "when": "2026-12-09T17:02:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/deals-google-pixel-11-pro-echo-dot-max-omnibook-pc/": {
-  "title": "Deals: Google Pixel 11 Pro XL up to $520 off, Echo Dot Max smart speaker 57% off, OmniBook Copilot+ PC $450 off, more",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "As the Amazon 2026 Holiday Sale rolls on with the new Android Alexa Tablets back down at $130 all-time lows and Pixel Watch 5 at $100 off , we are also tracking a new all-time low 1TB Google Pixel 11 ",
-  "when": "2026-12-09T16:44:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/sequoia-backed-astrocade-bets-ai-generated-games-can-hook-you-but-roblox-and-google-are-building-rivals/": {
-  "title": "Sequoia-backed Astrocade bets AI-generated games can hook you, but Roblox and Google are building rivals",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Astrocade, a Sequoia-backed startup that lets anyone make a video game by typing a description, says it has tripled to 15 million monthly users and quietly raised another $60 million, but it still has",
-  "when": "2026-12-09T16:32:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/billionaire-investor-chamath-palihapitiya-is-betting-arizona-will-be-the-next-ai-data-center-hotspot/": {
-  "title": "Billionaire investor Chamath Palihapitiya is betting Arizona will be the next AI data center hotspot",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Chamath Palihapitiya and Anita Verma-Lallian are betting hundreds of millions on Arizona becoming the next AI infrastructure hub, as power constraints and community opposition threaten data center dev",
-  "when": "2026-12-09T16:32:15.356707+00:00"
- },
- "https://www.androidauthority.com/bee-frontier-deal-3744709/": {
-  "title": "Amazon’s Bee Frontier AI wearable is 30% off right now",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Save $22.50 on the Bee Frontier, Amazon's wearable that turns your conversations into summaries and reminders.",
-  "when": "2026-12-09T16:14:15.356707+00:00"
- },
- "https://openai.com/index/mazda-openai-automotive-design-astra": {
-  "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
-  "when": "2026-12-09T16:02:15.356707+00:00"
- },
- "https://www.androidauthority.com/onoayo-ono5-pro-2-0-projector-amazon-deal-3744699/": {
-  "title": "Save $197 on the ONOAYO ONO5 Pro 2.0 for backyard movie nights",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "The ONOAYO ONO5 Pro 2.0 projector is 40% off on Amazon, with Netflix built in and AI auto focus for quick setup.",
-  "when": "2026-12-09T15:38:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/": {
-  "title": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "The YC-backed startup lets AI agents sign themselves up for phone numbers and communicate across multiple messaging platforms.",
-  "when": "2026-12-09T15:26:15.356707+00:00"
- },
- "https://inc42.com/buzz/curium-raises-9-mn-to-aid-brands-improve-their-visibility-on-ai-platforms/": {
-  "title": "Curium Raises $9 Mn To Aid Brands Improve Their Visibility On AI Platforms",
-  "source": "Inc42",
-  "official": false,
-  "summary": "AI startup Curium has emerged from stealth and announced a fund raise of $9 Mn (₹83.3 Cr) in a seed…",
-  "when": "2026-12-09T15:02:15.356707+00:00"
- },
- "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners": {
-  "title": "GEO AI startup Curium raises $9M led by General Catalyst and Nexus Venture Partners",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Curium will use the funding to advance its content optimisation technology and expand its team.",
-  "when": "2026-12-09T15:02:15.356707+00:00"
- },
- "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/": {
-  "title": "Bringing the Gemini agent to businesses everywhere",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "The Gemini agent can answer questions, do knowledge work, and generate code from a single prompt box.",
-  "when": "2026-12-09T14:32:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/": {
-  "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Google has launched its own breed of cute little AI helpers.",
-  "when": "2026-12-09T14:32:15.356707+00:00"
- },
- "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/": {
-  "title": "‘Gemini agent’ and ‘minis’ for business are coming to Google Workspace",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "Google Cloud in October announced “Gemini agent” as a universal enterprise agent. After customer testing, it’s now seeing a global rollout, including to Google Workspace, alongside new features. more…",
-  "when": "2026-12-09T14:32:15.356707+00:00"
- },
- "https://www.androidauthority.com/gemini-agents-minis-google-workspace-3744493/": {
-  "title": "Gemini can now build its own mini agents for Gmail, Docs, and Chat",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Google's agents are coming to everyone, and they have their own corporate identity.",
-  "when": "2026-12-09T14:32:15.356707+00:00"
- },
- "https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/": {
-  "title": "This tiny pink gadget from Amazon listened to my conversations for four days, and everyone else’s, too",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Amazon's Bee Eclipse is an always-on AI device that continues a troubling onslaught of gadgets that threaten privacy.",
-  "when": "2026-12-09T14:02:15.356707+00:00"
- },
- "https://www.engadget.com/2340613/bee-eclipse-review-ai-note-taker-with-room-to-improve/": {
-  "title": "Bee Eclipse review: A $100 AI note-taker with lots of room for improvement",
-  "source": "Engadget",
-  "official": false,
-  "summary": "Setting aside privacy and social contract concerns, for the generated summaries and suggested actions to be useful, the transcriptions must first be good.",
-  "when": "2026-12-09T14:02:15.356707+00:00"
- },
- "https://www.engadget.com/2340213/rivian-ai-autonomous-driving-live-blog-point-to-point-news/": {
-  "title": "Rivian AI and Autonomy Day 2026: Live updates on the Uber D2 robotaxi, new interface and Point to Point",
-  "source": "Engadget",
-  "official": false,
-  "summary": "Expect updates on the company's Point to Point system.",
-  "when": "2026-12-09T14:02:15.356707+00:00"
- },
- "https://www.gsmarena.com/more_details_about_apples_upcoming_robotic_homeview_have_emerged_today-news-75826.php": {
-  "title": "More details about Apple's upcoming robotic HomeView have emerged",
-  "source": "GSMArena",
-  "official": false,
-  "summary": "Apple launched the HomeView in October after a reported two-year delay due to issues with the company's AI software, and now the usually reliable Mark Gurman reiterates that the company is working on ",
-  "when": "2026-12-09T13:20:15.356707+00:00"
- },
- "https://www.livemint.com/technology/tech-news/exclusive-pebble-to-begin-smart-glasses-manufacturing-in-india-next-month-reveals-co-founder-komal-agarwal-11796815806814.html": {
-  "title": "Exclusive: Pebble to begin smart glasses manufacturing in India next month, reveals co-founder Komal Agarwal",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Pebble is targeting nearly 200% revenue growth in FY27, aiming to reach ₹150 crore as it expands its AI-powered wearables, smart rings and premium home audio portfolio.",
-  "when": "2026-12-09T11:38:15.356707+00:00"
- },
- "https://analyticsindiamag.com/ai-features/how-vc-funds-changed-their-investment-strategies-in-2026-1": {
-  "title": "What India’s VCs Really Wanted From AI Startups in 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "In the first nine months of 2026, Indian AI companies raised $1.6 billion, almost double the $822 million raised during the same period last year. Yet, the",
-  "when": "2026-12-09T11:32:15.356707+00:00"
- },
- "https://www.gadgets360.com/ai/news/google-nano-banana-3-ai-image-model-more-controls-transparent-backgrounds-character-consistency-availability-capabilities-features-12439586": {
-  "title": "Google Nano Banana 3 Launched With With Enhanced Character Consistency, High-Quality Multi-Turn Edits, and More",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Google introduced Nano Banana 3 as its latest image model on Tuesday. The tech giant has started rolling out the tool. Nano Banana 3 is available to all users in the Gemini app, Google Search, and Gem",
-  "when": "2026-12-09T11:14:15.356707+00:00"
- },
- "https://startuptalky.com/news/samsung-to-buy-modexus-solutions/": {
-  "title": "Samsung to Buy Modexus Solutions in $14.5 Billion Deal to Expand AI Infrastructure",
-  "source": "StartupTalky",
-  "official": false,
-  "summary": "In a huge push into AI data center infrastructure, Samsung Electronics plans to acquire US cooling systems firm Modexus Solutions for about $14.5 billion. The deal is slated to close by mid-2027 and w",
-  "when": "2026-12-09T11:02:15.356707+00:00"
- },
- "https://indianstartupnews.com/news/shravin-bharti-mittals-unbound-closes-200-million-fund-iii-to-lead-ai-and-fintech-rounds-in-india-us-12880707": {
-  "title": "Shravin Bharti Mittal's Unbound closes $200 million Fund III to lead AI and fintech rounds in India, US",
-  "source": "Indian Startup News",
-  "official": false,
-  "summary": "Unbound, the growth equity firm founded by Shravin Bharti Mittal, has closed its third fund at $200 million to lead growth-stage rounds in enterprise AI and fintech companies, mainly in India and the ",
-  "when": "2026-12-09T10:56:15.356707+00:00"
- },
- "https://inc42.com/buzz/cloned-voices-lost-royalties-artists-seek-more-from-youtubes-ai-crackdown/": {
-  "title": "Cloned Voices, Lost Royalties: Artists Seek More From YouTube’s AI Crackdown",
-  "source": "Inc42",
-  "official": false,
-  "summary": "YouTube’s decision to exclude fully AI-generated songs from music subscription payouts has won support from musicians. But independent artists say…",
-  "when": "2026-12-09T10:20:15.356707+00:00"
- },
- "https://analyticsindiamag.com/ai-news/bhashini-signs-mou-with-lic-to-bring-indic-language-ai-to-insurance": {
-  "title": "BHASHINI Partners With LIC to Bring Indic Language AI to Insurance",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "The Digital India BHASHINI Division will explore speech and translation technologies across LIC's platforms to reduce language barriers in insurance.",
-  "when": "2026-12-09T10:20:15.356707+00:00"
- },
- "https://analyticsindiamag.com/ai-news/tcs-selected-to-build-ai-powered-digital-platform-for-bis": {
-  "title": "TCS Selected to Build BIS' AI-Powered Digital Portal",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "The project will consolidate certification, hallmarking, and laboratory services onto a common system expected to serve nearly 7.5 lakh users.",
-  "when": "2026-12-09T10:02:15.356707+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/lava-bold-n4-5g-n4-pro-price-india-launch-availability-specifications-features-12438793": {
-  "title": "Lava Bold N4 5G With Vayu AI, Bold N4 Pro With 7,000mAh Battery Launched in India: Price, Features",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Both Lava phones share an HD+ screen, 4GB RAM, 64GB storage and 18W charging, but differ in display refresh rate, chipset and battery capacity. The Bold N4 5G adds Vayu AI with support for more than 1",
-  "when": "2026-12-09T09:50:15.356707+00:00"
- },
  "https://analyticsindiamag.com/ai-features/freshers-got-a-smaller-share-of-gcc-jobs-in-2026": {
   "title": "GCCs Cut Entry-Level Job Ads by More Than a Third in 2026, Leaving Freshers Fewer Ways In",
   "source": "Analytics India Mag",
@@ -824,13 +376,6 @@
   "official": false,
   "summary": "Best Buy announced yesterday that it is adding new “dedicated in-store spaces” for hardware with Google Gemini. more…",
   "when": "2026-12-10T00:37:26.400309+00:00"
- },
- "https://yourstory.com/2026/12/oolka-raises-45-million-series-b-led-by-bessemer-venture-partners": {
-  "title": "Oolka raises $45M in Series B led by Bessemer Venture Partners",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Oolka said it will use the funding to enhance its AI agent for credit and personal finance, expand its reach across India, and hire AI research and engineering talent.",
-  "when": "2026-12-10T00:31:26.400309+00:00"
  },
  "https://9to5mac.com/2026/12/10/youll-soon-be-vibe-coding-too-whether-you-know-it-or-not/": {
   "title": "You’ll soon be vibe coding too, whether you know it or not",
@@ -4793,5 +4338,453 @@
   "official": true,
   "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
   "when": "2026-12-17T00:02:28.299030+00:00"
+ },
+ "https://news.samsung.com/global/samsung-and-nvidia-collaborate-to-bring-hdr10-gaming-to-nvidia-geforce-now": {
+  "title": "Samsung and NVIDIA Collaborate To Bring HDR10+ GAMING to NVIDIA GeForce NOW",
+  "source": "Samsung Newsroom",
+  "official": true,
+  "summary": "Samsung Electronics today announced a collaboration with NVIDIA to bring HDR10+ GAMING and HDR10+ ADAPTIVE to NVIDIA GeForce NOW, with plans to launch in the first half of 2027. GeForce NOW is NVIDIA’",
+  "when": "2026-12-18T08:02:39.545052+00:00"
+ },
+ "https://www.engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says/": {
+  "title": "Google knew schools and parents wouldn't like Gemini being forced on kids, report says",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Parents told the company in 2023 they were worried about the effect AI could have on their kids.",
+  "when": "2026-12-18T00:08:39.545052+00:00"
+ },
+ "https://www.theverge.com/tech/1058720/dreame-cancels-ces-2027-booth-reported-financial-trouble": {
+  "title": "Dreame drops out of CES 2027 amid signs of financial trouble",
+  "source": "The Verge",
+  "official": false,
+  "summary": "At CES this year, a Dreame PR representative told me the company had just signed the agreement for CES 2027 and would have the biggest booth in CES history. Fast forward 11 months, and the robot vacuu",
+  "when": "2026-12-17T23:02:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/": {
+  "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+  "when": "2026-12-17T22:14:39.545052+00:00"
+ },
+ "https://www.gsmarena.com/google_will_pay_record_1_billion_to_settle_ftc_childrens_privacy_case_over_gemini-news-75961.php": {
+  "title": "Google will pay record $1 billion to settle FTC children's privacy case over Gemini",
+  "source": "GSMArena",
+  "official": false,
+  "summary": "Last month, Google said schools that wanted Google Search for students would have to accept its AI features too, because Search and AI were \"deeply integrated\". Now, following an agreement with the US",
+  "when": "2026-12-17T22:02:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/": {
+  "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "\"You realize how crazy this is,\" one Senator told Commerce Secretary Howard Lutnick, after Lutnick said that he knows of no way in which Nvidia Jensen Huang put national security at risk.",
+  "when": "2026-12-17T20:50:39.545052+00:00"
+ },
+ "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/": {
+  "title": "What we learned from Howard Lutnick's Senate testimony on NVIDIA",
+  "source": "Engadget",
+  "official": false,
+  "summary": "During a combative hearing, the Commerce Secretary repeatedly blamed others in the Trump Administration.",
+  "when": "2026-12-17T20:50:39.545052+00:00"
+ },
+ "https://9to5google.com/2026/12/17/google-will-soon-let-parents-and-schools-block-ai-in-search/": {
+  "title": "Google will soon let parents and schools block AI in search",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Google is rolling back previous restrictions as part of a $1 billion settlement with the FTC and adopting an optional Guided Learning AI mode instead. more…",
+  "when": "2026-12-17T20:26:39.545052+00:00"
+ },
+ "https://www.engadget.com/2349820/faraday-future-is-selling-its-ev-business-to-focus-on-physical-ai/": {
+  "title": "Faraday Future is selling its EV business to focus on 'Physical AI'",
+  "source": "Engadget",
+  "official": false,
+  "summary": "The company chased EV hype for 12 years with few results.",
+  "when": "2026-12-17T20:20:39.545052+00:00"
+ },
+ "https://inc42.com/resources/music-labels-challenge-openais-use-of-copyrighted-material-for-training/": {
+  "title": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Multiple Indian music labels, including T Series, Warner Music India, Universal Music India and Sony Music Entertainment India, have reportedly…",
+  "when": "2026-12-17T20:20:39.545052+00:00"
+ },
+ "https://blogs.microsoft.com/on-the-issues/2026/12/17/when-propaganda-becomes-entertainment-how-ai-is-changing-foreign-influence-operations/": {
+  "title": "When propaganda becomes entertainment: How AI is changing foreign influence operations",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post When propaganda becomes entertainment: How AI is changing foreign influence operations appeared first on Source .",
+  "when": "2026-12-17T20:02:39.545052+00:00"
+ },
+ "https://9to5google.com/2026/12/17/gemini-live-voice-speed/": {
+  "title": "You can now speed up or slow down Gemini Live’s voice on Android, iOS",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "The Gemini app updates continue this week with Google adding the ability to speed up the Gemini Live voice on Android and iOS. more…",
+  "when": "2026-12-17T19:44:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-rolls-out-dictation-tool-for-desktop-expands-language-support/articleshow/136832062.cms": {
+  "title": "Anthropic rolls out dictation tool for desktop, expands language support",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Anthropic on Thursday launched a tool it said lets users dictate text into almost any app on their computer through its Claude AI assistant, alongside live spoken translation and",
+  "when": "2026-12-17T19:14:39.545052+00:00"
+ },
+ "https://www.engadget.com/2349667/anthropic-adds-live-translation-and-more-voice-controls-to-its-ai-chatbot/": {
+  "title": "Anthropic adds live translation and more voice controls to its AI chatbot",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Chat with Claude in more languages or quickly dictate text in this update.",
+  "when": "2026-12-17T19:08:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/microsoft-365-copilot-quarterly-subscriber-growth-slows-sharply-the-information/articleshow/136832030.cms": {
+  "title": "Microsoft 365 Copilot quarterly subscriber growth slows sharply: The Information",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "The company did not disclose the figure in its October earnings report, breaking its practice over the previous three quarters, as it faces growing competition from OpenAI, Anthropic and Google in the",
+  "when": "2026-12-17T19:08:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/nvidia-proposes-revenue-sharing-terms-of-new-business-model-bloomberg-news/articleshow/136831997.cms": {
+  "title": "Nvidia proposes revenue sharing terms of new business model: Bloomberg News",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Nvidia has proposed revenue sharing terms and other details of a new business model to cloud providers, Bloomberg News reported on Thursday.",
+  "when": "2026-12-17T19:08:39.545052+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine": {
+  "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+  "source": "The Verge",
+  "official": false,
+  "summary": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to un",
+  "when": "2026-12-17T18:50:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/apple-releases-first-ios-27-4-public-beta-with-image-search-in-safari-and-more/": {
+  "title": "iOS 27.4 public beta 1 is out, here’s what’s new and how to install it",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple has released the first iOS 27.4 public beta for iPhone. The update adds a new way to search Google from Safari and lets more iPhone users customize how Siri AI sounds. more…",
+  "when": "2026-12-17T18:32:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/": {
+  "title": "Mistral takes aim at China’s open AI dominance with two new models",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+  "when": "2026-12-17T18:26:39.545052+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation": {
+  "title": "You can use Claude to dictate text in other apps and websites now",
+  "source": "The Verge",
+  "official": false,
+  "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the ",
+  "when": "2026-12-17T18:14:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone/": {
+  "title": "Claude can now clean up your dictation in almost any Mac app",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Anthropic just announced that Claude can now take dictation in almost any Mac app, even on the free plan. Claude for iPhone is also gaining live translation for face-to-face conversations. more…",
+  "when": "2026-12-17T18:14:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/": {
+  "title": "Lovable now lets you vibe-code native iOS and Android apps",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
+  "when": "2026-12-17T18:08:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/": {
+  "title": "Claude will now let you trigger tasks and write emails by voice",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Claude can also now live translate a conversation with another person",
+  "when": "2026-12-17T18:02:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/": {
+  "title": "Perplexity’s Mac app gets the AI coding agent its own engineers use",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Perplexity for Engineering is out today in the Perplexity Mac app and on the command line. The new AI coding agent can switch models in the middle of a task. more…",
+  "when": "2026-12-17T18:02:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/": {
+  "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China.",
+  "when": "2026-12-17T17:44:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/": {
+  "title": "Suno’s new Spin feature lets users remix AI music without writing prompts",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "With Spin, users can experiment with instruments, tempo, musical styles, and lyrics while getting near-real-time feedback.",
+  "when": "2026-12-17T17:32:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/elyx-for-mac-sketch-creators/": {
+  "title": "Sketch co-founders launch Elyx, a free Mac app for designing with AI",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Elyx for Mac is out of beta today . The free design app from Sketch co-founders Pieter Omvlee and Emanuel Sá works with the ChatGPT or Claude subscription you already have. more…",
+  "when": "2026-12-17T17:08:39.545052+00:00"
+ },
+ "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/": {
+  "title": "A new fund to help scientists validate AI-generated ideas",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "We're launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.",
+  "when": "2026-12-17T17:02:39.545052+00:00"
+ },
+ "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/": {
+  "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+  "when": "2026-12-17T17:02:39.545052+00:00"
+ },
+ "https://openai.com/index/global-post-election-report": {
+  "title": "Global post-election report",
+  "source": "OpenAI News",
+  "official": true,
+  "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+  "when": "2026-12-17T17:02:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/": {
+  "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
+  "when": "2026-12-17T17:02:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/readwise-books-launches-its-all-in-one-alternative-to-kindle-and-goodreads/": {
+  "title": "Readwise Books launches its all-in-one alternative to Kindle and Goodreads",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "The app lets book lovers track their reading across e-books, audiobooks, and physical books, while offering detailed reading stats and AI tools.",
+  "when": "2026-12-17T16:56:39.545052+00:00"
+ },
+ "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/": {
+  "title": "Police found $200 million worth of NVIDIA chips in stolen tractor-trailers",
+  "source": "Engadget",
+  "official": false,
+  "summary": "These things are showing up just about everywhere.",
+  "when": "2026-12-17T16:38:39.545052+00:00"
+ },
+ "https://inc42.com/features/inside-growws-ai-plan-cto-neeraj-singh-on-building-within-sebis-lines/": {
+  "title": "Inside Groww’s AI Plan: CTO Neeraj Singh On Building Within SEBI’s Lines",
+  "source": "Inc42",
+  "official": false,
+  "summary": "India’s investment tech platforms spent the last decade onboarding crores of first-time investors to open demat accounts. The next decade…",
+  "when": "2026-12-17T16:38:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/new-details-on-openai-hardware-product-include-release-timing-software-more/": {
+  "title": "New details on OpenAI hardware product include release timing, software, more",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "OpenAI is preparing to unveil its first hardware product, and a new report from The Information provides updates on release timing, design, app integration, and more. more…",
+  "when": "2026-12-17T16:20:39.545052+00:00"
+ },
+ "https://www.engadget.com/2349248/lg-45-inch-5k2k-oled-gaming-monitor-has-an-ai-assistant-for-some-reason/": {
+  "title": "LG's new 45-inch 5K2K OLED gaming monitor has an AI assistant for some reason",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Because gamers really need AI tips on demand.",
+  "when": "2026-12-17T15:50:39.545052+00:00"
+ },
+ "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/": {
+  "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
+  "when": "2026-12-17T15:20:39.545052+00:00"
+ },
+ "https://yourstory.com/2026/12/dream11-to-relaunch-as-ai-powered-sports-platform-in-january": {
+  "title": "Dream11 to relaunch as AI-powered sports platform in January",
+  "source": "YourStory",
+  "official": false,
+  "summary": "More than a year after India’s real-money gaming ban, Dream11 faces a fresh challenge: retaining its massive user base without cash contests.",
+  "when": "2026-12-17T15:02:39.545052+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/accenture-revenue-rises-4-sees-momentum-in-50-million-ai-and-data-deals": {
+  "title": "Accenture Rides AI and Cybersecurity Boom to 32 $100 Mn+ Deals",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "In Q1 FY27, Accenture reported double-digit growth in cybersecurity, a 58% productivity gain in a UK AI trial, and more than 65% fixed-price bookings.",
+  "when": "2026-12-17T14:26:39.545052+00:00"
+ },
+ "https://inc42.com/buzz/dream11-to-begin-new-innings-with-ai-platform-for-sports-fans/": {
+  "title": "Dream11 To Begin New Innings With AI Platform For Sports Fans",
+  "source": "Inc42",
+  "official": false,
+  "summary": "In another attempt at revamping its business post regulatory crackdown on RMG, Harsh Jain has announced that Dream11 is now…",
+  "when": "2026-12-17T14:20:39.545052+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/anthropics-india-lab-is-comingand-indian-ai-startups-should-be-nervous": {
+  "title": "Anthropic’s India Lab is Coming—And AI Startups Should Be Very Nervous",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Anthropic’s move puts Indian startups in an interesting position. They will now have to compete with the AI giant for the same public-sector contracts.",
+  "when": "2026-12-17T14:14:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/foxconn-cooperating-with-police-after-reported-nvidia-chip-theft-in-taiwan/articleshow/136824812.cms": {
+  "title": "Foxconn cooperating with police after reported Nvidia chip theft in Taiwan",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "The world's largest contract electronics manufacturer and a major maker of AI servers for Nvidia said it was cooperating fully with the investigation and had strengthened its internal management and s",
+  "when": "2026-12-17T14:08:39.545052+00:00"
+ },
+ "https://9to5mac.com/2026/12/17/apple-supplier-foxconn-gets-dragged-into-the-nvidia-chinese-chip-sale-scandal/": {
+  "title": "Apple supplier Foxconn gets dragged into the Nvidia Chinese chip sale scandal",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Jensen Huang may have been reinstated as Nvidia CEO last month, but the controversies surrounding the company are very far from over. In particular, it now seems very clear that backdoor routes were u",
+  "when": "2026-12-17T13:32:39.545052+00:00"
+ },
+ "https://www.engadget.com/2348841/apple-new-products-services-2027/": {
+  "title": "The new Apple products and services you can expect in 2027",
+  "source": "Engadget",
+  "official": false,
+  "summary": "In 2026, Apple released its first foldable iPhone, debuted Siri AI and brought OLED to the iPad Mini, among others. Next year looks like it'll be even bigger.",
+  "when": "2026-12-17T13:14:39.545052+00:00"
+ },
+ "https://www.engadget.com/2348055/what-to-expect-at-ces-2027/": {
+  "title": "What to expect at CES 2027",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Expect to see more AI hardware, huge TVs and a few robots in Las Vegas.",
+  "when": "2026-12-17T13:02:39.545052+00:00"
+ },
+ "https://www.androidauthority.com/one-ui-9-5-beta-3-ai-agent-live-updates-apk-teardown-3695857/": {
+  "title": "Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Updated)",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "One UI 9.5 Beta 3 code lists the apps Samsung treats as AI agents, and could give them their own look in a new status bar.",
+  "when": "2026-12-17T12:44:39.545052+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-google-schools-parents-ai-search-ftc-settlement/": {
+  "title": "Google to let schools and parents turn off AI in Search for children under proposed FTC settlement",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "Access the copy of the court order here: [PDF] Google said schools and parents could choose a version of Google… The post Google to let schools and parents turn off AI in Search for children under pro",
+  "when": "2026-12-17T12:32:39.545052+00:00"
+ },
+ "https://www.gadgets360.com/apps/news/adobe-generative-ai-features-photoshop-lightroom-update-12478131": {
+  "title": "Adobe Now Lets Users Disable Generative AI Features in Photoshop, Lightroom Without Affecting Other Editing Tools",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Adobe has announced a new setting for its Creative Cloud applications. The new option allows creative professionals to turn off all generative AI features or enable them again at any time. It is avail",
+  "when": "2026-12-17T12:08:39.545052+00:00"
+ },
+ "https://9to5google.com/2026/12/17/nvidias-rumored-shield-tv-2-is-a-rare-product-for-people-not-data-centers/": {
+  "title": "NVIDIA’s rumored Shield TV 2 is a rare product for people, not data centers",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Good morning. Today I’m reading, and rereading, this gorgeous and hopeful XKCD comic about the internet’s ability to unite, isolate, and revive people. I’m also drowning in all the scathing Doomsday r",
+  "when": "2026-12-17T12:02:39.545052+00:00"
+ },
+ "https://inc42.com/startups/how-shiprocket-is-embedding-ai-across-its-business-and-merchant-ecosystem/": {
+  "title": "How Shiprocket Is Embedding AI Across Its Business And Merchant Ecosystem",
+  "source": "Inc42",
+  "official": false,
+  "summary": "For India’s small and medium businesses (SMBs), succeeding in ecommerce involves much more than establishing an online presence. It is…",
+  "when": "2026-12-17T11:32:39.545052+00:00"
+ },
+ "https://indianstartupnews.com/funding/chennai-based-incore-semiconductors-raises-funding-to-build-full-stack-risc-v-and-ai-chip-ip-12917655": {
+  "title": "Chennai-based InCore Semiconductors raises funding to build full-stack RISC-V and AI chip IP",
+  "source": "Indian Startup News",
+  "official": false,
+  "summary": "Chennai-based chip design startup InCore Semiconductors has raised its Series A round, with Kyoto-based ENRISSION INDIA CAPITAL joining as a new investor and existing backer Peak XV Partners also part",
+  "when": "2026-12-17T11:32:39.545052+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/google-gemini-live-duplex-1-gemini-live-1-models-announced-features-availability-12477896": {
+  "title": "Google Launches Gemini Live Duplex 1, Gemini Live 1 AI Models for More Natural Real-Time Voice Conversations",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Google's latest AI models bring different upgrades to real-time voice interactions. Gemini Live Duplex 1 can handle overlapping speech and respond to visual information from a phone camera or shared s",
+  "when": "2026-12-17T11:20:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136819356.cms": {
+  "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Tencent and Alibaba have both looked into using US data centers, which can still legally rent the Chinese tech companies cutting-edge computing power through remote access, according to two people fam",
+  "when": "2026-12-17T11:20:39.545052+00:00"
+ },
+ "https://entrackr.com/snippets/plutasai-raises-rs-125-cr-in-seed-round-led-by-next-bharat-ventures-12918659": {
+  "title": "Plutas.ai raises Rs 12.5 Cr in seed round led by Next Bharat Ventures",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "Hyderabad-based climate-risk intelligence and insurance technology startup Plutas.ai has raised Rs 12.5 crore in a seed funding round led by Next Bharat Ventures (NBV). The company will use the fresh ",
+  "when": "2026-12-17T11:20:39.545052+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/nvidias-h200-is-most-advanced-chip-us-will-sell-to-china-but-limit-will-rise-bessent-says/articleshow/136819186.cms": {
+  "title": "Nvidia's H200 is most advanced chip US will sell to China but limit will rise, Bessent says",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "US President Donald Trump\" has repeatedly said they can't have our best things. They can't have our crown jewels,\" Bessent said during an on-stage conversation at the America Business Forum in Miami.",
+  "when": "2026-12-17T11:14:39.545052+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/cognizant-teams-up-with-vodafone-business-to-deliver-ai-services-in-uk": {
+  "title": "Cognizant Teams Up With Vodafone Business to Deliver AI Services in UK",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Vodafone Business will contribute its expertise in connectivity, cloud and security, while Cognizant will bring its technology, data and AI capabilities.",
+  "when": "2026-12-17T10:44:39.545052+00:00"
+ },
+ "https://www.livemint.com/technology/microsoft-systems-at-us-agencies-targeted-by-ai-hacks-doj-alert-system-breached-data-stolen-report-11797501006932.html": {
+  "title": "Microsoft systems at US agencies targeted by AI hacks; DOJ alert system breached, data stolen: Report",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "The reported theft raises concerns about the security of government communications systems, although the full extent of the data exposure and the identities of those affected have not been disclosed.",
+  "when": "2026-12-17T10:32:39.545052+00:00"
+ },
+ "https://startuptalky.com/ai-tools-to-generate-christmas-gift-ideas/": {
+  "title": "AI Tools to Generate Christmas Gift Ideas Based on Personality",
+  "source": "StartupTalky",
+  "official": false,
+  "summary": "Discover the best AI gift finder tools to find personalized gifts that match your budget, recipient’s style, and delivery needs. Compare features and choose the perfect gift with ease.",
+  "when": "2026-12-17T10:32:39.545052+00:00"
+ },
+ "https://yourstory.com/2026/12/artha-venture-fund-closes-fund-ii-at-rs-619-crore": {
+  "title": "Artha Venture Fund closes Fund II at Rs 619 Cr",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Fund II will allocate 60% of its corpus to deeptech, spacetech, and applied AI. The remaining 40% will be invested in fintech infrastructure and premium consumption.",
+  "when": "2026-12-17T10:26:39.545052+00:00"
+ },
+ "https://techpp.com/2026/12/17/how-to-use-chatgpt-dotmail/": {
+  "title": "How to Set Up and Use ChatGPT Dotmail: A Beginner’s Guide",
+  "source": "TechPP",
+  "official": false,
+  "summary": "Set up ChatGPT Dotmail to give your AI assistant its own email address, assign tasks, summarize emails, analyze attachments, send replies, and monitor conversations.",
+  "when": "2026-12-17T10:26:39.545052+00:00"
+ },
+ "https://www.androidauthority.com/gemini-agent-explained-3747228/": {
+  "title": "What is Gemini Agent, and how can it make your life easier?",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Google's agentic features just got a lot easier to use.",
+  "when": "2026-12-17T10:02:39.545052+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/gemini-titanium-price-launch-features-google-cybersecurity-model-12477132": {
+  "title": "Google Gemini Titanium Launched With Advanced Cyber Defence Capabilities, Critical Infrastructure Protection",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Google has introduced Gemini Titanium, a new advanced AI model designed for cybersecurity. Google says it offers state-of-the-art capabilities for cyber defence. Gemini Titanium is currently available",
+  "when": "2026-12-17T09:44:39.545052+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/news/ai-plus-smartphone-shipments-5-million-sales-in-india-q3-growth-12477094": {
+  "title": "Ai+ Smartphone Crosses 5 Million Sales in India; Records 306 Percent YoY Shipment Growth in Q3",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Ai+ Smartphone has crossed the five million cumulative smartphone sales in India. As per the company, the milestone has been achieved in less than two years after commencing operations in the country.",
+  "when": "2026-12-17T09:44:39.545052+00:00"
+ },
+ "https://microsoft.github.io/nfw-reader/posts/five-concerns-ai-work": {
+  "title": "Five concerns about AI and work, and what the evidence shows so far",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post Five concerns about AI and work, and what the evidence shows so far appeared first on Source .",
+  "when": "2026-12-17T00:14:39.545052+00:00"
  }
 }

@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Type into any app using your voice?",
+  "kicker": "HOOK",
+  "fact": "60 languages for Claude dictation?",
+  "detail": "Desktop beta for Windows, Mac, Linux",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person speaking into a modern microphone while looking at a desktop computer screen in a bright room, wide shot",
+  "search": "person speaking microphone",
+  "dur": 2.16
+ },
+ {
+  "line": "Anthropic just launched desktop dictation for Windows, Mac, and Linux users.",
+  "kicker": "HOOK",
+  "fact": "60 languages for Claude dictation?",
+  "detail": "Desktop beta for Windows, Mac, Linux",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person speaking into a modern microphone while looking at a desktop computer screen in a bright room, wide shot",
+  "search": "person speaking microphone",
+  "dur": 5.3
+ },
+ {
+  "line": "You can hold a shortcut key to dictate text into almost any app.",
+  "kicker": "HOOK",
+  "fact": "60 languages for Claude dictation?",
+  "detail": "Desktop beta for Windows, Mac, Linux",
+  "card": "Anthropic rolled out a desktop beta feature called Quick Write on Windows, Mac, and Linux, allowing users to dictate directly.",
+  "card_source": "The Verge",
+  "prompt": "Fingers pressing keys on a modern computer keyboard with soft daylight, clean office setup, wide angle",
+  "search": "friends holding smartphone",
+  "dur": 3.86
+ },
+ {
+  "line": "Anthropic expanded dictation support from twenty three up to sixty different languages.",
+  "kicker": "THE UPGRADE",
+  "fact": "60 languages supported now",
+  "detail": "Expanded from 23 to 60 languages",
+  "card": "",
+  "card_source": "",
+  "prompt": "Multi-ethnic team of professionals collaborating around a large wooden table in a sunny office, wide shot",
+  "search": "man smiling smartphone",
+  "dur": 5.11
+ },
+ {
+  "line": "Plus, voice mode now supports fifty languages with live spoken translation in beta.",
+  "kicker": "THE UPGRADE",
+  "fact": "60 languages supported now",
+  "detail": "Live translation for iOS and Android",
+  "card": "Anthropic expanded language support for its voice mode from 15 to 50 languages and added live translation.",
+  "card_source": "Engadget",
+  "prompt": "Two friends holding a smartphone together and talking in a bright sunny park, natural lighting",
+  "search": "friends holding smartphone",
+  "dur": 5.29
+ },
+ {
+  "line": "For privacy, it listens only while held and never stores your audio.",
+  "kicker": "THE PRIVACY",
+  "fact": "Zero audio stored or trained",
+  "detail": "No screenshots or stored audio",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean modern desk with a laptop and a cup of coffee near a large sunny window, wide documentary shot",
+  "search": "person speaking microphone",
+  "dur": 4.07
+ },
+ {
+  "line": "An Indian release date is not announced yet, so would you try this?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you try voice dictation?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person working on a laptop at a cafe table with green plants in the background, daytime, wide angle",
+  "search": "friends holding smartphone",
+  "dur": 3.9
+ },
+ {
+  "line": "Follow Techiee India Daily to know the day it reaches India.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you try voice dictation?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smiling Indian man looking at his smartphone outdoors in a sunny park, natural documentary light",
+  "search": "man smiling smartphone",
+  "dur": 3.3
+ }
+]

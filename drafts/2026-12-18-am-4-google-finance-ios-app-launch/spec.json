@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH",
+   "big": "Google launches Finance app for iPhone",
+   "mid": "Now with AI research & tracking 📈",
+   "small": "Swipe for AI features & India status",
+   "foot": "Source: Android Authority, TechCrunch",
+   "prompt": "A modern desk with an iPhone displaying stock market financial charts daylight crisp photography",
+   "search": "iphone stock market app"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "THE DETAILS",
+   "big": "AI financial research on iOS",
+   "small": "• Launched for iOS on 17 Dec 2026\n• Came 6 months after Android launch\n• AI Research tab answers finance Qs\n• Sends updates on custom schedules\n• Competes with Apple Stocks & Yahoo",
+   "foot": "Source: Android Authority, TechCrunch",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "KEY FEATURES",
+   "big": "Earnings calls & portfolios",
+   "small": "• Key Moments flags unusual stock moves\n• Live earnings streams with replays\n• Includes transcripts & AI insights\n• Tracks asset allocation & sector risk\n• Warns AI can make financial mistakes",
+   "foot": "Source: Android Authority, TechCrunch",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FOR INDIA",
+   "big": "India release not announced",
+   "mid": "Will you switch from Apple Stocks? 👇",
+   "small": "• India launch date not announced yet\n• Expected free download on App Store\n• Syncs portfolios across mobile & web\n• Needs licensed advisor verification",
+   "foot": "Source: Android Authority, TechCrunch",
+   "image": "none.png"
+  }
+ ]
+}

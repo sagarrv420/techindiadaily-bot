@@ -1005,9 +1005,70 @@
       "created": "2026-12-17T15:36:57.741497+05:30",
       "leak": false,
       "msg_id": 608
+    },
+    "2026-12-18-am-1-gta-6-samsung-smart-tv": {
+      "status": "approved",
+      "title": "Samsung Brings GTA VI to Smart TVs via Xbox Cloud Gaming",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-18-am",
+      "created": "2026-12-18T06:11:07.898221+05:30",
+      "leak": false,
+      "msg_id": 620
+    },
+    "2026-12-18-am-2-anthropic-claude-quick-write": {
+      "status": "approved",
+      "title": "Anthropic Launches Quick Write Desktop Dictation and Live Translation for Claude",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-18-am",
+      "created": "2026-12-18T06:14:52.028248+05:30",
+      "leak": false,
+      "msg_id": 622
+    },
+    "2026-12-18-am-3-dream11-pivots-to-ai-sports-platform": {
+      "status": "approved",
+      "title": "Dream11 Pivots to AI-Powered Sports Platform Following Real-Money Gaming Ban",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-18-am",
+      "created": "2026-12-18T06:18:17.148585+05:30",
+      "leak": false,
+      "msg_id": 627
+    },
+    "2026-12-18-am-4-google-finance-ios-app-launch": {
+      "status": "approved",
+      "title": "Google Launches AI-Powered Google Finance App on iOS",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-18-am",
+      "created": "2026-12-18T06:19:48.339381+05:30",
+      "leak": false,
+      "msg_id": 632
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-18-am-1-gta-6-samsung-smart-tv",
+      "what": "reel",
+      "at": "2026-12-18T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-18-am-2-anthropic-claude-quick-write",
+      "what": "reel",
+      "at": "2026-12-18T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-18-am-3-dream11-pivots-to-ai-sports-platform",
+      "what": "image",
+      "at": "2026-12-18T15:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-18-am-4-google-finance-ios-app-launch",
+      "what": "image",
+      "at": "2026-12-18T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-17T21:02:36.499333+05:30",
   "weekly": {
     "followers": 6,

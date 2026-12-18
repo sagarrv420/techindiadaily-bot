@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE LAUNCH",
+   "big": "Play GTA VI on TV without a console",
+   "mid": "Samsung TV gets Xbox Cloud Gaming 🎮",
+   "small": "Swipe to see hardware specs & speed requirements.",
+   "foot": "Source: Samsung",
+   "icon": "🎮",
+   "prompt": "Modern bright Indian living room with a large sleek smart TV mounted on wall displaying a gaming home screen",
+   "search": "smart tv living room"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "HARDWARE",
+   "big": "2021+",
+   "mid": "Samsung Smart TV models supported",
+   "small": "The Xbox app allows direct streaming of GTA VI on select Samsung Smart TVs made from 2021 onward, with no console needed.",
+   "foot": "Source: Samsung",
+   "icon": "📺",
+   "prompt": "Close up view of hands holding a wireless Bluetooth game controller facing a sleek TV in a brightly lit room",
+   "search": "wireless game controller"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SPEED SPECS",
+   "big": "20 Mbps",
+   "mid": "min internet connection required",
+   "small": "Samsung recommends an internet speed of at least 20 Mbps via Ethernet or 5 GHz Wi-Fi for smooth cloud gameplay.",
+   "foot": "Source: Samsung",
+   "icon": "⚡",
+   "prompt": "Modern wireless Wi-Fi router on a wooden shelf lit by daylight with status lights",
+   "search": "wifi router home"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE CATALOG",
+   "big": "4,000+",
+   "mid": "games on Samsung Gaming Hub",
+   "small": "India launch details for GTA VI cloud streaming have not been announced yet. Owned Xbox games carry cross-platform saves.",
+   "foot": "Source: Samsung",
+   "icon": "🌐",
+   "prompt": "Young adult sitting comfortably in a modern living room holding a video game controller looking at a large television",
+   "search": "video game controller tv"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you stream GTA VI on your TV?",
+   "mid": "Yes 🎮 or no ❌ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "❓",
+   "prompt": "Cozy contemporary Indian apartment room bathed in natural morning daylight with a television in the background",
+   "search": "living room sofa tv"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Can you play GTA 6 without buying a console?",
+  "kicker": "HOOK",
+  "fact": "GTA 6 without a console?",
+  "detail": "Xbox Cloud Gaming on Samsung",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young gamer holding a black wireless game controller in a bright modern living room",
+  "search": "smart tv living room",
+  "dur": 2.91
+ },
+ {
+  "line": "Samsung added GTA 6 cloud streaming, but there is a catch.",
+  "kicker": "HOOK",
+  "fact": "GTA 6 without a console?",
+  "detail": "Xbox Cloud Gaming on Samsung",
+  "card": "",
+  "card_source": "",
+  "prompt": "Sleek modern smart television mounted on a wall in a bright home interior",
+  "search": "smart tv living room",
+  "dur": 3.99
+ },
+ {
+  "line": "You need a 2021 or newer Samsung Smart TV.",
+  "kicker": "THE SPECS",
+  "fact": "2021+ TVs & 20 Mbps",
+  "detail": "Requires Bluetooth controller",
+  "card": "Select Samsung Smart TVs from 2021 onward now stream Xbox Cloud Gaming titles directly without a console.",
+  "card_source": "Samsung",
+  "prompt": "A modern smart TV screen in a bright room showing clear vibrant visuals",
+  "search": "modern smart tv",
+  "dur": 3.79
+ },
+ {
+  "line": "It requires a 20 Mbps Wi-Fi connection and Bluetooth controller.",
+  "kicker": "THE SPECS",
+  "fact": "2021+ TVs & 20 Mbps",
+  "detail": "Requires Bluetooth controller",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern dual band Wi-Fi router sitting on a desk with light pouring in from window",
+  "search": "wifi router home",
+  "dur": 4.74
+ },
+ {
+  "line": "Existing Xbox owners stream without paying extra or downloading.",
+  "kicker": "THE DEAL",
+  "fact": "No extra purchase",
+  "detail": "Cross-platform saves sync",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a game controller sitting on a sofa looking towards a screen",
+  "search": "video game controller tv",
+  "dur": 4.34
+ },
+ {
+  "line": "India launch dates are unknown, so would you stream heavy games?",
+  "kicker": "OUR TAKE",
+  "fact": "Will you stream GTA 6?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian youth sitting on couch in daytime living room looking at television",
+  "search": "living room sofa tv",
+  "dur": 3.66
+ },
+ {
+  "line": "Follow Techiee India Daily to know when it launches in India.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you stream GTA 6?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern interior living room with sunlight streaming through large windows",
+  "search": "living room window sunlight",
+  "dur": 3.38
+ }
+]
