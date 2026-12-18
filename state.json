@@ -1020,14 +1020,17 @@
       }
     },
     "2026-12-18-am-2-anthropic-claude-quick-write": {
-      "status": "approved",
+      "status": "published",
       "title": "Anthropic Launches Quick Write Desktop Dictation and Live Translation for Claude",
       "kind": "main",
       "rank": 2,
       "batch": "2026-12-18-am",
       "created": "2026-12-18T06:14:52.028248+05:30",
       "leak": false,
-      "msg_id": 622
+      "msg_id": 622,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhFK_b2PvQa/"
+      }
     },
     "2026-12-18-am-3-dream11-pivots-to-ai-sports-platform": {
       "status": "approved",
@@ -1052,11 +1055,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-18-am-2-anthropic-claude-quick-write",
-      "what": "reel",
-      "at": "2026-12-18T12:30:00+05:30"
-    },
-    {
       "draft": "2026-12-18-am-3-dream11-pivots-to-ai-sports-platform",
       "what": "image",
       "at": "2026-12-18T15:00:00+05:30"
@@ -1067,7 +1065,7 @@
       "at": "2026-12-18T17:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-18T09:02:35.420230+05:30",
+  "last_publish": "2026-12-18T12:32:34.421249+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
