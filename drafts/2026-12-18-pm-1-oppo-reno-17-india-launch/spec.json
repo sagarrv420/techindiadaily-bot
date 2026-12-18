@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE LAUNCH",
+   "big": "Oppo Reno 17 series teased for India",
+   "mid": "Launching in January 📱",
+   "small": "Swipe to see specs, price and battery changes.",
+   "foot": "Source: Gadgets360",
+   "icon": "📱",
+   "prompt": "A sleek modern silver smartphone sitting on a polished wooden desk in warm sunlight, high detailed photography",
+   "search": "sleek modern smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "₹50,000+",
+   "mid": "tipped starting price for Reno 17c",
+   "small": "The base Reno 17c is tipped to start above ₹50,000, while the standard Reno 17 may cost over ₹70,000 in India.",
+   "foot": "Source: GSM Arena leaks",
+   "prompt": "Hands unboxing a premium brand smartphone on a clean wooden table, bright daylight shot",
+   "search": "unboxing smartphone desk"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BATTERY DROP",
+   "big": "7,000mAh",
+   "mid": "tipped battery size for India model",
+   "small": "China got an 8,000 mAh battery, but the Indian Reno 17 variant is tipped for 7,000 mAh with 80W fast charging.",
+   "foot": "Source: Gadgets360",
+   "prompt": "A modern metallic smartphone plugged into a fast charging cable on a wooden surface, bright natural light",
+   "search": "smartphone fast charging"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "LAUNCH DATE",
+   "big": "Jan 2027",
+   "mid": "expected second week of January",
+   "small": "Oppo has officially teased the series in India. It packs a 6.5-inch 120Hz OLED screen, Snapdragon 7 Gen 4 and 50MP cameras.",
+   "foot": "Source: GSM Arena",
+   "prompt": "Extreme macro view of triple camera lenses on the back of a luxury smartphone, indoor bright lighting",
+   "search": "smartphone camera lens"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you pay ₹50,000 for a Reno phone?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "📱",
+   "prompt": "A stylish glass smartphone resting upright on a minimalistic table with subtle ambient background lights",
+   "search": "modern technology background"
+  }
+ ]
+}

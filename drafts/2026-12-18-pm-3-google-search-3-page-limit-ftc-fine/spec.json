@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GOOGLE SEARCH",
+   "big": "Google limits guest search to 3 pages",
+   "mid": "Sign-in now required on desktop 🔍",
+   "small": "Swipe for FTC's $1 billion fine details",
+   "foot": "Source: Gadgets360, The Hindu",
+   "prompt": "A modern office desk with a clean laptop open to a search engine daylight sharp daylight no text",
+   "search": "laptop search desk"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "Sign-in mandatory after page 3",
+   "small": "• Must sign in & verify human after 3 pages\n• Blocks Incognito, guest mode, Brave & Edge\n• Mobile browsers and Android are not affected\n• Google claims move stops spam & data scraping",
+   "foot": "Source: Gadgets360, The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FTC $1B FINE",
+   "big": "Record fine over kids privacy",
+   "small": "• $1B FTC fine announced on 16 Dec 2026\n• Settles COPPA charges over Gemini for kids\n• Largest penalty ever obtained under COPPA\n• FTC's C. Mufarrige: AI added without consent",
+   "foot": "Source: Gadgets360, The Hindu",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Affects desktop users in India",
+   "mid": "Do you search without logging in? 👇",
+   "small": "• Desktop users in India hit by 3-page limit\n• Mobile and Android search stay unrestricted\n• Specific India rules not announced separately\n• Global testing confirmed on 18 Dec 2026",
+   "foot": "Source: Gadgets360, The Hindu",
+   "image": "none.png"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SECURITY",
+   "big": "WhatsApp starts SIM binding in India",
+   "mid": "Keep your SIM in your phone 📱",
+   "small": "Swipe for DoT mandate & rules...",
+   "foot": "Source: MediaNama, Gadgets360",
+   "prompt": "A close-up photo of a modern smartphone resting on a clean desk with a SIM card tool nearby",
+   "search": "smartphone sim card slot"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "DoT mandate for +91 numbers",
+   "small": "• DoT ordered SIM binding in Nov 2025\n• Aimed at fighting cybercrime & scams\n• WhatsApp tested feature for 8 months\n• App regularly checks SIM inside phone\n• Zoho Arattai adopted it in Oct 2026",
+   "foot": "Source: MediaNama, Gadgets360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Spotted active on 18 Dec",
+   "mid": "Will this reduce cyber scams? 👇",
+   "small": "• Must keep +91 SIM inside the device\n• Removing SIM blocks WhatsApp access\n• Applies to accounts with +91 numbers\n• Telegram yet to add SIM binding",
+   "foot": "Source: MediaNama, Gadgets360",
+   "image": "none.png"
+  }
+ ]
+}

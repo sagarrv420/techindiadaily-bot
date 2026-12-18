@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "ChatGPT comes to Apple Watch",
+   "mid": "Meet Dots personal AI agents ⌚",
+   "small": "Swipe for features and specs",
+   "foot": "Source: Engadget, 9to5Mac",
+   "prompt": "A close-up shot of a modern smartwatch on a wrist against a clean minimal bright daylight background",
+   "search": "smartwatch wrist daylight"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WHAT'S NEW",
+   "big": "AI agents on your wrist",
+   "small": "• Requires watchOS 26 or later\n• Uses Dots AI agents announced in Sept\n• 3 watch face complications for Dot Croissant\n• Connects with Home, Contacts & Reminders\n• Joins 3 watch rivals: Muse, Claude & Grok",
+   "foot": "Source: Engadget, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Paid tiers only for now",
+   "mid": "Will you try ChatGPT on watchOS? 👇",
+   "small": "• Exclusive to paid subscribers globally\n• Works on Plus, Pro, Business & Enterprise\n• Free tier gets Santa voice till 1 Jan\n• India price and launch date not announced",
+   "foot": "Source: Engadget, 9to5Mac",
+   "image": "none.png"
+  }
+ ]
+}
