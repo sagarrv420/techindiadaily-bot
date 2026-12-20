@@ -5,7 +5,7 @@ Setup, once, by Sagar (on the Google account that owns the channel):
   (in "Testing" Google's sign-in dies after 7 days) -> OAuth client of type "TVs and Limited Input devices" ->
   its ID and secret saved as the GitHub secrets YT_CLIENT_ID and YT_CLIENT_SECRET.
 Then the youtube-connect workflow (`--connect`) sends him a code on Telegram; he types it at google.com/device and
-picks the channel (Techiee India Daily, @techindiadaily, on hrvs26@gmail.com). The app was published ("In production")
+picks the channel (Techiee India Daily, @techindiadaily, on the hrvs26 Google account). The app was published ("In production")
 on 2026-12-05 with the home page and privacy policy at https://sagarrv420.github.io/, so a sign-in made after that
 doesn't expire. One made while it was in "Testing" ends after 7 days (header line without "production"): the bot
 reminds Sagar on day 6 for those. /youtube in Telegram reconnects (poll.py runs --connect). The refresh token is stored encrypted in youtube_token.enc (key: YT_CLIENT_SECRET), so nobody

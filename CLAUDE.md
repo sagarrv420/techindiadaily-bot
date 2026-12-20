@@ -148,8 +148,8 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 - **Free mode**: RSS + Gemini + Pixabay. Don't add paid services or set `ANTHROPIC_API_KEY` without asking.
 - **Quality over volume.** Fewer, better posts.
 - Phone-first: everything must work from Telegram, no laptop needed.
-- When opening YouTube in a browser, use the Google account **rvsagar.rao95@gmail.com**. YouTube/Google Cloud work is preferably done in the Claude app's built-in browser. Sagar types passwords and accepts Google/YouTube terms himself.
-- Keep personal email addresses off public pages (website, channel About). If this repo is ever made public, remove the address above first.
+- When opening YouTube in a browser, use Sagar's own Google account (address kept out of the repo, which is public since 2026-12-20). YouTube/Google Cloud work is preferably done in the Claude app's built-in browser. Sagar types passwords and accepts Google/YouTube terms himself.
+- Keep personal email addresses off public pages (website, channel About). The repo is public (Sagar, 2026-12-20, for free Actions minutes): never commit secrets, tokens or personal addresses.
 - Plain, simple explanations; ask before anything that can't be undone (deleting posts, posting outside the schedule, changing volume).
 
 ## Working on the code
