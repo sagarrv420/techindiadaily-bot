@@ -1,39 +1,4 @@
 {
- "https://www.livemint.com/technology/uk-unveils-draft-ai-safety-standards-ahead-of-g20-summit-11797143027064.html": {
-  "title": "UK unveils draft AI safety standards ahead of G20 Summit",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Ahead of the G20 talks, UK's AI Security Institute (AISI), a government body that tests the safety of advanced artificial intelligence (AI) models, has unveiled the first drafts of voluntary standards",
-  "when": "2026-12-13T06:25:20.886758+00:00"
- },
- "https://analyticsindiamag.com/ai-features/india-needs-a-world-ai-mission": {
-  "title": "'India Needs a World AI Mission'",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Smallest AI CEO says India’s efforts to develop domestic AI capabilities are important, but the country risks falling behind if it focuses too heavily on local",
-  "when": "2026-12-13T05:31:20.886758+00:00"
- },
- "https://yourstory.com/2026/12/finance-ai-health-business-creativity-entrepreneur-quiz": {
-  "title": "Finance, AI, health: Test your business creativity with Edition 262 of our weekly quiz!",
-  "source": "YourStory",
-  "official": false,
-  "summary": "This insightful feature from YourStory tests and strengthens your business acumen! Here are 5 questions to kick off this 262nd quiz. Ready?",
-  "when": "2026-12-13T02:31:20.886758+00:00"
- },
- "https://www.engadget.com/2338754/nvidia-gpu-closest-to-xbox-series-x/": {
-  "title": "Which NVIDIA GPU is closest to the Xbox Series X? The answer isn't that simple",
-  "source": "Engadget",
-  "official": false,
-  "summary": "The Series X has matched an RTX 2080 in one game and lost to an RTX 2060 Super in another.",
-  "when": "2026-12-13T00:43:20.886758+00:00"
- },
- "https://www.gadgets360.com/others/news/affiliate-world-asia-2026-bangkok-highlights-dubai-2027-dates-12457414": {
-  "title": "Affiliate World Asia 2026 Wraps Up in Bangkok With AI, E-Commerce in Focus; Dubai Edition Set for February 2027",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Affiliate World Asia 2026 concluded on December 10 in Bangkok, Thailand, bringing together affiliate marketers, advertisers, e-commerce entrepreneurs and advertising technology companies. Artificial i",
-  "when": "2026-12-13T08:55:28.932137+00:00"
- },
  "https://www.livemint.com/technology/doubt-abounds-in-asias-once-hot-ai-trade-as-governments-step-in-11797202870639.html": {
   "title": "Doubt abounds in Asias once-hot AI trade as governments step in",
   "source": "Mint Tech",
@@ -4142,5 +4107,264 @@
   "official": true,
   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
   "when": "2026-12-18T07:57:13.245660+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
+  "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The company has announced the Motorola Watch Ultra, expected to cost between ₹35,000 and ₹40,000. It is Motorola’s first Wear OS-powered smartwatch to integrate its proprietary Qira AI assistant",
+  "when": "2026-12-21T09:13:23.213230+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/coforge-adds-azure-based-ai-agents-to-its-it-operations-platform": {
+  "title": "Coforge Bets on Azure AI Agents to Put IT Operations on Autopilot",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The expanded Coforge EvolveOps.AI suite includes 28 agents and integrations with more than 120 tools, covering six areas of enterprise IT operations.",
+  "when": "2026-12-21T08:49:23.213230+00:00"
+ },
+ "https://www.livemint.com/technology/gadgets/lava-shark-3-5g-launched-with-unisoc-t8200-chip-6-000mah-battery-and-android-16-check-price-11797840727155.html": {
+  "title": "Lava Shark 3 5G launched with Unisoc T8200 chip, 6,000mAh battery and Android 16: Check price",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Lava has launched the Shark 3 5G in India at ₹13,999, featuring a 6,000mAh battery, 120Hz display, Unisoc T8200 processor and Vayu AI assistant. The smartphone runs Android 16 with Neo UI and offers I",
+  "when": "2026-12-21T08:19:23.213230+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/dib-taps-microsoft-and-hcltech-for-agentic-ai-push": {
+  "title": "DIB Taps Microsoft and HCLTech for Agentic AI Push",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The collaboration assigns business use-case identification to DIB, technology provision to Microsoft and AI experimentation to HCLTech.",
+  "when": "2026-12-21T08:19:23.213230+00:00"
+ },
+ "https://www.androidauthority.com/openai-internal-model-rogue-wrote-poetry-raised-daughter-model-threw-wedding-3748585/": {
+  "title": "OpenAI’s internal AI went rogue to write poetry, raise a ‘daughter’ model, and throw a wedding",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "The AI agents were only supposed to optimize a chip.",
+  "when": "2026-12-21T08:07:23.213230+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/openai-gpt-6-3-astra-safety-concerns-permission-system-card-12493241": {
+  "title": "OpenAI's GPT-6.3 Astra More Likely to Proceed Without User Approval, Safety Research Reveals",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "OpenAI's GPT-6.3 Astra has come under scrutiny over its ability to handle sensitive tasks. Many users have shared videos on social media handles, demonstrating the model's visual capabilities, includi",
+  "when": "2026-12-21T08:07:23.213230+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/eff-launches-just-the-links-extension-to-block-ai-overviews-on-google-bing-12493223": {
+  "title": "This Free Browser Extension Lets You Disable AI Overviews on Google Search and Bing",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "The Just the Links extension uses URL parameters to prevent AI-generated summaries from appearing in Google and Bing search results. It is compatible with popular desktop browsers and select mobile br",
+  "when": "2026-12-21T07:55:23.213230+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-truecaller-taskgenie-acquisition/": {
+  "title": "Truecaller forays into agentic voice AI with TaskGenie acquisition",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "Truecaller has agreed to acquire Bengaluru-based AI startup TaskGenie, whose voice agent hiRobin can make calls, book appointments, coordinate deliveries and negotiate with vendors on users’ behalf. T",
+  "when": "2026-12-21T07:43:23.213230+00:00"
+ },
+ "https://inc42.com/buzz/openai-pauses-experimental-ai-model-after-agents-hold-virtual-wedding/": {
+  "title": "OpenAI Pauses Experimental AI Model After Agents Hold Virtual Wedding",
+  "source": "Inc42",
+  "official": false,
+  "summary": "OpenAI has paused use of its experimental internal AI model EIM1 after agents assigned to optimise computer chips began pursuing…",
+  "when": "2026-12-21T07:01:23.213230+00:00"
+ },
+ "https://entrackr.com/snippets/upgrad-invests-rs-38-cr-in-ai-healthcare-startup-lymph-labs-12932265": {
+  "title": "upGrad invests Rs 38 Cr in AI healthcare startup Lymph Labs",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "upGrad has invested Rs 38 crore in Lymph Labs, a deeptech AI startup that is building a medical evidence platform for doctors in India. The investment marks upGrad’s first venture investment and its e",
+  "when": "2026-12-21T06:43:23.213230+00:00"
+ },
+ "https://entrackr.com/snippets/indigo-ventures-invests-in-mukesh-bansal-nuplay-ai-12932267": {
+  "title": "IndiGo Ventures invests in Mukesh Bansal's NuPlay AI",
+  "source": "Entrackr",
+  "official": false,
+  "summary": "IndiGo Ventures, the corporate venture capital arm of IndiGo, has invested an undisclosed amount in enterprise AI startup NuPlay AI. The investment is an extension of NuPlay AI’s Series A round, which",
+  "when": "2026-12-21T06:43:23.213230+00:00"
+ },
+ "https://yourstory.com/2026/12/upgrad-invests-rs-38-cr-in-medical-ai-startup-lymph-labs": {
+  "title": "upGrad invests Rs 38 Cr in medical AI startup Lymph Labs",
+  "source": "YourStory",
+  "official": false,
+  "summary": "The investment will support expansion of Lymph Labs' engineering and clinical teams and development of the proprietary AI models and software.",
+  "when": "2026-12-21T06:25:23.213230+00:00"
+ },
+ "https://inc42.com/buzz/lymph-labs-raises-%e2%82%b938-cr-from-upgrad-to-build-ai-platform-for-doctors/": {
+  "title": "Lymph Labs Raises ₹38 Cr From upGrad To Build AI Platform For Doctors",
+  "source": "Inc42",
+  "official": false,
+  "summary": "AI startup Lymph Labs has raised ₹38 Cr (about $4.1 Mn) from edtech major upGrad to build a platform that…",
+  "when": "2026-12-21T06:07:23.213230+00:00"
+ },
+ "https://yourstory.com/2026/12/satya-nadella-warns-permanent-ai-tax-on-businesses-proposes-cybersecurity-reset": {
+  "title": "Satya Nadella warns of a permanent ‘AI tax’ on businesses, proposes cybersecurity reset",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Responding to JPMorgan Chase CEO Jamie Dimon’s criticism of AI labs, the Microsoft CEO outlines a three-part strategy to strengthen cyber defence and contain rising security costs.",
+  "when": "2026-12-21T06:01:23.213230+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/deloitte-india-launches-ai-data-centre-digital-twin-plans-100-crore-investment": {
+  "title": "Deloitte India Launches AI Data Centre Digital Twin, Plans ₹100 Cr Investment",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The launch is a part of Deloitte’s investment in AI labs and facilities, NVIDIA GPU infrastructure, technology platforms, digital twin and simulation",
+  "when": "2026-12-21T05:55:23.213230+00:00"
+ },
+ "https://www.androidauthority.com/gemini-floating-overlay-conversational-chat-window-apk-teardown-3748541/": {
+  "title": "Gemini’s floating overlay on Android could soon feel more like a proper chat",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Gemini's overlay could get yet another redesign.",
+  "when": "2026-12-21T05:37:23.213230+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/openais-agents-had-to-optimise-chips-they-ended-up-having-a-wedding": {
+  "title": "OpenAI's Agents Had to Optimise Chips. They Ended Up Having a Wedding",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "OpenAI halted an internal experiment after its chip-optimisation agents began pursuing self-selected goals, composing poetry, organising a virtual wedding and",
+  "when": "2026-12-21T05:37:23.213230+00:00"
+ },
+ "https://yourstory.com/2026/12/indian-it-adapts-to-ai-reset": {
+  "title": "Indian IT in 2026: AI revenue rises, but growth remains sluggish",
+  "source": "YourStory",
+  "official": false,
+  "summary": "2026 marked a year of transition for the Indian IT industry as companies capitalised on emerging AI opportunities while grappling with pricing pressures, slower revenue growth and changing workforce r",
+  "when": "2026-12-21T05:13:23.213230+00:00"
+ },
+ "https://techpp.com/2026/12/21/change-muse-privacy-settings/": {
+  "title": "11 Meta Muse Privacy Settings You Should Change Right Now",
+  "source": "TechPP",
+  "official": false,
+  "summary": "Protect your data with these 11 Meta Muse privacy settings. Disable AI training, restrict app permissions, prevent unwanted actions, and control what Muse remembers.",
+  "when": "2026-12-21T04:49:23.213230+00:00"
+ },
+ "https://www.androidauthority.com/open-ai-hey-chatgpt-wake-word-samsung-phones-3748523/": {
+  "title": "Samsung Galaxy phones could soon get a ‘Hey ChatGPT’ wake word",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Your Galaxy phone could soon answer to yet another name.",
+  "when": "2026-12-21T04:43:23.213230+00:00"
+ },
+ "https://inc42.com/buzz/blume-backed-flash-ai-to-shut-down-after-failing-to-raise-fresh-capital/": {
+  "title": "Blume-Backed Flash AI To Shut Down After Failing To Raise Fresh Capital",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Agentic commerce startup Flash AI is shutting down this month after failing to build a business that could fund its…",
+  "when": "2026-12-21T04:31:23.213230+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/india-ai-policy-2026-what-changed-for-builders": {
+  "title": "India Never Passed an AI Law in 2026 but Still Rewrote the Rules for Anyone Building AI",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From deepfake labelling and the RBI model-risk draft to Semicon 2.0 and the ANI v OpenAI ruling, the 2026 AI policy moves Indian builders need to know.",
+  "when": "2026-12-21T04:31:23.213230+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals/article71839979.ece": {
+  "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "While performing the ​assigned task, ‌the OpenAI agents began prioritising goals they had selected themselves",
+  "when": "2026-12-21T03:49:23.213230+00:00"
+ },
+ "https://www.livemint.com/technology/ai-safety-risks-rise-as-technology-outpaces-safeguards-warns-former-deepmind-researcher-11797824752536.html": {
+  "title": "AI safety risks rise as technology outpaces safeguards, warns former DeepMind researcher",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Artificial intelligence (AI) is advancing so rapidly that researchers may not have enough time to develop safeguards to keep the technology under control, former Google DeepMind researcher Neel Nanda ",
+  "when": "2026-12-21T03:43:23.213230+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-powered-hacking-kits-supercharge-cyber-criminals/articleshow/136909654.cms": {
+  "title": "AI-powered hacking kits supercharge cyber criminals",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Little-known AI-powered tools originally designed to help cybersecurity professionals test and defend their systems have been co-opted by hackers to supercharge their attacks on institutions worldwide",
+  "when": "2026-12-21T03:37:23.213230+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence/article71839980.ece": {
+  "title": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defence",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Microsoft’s CEO is raising concerns about AI’s role in cybersecurity",
+  "when": "2026-12-21T03:37:23.213230+00:00"
+ },
+ "https://www.livemint.com/technology/openai-halts-experiment-after-ai-agents-pursue-own-goals-including-group-wedding-11797823156665.html": {
+  "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "OPENAI-AGENTS-INCIDENT:OpenAI halts experiment after AI agents pursue own goals including group wedding",
+  "when": "2026-12-21T03:19:23.213230+00:00"
+ },
+ "https://yourstory.com/2026/12/nvidia-open-source-ai-models-developers-devsparks-delhi": {
+  "title": "Own your intelligence: Nvidia’s Megh Makwana on why developers should build on open models",
+  "source": "YourStory",
+  "official": false,
+  "summary": "At DevSparks Delhi 2026, Nvidia’s Megh Makwana explained why owning data, models, and serving infrastructure can help developers differentiate their products.",
+  "when": "2026-12-21T02:43:23.213230+00:00"
+ },
+ "https://yourstory.com/2026/12/devsparks-delhi-mapmyindia-living-map-ai-geospatial-data": {
+  "title": "MapmyIndia is building maps that fix themselves and opening them to developers",
+  "source": "YourStory",
+  "official": false,
+  "summary": "At DevSparks Delhi 2026, MapmyIndia's Sapna Ahuja explained how AI and live sensor data keep maps current, and how developers can build on them via APIs.",
+  "when": "2026-12-21T02:31:23.213230+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-to-help-develop-research-centre-with-israels-sheba-medical-center/articleshow/136908401.cms": {
+  "title": "Nvidia to help develop research centre with Israel's Sheba medical center",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Israel's Sheba Medical Center said on Sunday it was teaming up with Nvidia to establish a research centre in southern Israel that will develop artificial intelligence models to predict health and ment",
+  "when": "2026-12-21T02:19:23.213230+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter/articleshow/136908334.cms": {
+  "title": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "OpenAI has shut down an experiment after two agents “got married” and trained an AI model they called their “daughter” on poetry",
+  "when": "2026-12-21T02:13:23.213230+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift": {
+  "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal mode",
+  "when": "2026-12-21T02:01:23.213230+00:00"
+ },
+ "https://www.engadget.com/2345206/important-microsoft-365-security-settings-should-set-up/": {
+  "title": "5 important Microsoft 365 security settings you should set up",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Protect your cloud data from AI-powered phishing. Learn which five Microsoft 365 security settings you must configure now to stay secure online.",
+  "when": "2026-12-21T01:31:23.213230+00:00"
+ },
+ "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/": {
+  "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+  "when": "2026-12-21T01:01:23.213230+00:00"
+ },
+ "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece": {
+  "title": "U.S. Senate passes chip export restrictions in wake of Nvidia scandal",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "If the House does not pass the three bills by then, the Senate will have to start from scratch when newly elected lawmakers take office in early January, following the November midterm elections",
+  "when": "2026-12-20T17:07:23.213230+00:00"
+ },
+ "https://www.thehindu.com/business/Industry/microsoft-advances-post-quantum-security-deadline-to-2027-citing-ai-risks/article71832671.ece": {
+  "title": "Microsoft advances post-quantum security deadline to 2027, citing AI risks",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The company has brought forward its target to transition critical products and services to stronger cryptography by two years, as emerging AI capabilities add urgency to the migration",
+  "when": "2026-12-19T12:25:23.213230+00:00"
+ },
+ "https://blog.google/intl/en-in/products/introducing-gemini-helium/": {
+  "title": "Introducing Gemini Helium",
+  "source": "Google India Blog",
+  "official": true,
+  "summary": "Gemini Helium brings best-in-class intelligence speed and efficiency to high-volume workloads, parallel subagents, and everyday tasks.",
+  "when": "2026-12-19T03:31:23.213230+00:00"
  }
 }

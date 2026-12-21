@@ -1,0 +1,79 @@
+[
+ {
+  "line": "13,999 rupeesfor a military-grade 5G phone?",
+  "kicker": "HOOK",
+  "fact": "₹13,999 for a military-grade 5G phone?",
+  "detail": "India price: 13,999 rupees",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a modern smartphone outdoors in a sunny Indian city street",
+  "search": "person using smartphone outdoors",
+  "dur": 4.67
+ },
+ {
+  "line": "Thirteen thousand nine hundred rupees buys you a brand new 5G phone.",
+  "kicker": "HOOK",
+  "fact": "₹13,999 for a military-grade 5G phone?",
+  "detail": "India price: 13,999 rupees",
+  "card": "Lava International launched the Shark 3 5G smartphone in India on December 21, 2026, priced at 13,999 rupees.",
+  "card_source": "Livemint",
+  "prompt": "Person holding a modern smartphone outdoors in a sunny Indian city street",
+  "search": "person using smartphone outdoors",
+  "dur": 3.94
+ },
+ {
+  "line": "Lava packed the Shark 3 with a massive six thousand milliamp battery.",
+  "kicker": "THE SPECS",
+  "fact": "6,000mAh battery and 120Hz display",
+  "detail": "Includes an 18W charger in the box",
+  "card": "The device features a 6.75-inch HD+ drop notch display with a 120Hz refresh rate and a 6,000mAh battery.",
+  "card_source": "The Hindu",
+  "prompt": "Close up of a smartphone displaying a bright home screen outdoors in daylight",
+  "search": "smartphone screen close up",
+  "dur": 3.99
+ },
+ {
+  "line": "It also brings military-grade durability and runs Android sixteen with zero bloatware.",
+  "kicker": "THE SPECS",
+  "fact": "6,000mAh battery and 120Hz display",
+  "detail": "MIL-STD-810H durability rating",
+  "card": "",
+  "card_source": "",
+  "prompt": "Rugged smartphone resting on a rocky outdoor surface in bright daylight",
+  "search": "rugged smartphone outdoors",
+  "dur": 5.15
+ },
+ {
+  "line": "You can buy it right now at offline retail stores across the country.",
+  "kicker": "THE AVAILABILITY",
+  "fact": "Available now in offline stores",
+  "detail": "128GB variant coming in January",
+  "card": "The 4GB plus 64GB variant is available through offline retail stores across India, with a 128GB version arriving in January.",
+  "card_source": "Livemint",
+  "prompt": "Busy Indian retail mobile phone store interior with customers looking at gadgets",
+  "search": "mobile phone store counter",
+  "dur": 4.24
+ },
+ {
+  "line": "Would you pick this over other budget phones? Tell us in the comments.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy this budget 5G phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smiling Indian man looking at his phone screen on a sunny day outdoors",
+  "search": "smiling man holding smartphone",
+  "dur": 4.45
+ },
+ {
+  "line": "Follow Techiee India Daily for more homegrown tech updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy this budget 5G phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of a person tapping on a modern smartphone screen in daylight",
+  "search": "person tapping smartphone screen",
+  "dur": 3.38
+ }
+]

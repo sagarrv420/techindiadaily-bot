@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKS",
+   "big": "7 Nothing & CMF phones leak for 2027",
+   "mid": "Pokémon codenames revealed 📱",
+   "small": "Swipe for leaked models and specs",
+   "foot": "Source: Android Authority, Gadgets360",
+   "prompt": "A sleek modern minimalist transparent-styled smartphone lying on a clean wooden desk, daylight, sharp focus, no text",
+   "search": "minimalist smartphone desk",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LINEUP",
+   "big": "7 new phones leaked",
+   "small": "• Leaked by tipster Sanjay on X for 2027\n• 5 phones planned under Nothing brand\n• 2 phones planned under budget CMF brand\n• Nothing: Charmander, Charmeleon, Charizard\n• CMF codenames: Clefairy and Cloyster",
+   "foot": "Source: Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED SPECS",
+   "big": "Budget model details",
+   "small": "• Model A036 codenamed Clefable / mappy\n• Has Dimensity 6300 Apex processor\n• Packs 4GB RAM and 5,200mAh battery\n• Phone 3a Lite had Dimensity 7300 & 8GB\n• Nothing planned to double output in 2027",
+   "foot": "Source: Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "3 models hit India BIS",
+   "mid": "Which Nothing phone do you want? 👇",
+   "small": "• Models A006, A010, A036 spotted on BIS\n• Suggests imminent launch in India\n• India launch dates not announced yet\n• India pricing is not announced yet",
+   "foot": "Source: Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

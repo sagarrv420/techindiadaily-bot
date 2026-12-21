@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE LAUNCH",
+   "big": "₹13,999 for a 5G phone with military-grade build",
+   "mid": "Lava Shark 3 5G launched in India 📱",
+   "small": "Swipe to see specs and India price.",
+   "foot": "21 Dec 2026",
+   "prompt": "Sleek Indian smartphone resting on a wooden table in a brightly lit modern room, daylight shining from a large window",
+   "search": "budget smartphone on table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "₹13,999",
+   "mid": "for the 4GB plus 64GB variant",
+   "small": "Available now across offline retail stores in India. A larger 128GB variant is scheduled to release in January 2027.",
+   "foot": "Source: Livemint",
+   "prompt": "Indian retail store counter with electronic gadgets displayed neatly under bright overhead lights, welcoming interior",
+   "search": "mobile phone store counter"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BATTERY & DISPLAY",
+   "big": "6,000 mAh",
+   "mid": "battery with 18W fast charging",
+   "small": "Features a 6.75-inch HD+ drop notch display with a smooth 120Hz refresh rate and IP64 dust and water resistance.",
+   "foot": "Source: The Hindu",
+   "prompt": "Person holding a modern smartphone outdoors in daylight, browsing apps on a bright screen, clear focus",
+   "search": "person using smartphone outdoors"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SOFTWARE & BUILD",
+   "big": "Android 16",
+   "mid": "with zero bloatware or ads",
+   "small": "Runs Lava's new Neo UI with Vayu AI and MIL-STD-810H military-grade durability certification for rugged daily use.",
+   "foot": "Source: Livemint",
+   "prompt": "Close up of a smartphone displaying a colorful digital user interface outdoors on a sunny day",
+   "search": "smartphone screen close up"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a homegrown 5G phone under ₹15,000?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Happy young Indian man looking at his smartphone and smiling while standing on a sunny street in a vibrant city",
+   "search": "smiling man holding smartphone"
+  }
+ ]
+}

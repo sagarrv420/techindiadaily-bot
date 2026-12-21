@@ -1,0 +1,47 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Google Pixel 11a Leaked",
+   "mid": "Tensor G6 and 3,300 nits 📱",
+   "small": "Swipe to see leaked specs →",
+   "prompt": "Modern smartphone on wooden table, daylight, sharp focus, minimalist background",
+   "search": "smartphone modern minimal",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Tensor G6 and 8GB RAM",
+   "small": "• Spotted at JB Hi-Fi and Reddit\n• 6.3-inch Actua display panel\n• Peak brightness of 3,300 nits\n• Powered by Tensor G6 chip\n• 60% faster processing speed",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Upgraded Selfie Camera",
+   "small": "• Front camera gets autofocus\n• Over 36 hours of battery life\n• Black, blue, green, pink colors\n• Same design as Pixel 10a",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Launch not announced",
+   "mid": "Would you buy this Pixel? 👇",
+   "small": "• India price not announced\n• Launch date not announced\n• Google has not confirmed specs\n• Unconfirmed leaked details",
+   "foot": "Source: Livemint, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

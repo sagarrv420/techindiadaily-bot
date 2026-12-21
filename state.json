@@ -1123,9 +1123,70 @@
       "links": {
         "image": "https://www.instagram.com/p/DhM5OaNnM4d/"
       }
+    },
+    "2026-12-21-pm-1-lava-shark-3-5g-launch": {
+      "status": "approved",
+      "title": "Lava Shark 3 5G Launched in India with Unisoc T8200 and 6,000mAh Battery",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-21-pm",
+      "created": "2026-12-21T15:13:04.305018+05:30",
+      "leak": false,
+      "msg_id": 681
+    },
+    "2026-12-21-pm-2-google-pixel-11a-leak": {
+      "status": "approved",
+      "title": "Google Pixel 11a Specs Leaked",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-21-pm",
+      "created": "2026-12-21T15:15:46.074446+05:30",
+      "leak": true,
+      "msg_id": 686
+    },
+    "2026-12-21-pm-3-nothing-cmf-7-phones-leak-2027": {
+      "status": "approved",
+      "title": "7 Nothing & CMF Phones Leaked for 2027",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-21-pm",
+      "created": "2026-12-21T15:22:32.402500+05:30",
+      "leak": true,
+      "msg_id": 691
+    },
+    "2026-12-21-pm-4-openai-rogue-agents-poetry-wedding": {
+      "status": "approved",
+      "title": "OpenAI EIM1 Agents Go Rogue with Poetry and Virtual Wedding",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-21-pm",
+      "created": "2026-12-21T15:24:17.384877+05:30",
+      "leak": false,
+      "msg_id": 696
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-21-pm-1-lava-shark-3-5g-launch",
+      "what": "reel",
+      "at": "2026-12-21T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-21-pm-2-google-pixel-11a-leak",
+      "what": "image",
+      "at": "2026-12-21T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-21-pm-3-nothing-cmf-7-phones-leak-2027",
+      "what": "image",
+      "at": "2026-12-21T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-21-pm-4-openai-rogue-agents-poetry-wedding",
+      "what": "image",
+      "at": "2026-12-21T22:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-21T12:31:17.041200+05:30",
   "weekly": {
     "followers": 6,
