@@ -1125,14 +1125,17 @@
       }
     },
     "2026-12-21-pm-1-lava-shark-3-5g-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Lava Shark 3 5G Launched in India with Unisoc T8200 and 6,000mAh Battery",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-21-pm",
       "created": "2026-12-21T15:13:04.305018+05:30",
       "leak": false,
-      "msg_id": 681
+      "msg_id": 681,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhNe_WYugXa/"
+      }
     },
     "2026-12-21-pm-2-google-pixel-11a-leak": {
       "status": "approved",
@@ -1167,11 +1170,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-21-pm-1-lava-shark-3-5g-launch",
-      "what": "reel",
-      "at": "2026-12-21T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-21-pm-2-google-pixel-11a-leak",
       "what": "image",
       "at": "2026-12-21T20:00:00+05:30"
@@ -1187,7 +1185,7 @@
       "at": "2026-12-21T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-21T12:31:17.041200+05:30",
+  "last_publish": "2026-12-21T18:01:14.243598+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
