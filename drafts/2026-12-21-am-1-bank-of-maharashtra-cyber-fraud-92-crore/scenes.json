@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Ninety two crore rupees were siphoned off from the Bank of Maharashtra.",
+  "kicker": "HOOK",
+  "fact": "₹92 crore stolen from Bank of Maharashtra?",
+  "detail": "1,113 fraudulent transactions executed",
+  "card": "Cyber fraudsters allegedly siphoned off ₹92,54,71,502 by tampering with the bank's systems.",
+  "card_source": "YourStory",
+  "prompt": "Bank building exterior with security guards standing at the entrance in Mumbai during daylight",
+  "search": "person dialing phone indoors",
+  "dur": 3.97
+ },
+ {
+  "line": "Attackers tampered with the bank's maker-checker system between December fourteenth and seventeenth.",
+  "kicker": "THE HEIST",
+  "fact": "System tampered over four days",
+  "detail": "Hit accounts across 57 different banks",
+  "card": "",
+  "card_source": "",
+  "prompt": "Cyber security analyst monitoring hacking alerts on glowing computer monitors in a dark control room",
+  "search": "security operations center screens",
+  "dur": 5.29
+ },
+ {
+  "line": "Eighty eight crore rupees vanished from the Gram Sadak Yojana government account.",
+  "kicker": "THE TARGETS",
+  "fact": "₹88 crore looted from rural fund",
+  "detail": "BCCI account lost ₹3.5 crore temporarily",
+  "card": "Rs 88 crore was siphoned from the Chief Minister Gram Sadak Yojana account.",
+  "card_source": "YourStory",
+  "prompt": "Rural road construction site in India with machinery and workers under bright sunshine",
+  "search": "road construction site india",
+  "dur": 4.28
+ },
+ {
+  "line": "The bank detected the attack on December seventeenth and filed a police complaint.",
+  "kicker": "THE ACTION",
+  "fact": "FIR filed at Pune cyber station",
+  "detail": "Bank stated operations remain unaffected",
+  "card": "",
+  "card_source": "",
+  "prompt": "Cyber police station signboard outside a modern government building in Pune during daytime",
+  "search": "person dialing phone indoors",
+  "dur": 4.75
+ },
+ {
+  "line": "Victims can report fraud on the national cyber crime helpline number nineteen thirty.",
+  "kicker": "OUR TAKE",
+  "fact": "Call 1930 to report cyber fraud",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smartphone and dialing emergency helpline number while sitting indoors, natural light",
+  "search": "person dialing phone indoors",
+  "dur": 4.96
+ },
+ {
+  "line": "Follow Techiee India Daily to stay updated on Indian banking security alerts.",
+  "kicker": "OUR TAKE",
+  "fact": "Call 1930 to report cyber fraud",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smiling Indian man reading financial news updates on a smartphone in a bright modern living room",
+  "search": "man reading phone screen",
+  "dur": 4.77
+ }
+]

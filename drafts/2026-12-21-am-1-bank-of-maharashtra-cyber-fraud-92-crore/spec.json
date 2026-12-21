@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "CYBER FRAUD · INDIA",
+   "big": "₹92 crore siphoned from Bank of Maharashtra",
+   "mid": "Hackers bypass bank systems 🚨",
+   "small": "Swipe to see how it happened.",
+   "foot": "December 2026",
+   "prompt": "Modern Indian bank branch interior with digital security screens and customers walking past counters, daytime",
+   "search": "bank branch counter interior"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE BREACH",
+   "big": "₹92.5Cr",
+   "mid": "lost in 1,113 transactions",
+   "small": "Fraudsters tampered with the bank's maker-checker system and OTP facility between December 14 and 17, hitting 57 different banks.",
+   "foot": "Source: YourStory",
+   "prompt": "Cybersecurity expert analyzing suspicious financial transaction data on multiple computer screens in an office",
+   "search": "cyber security analyst screens"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE TARGETS",
+   "big": "₹88Cr",
+   "mid": "looted from Gram Sadak scheme",
+   "small": "The biggest hit was on the Maharashtra government's Mukhyamantri Gram Sadak Yojana account. BCCI funds worth ₹3.5 crore were also transferred but fully reversed.",
+   "foot": "Source: YourStory",
+   "prompt": "Government office building facade in Mumbai with Indian flag flying under bright daylight",
+   "search": "government building facade india"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "WHY IT MATTERS",
+   "big": "5 days",
+   "mid": "new reporting window for zero liability",
+   "small": "From January 1, 2027, the RBI extends the zero-liability reporting window from three working days to five calendar days for qualifying third-party breaches.",
+   "foot": "Source: Livemint",
+   "prompt": "Person checking bank balance on a smartphone app while sitting at a table in a modern cafe, daylight",
+   "search": "person checking mobile banking"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Can banks ever be 100% safe from hackers?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Busy Mumbai street scene with pedestrians walking past commercial bank buildings under bright afternoon sun",
+   "search": "busy street bank building"
+  }
+ ]
+}

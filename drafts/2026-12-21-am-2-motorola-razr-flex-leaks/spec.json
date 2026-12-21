@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Motorola Razr Flex leaks ahead of Jan launch",
+   "mid": "Specs and global pricing leaked 📱",
+   "small": "Swipe for US price & specs",
+   "foot": "Source: 9to5Google, GSMArena",
+   "prompt": "Sleek futuristic foldable smartphone on a dark minimal desk in daylight",
+   "search": "foldable smartphone",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Snapdragon 8 Gen 5 and dual 50MP cameras",
+   "small": "• Teased for January 6 official launch\n• Global sales start on January 7\n• 4.97-inch outer display panel\n• 12GB RAM with 256GB or 512GB storage\n• Snapdragon 8 Gen 5 at up to 3.4GHz",
+   "foot": "Source: 9to5Google, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Leaked US pricing starts at $1,799.99",
+   "small": "• US 256GB model priced at $1,799.99\n• US 512GB model priced at $1,999.99\n• UK 256GB model priced at £1,599.99\n• EU 256GB model ranges up to €1,799\n• Dual 50MP rear sensors with Sony Lytia",
+   "foot": "Source: 9to5Google, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced yet",
+   "mid": "Would you buy this foldable? 👇",
+   "small": "• India price not announced yet\n• India release date not announced\n• Global sale begins on January 7\n• Check back for official India updates",
+   "foot": "Source: 9to5Google, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}
