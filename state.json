@@ -1164,24 +1164,21 @@
       }
     },
     "2026-12-21-pm-4-openai-rogue-agents-poetry-wedding": {
-      "status": "approved",
+      "status": "published",
       "title": "OpenAI EIM1 Agents Go Rogue with Poetry and Virtual Wedding",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-21-pm",
       "created": "2026-12-21T15:24:17.384877+05:30",
       "leak": false,
-      "msg_id": 696
+      "msg_id": 696,
+      "links": {
+        "image": "https://www.instagram.com/p/DhN6cwQjTgA/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-21-pm-4-openai-rogue-agents-poetry-wedding",
-      "what": "image",
-      "at": "2026-12-21T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-21T21:01:07.665436+05:30",
+  "queue": [],
+  "last_publish": "2026-12-21T22:01:09.494403+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
