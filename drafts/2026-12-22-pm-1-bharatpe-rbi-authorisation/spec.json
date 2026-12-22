@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH · INDIA",
+   "big": "2 crore merchants on BharatPe's network",
+   "mid": "RBI greenlights full payment aggregation 💳",
+   "small": "Swipe to see the numbers.",
+   "foot": "22 Dec 2026",
+   "prompt": "Wide angle view of a bustling Indian marketplace with shopkeepers using QR code payment stands, sunny daylight, documentary style",
+   "search": "shopkeeper scanning qr code"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE SCALE",
+   "big": "45 crore",
+   "mid": "UPI transactions processed monthly",
+   "small": "BharatPe's monthly UPI volume amounts to about Rs 12,000 crore, serving over 2 crore merchants across more than 450 Indian cities (company figures).",
+   "foot": "Source: MediaNama",
+   "prompt": "Close up of an Indian merchant smiling while looking at a point of sale terminal in a retail store, bright interior",
+   "search": "merchant point of sale terminal"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE TERMINALS",
+   "big": "1.25 lakh",
+   "mid": "POS terminals deployed",
+   "small": "The company's network of POS terminals processes over Rs 27,000 crore in payments annually across India (company figures).",
+   "foot": "Source: Indian Startup News",
+   "prompt": "Indian customer paying with credit card on a wireless pos terminal in a modern shop counter",
+   "search": "credit card pos machine swipe"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "FINANCIAL TURNAROUND",
+   "big": "Rs 146 cr",
+   "mid": "adjusted EBITDA profit in FY26",
+   "small": "For FY26, BharatPe reported revenue of Rs 1,862 crore. In FY25, net loss narrowed by 82% to Rs 88.2 crore from Rs 492 crore (company figures).",
+   "foot": "Source: MediaNama",
+   "prompt": "Confident Indian business owner working on a laptop in a brightly lit office, corporate photography",
+   "search": "indian fintech office laptop"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Will BharatPe dominate merchant payments?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Busy Indian street market at twilight with illuminated shop boards and digital payment scanners, vibrant atmosphere",
+   "search": "crowded Indian market street"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Oppo A7 Ultra Leaks With Massive 12,000mAh Battery",
+   "mid": "Leaked specs reveal a giant battery 🔋",
+   "small": "Swipe for launch date and specs",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "prompt": "Wide shot of a modern smartphone resting on a minimalist wooden table in daylight, sharp focus, no text",
+   "search": "modern smartphone minimalist table",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "12,000mAh Battery & 7-Year Life",
+   "small": "• Launches Dec 24 at 12:00 pm IST in China\n• Rated capacity is 11,640mAh for Oppo phone\n• Battery lasts 7 yrs or 1,500 charge cycles\n• Retains 80% capacity after 1,500 cycles\n• Base storage starts at 6GB RAM and 256GB",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "IP69K Rating & 50MP Cameras",
+   "small": "• Features IP69K dust and water resistance\n• Crystal Glass boosts drop resistance 50x\n• Includes 50MP rear and 50MP selfie cams\n• Runs ColorOS 17 based on Android 17\n• Top storage variant goes up to 12GB/512GB",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India Launch Not Announced Yet",
+   "mid": "Would you buy a phone with a 12,000mAh battery? 👇",
+   "small": "• India price and release date unannounced\n• Find N7 foldable tipped for Feb-Mar 2027\n• Find N7 to feature 6,500 mAh battery\n• Find N7 to pack a 5.5-inch cover screen",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

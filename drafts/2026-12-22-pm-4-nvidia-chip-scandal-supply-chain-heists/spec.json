@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "AI HARDWARE",
+   "big": "$200M Nvidia Chip Heist Sparks US Crackdown",
+   "mid": "Global AI supply chain under fire 🚨",
+   "small": "Swipe to see the shocking details ->",
+   "foot": "Source: The Verge, Livemint, Economic Times",
+   "prompt": "Wide shot of modern server racks in a secure data center with blue lighting",
+   "search": "data center servers"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE DETAILS",
+   "big": "Massive Heists & New US Bills",
+   "small": "• US House voted 331-0 on Dec 21, 2026\n• Two Indian nationals linked to $200M theft\n• Cargo thefts of data hardware up 34%\n• 60% to 70% of stolen AI goods leave US\n• California accounts for 37% of US thefts",
+   "foot": "Source: The Verge, Livemint, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "MORE DETAILS",
+   "big": "Previous Thefts & Singapore Probe",
+   "small": "• $11.4M Nvidia hardware lost in August\n• $7M chips stolen near San Jose warehouse\n• Singapore probing Megaspeed since Feb 2025\n• Megaspeed reported $8.8B assets in 2025\n• Black market chips sell at 2-3x legal price",
+   "foot": "Source: The Verge, Livemint, Economic Times",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "FOR INDIA",
+   "big": "Impact Not Yet Announced",
+   "mid": "Are supply chain thefts slowing AI down? 👇",
+   "small": "• India price and availability not announced\n• Global export control bills hit Trump desk\n• Nvidia mandates tracking tools for neoclouds\n• Strict checks may impact global AI hardware",
+   "foot": "Source: The Verge, Livemint, Economic Times",
+   "image": "none.png"
+  }
+ ]
+}

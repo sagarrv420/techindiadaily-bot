@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH",
+   "big": "Acko Files SEBI DRHP for ₹1,250 Cr IPO",
+   "mid": "Amazon-backed insurtech goes public 🚀",
+   "small": "Swipe for IPO details and financials 📈",
+   "foot": "Source: YourStory, Inc42, Entrackr",
+   "prompt": "Wide shot of a modern Indian corporate office interior, bright natural light, professional environment, sharp focus, no text",
+   "search": "modern office building"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "THE DETAILS",
+   "big": "Fresh Issue & Pre-IPO",
+   "small": "• Fresh equity issue worth up to ₹1,250 Cr\n• Pre-IPO placement targeted up to ₹250 Cr\n• OFS of 1.9 Cr shares by existing backers\n• Lightspeed & Amazon selling via OFS\n• Founder Varun Dua to offload 14.97L shares",
+   "foot": "Source: YourStory, Inc42, Entrackr",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "GROWTH & USE",
+   "big": "Financials & Proceeds",
+   "small": "• ₹800 Cr to boost insurance solvency base\n• ₹150 Cr for tech, AI and engineering teams\n• Total income rose to ₹2,953 Cr in FY26\n• Net losses narrowed to ₹226 Cr in FY26\n• Digital channels drove 81.83% of premiums",
+   "foot": "Source: YourStory, Inc42, Entrackr",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FOR INDIA",
+   "big": "SEBI DRHP Filed",
+   "mid": "Will you invest in Acko's IPO? 👇",
+   "small": "• IPO size expected around ₹2,700-3,000 Cr\n• Launch date not announced by SEBI yet\n• Milestone for Indian digital-first insurtech\n• Boosts digital insurance adoption in India",
+   "foot": "Source: YourStory, Inc42, Entrackr",
+   "image": "none.png"
+  }
+ ]
+}
