@@ -1255,14 +1255,17 @@
       }
     },
     "2026-12-22-pm-3-acko-ipo-drhp": {
-      "status": "approved",
+      "status": "published",
       "title": "Digital Insurer Acko Files DRHP with SEBI for Rs 1,250 Cr IPO",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-22-pm",
       "created": "2026-12-22T15:22:38.283325+05:30",
       "leak": false,
-      "msg_id": 743
+      "msg_id": 743,
+      "links": {
+        "image": "https://www.instagram.com/p/DhQYau1icFZ/"
+      }
     },
     "2026-12-22-pm-4-nvidia-chip-scandal-supply-chain-heists": {
       "status": "approved",
@@ -1277,17 +1280,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-22-pm-3-acko-ipo-drhp",
-      "what": "image",
-      "at": "2026-12-22T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-22-pm-4-nvidia-chip-scandal-supply-chain-heists",
       "what": "image",
       "at": "2026-12-22T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-22T20:01:40.055955+05:30",
+  "last_publish": "2026-12-22T21:01:29.859683+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
