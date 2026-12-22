@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Did you update your iPhone to iOS 27.3.1?",
+  "kicker": "HOOK",
+  "fact": "Active exploit found on your iPhone?",
+  "detail": "Urgent update released today",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding an iPhone displaying system update screen indoors",
+  "search": "person holding modern smartphone",
+  "dur": 3.41
+ },
+ {
+  "line": "Apple just rushed out iOS 27.3.1 to fix an active security exploit.",
+  "kicker": "HOOK",
+  "fact": "Active exploit found on your iPhone?",
+  "detail": "Urgent update released today",
+  "card": "Apple released iOS 27.3.1 and iPadOS 27.3.1 to patch a vulnerability in MobileBackup that could allow arbitrary code execution.",
+  "card_source": "Engadget",
+  "prompt": "Person holding an iPhone displaying system update screen indoors",
+  "search": "person holding modern smartphone",
+  "dur": 5.16
+ },
+ {
+  "line": "The update patches a dangerous MobileBackup flaw that allows arbitrary code execution.",
+  "kicker": "THE FIX",
+  "fact": "Three security patches deployed",
+  "detail": "MobileBackup vulnerability patched",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of fingers scrolling through update settings on a phone",
+  "search": "scrolling smartphone screen",
+  "dur": 4.64
+ },
+ {
+  "line": "Apple says this flaw was already used in sophisticated targeted attacks against specific individuals.",
+  "kicker": "THE THREAT",
+  "fact": "Targeted attacks reported by Apple",
+  "detail": "Company confirms active exploits",
+  "card": "Apple stated in its bulletin that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals.",
+  "card_source": "Apple Bulletin",
+  "prompt": "Focused individual checking security settings on mobile device",
+  "search": "person checking phone security",
+  "dur": 5.47
+ },
+ {
+  "line": "It also fixes two smaller bugs handling IP addresses and network traffic interception.",
+  "kicker": "THE SPECS",
+  "fact": "Network traffic bugs fixed",
+  "detail": "Three total security fixes",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smartphone screen showing security update progress bar indoors",
+  "search": "smartphone update progress bar",
+  "dur": 4.5
+ },
+ {
+  "line": "New software drops for macOS, watchOS, tvOS and visionOS as well.",
+  "kicker": "ALL DEVICES",
+  "fact": "Updates available for all devices",
+  "detail": "macOS, watchOS and tvOS updated",
+  "card": "",
+  "card_source": "",
+  "prompt": "MacBook and iPhone sitting side by side on a clean wooden desk",
+  "search": "macbook and iphone desk",
+  "dur": 4.68
+ },
+ {
+  "line": "Go update your device right now to keep your personal data safe.",
+  "kicker": "OUR TAKE",
+  "fact": "Did you update your iPhone today?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person tapping update button on smartphone settings screen",
+  "search": "tapping smartphone screen update",
+  "dur": 3.37
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss critical security updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Did you update your iPhone today?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person smiling while looking at updated smartphone screen",
+  "search": "person smiling smartphone",
+  "dur": 3.72
+ }
+]

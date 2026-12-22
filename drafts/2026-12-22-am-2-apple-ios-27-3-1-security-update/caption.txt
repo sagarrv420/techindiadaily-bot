@@ -1,0 +1,9 @@
+Apple rushes out iOS 27.3.1 and iPadOS 27.3.1 to patch actively exploited security flaws 🔒
+The updates fix three vulnerabilities including a MobileBackup bug that could allow arbitrary code execution.
+Source: Engadget, 9to5Mac
+
+Did you update your iPhone today? Tell us below 👇
+Send this to a friend who uses an iPhone 📲
+Follow @techindiadaily so you never miss urgent security updates 🔔
+
+#Apple #iOS27 #iPhone #TechNews #TechNewsIndia

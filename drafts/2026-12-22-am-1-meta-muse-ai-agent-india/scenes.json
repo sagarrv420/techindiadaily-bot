@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Will you let Meta's new AI agent handle your UPI payments?",
+  "kicker": "HOOK",
+  "fact": "Will you let Meta's AI pay your bills?",
+  "detail": "Live on WhatsApp for iPhones",
+  "card": "Meta launched its personal AI agent, Muse, in India on December 16, following its US debut in September.",
+  "card_source": "Livemint",
+  "prompt": "Person typing message on WhatsApp chat screen on a smartphone in a bright living room",
+  "search": "person typing smartphone chat",
+  "dur": 3.87
+ },
+ {
+  "line": "Meta launched Muse in India on December sixteenth for iPhone users on WhatsApp.",
+  "kicker": "THE LAUNCH",
+  "fact": "Will you let Meta's AI pay your bills?",
+  "detail": "Live on WhatsApp for iPhones",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding modern smartphone showing messaging app in sunny courtyard, wide shot",
+  "search": "person holding smartphone courtyard",
+  "dur": 4.73
+ },
+ {
+  "line": "It connects to platforms like Paytm Travel, Zomato, and Swiggy to handle tasks.",
+  "kicker": "THE FEATURES",
+  "fact": "Book travel and order food",
+  "detail": "Connects via UPI to apps",
+  "card": "Muse can read emails, make payments, retain information, and handle tasks like shopping, travel booking, and sending messages.",
+  "card_source": "Livemint",
+  "prompt": "Person using food delivery app on smartphone sitting at wooden table in bright restaurant",
+  "search": "person using food delivery app",
+  "dur": 5.24
+ },
+ {
+  "line": "Meta built a separate computer agent called Sentinel to check its actions securely.",
+  "kicker": "THE SAFETY",
+  "fact": "Sentinel agent blocks data access",
+  "detail": "Passwords kept in secure storage",
+  "card": "Meta built a separate computer agent called Sentinel to check Muse's actions and block it from viewing payment methods.",
+  "card_source": "Livemint",
+  "prompt": "Cybersecurity data center server racks glowing with blue lights in a bright technical room",
+  "search": "server room computer racks",
+  "dur": 4.82
+ },
+ {
+  "line": "You can also link with friends so your AI agents coordinate your schedules together.",
+  "kicker": "THE NETWORK",
+  "fact": "Muse Network connects AI agents",
+  "detail": "Requires mutual friend approval",
+  "card": "Meta introduced Muse Network, allowing personal AI agents to interact with trusted contacts' agents to accomplish shared tasks.",
+  "card_source": "Engadget",
+  "prompt": "Two colleagues discussing work while looking at a smartphone together in a modern office",
+  "search": "colleagues looking smartphone office",
+  "dur": 4.89
+ },
+ {
+  "line": "Would you trust an AI assistant with your daily payments and messages?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you let an AI pay your bills?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Thoughtful person looking at smartphone screen in bright modern living room, natural light",
+  "search": "person looking smartphone indoor",
+  "dur": 4.07
+ },
+ {
+  "line": "Follow Techiee India Daily to know when Muse reaches Android users in India.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you let an AI pay your bills?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smartphone browsing tech news feed in bright sunny room, realistic view",
+  "search": "person browsing smartphone news",
+  "dur": 4.51
+ }
+]

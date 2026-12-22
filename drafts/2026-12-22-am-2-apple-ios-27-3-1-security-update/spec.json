@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "IOS UPDATE · INDIA",
+   "big": "Active exploit found in Apple's latest software",
+   "mid": "iOS 27.3.1 is out now 🔒",
+   "small": "Swipe to see what got fixed.",
+   "foot": "21 Dec 2026",
+   "icon": "🔒",
+   "prompt": "Close-up of a modern iPhone resting on a wooden table with soft indoor lighting",
+   "search": "person holding modern smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE FIX",
+   "big": "3 fixes",
+   "mid": "critical security patches in iOS 27.3.1",
+   "small": "The update patches a MobileBackup flaw allowing arbitrary code execution via a malicious SQLite database.",
+   "foot": "Source: Engadget",
+   "icon": "⚙️",
+   "prompt": "Person tapping on a smartphone screen indoors during daytime",
+   "search": "person tapping smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE THREAT",
+   "big": "Targeted",
+   "mid": "sophisticated attacks on specific users",
+   "small": "Apple stated the MobileBackup issue may have been actively exploited in attacks against specific individuals.",
+   "foot": "Source: Apple Security Bulletin",
+   "icon": "⚠️",
+   "prompt": "Focused person looking at a smartphone screen sitting near a window",
+   "search": "person reading smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "ALL DEVICES",
+   "big": "macOS",
+   "mid": "watchOS and tvOS updates also released",
+   "small": "Alongside iOS, Apple dropped 27.3.1 updates for iPadOS, macOS, tvOS, watchOS, visionOS and HomeView.",
+   "foot": "Source: 9to5Mac",
+   "icon": "💻",
+   "prompt": "Various Apple devices resting on a clean desk surface with natural light",
+   "search": "multiple apple devices desk"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Did you update your iPhone today?",
+   "mid": "Yes 🔒 or no ⏳ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Close-up of hands holding a smartphone displaying software settings menu",
+   "search": "smartphone settings menu screen"
+  }
+ ]
+}

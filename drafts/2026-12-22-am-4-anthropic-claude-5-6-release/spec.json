@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Anthropic drops Claude 5.6 models",
+   "mid": "Sonnet 5.6 is now free for all users 🚀",
+   "small": "Swipe for benchmarks, pricing and new upgrades ->",
+   "foot": "Source: 9to5Mac, TechCrunch, The Verge",
+   "prompt": "Wide shot of a modern server room with glowing blue lights, sharp daylight, no text",
+   "search": "artificial intelligence server"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE SPECS",
+   "big": "Faster coding and smarter agents",
+   "small": "• Launched by Anthropic on Dec 21, 2026\n• Sonnet 5.6 is now free user default\n• FrontierCode 2.0 score hit 52.1%\n• Sonnet 5.6 fixed 34% more design bugs\n• Opus 5.6 boots Linux in 35 seconds",
+   "foot": "Source: 9to5Mac, TechCrunch, The Verge",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "Benchmark scores and API rates",
+   "small": "• Opus 5.6 scored 73% on Terminal-Bench\n• Opus API: $4 per M input tokens\n• Opus API: $20 per M output tokens\n• Sonnet API: $2 per M input tokens\n• Paid users get double limits till Jan 3",
+   "foot": "Source: 9to5Mac, TechCrunch, The Verge",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "India pricing not announced yet",
+   "mid": "Are you using Claude for your projects? 👇",
+   "small": "• India pricing and launch not announced\n• Accessible via global web and API in India\n• Sonnet 5.6 available on free tier now\n• Paid limits doubled till Jan 3 at 4 PM PT",
+   "foot": "Source: 9to5Mac, TechCrunch, The Verge",
+   "image": "none.png"
+  }
+ ]
+}

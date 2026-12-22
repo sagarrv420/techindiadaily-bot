@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI AGENTS · INDIA",
+   "big": "Meta's Muse AI agent arrives in India",
+   "mid": "Reads emails, books travel & pays via UPI 🤖",
+   "small": "Swipe to see what it can do for you.",
+   "foot": "16 Dec 2026",
+   "icon": "🤖",
+   "prompt": "Person using smartphone showing AI chat interface in modern Indian cafe, bright daytime lighting",
+   "search": "person using smartphone cafe"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE LAUNCH",
+   "big": "16 Dec",
+   "mid": "Meta launches Muse in India",
+   "small": "Following its US debut in September, Meta's personal AI agent Muse is now live in India, initially available on WhatsApp for iPhone users.",
+   "foot": "Source: Livemint",
+   "prompt": "Close up of iPhone showing chat app screen in bright indoor setting, realistic tech photo",
+   "search": "iphone chat app screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "WHAT IT DOES",
+   "big": "UPI & Food",
+   "mid": "Handles payments, Zomato & Swiggy",
+   "small": "Muse connects to email, calendars and payment platforms like Paytm Travel, Zomato, and Swiggy via UPI to handle everyday tasks.",
+   "foot": "Source: Livemint",
+   "prompt": "Person ordering food delivery on smartphone app while sitting at home table, natural daylight",
+   "search": "person ordering food smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE NETWORK",
+   "big": "Connect",
+   "mid": "AI agents talk to friends' agents",
+   "small": "Meta also launched Muse Network, letting users coordinate schedules with friends by connecting their personal AI agents after mutual approval.",
+   "foot": "Source: Engadget",
+   "prompt": "Two friends looking at a smartphone together outdoors in a sunny park, candid moment",
+   "search": "friends looking smartphone park"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you let an AI pay your bills?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Thoughtful young Indian person holding a smartphone outdoors with soft daylight, realistic portrait",
+   "search": "person holding smartphone outdoor"
+  }
+ ]
+}

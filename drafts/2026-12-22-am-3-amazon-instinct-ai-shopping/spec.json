@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Amazon adds AI shopping to iMessage & RCS",
+   "mid": "Shop inside chats without accounts 🛒",
+   "small": "Swipe for how it works",
+   "foot": "Source: 9to5mac.com, Android Authority",
+   "prompt": "Wide shot of a smartphone displaying a chat message interface outdoors in daylight",
+   "search": "smartphone messaging app"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "Shop without Amazon login",
+   "small": "• Built by startup Instinct, led by Noah Shinn\n• Uses Amazon's Shopping Model Context Protocol\n• Accesses hundreds of millions of products\n• Live for US users starting in December 2026",
+   "foot": "Source: 9to5mac.com, Analytics India Mag",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "20% of users use AI to shop",
+   "small": "• Led by Amazon VP Ed Banti for AI Commerce\n• Demo bought an 8-person dinner under $300\n• Google Messages RCS support added in Dec 2026\n• Meta blocked AI on WhatsApp Business on Dec 14",
+   "foot": "Source: Android Authority, 9to5mac.com",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced yet",
+   "mid": "Would you use AI to shop on WhatsApp? 👇",
+   "small": "• India price and launch date not announced\n• Currently rolling out to US users on iMessage\n• Built on Amazon's vast product catalog\n• Integration bypasses direct account linking",
+   "foot": "Source: 9to5mac.com, Analytics India Mag",
+   "image": "none.png"
+  }
+ ]
+}
