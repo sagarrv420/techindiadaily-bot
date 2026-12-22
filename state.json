@@ -1268,24 +1268,21 @@
       }
     },
     "2026-12-22-pm-4-nvidia-chip-scandal-supply-chain-heists": {
-      "status": "approved",
+      "status": "published",
       "title": "Nvidia Chip Scandal and Supply Chain Security Heists Spark US Congressional Crackdown and International Investigations",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-22-pm",
       "created": "2026-12-22T15:23:58.933674+05:30",
       "leak": false,
-      "msg_id": 748
+      "msg_id": 748,
+      "links": {
+        "image": "https://www.instagram.com/p/DhQfScCliig/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-22-pm-4-nvidia-chip-scandal-supply-chain-heists",
-      "what": "image",
-      "at": "2026-12-22T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-22T21:01:29.859683+05:30",
+  "queue": [],
+  "last_publish": "2026-12-22T22:01:36.470622+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
