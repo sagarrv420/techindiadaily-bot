@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · AI WEARABLES",
+   "big": "Motorola Moto AI Pin leaks",
+   "mid": "Wearable with Qira AI leaked 🤖",
+   "small": "Swipe for camera specs and privacy details 👉",
+   "foot": "Source: Android Authority",
+   "prompt": "Minimalist circular wearable device on dark clothing, daylight studio shot",
+   "search": "wearable tech pin",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "Circular clip with 4K video",
+   "small": "• Made by Motorola and Lenovo for Qira AI\n• Worn as a clothing pin or neck pendant\n• 16MP square camera for voice photos\n• 4K video at 30fps with stabilization",
+   "foot": "Source: Android Authority, 9to5Google",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "SECURITY & LAUNCH",
+   "big": "Physical lens cover & CES 2027",
+   "small": "• Physical lens cover blocks idle camera\n• Recording light and blocked status LED\n• End-to-end encryption for data\n• CES 2027 materials list as Coming Soon",
+   "foot": "Source: Android Authority, 9to5Google",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Not announced yet",
+   "mid": "Would you wear an AI pin? 👇",
+   "small": "• India price has not been announced\n• Launch timeline for India unconfirmed\n• Integrates Qira AI for sign translation\n• Checks PC errors and notifications",
+   "foot": "Source: Android Authority, 9to5Google",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

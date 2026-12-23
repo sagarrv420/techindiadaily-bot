@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "ANTITRUST · INDIA",
+   "big": "500M WhatsApp users face AI battle in India",
+   "mid": "Block Meta's Muse, says nonprofit 🤖",
+   "small": "Swipe to see why the CCI was asked to intervene.",
+   "foot": "22 Dec 2026",
+   "prompt": "Wide view of people using smartphones inside a busy Delhi metro train carriage, bright natural light",
+   "search": "people using smartphones train"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE COMPLAINT",
+   "big": "505",
+   "mid": "pages in the CCI antitrust filing",
+   "small": "Indian nonprofit Together We Fight Society asked the Competition Commission of India to block Meta's AI assistant Muse on WhatsApp.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Close up of an office desk with a legal document and a modern smartphone showing a chat app, daylight",
+   "search": "legal document office desk"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE BAN",
+   "big": "2 days",
+   "mid": "before Meta launched Muse in India",
+   "small": "Meta cut off third-party AI agents from using WhatsApp's Business API just two days before rolling out its own Muse assistant.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Modern smartphone held in hand displaying a messaging app chat interface against a blurred background",
+   "search": "smartphone chat app screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INDIA IMPACT",
+   "big": "500M+",
+   "mid": "users in Meta's biggest market",
+   "small": "India is WhatsApp's largest market. Users may lose access to rival bots from OpenAI, Perplexity, and Microsoft unless the CCI steps in.",
+   "foot": "Source: TechCrunch (company figures)",
+   "prompt": "Busy Indian market street with merchants and shoppers using mobile phones, bright sunny daylight",
+   "search": "indian market street mobile"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Should Meta block rival AI bots on WhatsApp?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Minimalist modern office workspace with a glowing computer screen reflecting soft daylight, wide shot",
+   "search": "modern office workspace view"
+  }
+ ]
+}

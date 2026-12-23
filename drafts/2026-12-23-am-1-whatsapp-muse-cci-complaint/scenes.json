@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Five hundred million WhatsApp users in India might lose access to rival artificial intelligence bots.",
+  "kicker": "HOOK",
+  "fact": "500 million WhatsApp users in India?",
+  "detail": "Over 500 million users in India",
+  "card": "WhatsApp has more than 500 million users in India, making it the messaging platform's largest market globally.",
+  "card_source": "TechCrunch",
+  "prompt": "Indian commuters looking at mobile phones while standing on a crowded railway station platform, daytime",
+  "search": "person tapping smartphone cafe",
+  "dur": 5.95
+ },
+ {
+  "line": "An Indian nonprofit just filed a five hundred five page antitrust complaint with the regulator.",
+  "kicker": "THE COMPLAINT",
+  "fact": "505 pages in CCI filing",
+  "detail": "Filed by Together We Fight Society",
+  "card": "Together We Fight Society filed a complaint with the Competition Commission of India against Meta last week.",
+  "card_source": "TechCrunch",
+  "prompt": "Legal files stacked on a wooden office table with natural light streaming through a window",
+  "search": "person tapping smartphone cafe",
+  "dur": 5.49
+ },
+ {
+  "line": "Meta cut off third-party AI agents from the Business API just two days before launching Muse.",
+  "kicker": "THE TIMELINE",
+  "fact": "2 days before Muse launch",
+  "detail": "API policy changed in October 2025",
+  "card": "WhatsApp restricted third-party AI chatbots after changing its business platform terms, launching Muse shortly after.",
+  "card_source": "TechCrunch",
+  "prompt": "Software developer working on a laptop computer displaying code lines in a brightly lit office",
+  "search": "crowded railway station platform",
+  "dur": 5.82
+ },
+ {
+  "line": "Now regulators must decide if OpenAI and Microsoft bots return or if Meta keeps sole control.",
+  "kicker": "OUR TAKE",
+  "fact": "Will rival AI bots return?",
+  "detail": "CCI proceedings ongoing",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of modern corporate glass building exterior reflecting blue sky and clouds, daytime",
+  "search": "person tapping smartphone cafe",
+  "dur": 6.13
+ },
+ {
+  "line": "Will you miss other AI bots on WhatsApp? Comment below and follow Techiee India Daily for updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you miss other AI bots?",
+  "detail": "India launch in December 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of person tapping smartphone screen in a bright modern cafe setting, daytime",
+  "search": "person tapping smartphone cafe",
+  "dur": 6.52
+ }
+]

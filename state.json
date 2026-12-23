@@ -1279,9 +1279,55 @@
       "links": {
         "image": "https://www.instagram.com/p/DhQfScCliig/"
       }
+    },
+    "2026-12-23-am-1-whatsapp-muse-cci-complaint": {
+      "status": "approved",
+      "title": "Indian Nonprofit Asks Competition Regulator to Block Muse on WhatsApp Unless Rival AI Assistants Are Allowed",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-23-am",
+      "created": "2026-12-23T06:08:35.583431+05:30",
+      "leak": false,
+      "msg_id": 763
+    },
+    "2026-12-23-am-2-google-pixel-11-price-hike-india": {
+      "status": "approved",
+      "title": "Google Pixel 11 Series Leaked Price Hike in India",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-23-am",
+      "created": "2026-12-23T06:09:47.501393+05:30",
+      "leak": true,
+      "msg_id": 767
+    },
+    "2026-12-23-am-3-motorola-moto-ai-pin-leak": {
+      "status": "approved",
+      "title": "Motorola Moto AI Pin Leaks Ahead of CES 2027",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-23-am",
+      "created": "2026-12-23T06:11:12.144796+05:30",
+      "leak": true,
+      "msg_id": 772
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-23-am-1-whatsapp-muse-cci-complaint",
+      "what": "reel",
+      "at": "2026-12-23T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-23-am-2-google-pixel-11-price-hike-india",
+      "what": "image",
+      "at": "2026-12-23T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-23-am-3-motorola-moto-ai-pin-leak",
+      "what": "image",
+      "at": "2026-12-23T15:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-22T22:01:36.470622+05:30",
   "weekly": {
     "followers": 6,

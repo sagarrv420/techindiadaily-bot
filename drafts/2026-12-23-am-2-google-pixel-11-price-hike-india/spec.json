@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Google Pixel 11 leak: India price hike",
+   "mid": "Reports reveal a major price jump 📈",
+   "small": "Swipe for storage variant price hikes →",
+   "foot": "Source: Money Control, Fortune India, 9to5Google",
+   "prompt": "Wide shot of a sleek modern smartphone on a clean wooden table in daylight",
+   "search": "smartphone on table",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Leaked price changes for Pixel 11",
+   "small": "• Leaked via Google channel partners in India\n• 256GB models go up by †10,000\n• 512GB models go up by †15,000\n• Price hikes take effect Jan 1, 2027\n• Samsung raised India prices in past 1 year",
+   "foot": "Source: Money Control, Fortune India, 9to5Google",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Base launch prices not yet announced",
+   "mid": "Will you still buy the Pixel 11?",
+   "small": "• Base launch prices and dates not stated\n• 256GB/512GB cost †10k-†15k more post-Jan 1\n• Google is one of India's fastest-growing brands",
+   "foot": "Source: Money Control, Fortune India, 9to5Google",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}
