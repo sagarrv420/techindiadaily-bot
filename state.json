@@ -1346,14 +1346,17 @@
       }
     },
     "2026-12-23-pm-3-claude-ai-saved-logins": {
-      "status": "approved",
+      "status": "published",
       "title": "Claude AI Can Now Save Website Logins and Sign In For You",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-23-pm",
       "created": "2026-12-23T15:12:22.722486+05:30",
       "leak": false,
-      "msg_id": 791
+      "msg_id": 791,
+      "links": {
+        "image": "https://www.instagram.com/p/DhS9NwNiWEB/"
+      }
     },
     "2026-12-23-pm-4-nothing-phone-leak": {
       "status": "approved",
@@ -1368,17 +1371,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-23-pm-3-claude-ai-saved-logins",
-      "what": "image",
-      "at": "2026-12-23T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-23-pm-4-nothing-phone-leak",
       "what": "image",
       "at": "2026-12-23T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-23T20:01:22.763759+05:30",
+  "last_publish": "2026-12-23T21:01:33.037862+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
