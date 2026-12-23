@@ -1359,24 +1359,21 @@
       }
     },
     "2026-12-23-pm-4-nothing-phone-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Nothing Tipped to Launch Sub-Rs. 25,000 Phone in India; Teases 2027 Product Lineup",
       "kind": "single",
       "rank": 4,
       "batch": "2026-12-23-pm",
       "created": "2026-12-23T15:14:20.830375+05:30",
       "leak": true,
-      "msg_id": 796
+      "msg_id": 796,
+      "links": {
+        "image": "https://www.instagram.com/p/DhTEEx6n8Kb/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-23-pm-4-nothing-phone-leak",
-      "what": "image",
-      "at": "2026-12-23T22:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-23T21:01:33.037862+05:30",
+  "queue": [],
+  "last_publish": "2026-12-23T22:01:30.448813+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
