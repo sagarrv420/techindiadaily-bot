@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Redmi Note 18 leaks with 10,080mAh battery",
+   "mid": "Massive battery and global name leaks 🔋",
+   "small": "Swipe for specs and global rebrand details ➡️",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "prompt": "Modern smartphone on a clean wooden table with natural light",
+   "search": "smartphone on table",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "HyperOS 4 and 1.5K AMOLED",
+   "small": "• Launched in China on Tuesday by Xiaomi\n• 6.83-inch 1.5K AMOLED display\n• 120Hz refresh rate with 3500 nits\n• Runs Android 17-based HyperOS 4",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Battery sizes and global rebrand",
+   "small": "• Pro Max packs a 10,080 mAh battery\n• Pro features a 9,350 mAh battery\n• Global Note 17S Pro 5G gets 9,140 mAh\n• Standard Note 18 tipped as Poco M9 Pro",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India launch not announced",
+   "mid": "Will these giant batteries come to India? 👇",
+   "small": "• India price and launch not announced\n• Pro Max model may stay China-exclusive\n• Global variants expected with smaller cells\n• Successor to Poco M8 Pro on the way",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

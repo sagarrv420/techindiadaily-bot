@@ -1,0 +1,35 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI",
+   "big": "Claude AI saves passwords to login for you",
+   "mid": "Anthropic's new beta feature 🤖",
+   "small": "Swipe for details & features ➡️",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "prompt": "Wide shot of a modern workspace with a laptop in daylight, sharp focus, no text",
+   "search": "modern laptop workspace"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THE DETAILS",
+   "big": "How Claude logins work",
+   "small": "• Saves credentials in secure card\n• Rolling out to Pro, Max, Ultra\n• Works on Mac and iOS devices\n• Requires 1 passkey per login\n• Integrates with Apple Passwords",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA",
+   "big": "Not launched in India yet",
+   "mid": "Would you use AI for passwords? 👇",
+   "small": "• Currently rolling out only in US\n• India launch date not announced\n• Limited to beta users right now\n• Works inside Claude and Duet",
+   "foot": "Source: Android Authority, 9to5Mac",
+   "image": "none.png"
+  }
+ ]
+}

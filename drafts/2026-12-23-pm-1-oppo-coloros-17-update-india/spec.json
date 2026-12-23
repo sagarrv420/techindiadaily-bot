@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "COLOROS 17 · INDIA",
+   "big": "AI scam protection for Oppo phones",
+   "mid": "ColorOS 17 update rolls out in India 📲",
+   "small": "Swipe to see top new features.",
+   "foot": "22 Dec 2026",
+   "icon": "🛡️",
+   "prompt": "An Indian user holding a sleek Oppo smartphone displaying a subtle blue security outline in a modern room, daylight",
+   "search": "smartphone update screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE ROLLOUT",
+   "big": "9",
+   "mid": "eligible Oppo phone series in India",
+   "small": "The phased update rollout began on December 1 and is scheduled to complete by December 31 across eligible devices in India.",
+   "foot": "Source: Gadgets360",
+   "icon": "📱",
+   "prompt": "An Indian tech enthusiast examining a modern smartphone on a desk, daytime illumination",
+   "search": "modern smartphone interface"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "AI PROTECTION",
+   "big": "AI Scam",
+   "mid": "flags fake payment links in texts",
+   "small": "AI Link Scam Protection checks message context to catch phishing links, investment scams, and fake payment requests.",
+   "foot": "Source: Livemint",
+   "icon": "⚠️",
+   "prompt": "Close up of a smartphone screen showing an alert, held by an Indian user indoors",
+   "search": "mobile cyber security alert"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "STORAGE BOOST",
+   "big": ">5 GB",
+   "mid": "app growth detector in update",
+   "small": "Smart Storage Management spots apps growing over 5GB in seven days and suggests app archiving to free up space.",
+   "foot": "Source: Gadgets360 (company figures)",
+   "icon": "💾",
+   "prompt": "A modern smartphone lying next to clean storage accessory drives on a wooden table, warm ambient lighting",
+   "search": "smartphone memory storage"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will AI scam alerts stop UPI fraud?",
+   "mid": "Yes 🛡️ or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "❓",
+   "prompt": "A sleek modern Oppo smartphone on a stylish desk in an Indian office room, soft daytime light",
+   "search": "modern sleek smartphone"
+  }
+ ]
+}

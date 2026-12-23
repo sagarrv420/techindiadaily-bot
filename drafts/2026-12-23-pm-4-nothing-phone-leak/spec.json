@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK",
+   "big": "Nothing phone leaked under ₹25,000",
+   "mid": "New budget phone tipped for India 🇮🇳",
+   "small": "Swipe for leaked specs and 2027 teasers 👉",
+   "icon": "📱",
+   "prompt": "Sleek minimal smartphone on a dark grey concrete surface with soft dramatic studio lighting",
+   "search": "minimal smartphone dark background",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "Leaked specs and new lineup",
+   "small": "• Tipped to launch under Rs. 25,000 in India\n• Phone (4b) is currently Rs. 31,399\n• DevCheck lists 6.67-inch 120Hz screen\n• Powered by MediaTek Dimensity 6300 chip\n• Packed with 4GB RAM and 128GB storage",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "KEY NUMBERS",
+   "big": "Battery and 2027 roadmap",
+   "small": "• Leaked battery capacity stands at 5,200 mAh\n• Teased 2027 items: laptop and foldable\n• Also teased a \"Small Phone\" and smartwatch\n• Company confirmed no smart glasses planned\n• Release tipped for late December or January",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Under ₹25,000 expected",
+   "mid": "Will you buy a budget Nothing phone? 👇",
+   "small": "• Tipped India price: under Rs. 25,000\n• Exact launch date: not announced yet\n• Expected before the end of the year\n• Beats Phone (4b) at Rs. 31,399 in price",
+   "foot": "Source: Gadgets 360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}
