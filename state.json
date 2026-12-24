@@ -1385,14 +1385,17 @@
       }
     },
     "2026-12-24-pm-1-npci-defers-upi-mdr-indefinitely": {
-      "status": "approved",
+      "status": "published",
       "title": "NPCI Indefinitely Defers UPI MDR Framework Implementation",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-24-pm",
       "created": "2026-12-24T15:09:55.900224+05:30",
       "leak": false,
-      "msg_id": 815
+      "msg_id": 815,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhVNc0fKUiL/"
+      }
     },
     "2026-12-24-pm-2-iphone-duo-2-leak-camera-redesign": {
       "status": "approved",
@@ -1417,11 +1420,6 @@
   },
   "queue": [
     {
-      "draft": "2026-12-24-pm-1-npci-defers-upi-mdr-indefinitely",
-      "what": "reel",
-      "at": "2026-12-24T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-24-pm-2-iphone-duo-2-leak-camera-redesign",
       "what": "image",
       "at": "2026-12-24T20:00:00+05:30"
@@ -1432,7 +1430,7 @@
       "at": "2026-12-24T21:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-24T09:01:20.188443+05:30",
+  "last_publish": "2026-12-24T18:01:51.543572+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
