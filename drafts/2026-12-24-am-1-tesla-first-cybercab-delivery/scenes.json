@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Would you drive a car using a joystick?",
+  "kicker": "HOOK",
+  "fact": "Twenty nine thousand dollars for a car?",
+  "detail": "Sold to Austin Tesla Club founder",
+  "card": "",
+  "card_source": "",
+  "prompt": "Sleek silver autonomous electric vehicle driving on a sunny residential street in Texas, daytime, wide shot",
+  "search": "futuristic autonomous car driving",
+  "dur": 1.94
+ },
+ {
+  "line": "Twenty nine thousand nine hundred ninety five dollars buys a car with no steering wheel.",
+  "kicker": "HOOK",
+  "fact": "Twenty nine thousand dollars for a car?",
+  "detail": "Sold to Austin Tesla Club founder",
+  "card": "",
+  "card_source": "",
+  "prompt": "Sleek silver autonomous electric vehicle driving on a sunny residential street in Texas, daytime, wide shot",
+  "search": "futuristic autonomous car driving",
+  "dur": 4.58
+ },
+ {
+  "line": "Tesla delivered its first Cybercab to a private owner in Austin, Texas.",
+  "kicker": "HOOK",
+  "fact": "Twenty nine thousand dollars for a car?",
+  "detail": "Delivered on December 23, 2026",
+  "card": "Tesla delivered its first steering-wheel-less Cybercab to private buyer Matt Holm in Austin, Texas.",
+  "card_source": "The Verge",
+  "prompt": "Modern electric vehicle parked outside a contemporary suburban home in Texas, bright daylight, wide angle",
+  "search": "electric vehicle home delivery",
+  "dur": 4.41
+ },
+ {
+  "line": "The two-seater vehicle completely lacks traditional pedals, mirrors, and steering controls.",
+  "kicker": "THE SPECS",
+  "fact": "Zero steering wheels or pedals",
+  "detail": "Relies entirely on Tesla FSD software",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of minimalist clean dashboard interior of a modern autonomous electric car, bright natural lighting",
+  "search": "minimalist car dashboard interior",
+  "dur": 4.94
+ },
+ {
+  "line": "Owners also pay a mandatory two hundred ninety nine dollar monthly autonomy subscription fee.",
+  "kicker": "THE PRICE",
+  "fact": "Two hundred ninety nine dollars monthly",
+  "detail": "Plus a base price of $29,995",
+  "card": "Tesla sold the vehicle for $29,995 alongside a mandatory $299-a-month autonomy subscription fee.",
+  "card_source": "TechCrunch",
+  "prompt": "Person looking at subscription payment details on a digital tablet screen inside a bright modern car",
+  "search": "digital tablet screen inside car",
+  "dur": 4.89
+ },
+ {
+  "line": "Drivers must use an onscreen joystick to maneuver the vehicle at walking speeds.",
+  "kicker": "THE CONTROLS",
+  "fact": "Joystick control for two mph speed",
+  "detail": "Strictly limited to personal non-commercial use",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person interacting with a large central touchscreen control interface inside a futuristic vehicle cabin",
+  "search": "person tapping car touchscreen",
+  "dur": 4.4
+ },
+ {
+  "line": "Would you trust an autonomous car with no manual backup controls?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you trust a steering-wheel-less car?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Sleek autonomous electric vehicle cruising smoothly down a wide sunny highway, crisp daylight, cinematic wide shot",
+  "search": "autonomous electric car highway",
+  "dur": 3.49
+ },
+ {
+  "line": "Follow Techiee India Daily to know when autonomous cabs finally reach Indian roads.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you trust a steering-wheel-less car?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern electric vehicle parked on a clean suburban street corner under bright blue skies, realistic lighting",
+  "search": "modern electric car parked street",
+  "dur": 4.45
+ }
+]

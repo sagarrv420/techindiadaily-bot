@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "EV TECH · GLOBAL",
+   "big": "$29,995 for a car with no steering wheel",
+   "mid": "Tesla's first Cybercab delivered 🚗",
+   "small": "Swipe to see how it works.",
+   "foot": "23 Dec 2026",
+   "icon": "⚡",
+   "prompt": "Sleek futuristic autonomous electric vehicle parked on a modern suburban street in Austin Texas, bright daylight, wide establishing shot",
+   "search": "futuristic autonomous electric car"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "THE PRICE",
+   "big": "$29,995",
+   "mid": "plus a $299 monthly subscription",
+   "small": "Tesla sold its first steering-wheel-less Cybercab to private buyer Matt Holm in Austin, Texas, alongside a mandatory autonomy fee.",
+   "foot": "Source: The Verge, TechCrunch",
+   "prompt": "Modern electric vehicle parked in a paved residential driveway with a green lawn, clear blue sky, documentary style",
+   "search": "electric car driveway park"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "THE DESIGN",
+   "big": "0",
+   "mid": "steering wheels, pedals, or mirrors",
+   "small": "The two-seater autonomous vehicle completely lacks traditional driving controls, relying entirely on Tesla's vision-only Full Self-Driving software.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Clean minimalist interior of an autonomous vehicle dashboard without steering wheel or pedals, bright daylight",
+   "search": "car interior no steering wheel"
+  },
+  {
+   "cover": false,
+   "theme": "ev",
+   "tag": "THE RESTRICTIONS",
+   "big": "2 mph",
+   "mid": "speed using an onscreen joystick",
+   "small": "Owners must use a touchscreen joystick to maneuver the car into driveways. Contract terms strictly ban commercial use like Uber or resale.",
+   "foot": "Source: The Verge",
+   "prompt": "Person using a large touchscreen control panel inside a modern electric vehicle cabin, realistic lighting",
+   "search": "person using car touchscreen"
+  },
+  {
+   "cover": true,
+   "theme": "ev",
+   "tag": "YOUR TAKE",
+   "big": "Would you ride in a car with no steering wheel?",
+   "mid": "Yes 🚗 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Futuristic autonomous car driving smoothly down a wide sunny suburban street, eye-level wide shot, vivid colors",
+   "search": "autonomous car driving street"
+  }
+ ]
+}
