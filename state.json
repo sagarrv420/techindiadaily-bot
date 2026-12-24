@@ -1411,24 +1411,21 @@
       }
     },
     "2026-12-24-pm-3-galaxy-fit-4-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Galaxy Fit 4 Retail Leak Shares Images and Spec Details",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-24-pm",
       "created": "2026-12-24T15:11:39.250545+05:30",
       "leak": true,
-      "msg_id": 823
+      "msg_id": 823,
+      "links": {
+        "image": "https://www.instagram.com/p/DhViAf1mybB/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-24-pm-3-galaxy-fit-4-leak",
-      "what": "image",
-      "at": "2026-12-24T21:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-24T20:01:34.499169+05:30",
+  "queue": [],
+  "last_publish": "2026-12-24T21:01:39.144126+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
