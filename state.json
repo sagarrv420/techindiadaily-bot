@@ -1398,14 +1398,17 @@
       }
     },
     "2026-12-24-pm-2-iphone-duo-2-leak-camera-redesign": {
-      "status": "approved",
+      "status": "published",
       "title": "iPhone Duo 2 Tipped to Feature Redesigned Camera Plateau",
       "kind": "single",
       "rank": 2,
       "batch": "2026-12-24-pm",
       "created": "2026-12-24T15:10:38.594675+05:30",
       "leak": true,
-      "msg_id": 819
+      "msg_id": 819,
+      "links": {
+        "image": "https://www.instagram.com/p/DhVbJRqlCso/"
+      }
     },
     "2026-12-24-pm-3-galaxy-fit-4-leak": {
       "status": "approved",
@@ -1420,17 +1423,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-24-pm-2-iphone-duo-2-leak-camera-redesign",
-      "what": "image",
-      "at": "2026-12-24T20:00:00+05:30"
-    },
-    {
       "draft": "2026-12-24-pm-3-galaxy-fit-4-leak",
       "what": "image",
       "at": "2026-12-24T21:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-24T18:01:51.543572+05:30",
+  "last_publish": "2026-12-24T20:01:34.499169+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
