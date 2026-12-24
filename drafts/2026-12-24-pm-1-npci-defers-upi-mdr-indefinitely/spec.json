@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "UPI MDR UPDATE",
+   "big": "UPI fee on hold indefinitely",
+   "mid": "No extra charges for now 💳",
+   "small": "Swipe to see what changed.",
+   "foot": "22 Dec 2026",
+   "icon": "💳",
+   "prompt": "Wide shot of a bustling Indian local market counter with a visible metallic QR code stand, warm sunlight, realistic photo",
+   "search": "indian street vendor qr code"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE PROPOSAL",
+   "big": "0.4%",
+   "mid": "MDR proposed on payments above ₹2,000",
+   "small": "NPCI proposed a 0.4% charge capped at ₹300 for merchant payments over ₹2,000. Parliament confirmed it is now deferred indefinitely.",
+   "foot": "Source: Ministry of Finance",
+   "prompt": "Medium shot of an Indian retail cashier accepting a phone payment at a checkout counter, bright studio lighting, realistic daylight",
+   "search": "merchant accepting smartphone payment"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "FINTECH IMPACT",
+   "big": "-6.5%",
+   "mid": "fintech stocks drop after news",
+   "small": "MobiKwik fell 6.5%, Pine Labs dropped 5.2%, and Paytm fell 5.1% as projected revenues from merchant fees get delayed.",
+   "foot": "Source: BSE trading data",
+   "prompt": "Wide shot of stock traders looking at market displays inside a financial institute, sharp daytime lighting",
+   "search": "stock market trading floor"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "WHY IT MATTERS",
+   "big": "11%",
+   "mid": "processing costs covered by govt",
+   "small": "Government subsidies currently cover only 11% of the industry's payment processing costs under the zero-MDR regime.",
+   "foot": "Source: Department of Financial Services",
+   "prompt": "Wide shot of clean high-tech server racks in a modern Indian data center, bright overhead lighting",
+   "search": "modern server room facility"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Should UPI remain 100% free?",
+   "mid": "Yes 💳 or no 📈 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🗳️",
+   "prompt": "Wide shot of a small Indian cafe counter with digital scanner setup, sunny afternoon vibe",
+   "search": "indian cafe scanner counter"
+  }
+ ]
+}

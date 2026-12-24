@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Fintech stocks drop 6.5 percent?",
+  "kicker": "HOOK",
+  "fact": "UPI fees deferred indefinitely",
+  "detail": "Government confirms zero MDR stays",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a busy Indian grocery store checkout counter with QR stand, bright daytime lighting",
+  "search": "indian grocery counter payment",
+  "dur": 2.77
+ },
+ {
+  "line": "Zero merchant fees on UPI will continue indefinitely across India.",
+  "kicker": "HOOK",
+  "fact": "UPI fees deferred indefinitely",
+  "detail": "Government confirms zero MDR stays",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a busy Indian grocery store checkout counter with QR stand, bright daytime lighting",
+  "search": "indian grocery counter payment",
+  "dur": 4.44
+ },
+ {
+  "line": "But this relief for users triggered a sudden fintech stock drop.",
+  "kicker": "HOOK",
+  "fact": "UPI fees deferred indefinitely",
+  "detail": "Government confirms zero MDR stays",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a modern financial office with stock ticker displays on wall, daylight",
+  "search": "customer holding smartphone scanner",
+  "dur": 3.63
+ },
+ {
+  "line": "NPCI put its zero point four percent merchant fee on hold.",
+  "kicker": "THE PROPOSAL",
+  "fact": "0.4% MDR on hold",
+  "detail": "Was proposed for payments over ₹2,000",
+  "card": "NPCI proposed a 0.4% fee on merchant transactions over ₹2,000, capped at ₹300.",
+  "card_source": "Ministry of Finance",
+  "prompt": "Medium shot of a customer holding a smartphone near a merchant counter scanner, daylight",
+  "search": "customer holding smartphone scanner",
+  "dur": 3.81
+ },
+ {
+  "line": "The surprise delay sent fintech shares tumbling six point five percent.",
+  "kicker": "THE IMPACT",
+  "fact": "Fintech stocks drop 6.5%",
+  "detail": "Paytm, MobiKwik & Pine Labs hit",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of market charts on modern screens, clear bright daylight",
+  "search": "stock index screen graph",
+  "dur": 4.17
+ },
+ {
+  "line": "Currently, government subsidies cover only eleven percent of total UPI costs.",
+  "kicker": "THE IMPACT",
+  "fact": "Fintech stocks drop 6.5%",
+  "detail": "11% of app costs covered",
+  "card": "Government subsidies currently cover only 11% of processing costs under the zero-MDR mandate.",
+  "card_source": "Department of Financial Services",
+  "prompt": "Wide shot of server hall with rows of network towers, well lit",
+  "search": "telecom data server center",
+  "dur": 5.12
+ },
+ {
+  "line": "Should large UPI payments stay completely free for merchants?",
+  "kicker": "OUR TAKE",
+  "fact": "Free UPI forever?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of an outdoor tea vendor setup with digital payment sign, morning sun",
+  "search": "tea vendor digital payment",
+  "dur": 3.65
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss the India price and launch date.",
+  "kicker": "OUR TAKE",
+  "fact": "Free UPI forever?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a young Indian professional walking outdoors holding a phone, bright sunny day",
+  "search": "person walking holding smartphone",
+  "dur": 4.29
+ }
+]

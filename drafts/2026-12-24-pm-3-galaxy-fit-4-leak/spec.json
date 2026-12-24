@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK",
+   "big": "Galaxy Fit 4 leaked on retail site",
+   "mid": "Samsung's new fitness tracker ⌚",
+   "small": "Swipe for leaked specs and details...",
+   "foot": "Source: Android Authority",
+   "prompt": "A modern black smart fitness tracker on a wrist outdoors in daylight, clear view, high detail",
+   "search": "fitness tracker wristband",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LEAKED SPECS",
+   "big": "Bigger battery & new colors",
+   "small": "• Listed on Azerbaijan site for 159.99 AZN (~$94) • SafetyKorea cert reveals 230mAh battery cell • Marketed capacity listed at 237mAh • Upgraded from 210mAh battery on Fit 3 • Black, white and light blue colors leaked",
+   "foot": "Source: Android Authority",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India price not announced",
+   "mid": "Will you buy the Galaxy Fit 4? 👇",
+   "small": "• India price & launch date not announced yet • Leaked retail price of $94 is roughly ₹7,800 • Expected to debut with Galaxy S27 series • Expected launch window is January or February",
+   "foot": "Source: Android Authority",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

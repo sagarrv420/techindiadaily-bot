@@ -1,0 +1,38 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK",
+   "big": "iPhone Duo 2 details leak online",
+   "mid": "New camera design tipped 📸",
+   "small": "Swipe for leaked specs & launch window",
+   "foot": "Source: Gadgets360, GSMArena",
+   "prompt": "A modern sleek foldable smartphone resting on a matte surface with dynamic studio lights, sharp details, daylight backdrop",
+   "search": "foldable smartphone back glass",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LEAK",
+   "big": "New camera island tested",
+   "small": "• Weibo tipster leaks iPhone Duo 2 prototype\n• Testing alongside future iPhone 20 Pro\n• Camera bump stretches full width of back\n• Current Duo has dual 48MP rear cameras\n• Focus is on upgraded camera performance",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Launch expected next year",
+   "mid": "Would you buy a folding iPhone? 👇",
+   "small": "• Official India price is not announced\n• Launch tipped for next year worldwide\n• Face ID support is currently unconfirmed\n• Design resembles iPhone 18 Pro leak",
+   "foot": "Source: Gadgets360, GSMArena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}
