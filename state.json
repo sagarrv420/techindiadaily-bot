@@ -1372,24 +1372,21 @@
       }
     },
     "2026-12-24-am-1-tesla-first-cybercab-delivery": {
-      "status": "approved",
+      "status": "published",
       "title": "Tesla Delivers First Steering-Wheel-Less Cybercab in Austin",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-24-am",
       "created": "2026-12-24T06:08:03.898894+05:30",
       "leak": false,
-      "msg_id": 809
+      "msg_id": 809,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhUP1H0i_q4/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-24-am-1-tesla-first-cybercab-delivery",
-      "what": "reel",
-      "at": "2026-12-24T09:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-23T22:01:30.448813+05:30",
+  "queue": [],
+  "last_publish": "2026-12-24T09:01:20.188443+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
