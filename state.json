@@ -1450,24 +1450,21 @@
       }
     },
     "2026-12-25-am-3-samsung-galaxy-s27-specs-leak": {
-      "status": "approved",
+      "status": "published",
       "title": "Leaked Samsung Galaxy S27 Series Specs, Camera Upgrades, and Galaxy Store AI Features",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-25-am",
       "created": "2026-12-25T06:12:34.240584+05:30",
       "leak": true,
-      "msg_id": 841
+      "msg_id": 841,
+      "links": {
+        "image": "https://www.instagram.com/p/DhXdk9XITZq/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-25-am-3-samsung-galaxy-s27-specs-leak",
-      "what": "image",
-      "at": "2026-12-25T15:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-25T12:31:37.686634+05:30",
+  "queue": [],
+  "last_publish": "2026-12-25T15:01:16.171340+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
