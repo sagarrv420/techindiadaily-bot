@@ -1463,14 +1463,17 @@
       }
     },
     "2026-12-25-pm-1-fcc-bans-rebranded-dji-drones": {
-      "status": "approved",
+      "status": "published",
       "title": "US FCC Retroactively Bans 9 Rebranded DJI Drone Companies",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-25-pm",
       "created": "2026-12-25T16:48:22.415123+05:30",
       "leak": false,
-      "msg_id": 857
+      "msg_id": 857,
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhXyNdMvMC_/"
+      }
     },
     "2026-12-25-pm-2-iphone-18-leaks-2027": {
       "status": "approved",
@@ -1485,17 +1488,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-25-pm-1-fcc-bans-rebranded-dji-drones",
-      "what": "reel",
-      "at": "2026-12-25T18:00:00+05:30"
-    },
-    {
       "draft": "2026-12-25-pm-2-iphone-18-leaks-2027",
       "what": "image",
       "at": "2026-12-25T20:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-25T15:01:16.171340+05:30",
+  "last_publish": "2026-12-25T18:01:34.247114+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
