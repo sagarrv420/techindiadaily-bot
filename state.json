@@ -1476,24 +1476,21 @@
       }
     },
     "2026-12-25-pm-2-iphone-18-leaks-2027": {
-      "status": "approved",
+      "status": "published",
       "title": "Leaked Specs, Redesigns, and Shipment Forecasts for Apple’s 2027 iPhone 18 Lineup",
       "kind": "single",
       "rank": 2,
       "batch": "2026-12-25-pm",
       "created": "2026-12-25T16:49:40.851610+05:30",
       "leak": true,
-      "msg_id": 862
+      "msg_id": 862,
+      "links": {
+        "image": "https://www.instagram.com/p/DhX_5VnJTru/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-25-pm-2-iphone-18-leaks-2027",
-      "what": "image",
-      "at": "2026-12-25T20:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-25T18:01:34.247114+05:30",
+  "queue": [],
+  "last_publish": "2026-12-25T20:01:09.568063+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
