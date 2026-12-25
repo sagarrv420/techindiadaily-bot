@@ -1422,9 +1422,55 @@
       "links": {
         "image": "https://www.instagram.com/p/DhViAf1mybB/"
       }
+    },
+    "2026-12-25-am-1-dutch-court-bans-meta-smart-glasses": {
+      "status": "approved",
+      "title": "Dutch Court Bans Meta Smart Glasses Over Privacy Concerns",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-25-am",
+      "created": "2026-12-25T06:08:50.649204+05:30",
+      "leak": false,
+      "msg_id": 834
+    },
+    "2026-12-25-am-2-meity-online-safety-consultation-2026": {
+      "status": "approved",
+      "title": "MeitY proposes WhatsApp interoperability and VPN registration in 2,000-page online safety paper",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-25-am",
+      "created": "2026-12-25T06:11:40.128833+05:30",
+      "leak": false,
+      "msg_id": 836
+    },
+    "2026-12-25-am-3-samsung-galaxy-s27-specs-leak": {
+      "status": "approved",
+      "title": "Leaked Samsung Galaxy S27 Series Specs, Camera Upgrades, and Galaxy Store AI Features",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-25-am",
+      "created": "2026-12-25T06:12:34.240584+05:30",
+      "leak": true,
+      "msg_id": 841
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-25-am-1-dutch-court-bans-meta-smart-glasses",
+      "what": "reel",
+      "at": "2026-12-25T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-25-am-2-meity-online-safety-consultation-2026",
+      "what": "reel",
+      "at": "2026-12-25T12:30:00+05:30"
+    },
+    {
+      "draft": "2026-12-25-am-3-samsung-galaxy-s27-specs-leak",
+      "what": "image",
+      "at": "2026-12-25T15:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-24T21:01:39.144126+05:30",
   "weekly": {
     "followers": 6,

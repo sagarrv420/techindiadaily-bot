@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "PRIVACY · EUROPE",
+   "big": "Meta smart glasses BANNED by court",
+   "mid": "Secret filming risks spark ban 🚫",
+   "small": "Swipe to see why sales stopped.",
+   "foot": "24 Dec 2026",
+   "prompt": "Wide shot of a modern European courtroom with judges bench and legal books, daylight streaming through large windows, documentary style",
+   "search": "courtroom interior judges bench"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE BAN",
+   "big": "7M",
+   "mid": "smart glasses sold last year",
+   "small": "A court in Amsterdam banned Meta's AI-powered smart glasses across the Netherlands due to covert filming risks and privacy violations.",
+   "foot": "Source: TechCrunch",
+   "prompt": "Person wearing smart glasses walking down a busy European street, natural daylight, candid street photography",
+   "search": "person wearing smart glasses"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE FINE",
+   "big": "€100K",
+   "mid": "daily fines start Jan 18",
+   "small": "Meta faces daily fines up to 100,000 euros for non-compliance, with a total maximum penalty of 10 million euros.",
+   "foot": "Source: Livemint",
+   "prompt": "Close up of digital clock counting down hours on a modern office desk, sharp focus, clean composition",
+   "search": "digital clock ticking numbers"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "AI TRAINING",
+   "big": "0",
+   "mid": "Dutch recordings allowed for AI",
+   "small": "The court prohibited Meta from processing or using recordings of people living in the Netherlands to train artificial intelligence models.",
+   "foot": "Source: 9to5Mac",
+   "prompt": "Software developer looking at code on a large computer screen in a bright office, realistic lighting",
+   "search": "computer programming code screen"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Should AI glasses need privacy lights?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Thoughtful person sitting at a wooden table in a brightly lit cafe, looking away from camera, natural light",
+   "search": "person thinking thoughtfully cafe"
+  }
+ ]
+}

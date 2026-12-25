@@ -1,0 +1,90 @@
+[
+ {
+  "line": "55,000 crore rupees lost to cyber fraud?",
+  "kicker": "HOOK",
+  "fact": "Message WhatsApp from other apps?",
+  "detail": "MeitY releases 2,000-page consultation paper",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian man outdoors looking at smartphone screen bright daylight wide shot",
+  "search": "person messaging on smartphone",
+  "dur": 3.04
+ },
+ {
+  "line": "Message WhatsApp users from rival apps like Zoho Arattai very soon?",
+  "kicker": "HOOK",
+  "fact": "Message WhatsApp from other apps?",
+  "detail": "MeitY releases 2,000-page consultation paper",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian man outdoors looking at smartphone screen bright daylight wide shot",
+  "search": "person messaging on smartphone",
+  "dur": 4.22
+ },
+ {
+  "line": "That is one proposal in MeitY's new online safety paper.",
+  "kicker": "HOOK",
+  "fact": "Message WhatsApp from other apps?",
+  "detail": "MeitY releases 2,000-page consultation paper",
+  "card": "",
+  "card_source": "",
+  "prompt": "Press conference hall with microphones on podium wide shot bright lighting",
+  "search": "government press conference podium",
+  "dur": 3.47
+ },
+ {
+  "line": "India lost 55,000 crore rupees to cyber fraud over five years.",
+  "kicker": "THE RULES",
+  "fact": "₹55,000 Cr lost to cyber fraud",
+  "detail": "66 lakh NCRB complaints in 5 years",
+  "card": "NCRB recorded over 66 lakh cyber fraud complaints over 5 years, costing victims around ₹55,000 crore.",
+  "card_source": "NCRB / MeitY paper",
+  "prompt": "Data center server room corridor with blue indicator lights wide shot clean daylight",
+  "search": "cyber security server racks",
+  "dur": 4.46
+ },
+ {
+  "line": "So the government wants mandatory VPN user registration and open messaging networks.",
+  "kicker": "THE RULES",
+  "fact": "₹55,000 Cr lost to cyber fraud",
+  "detail": "Mandatory VPN user registration proposed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern office worker typing on laptop with clean screen wide shot daylight",
+  "search": "virtual private network laptop screen",
+  "dur": 4.9
+ },
+ {
+  "line": "A three-tier grievance system is planned, with feedback open until January 31st.",
+  "kicker": "THE TIMELINE",
+  "fact": "Feedback open until 31 Jan 2027",
+  "detail": "3-tier regional grievance system proposed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean desk setup with calendar and notebook daylight wide shot",
+  "search": "person using mobile phone outdoors",
+  "dur": 5.07
+ },
+ {
+  "line": "Will interoperable messaging really protect user privacy in India?",
+  "kicker": "OUR TAKE",
+  "fact": "Will interoperable messaging protect privacy?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian woman holding smartphone outdoors in city daylight wide shot",
+  "search": "person using mobile phone outdoors",
+  "dur": 3.7
+ },
+ {
+  "line": "Follow Techiee India Daily to know the outcome after January 31st.",
+  "kicker": "OUR TAKE",
+  "fact": "Will interoperable messaging protect privacy?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide angle shot of modern Indian city street during daytime",
+  "search": "city street traffic daylight",
+  "dur": 4.17
+ }
+]

@@ -1,0 +1,79 @@
+[
+ {
+  "line": "One hundred thousand euros daily fine for Meta?",
+  "kicker": "HOOK",
+  "fact": "Seven million Meta smart glasses banned?",
+  "detail": "Court ban in Netherlands",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person wearing smart glasses walking down a busy city street, natural daylight, candid street photography",
+  "search": "person holding smartphone app",
+  "dur": 2.77
+ },
+ {
+  "line": "Seven million Meta smart glasses just got banned by an Amsterdam court.",
+  "kicker": "HOOK",
+  "fact": "Seven million Meta smart glasses banned?",
+  "detail": "Court ban in Netherlands",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person wearing smart glasses walking down a busy city street, natural daylight, candid street photography",
+  "search": "person wearing smart glasses",
+  "dur": 4.25
+ },
+ {
+  "line": "The ruling follows evidence that hundreds of women were secretly filmed.",
+  "kicker": "THE EVIDENCE",
+  "fact": "Secret filming scandal uncovered",
+  "detail": "Images shared on Telegram",
+  "card": "The court ruling cited evidence showing hundreds of women were secretly filmed with the glasses, and images were shared to thousands on Telegram.",
+  "card_source": "TechCrunch",
+  "prompt": "Group of people walking on a European sidewalk during daytime, candid documentary style, wide angle",
+  "search": "people walking city sidewalk",
+  "dur": 3.98
+ },
+ {
+  "line": "Meta now faces daily fines of one hundred thousand euros from January eighteen.",
+  "kicker": "THE FINE",
+  "fact": "One hundred thousand euro daily fine",
+  "detail": "Max penalty 10 million euros",
+  "card": "Meta faces daily fines of up to 100,000 euros for violations, with a maximum penalty of 10 million euros starting January 18.",
+  "card_source": "Livemint",
+  "prompt": "Modern office building exterior with glass facade reflecting daylight, architectural photography",
+  "search": "computer programming code screen",
+  "dur": 4.69
+ },
+ {
+  "line": "Plus, Meta cannot use any Dutch recordings to train its AI models anymore.",
+  "kicker": "THE BAN",
+  "fact": "No Dutch data for AI training",
+  "detail": "Strict privacy enforcement",
+  "card": "Meta is prohibited from processing or using recordings of individuals residing in the Netherlands to train AI models.",
+  "card_source": "9to5Mac",
+  "prompt": "Software developer looking at code on a computer screen in a bright office, realistic lighting",
+  "search": "computer programming code screen",
+  "dur": 5.07
+ },
+ {
+  "line": "Could privacy laws delay these AI glasses from launching in India too?",
+  "kicker": "OUR TAKE",
+  "fact": "Will privacy laws delay Indian launch?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Thoughtful person sitting at a wooden table in a brightly lit cafe, looking away from camera, natural light",
+  "search": "person thinking thoughtfully cafe",
+  "dur": 4.17
+ },
+ {
+  "line": "Follow Techiee India Daily to know when privacy rules reach Indian tech markets.",
+  "kicker": "OUR TAKE",
+  "fact": "Will privacy laws delay Indian launch?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smartphone displaying news app in a bright modern room, clear daylight",
+  "search": "person holding smartphone app",
+  "dur": 4.58
+ }
+]

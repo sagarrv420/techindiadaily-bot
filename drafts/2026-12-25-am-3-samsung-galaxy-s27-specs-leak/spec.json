@@ -1,0 +1,49 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "Samsung Galaxy S27 specs leak online",
+   "mid": "4 new models & 200MP camera 📱",
+   "small": "Swipe for leaked specs and AI features",
+   "foot": "Source: GSMArena, Android Authority, Gadgets360",
+   "icon": "📱",
+   "prompt": "A modern premium smartphone resting on a clean wooden table, natural daylight, soft bokeh, cinematic quality",
+   "search": "modern smartphone table daylight",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "4 models & 200MP camera",
+   "small": "• Leaks reveal S27, S27+, S27 Pro & S27 Ultra\n• S27 Ultra features 6.9-inch M14 OLED display\n• S27 Pro reported with 6.47-inch display\n• S27 Ultra gets 200MP main camera (f/1.4)\n• S27 Ultra removes 10MP 3x zoom & laser AF",
+   "foot": "Source: GSMArena, Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Ocean video & AI features",
+   "small": "• Snapdragon 8 Elite Extreme Gen 6 on Ultra\n• Exynos 2700 on non-Ultra in Korea & Europe\n• Ocean Mode adds 4K 60fps underwater video\n• Galaxy Store AI adds 1-line app descriptions\n• All 4 models use LPDDR5X RAM & UFS 4.0",
+   "foot": "Source: GSMArena, Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "Launch expected Jan-Feb",
+   "mid": "Will you upgrade to the S27 series? 👇",
+   "small": "• Official India price is not announced yet\n• Expected global launch in late Jan or Feb\n• S27 Pro adds 50MP ultrawide & 10MP 3x zoom\n• Galaxy Store AI seen in One UI 9.5 beta",
+   "foot": "Source: GSMArena, Android Authority, Gadgets360",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

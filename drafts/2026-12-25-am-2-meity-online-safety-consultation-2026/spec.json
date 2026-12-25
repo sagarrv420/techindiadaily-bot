@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "POLICY · INDIA",
+   "big": "New rules for WhatsApp & VPNs in India?",
+   "mid": "MeitY's online safety proposal 🔒",
+   "small": "Swipe to see what changes for you.",
+   "foot": "24 Dec 2026",
+   "icon": "🔒",
+   "prompt": "Indian government building in New Delhi with national flag standard wide shot bright daylight",
+   "search": "government building exterior"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "CYBER LOSSES",
+   "big": "₹55,000 Cr",
+   "mid": "lost to cyber fraud in 5 years",
+   "small": "NCRB recorded over 66 lakh complaints. The IT Ministry says 2 crore children faced online abuse, prompting strict new safety rules.",
+   "foot": "Source: NCRB / MeitY",
+   "prompt": "Digital network visual concept over Indian city skyline daylight sharp focus wide shot",
+   "search": "digital network skyline"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHATSAPP & VPNS",
+   "big": "2 CHANGES",
+   "mid": "WhatsApp chat sync & VPN registration",
+   "small": "MeitY proposes letting you message WhatsApp users from apps like Zoho Arattai, and requiring VPN services to register individual users.",
+   "foot": "Source: The Hindu / Inc42",
+   "prompt": "Close up of person using smartphone messaging app with clean interface daylight wide view",
+   "search": "person texting on smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHAT CHANGES",
+   "big": "3 TIERS",
+   "mid": "new grievance system for users",
+   "small": "Citizens can report deepfakes, scams, and harassment to platform, state, and national bodies in native Indian languages.",
+   "foot": "Source: Economic Times",
+   "prompt": "Indian woman working at a tech office desk with laptop wide shot bright modern daylight",
+   "search": "office worker laptop"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Should WhatsApp open up to other apps?",
+   "mid": "Yes 📱 or no 🔒 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Modern Indian cityscape under blue sky daytime wide shot cinematic",
+   "search": "modern city view daylight"
+  }
+ ]
+}
