@@ -1461,9 +1461,40 @@
       "links": {
         "image": "https://www.instagram.com/p/DhXdk9XITZq/"
       }
+    },
+    "2026-12-25-pm-1-fcc-bans-rebranded-dji-drones": {
+      "status": "approved",
+      "title": "US FCC Retroactively Bans 9 Rebranded DJI Drone Companies",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-25-pm",
+      "created": "2026-12-25T16:48:22.415123+05:30",
+      "leak": false,
+      "msg_id": 857
+    },
+    "2026-12-25-pm-2-iphone-18-leaks-2027": {
+      "status": "approved",
+      "title": "Leaked Specs, Redesigns, and Shipment Forecasts for Apple’s 2027 iPhone 18 Lineup",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-25-pm",
+      "created": "2026-12-25T16:49:40.851610+05:30",
+      "leak": true,
+      "msg_id": 862
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-25-pm-1-fcc-bans-rebranded-dji-drones",
+      "what": "reel",
+      "at": "2026-12-25T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-25-pm-2-iphone-18-leaks-2027",
+      "what": "image",
+      "at": "2026-12-25T20:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-25T15:01:16.171340+05:30",
   "weekly": {
     "followers": 6,

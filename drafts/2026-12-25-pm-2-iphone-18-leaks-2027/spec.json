@@ -1,0 +1,48 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · SMARTPHONES",
+   "big": "iPhone 18 leaks reveal 2027 redesign",
+   "mid": "New dummy units show flat glass rear 📱",
+   "small": "Swipe for leaked specs and shipment targets ->",
+   "foot": "Source: Livemint, 9to5Mac",
+   "prompt": "Minimalist minimalist smartphone concept on a clean wooden table, daylight, sharp focus, no text",
+   "search": "minimalist smartphone concept",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE DETAILS",
+   "big": "iPhone 18 specs and flat glass",
+   "small": "• Mark Gurman points to Feb-Mar 2027 launch\n• Sonny Dickson leaked flat glass rear panels\n• Standard 18 packs A20 chip and 4,430mAh\n• Base 18 gets 6.3-inch 120Hz OLED display\n• Dual 48MP rear sensors and 18MP front cam",
+   "foot": "Source: Livemint, 9to5Mac",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "MORE DETAILS",
+   "big": "Air 2 shipments and 18e upgrades",
+   "small": "• Fixed Focus Digital reports 45M iPhone 18 units\n• iPhone Air 2 targeted at just 9 million units\n• 18e upgrades to Dynamic Island and 6.3 inch\n• 18e adds Camera Control button with 1 lens\n• Air 2 shifts to 2 rear camera modules",
+   "foot": "Source: Livemint, GSMarena",
+   "image": "none.png",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "FOR INDIA",
+   "big": "India price and launch unannounced",
+   "mid": "Will you upgrade in 2027? 👇",
+   "small": "• India price and launch date not announced yet\n• Apple has not officially confirmed leaks\n• Global shipment targets set through Sept 2027\n• Special 20th anniversary models also in works",
+   "foot": "Source: Livemint, GSMarena",
+   "image": "none.png",
+   "leak": true
+  }
+ ]
+}

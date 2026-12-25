@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GLOBAL DRONE BAN",
+   "big": "US bans 9 secret DJI clone drone brands",
+   "mid": "60-day removal deadline begins 🛸",
+   "small": "Swipe to see how rebranded drones got caught.",
+   "foot": "22 Dec 2026",
+   "prompt": "A high-tech multirotor camera drone flying high in a bright blue daylight sky over open field, wide shot",
+   "search": "drone flying clear sky"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE CRACKDOWN",
+   "big": "9 brands",
+   "mid": "banned by US FCC retroactively",
+   "small": "Brands like Anzu and Cogito repackaged DJI drone designs to bypass earlier US bans. Now all 9 face complete sales bans.",
+   "foot": "Source: Engadget",
+   "prompt": "A modern commercial drone sitting on a launchpad outdoors in crisp morning sunlight, wide shot",
+   "search": "drone on landing pad"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE DEADLINE",
+   "big": "60 days",
+   "mid": "for US stores to pull all stock",
+   "small": "Retailers must clear all prohibited drones and XAG components from shelves within two months. Current owners can still legally fly them.",
+   "foot": "Source: The Verge",
+   "prompt": "Electronic equipment and drone boxes stacked neatly on shelves inside a modern well-lit warehouse, wide shot",
+   "search": "warehouse storage shelves"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE FINES",
+   "big": "$25,000",
+   "mid": "proposed fine per firm earlier",
+   "small": "Before the full sales ban, regulators investigated 8 white-label firms. Getting replacement parts for these drones will now become very difficult.",
+   "foot": "Source: US FCC public notice",
+   "prompt": "Spare drone propellers and battery pack laid out neatly on a clean wooden work table, daylight, wide shot",
+   "search": "drone spare parts table"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Should drone hardware have stricter tracking?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "A drone hovering gracefully against a golden sunset sky over open country terrain, cinematic wide shot",
+   "search": "drone soaring sunset"
+  }
+ ]
+}

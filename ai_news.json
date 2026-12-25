@@ -384,27 +384,6 @@
   "summary": "US President Donald Trump\" has repeatedly said they can't have our best things. They can't have our crown jewels,\" Bessent said during an on-stage conversation at the America Business Forum in Miami.",
   "when": "2026-12-17T11:14:39.545052+00:00"
  },
- "https://analyticsindiamag.com/ai-news/cognizant-teams-up-with-vodafone-business-to-deliver-ai-services-in-uk": {
-  "title": "Cognizant Teams Up With Vodafone Business to Deliver AI Services in UK",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Vodafone Business will contribute its expertise in connectivity, cloud and security, while Cognizant will bring its technology, data and AI capabilities.",
-  "when": "2026-12-17T10:44:39.545052+00:00"
- },
- "https://www.livemint.com/technology/microsoft-systems-at-us-agencies-targeted-by-ai-hacks-doj-alert-system-breached-data-stolen-report-11797501006932.html": {
-  "title": "Microsoft systems at US agencies targeted by AI hacks; DOJ alert system breached, data stolen: Report",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "The reported theft raises concerns about the security of government communications systems, although the full extent of the data exposure and the identities of those affected have not been disclosed.",
-  "when": "2026-12-17T10:32:39.545052+00:00"
- },
- "https://startuptalky.com/ai-tools-to-generate-christmas-gift-ideas/": {
-  "title": "AI Tools to Generate Christmas Gift Ideas Based on Personality",
-  "source": "StartupTalky",
-  "official": false,
-  "summary": "Discover the best AI gift finder tools to find personalized gifts that match your budget, recipient’s style, and delivery needs. Compare features and choose the perfect gift with ease.",
-  "when": "2026-12-17T10:32:39.545052+00:00"
- },
  "https://economictimes.indiatimes.com/tech/artificial-intelligence/south-korea-eyes-ai-exports-as-foreign-interest-grows-deputy-pm-says/articleshow/136846997.cms": {
   "title": "South Korea eyes AI exports as foreign interest grows, deputy PM says",
   "source": "ET Tech",
@@ -3701,5 +3680,12 @@
   "official": false,
   "summary": "For years, some kinds of technology were seen as out of reach for an Indian startup. Rockets were ISRO's job, large AI models came from American and Chinese labs, and few Indian firms took a chip of t",
   "when": "2026-12-25T10:07:40.931410+00:00"
+ },
+ "https://analyticsindiamag.com/ai-startups/from-riemann-hypothesis-to-disaster-prediction-10-ai-breakthroughs-that-defined-2026": {
+  "title": "From Riemann Hypothesis to Disaster Prediction: 10 AI Breakthroughs That Defined 2026",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Till now, the biggest bottleneck to using AI in high-stakes fields was hallucination, but multi-agent reasoning, especially the Lean programming language that",
+  "when": "2026-12-25T11:02:29.048322+00:00"
  }
 }
