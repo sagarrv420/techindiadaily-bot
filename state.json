@@ -1556,14 +1556,17 @@
       }
     },
     "2026-12-26-pm-3-rajasthan-govt-websites-offline-ransomwa": {
-      "status": "approved",
+      "status": "published",
       "title": "Rajasthan Government Takes 100+ Websites Offline Following Suspected Ransomware Threat",
       "kind": "single",
       "rank": 3,
       "batch": "2026-12-26-pm",
       "created": "2026-12-26T15:13:58.957926+05:30",
       "leak": false,
-      "msg_id": 896
+      "msg_id": 896,
+      "links": {
+        "image": "https://www.instagram.com/p/DharnxOmipe/"
+      }
     },
     "2026-12-26-pm-4-skyroot-tirupati-rocket-manufacturing-ca": {
       "status": "approved",
@@ -1578,17 +1581,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-26-pm-3-rajasthan-govt-websites-offline-ransomwa",
-      "what": "image",
-      "at": "2026-12-26T21:00:00+05:30"
-    },
-    {
       "draft": "2026-12-26-pm-4-skyroot-tirupati-rocket-manufacturing-ca",
       "what": "image",
       "at": "2026-12-26T22:00:00+05:30"
     }
   ],
-  "last_publish": "2026-12-26T20:01:48.477381+05:30",
+  "last_publish": "2026-12-26T21:01:44.314602+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-13T19:01:59.188406+05:30",
