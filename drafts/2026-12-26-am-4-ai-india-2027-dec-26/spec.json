@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI INDIA 2027",
+   "big": "₹1,214 crore for deep tech in India",
+   "mid": "This week's top AI updates 🤖",
+   "small": "Swipe to see what changed this week.",
+   "foot": "26 Dec 2026",
+   "icon": "🤖",
+   "prompt": "Futuristic server room with glowing blue light racks and high-tech equipment in a modern data center in India, wide shot, cinematic lighting",
+   "search": "server room racks"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "MEITY RULES",
+   "big": "Jan 31",
+   "mid": "MeitY's new rules for AI agents",
+   "small": "MeitY seeks public views on liability when AI agents handle payments and personal data, proposing action logs and human approval safeguards.",
+   "foot": "Source: Inc42",
+   "prompt": "Indian government office interior with modern computers and officials working on tech policies, bright natural light, documentary style",
+   "search": "government office desk"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "WHATSAPP",
+   "big": "500M",
+   "mid": "WhatsApp users affected by AI block",
+   "small": "The CCI is examining a complaint that Meta blocked rival AI agent Instinct on WhatsApp just before launching its own Muse agent.",
+   "foot": "Source: The Hindu",
+   "prompt": "Close-up of an Indian person holding a smartphone and reading a chat app message on a crowded Mumbai local train, natural lighting",
+   "search": "person reading smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "AGENTIC PAYMENTS",
+   "big": "₹1,214 Cr",
+   "mid": "Cleared for 23 deep tech projects",
+   "small": "India cleared 23 projects spanning AI, quantum technology, and robotics, while Cashfree and Littl launched agentic payment infrastructure.",
+   "foot": "Source: Analytics India Magazine",
+   "prompt": "Indian software developer working on advanced artificial intelligence code on a multi-monitor desktop setup in a Bangalore tech park",
+   "search": "developer coding screen"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Which AI update matters most?",
+   "mid": "Regulations 📜 or new tools 🤖? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Modern Bangalore tech office workspace with engineers discussing software on large screens, bright interior, documentary photo",
+   "search": "tech team meeting"
+  }
+ ]
+}

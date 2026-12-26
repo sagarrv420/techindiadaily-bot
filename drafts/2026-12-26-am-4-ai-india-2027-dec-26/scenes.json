@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Twelve hundred fourteen crore rupees was just cleared for Indian deep tech projects.",
+  "kicker": "HOOK",
+  "fact": "₹1,214 crore for Indian deep tech?",
+  "detail": "23 projects cleared",
+  "card": "India cleared 23 deep tech projects totaling ₹1,214 crore under its second RDI cohort for artificial intelligence and robotics.",
+  "card_source": "Analytics India Magazine",
+  "prompt": "Indian research scientists in a modern robotics and AI laboratory inspecting advanced hardware equipment, bright daylight, documentary style",
+  "search": "robotics laboratory workspace",
+  "dur": 4.34
+ },
+ {
+  "line": "Meanwhile MeitY proposed strict rules for AI agents handling payments and personal data.",
+  "kicker": "MEITY RULES",
+  "fact": "Liability rules for AI agents",
+  "detail": "Consultation open till Jan 31",
+  "card": "MeitY seeks stakeholder views on assigning responsibility when AI agents exceed authority or execute unintended transactions.",
+  "card_source": "Inc42",
+  "prompt": "Indian government official reviewing digital policy documents on a tablet computer in a conference room, professional setting",
+  "search": "official reading tablet",
+  "dur": 5.27
+ },
+ {
+  "line": "And the CCI is examining Meta over blocking rival AI agents on WhatsApp.",
+  "kicker": "WHATSAPP",
+  "fact": "CCI examines Meta over WhatsApp",
+  "detail": "Impacts 500 million users",
+  "card": "The CCI is examining a complaint that Meta blocked rival AI agent Instinct on WhatsApp right before launching its own Muse agent.",
+  "card_source": "The Hindu",
+  "prompt": "Close-up of an Indian commuter checking chat notifications on a smartphone while traveling on a metro train in Delhi",
+  "search": "commuter checking smartphone",
+  "dur": 4.64
+ },
+ {
+  "line": "Cashfree and Littl also launched agentic payment infrastructure for Indian households.",
+  "kicker": "PAYMENTS",
+  "fact": "Agentic payments for households",
+  "detail": "Budget-based AI bill pay",
+  "card": "Littl integrated Cashfree Wallet to let AI personal agents pay household bills securely within user-set budgets and rules.",
+  "card_source": "YourStory",
+  "prompt": "Indian person paying household utility bills using a mobile application on a smartphone at home, warm indoor lighting",
+  "search": "paying bills smartphone",
+  "dur": 5.06
+ },
+ {
+  "line": "Plus Oppo rolled out its ColorOS seventeen update with AI scam protection in India.",
+  "kicker": "OPPO UPDATE",
+  "fact": "Oppo brings AI scam protection",
+  "detail": "December software update",
+  "card": "Oppo announced its ColorOS 17 December monthly update for eligible smartphones in India with AI scam protection and Manus integration.",
+  "card_source": "Gadgets360",
+  "prompt": "Indian user holding a modern smartphone displaying a software update notification screen in a bright living room",
+  "search": "smartphone update screen",
+  "dur": 4.81
+ },
+ {
+  "line": "Which of these AI changes matters most to you? Comment below.",
+  "kicker": "OUR TAKE",
+  "fact": "Which AI update matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Group of Indian tech professionals discussing artificial intelligence trends around a table in a modern Bangalore office",
+  "search": "tech team discussing",
+  "dur": 4.3
+ },
+ {
+  "line": "Follow Techiee India Daily for next week's AI India 2027 update.",
+  "kicker": "OUR TAKE",
+  "fact": "Which AI update matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of an Indian tech enthusiast smiling while scrolling through technology news on a smartphone in a cafe",
+  "search": "person reading news",
+  "dur": 4.63
+ }
+]

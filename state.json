@@ -1487,9 +1487,57 @@
       "links": {
         "image": "https://www.instagram.com/p/DhX_5VnJTru/"
       }
+    },
+    "2026-12-26-am-1-iphone-20-pro-quad-curved-leak": {
+      "status": "approved",
+      "title": "Leaked Images Reveal Apple's Quad-Curved iPhone 20 Pro Design",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-26-am",
+      "created": "2026-12-26T06:09:33.789454+05:30",
+      "leak": true,
+      "msg_id": 871
+    },
+    "2026-12-26-am-5-ai-india-2027-weekly-bulletin": {
+      "status": "approved",
+      "title": "AI India 2027: This Week in AI",
+      "kind": "single",
+      "rank": 5,
+      "batch": "2026-12-26-am",
+      "created": "2026-12-26T06:11:06.140887+05:30",
+      "leak": false,
+      "series": "ai2027",
+      "msg_id": 876
+    },
+    "2026-12-26-am-4-ai-india-2027-dec-26": {
+      "status": "approved",
+      "title": "AI India 2027: This Week in AI",
+      "kind": "main",
+      "rank": 4,
+      "batch": "2026-12-26-am",
+      "created": "2026-12-26T06:14:22.547775+05:30",
+      "leak": false,
+      "series": "ai2027",
+      "msg_id": 878
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-26-am-1-iphone-20-pro-quad-curved-leak",
+      "what": "reel",
+      "at": "2026-12-26T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-am-5-ai-india-2027-weekly-bulletin",
+      "what": "image",
+      "at": "2026-12-26T16:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-am-4-ai-india-2027-dec-26",
+      "what": "reel",
+      "at": "2026-12-26T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-25T20:01:09.568063+05:30",
   "weekly": {
     "followers": 6,

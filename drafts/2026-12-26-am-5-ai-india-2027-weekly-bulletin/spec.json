@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI INDIA 2027",
+   "big": "This week in AI, for India",
+   "mid": "AI agent rules & WhatsApp probe 🤖",
+   "small": "Swipe for the week's AI news",
+   "foot": "Source: Inc42, The Hindu, YourStory, AIM, Gadgets360",
+   "prompt": "wide shot of modern technology research institute in India daylight daylight sharp clear background no text no screens",
+   "search": "technology news office"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "THIS WEEK",
+   "big": "Top developments in AI",
+   "small": "• MeitY proposes AI agent payment rules (26 Dec)\n• CCI probes Meta on WhatsApp AI bans (23 Dec)\n• Cashfree, Little launch AI bill payments (Dec)",
+   "foot": "Source: Inc42, The Hindu, YourStory, AIM, Gadgets360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "MORE DETAILS",
+   "big": "Deep tech & smartphone AI",
+   "small": "• India approves ₹1,214 Cr deep tech push (Dec)\n• Funds 23 projects in AI, tech & energy\n• Oppo rolls out ColorOS 17 in India (Dec)\n• Update adds AI scam protection & Manus",
+   "foot": "Source: Inc42, The Hindu, YourStory, AIM, Gadgets360",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "FOR INDIA IN 2027",
+   "big": "Safer AI & bill automation",
+   "mid": "Which feature are you waiting for? 👇",
+   "small": "• MeitY paper seeks public views till 31 Jan\n• Startups gain auto bill payments on WhatsApp\n• WhatsApp has 500M+ users in India market\n• Deep tech cohort impact: not announced yet",
+   "foot": "Source: Inc42, The Hindu, YourStory, AIM, Gadgets360",
+   "image": "none.png"
+  }
+ ]
+}

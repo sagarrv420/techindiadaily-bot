@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Leaked glass shows quad-curved iPhone?",
+  "kicker": "HOOK",
+  "fact": "Leaked glass shows quad-curved iPhone?",
+  "detail": "Alleged Foxconn supply chain leak",
+  "card": "",
+  "card_source": "",
+  "prompt": "An engineer examining a smartphone display component under precision clean room lighting, detailed wide shot",
+  "search": "smartphone screen manufacturing",
+  "dur": 2.38
+ },
+ {
+  "line": "Leaked glass panels show Apple's upcoming iPhone 20 Pro design.",
+  "kicker": "HOOK",
+  "fact": "Leaked glass shows quad-curved iPhone?",
+  "detail": "Alleged Foxconn supply chain leak",
+  "card": "",
+  "card_source": "",
+  "prompt": "An engineer examining a smartphone display component under precision clean room lighting, detailed wide shot",
+  "search": "smartphone screen manufacturing",
+  "dur": 4.2
+ },
+ {
+  "line": "Foxconn supply leaks reveal a completely bezel-free quad-curved display.",
+  "kicker": "HOOK",
+  "fact": "Leaked glass shows quad-curved iPhone?",
+  "detail": "Glass bends on all four edges",
+  "card": "",
+  "card_source": "",
+  "prompt": "A close view of a curved glass front panel for a modern smartphone lying on a clean bench",
+  "search": "curved glass display screen",
+  "dur": 4.45
+ },
+ {
+  "line": "The top two Pro models bend on all four sides.",
+  "kicker": "THE LEAK",
+  "fact": "Quad-curved bezel-free glass",
+  "detail": "Single pill cutout for Dynamic Island",
+  "card": "Leaked front cover glass from supply chain partner Foxconn reveals quad-curved displays for two high-end iPhone 20 Pro models.",
+  "card_source": "9to5Mac",
+  "prompt": "Hands wearing technical gloves holding a modern glass phone panel near a bright workbench",
+  "search": "curved screen phone panel",
+  "dur": 2.99
+ },
+ {
+  "line": "Screen size expands up to seven inches for Pro Max.",
+  "kicker": "THE LEAK",
+  "fact": "Quad-curved bezel-free glass",
+  "detail": "Display sizes jump to 6.4 and 7 inches",
+  "card": "",
+  "card_source": "",
+  "prompt": "A sleek flagship smartphone lying flat on a wooden table, illuminated by natural side daylight",
+  "search": "large display smartphone",
+  "dur": 3.46
+ },
+ {
+  "line": "Apple plans four models, but India pricing is not announced.",
+  "kicker": "THE LAUNCH",
+  "fact": "4 models planned for 2027",
+  "detail": "India launch date not confirmed yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern brightly lit smartphone retail showroom in an Indian city mall with flagship devices on display tables",
+  "search": "smartphone retail store display",
+  "dur": 3.84
+ },
+ {
+  "line": "Would you buy a quad-curved screen phone in India?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy a quad-curved phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person holding a sleek modern smartphone outdoors during daytime in a modern city street",
+  "search": "sleek flagship smartphone",
+  "dur": 2.63
+ },
+ {
+  "line": "Follow Techiee India Daily to know the day it reaches India.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy a quad-curved phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A stylish glass smartphone resting on a dark polished surface reflecting ambient room lights",
+  "search": "smartphone display screen",
+  "dur": 3.3
+ }
+]

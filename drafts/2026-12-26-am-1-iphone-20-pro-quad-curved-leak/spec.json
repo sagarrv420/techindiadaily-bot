@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED DESIGN",
+   "big": "LEAK: Quad-curved iPhone 20 Pro design",
+   "mid": "Bezel-free front glass leaked 📱",
+   "small": "Swipe to see the leaked screen details.",
+   "foot": "Source: 9to5Mac & GSM Arena",
+   "icon": "📱",
+   "prompt": "A pristine curved glass panel for a modern smartphone lying on a clean dark reflective workbench in a high-tech lab, futuristic aesthetic, bright studio light",
+   "search": "smartphone glass panel manufacturing",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE DESIGN",
+   "big": "4 sides",
+   "mid": "quad-curved bezel-free glass",
+   "small": "Alleged front cover glass from supplier Foxconn bends on all four edges, giving the appearance of a completely bezel-free front display.",
+   "foot": "Source: 9to5Mac",
+   "icon": "✨",
+   "prompt": "Detailed view of an advanced smartphone glass component with curved edges held carefully by a technician in white gloves, clean tech background",
+   "search": "curved glass display screen",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE SPECS",
+   "big": "7-inch",
+   "mid": "screen size on Pro Max model",
+   "small": "Rumored displays expand to 6.4 inches on Pro and 7 inches on Pro Max, with a single pill cutout for Dynamic Island replacing twin cutouts.",
+   "foot": "Source: GSM Arena",
+   "icon": "📏",
+   "prompt": "A modern premium smartphone featuring a large edge-to-edge display placed on a polished desk, wide daytime shot, bright sharp detail",
+   "search": "large display smartphone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "INDIA ANGLE",
+   "big": "2027",
+   "mid": "rumored 20th anniversary launch",
+   "small": "Apple is rumored to test four Pro models for next year. Official India launch date and ₹ pricing have not been announced yet.",
+   "foot": "Source: 9to5Mac",
+   "icon": "🇮🇳",
+   "prompt": "An flagship smartphone displayed on a sleek glass counter inside a modern bright retail store, professional lighting",
+   "search": "smartphone retail store display",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a quad-curved iPhone?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "A modern curved glass smartphone reflecting soft blue light on a dark surface, cinematic shot",
+   "search": "sleek flagship smartphone",
+   "leak": true
+  }
+ ]
+}
