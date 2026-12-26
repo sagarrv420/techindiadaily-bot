@@ -1,0 +1,79 @@
+[
+ {
+  "line": "A 2,100 page proposal could change how Indians use WhatsApp forever.",
+  "kicker": "HOOK",
+  "fact": "2,100-page proposal for apps",
+  "detail": "Unveiled by IT Minister on 25 Dec",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of an Indian news presenter desk with microphone setup in a bright modern studio setting",
+  "search": "sim card swap phone",
+  "dur": 4.76
+ },
+ {
+  "line": "The government wants you to send messages across different rival apps.",
+  "kicker": "HOOK",
+  "fact": "2,100-page proposal for apps",
+  "detail": "Covers WhatsApp, Zoho and others",
+  "card": "Union IT Minister Ashwini Vaishnaw released a consultation paper proposing interoperability and account portability for online communication platforms.",
+  "card_source": "Livemint",
+  "prompt": "Wide shot of an Indian professional using a mobile phone while waiting at a modern metro station platform",
+  "search": "instant messaging chat ui",
+  "dur": 3.94
+ },
+ {
+  "line": "It means texting a WhatsApp contact directly from Zoho Arattai.",
+  "kicker": "THE PROPOSAL",
+  "fact": "Interoperability between apps",
+  "detail": "Text WhatsApp from Zoho Arattai",
+  "card": "",
+  "card_source": "",
+  "prompt": "A side view of a young Indian man holding a smartphone showing chat bubbles in a brightly lit office lounge",
+  "search": "instant messaging chat ui",
+  "dur": 4.05
+ },
+ {
+  "line": "Another feature lets you port your account while keeping your contacts.",
+  "kicker": "THE PROPOSAL",
+  "fact": "Messaging number portability",
+  "detail": "Keep contacts when switching apps",
+  "card": "The proposal recommends app portability similar to mobile number portability so users keep identity and contacts.",
+  "card_source": "YourStory",
+  "prompt": "Medium shot of an Indian tech worker at a modern desk interacting with smartphone screens in daytime lighting",
+  "search": "sim card swap phone",
+  "dur": 3.93
+ },
+ {
+  "line": "The paper also mandates mandatory identity checks to block online scammers.",
+  "kicker": "USER IMPACT",
+  "fact": "Mandatory spam verification",
+  "detail": "To combat digital arrest scams",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium wide shot of an Indian woman looking at a phone screen safely indoors with modern tech office background",
+  "search": "cyber security shield",
+  "dur": 4.57
+ },
+ {
+  "line": "Would you switch to an Indian messaging app if portability exists?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you switch messaging apps?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Two young Indian friends looking at a mobile phone screen together in a bright outdoor city setting",
+  "search": "friends discussing mobile phone",
+  "dur": 3.69
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss the India price and launch date.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you switch messaging apps?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A wide scenic view of modern Indian city skyline during daytime with sunlight",
+  "search": "indian city street daylight",
+  "dur": 4.29
+ }
+]

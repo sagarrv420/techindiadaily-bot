@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "SPACE",
+   "big": "Skyroot builds ₹400 Cr rocket plant",
+   "mid": "300 acres in Tirupati 🚀",
+   "small": "Swipe for specs & launch dates",
+   "foot": "Source: Inc42, Analytics India Magazine",
+   "prompt": "Wide daylight photo of a rocket manufacturing facility construction site in India, clear sky",
+   "search": "rocket factory site"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "THE DETAILS",
+   "big": "Skyroot Xpanse campus",
+   "small": "• Groundbreaking on 294.67-acre site\n• ₹400 crore investment for campus\n• Creating 300 direct jobs in Tirupati\n• 2 million sq ft built-up space\n• Target: produce 40 rockets a year",
+   "foot": "Source: Inc42, Analytics India Magazine",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "KEY SPECS",
+   "big": "Vikram-1 & timeline",
+   "small": "• Vikram-1 carries 480 kg to LEO\n• 290 kg payload to sun-sync orbit\n• Maiden orbital flight in July 2026\n• Commercial launches start in 2027\n• Valued at $1.1B after $60M funding",
+   "foot": "Source: Inc42, Analytics India Magazine",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "space",
+   "tag": "FOR INDIA",
+   "big": "India's private space leap",
+   "mid": "Excited for Indian rocket launches? 👇",
+   "small": "• Founded by ex-ISRO scientists in 2018\n• First spacetech unicorn in India\n• Hyderabad campuses total 355k sq ft\n• Seeking $200M at $2B valuation",
+   "foot": "Source: Inc42, Analytics India Magazine",
+   "image": "none.png"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "NEW PROPOSAL · INDIA",
+   "big": "Text WhatsApp from Zoho Arattai?",
+   "mid": "Govt proposes messaging cross-play 💬",
+   "small": "Swipe to see what changes for you.",
+   "foot": "25 Dec 2026",
+   "icon": "💬",
+   "prompt": "A modern sleek composition of smartphones showing message icons, bright daylight, clean background",
+   "search": "smartphones chat app"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE PROPOSAL",
+   "big": "2,100+",
+   "mid": "pages of proposed safety rules",
+   "small": "Union IT Minister Ashwini Vaishnaw presented a paper proposing interoperability, allowing cross-app messaging between platforms like WhatsApp and Zoho.",
+   "foot": "Source: Livemint",
+   "prompt": "Wide angle shot of a clean Indian government office corridor with warm lighting",
+   "search": "government official paper"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "USER IMPACT",
+   "big": "App MNP",
+   "mid": "port contacts between apps",
+   "small": "Similar to mobile number portability, you could switch messaging apps without losing your contacts or user identity in India.",
+   "foot": "Source: YourStory",
+   "prompt": "An Indian professional holding a phone in a contemporary workspace, bright daylight",
+   "search": "person using chat app"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SAFETY RULES",
+   "big": "Spam 🚫",
+   "mid": "mandatory identity verification",
+   "small": "Platforms must verify users and immediately remove fake accounts to curb digital fraud and 'digital arrest' scams in India.",
+   "foot": "Source: Livemint",
+   "prompt": "An Indian woman smiling while holding her mobile phone securely in a modern daylight cafe",
+   "search": "mobile cyber security"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you switch from WhatsApp?",
+   "mid": "Yes 💬 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Sunlight shining on a modern Indian tech campus outdoor plaza with subtle green trees",
+   "search": "modern office courtyard"
+  }
+ ]
+}

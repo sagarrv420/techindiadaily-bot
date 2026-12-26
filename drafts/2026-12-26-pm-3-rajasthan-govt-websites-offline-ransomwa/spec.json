@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "CYBERSECURITY",
+   "big": "Rajasthan takes 100+ govt sites offline",
+   "mid": "Suspected ransomware attack 🚨",
+   "small": "Swipe for impact on banks & state services...",
+   "foot": "Source: YourStory, Inc42",
+   "prompt": "Cyber security monitoring room with digital servers and red status indicators, professional daylight lighting",
+   "search": "server room security"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "WHAT HAPPENED",
+   "big": "100+ state portals down",
+   "small": "• Suspected hit on Microsoft-based platforms\n• 9 districts affected including Jaipur & Kota\n• Property portal e-Panjiyan work halted\n• e-Mitra & Jan Aadhaar remain operational\n• DoITC confirmed zero data loss occurred",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "BANKING HIT",
+   "big": "Major Indian banks alerted",
+   "small": "• Bank of India paused fund transfers briefly\n• Bank of Maharashtra hit by ₹92.5 cr breach\n• 1,113 fake transactions sent across 57 banks\n• PNB blocked web access to 4 analytics apps\n• SBI Life blocked high-volume suspicious IPs",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "WHY IT MATTERS",
+   "big": "300+ core services running",
+   "mid": "Are your bank apps working fine? 👇",
+   "small": "• Bhamashah State Data Centre kept core live\n• Secretariat file work temporarily affected\n• Pune Police investigating Dec 14-17 breach\n• Bank of India reports no operational loss",
+   "foot": "Source: YourStory, Inc42",
+   "image": "none.png"
+  }
+ ]
+}

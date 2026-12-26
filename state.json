@@ -1522,6 +1522,46 @@
       "leak": false,
       "series": "ai2027",
       "msg_id": 878
+    },
+    "2026-12-26-pm-1-govt-proposes-messaging-interoperability": {
+      "status": "approved",
+      "title": "Govt Proposes Interoperability, Portability, and User Verification for Messaging Apps in India",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-26-pm",
+      "created": "2026-12-26T15:11:40.446113+05:30",
+      "leak": false,
+      "msg_id": 886
+    },
+    "2026-12-26-pm-2-cred-rbi-approval-newtap-finance": {
+      "status": "approved",
+      "title": "CRED Receives RBI Approval to Acquire 100% Stake in Newtap Finance",
+      "kind": "single",
+      "rank": 2,
+      "batch": "2026-12-26-pm",
+      "created": "2026-12-26T15:12:37.779496+05:30",
+      "leak": false,
+      "msg_id": 891
+    },
+    "2026-12-26-pm-3-rajasthan-govt-websites-offline-ransomwa": {
+      "status": "approved",
+      "title": "Rajasthan Government Takes 100+ Websites Offline Following Suspected Ransomware Threat",
+      "kind": "single",
+      "rank": 3,
+      "batch": "2026-12-26-pm",
+      "created": "2026-12-26T15:13:58.957926+05:30",
+      "leak": false,
+      "msg_id": 896
+    },
+    "2026-12-26-pm-4-skyroot-tirupati-rocket-manufacturing-ca": {
+      "status": "approved",
+      "title": "Skyroot Aerospace Begins Construction on ₹400 Cr Rocket Manufacturing Campus in Tirupati",
+      "kind": "single",
+      "rank": 4,
+      "batch": "2026-12-26-pm",
+      "created": "2026-12-26T15:15:10.788955+05:30",
+      "leak": false,
+      "msg_id": 901
     }
   },
   "queue": [
@@ -1534,6 +1574,26 @@
       "draft": "2026-12-26-am-4-ai-india-2027-dec-26",
       "what": "reel",
       "at": "2026-12-26T17:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-pm-1-govt-proposes-messaging-interoperability",
+      "what": "reel",
+      "at": "2026-12-26T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-pm-2-cred-rbi-approval-newtap-finance",
+      "what": "image",
+      "at": "2026-12-26T20:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-pm-3-rajasthan-govt-websites-offline-ransomwa",
+      "what": "image",
+      "at": "2026-12-26T21:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-26-pm-4-skyroot-tirupati-rocket-manufacturing-ca",
+      "what": "image",
+      "at": "2026-12-26T22:00:00+05:30"
     }
   ],
   "last_publish": "2026-12-26T09:01:32.427757+05:30",

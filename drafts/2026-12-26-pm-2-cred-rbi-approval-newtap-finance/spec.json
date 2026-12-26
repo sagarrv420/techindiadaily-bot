@@ -1,0 +1,44 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH",
+   "big": "CRED gets RBI nod for 100% Newtap stake",
+   "mid": "Full control over NBFC lending 💳",
+   "small": "Swipe for RBI approval & financial details",
+   "foot": "Source: Inc42, Entrackr",
+   "prompt": "A sleek modern office building in India with subtle credit card neon lighting, daylight wide shot, sharp image, no text",
+   "search": "fintech office building india"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "WHAT'S NEW",
+   "big": "100% ownership approved",
+   "small": "• RBI approved buying remaining 74.78% stake\n• Parent DTPL moves from 25.22% to 100%\n• Deal effective 30 days after 26 Dec notice\n• RBI had rejected 2023 bid from 23.6%\n• CRED put ₹56.4Cr equity & ₹80Cr debt",
+   "foot": "Source: Inc42, Entrackr",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "KEY NUMBERS",
+   "big": "Newtap & CRED financials",
+   "small": "• Newtap FY26 net profit doubled to ₹2.4 Cr\n• Newtap income grew 116% to ₹259 Cr in FY26\n• Newtap managed AUM hit ₹4,582 Cr in FY26\n• CRED lending AUM exceeded ₹23,000 Cr\n• CRED FY26 revenue: ₹2,846 Cr (+4%)",
+   "foot": "Source: Inc42, Entrackr",
+   "image": "none.png"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "WHY IT MATTERS",
+   "big": "Full in-house lending power",
+   "mid": "Do you use CRED for loans or UPI? 👇",
+   "small": "• CRED has over 1.4 Cr monthly active users\n• Annual transacting users crossed 2 Cr mark\n• CRED loss narrowed 46% to ₹159 Cr in FY26\n• Complete ownership strengthens CRED Cash",
+   "foot": "Source: Inc42, Entrackr",
+   "image": "none.png"
+  }
+ ]
+}

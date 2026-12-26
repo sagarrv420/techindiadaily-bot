@@ -1,235 +1,4 @@
 {
- "https://news.samsung.com/global/samsung-and-nvidia-collaborate-to-bring-hdr10-gaming-to-nvidia-geforce-now": {
-  "title": "Samsung and NVIDIA Collaborate To Bring HDR10+ GAMING to NVIDIA GeForce NOW",
-  "source": "Samsung Newsroom",
-  "official": true,
-  "summary": "Samsung Electronics today announced a collaboration with NVIDIA to bring HDR10+ GAMING and HDR10+ ADAPTIVE to NVIDIA GeForce NOW, with plans to launch in the first half of 2027. GeForce NOW is NVIDIA’",
-  "when": "2026-12-18T08:02:39.545052+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/south-korea-eyes-ai-exports-as-foreign-interest-grows-deputy-pm-says/articleshow/136846997.cms": {
-  "title": "South Korea eyes AI exports as foreign interest grows, deputy PM says",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Seoul aims to become a global leader in AI and Bae, who is also science minister, said Middle Eastern countries were the most interested in its AI offerings, while it was also in talks with Central As",
-  "when": "2026-12-18T09:27:56.641864+00:00"
- },
- "https://entrackr.com/exclusive/exclusive-wealthq-raises-rs-22-cr-in-seed-round-led-by-chiratae-ventures-12921429": {
-  "title": "Exclusive: WealthQ raises Rs 22 Cr in seed round led by Chiratae Ventures",
-  "source": "Entrackr",
-  "official": false,
-  "summary": "AI-powered wealthtech platform WealthQ has raised Rs 22 crore (approximately $2.4 million) in its maiden funding round, led by Chiratae Ventures, with participation from Zeropearl VC. The board of Wea",
-  "when": "2026-12-18T09:21:56.641864+00:00"
- },
- "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents/": {
-  "title": "ChatGPT on the Apple Watch gives you access to OpenAI's Dots personal agents",
-  "source": "Engadget",
-  "official": false,
-  "summary": "OpenAI has rolled out ChatGPT for the Apple Watch, which brings Dots to your wrist.",
-  "when": "2026-12-18T09:03:56.641864+00:00"
- },
- "https://www.medianama.com/2026/12/223-india-rmg-ban-dream11-ai-sports-platform/": {
-  "title": "One year after India’s real-money gaming ban, Dream11 pivots to AI sports platform",
-  "source": "MediaNama",
-  "official": false,
-  "summary": "After losing 95% of its revenue and experimenting with multiple business models, Dream11 is preparing to move away from gaming altogether. The post One year after India’s real-money gaming ban, Dream1",
-  "when": "2026-12-18T09:03:56.641864+00:00"
- },
- "https://inc42.com/buzz/pratham-inside-the-indian-armys-first-sovereign-ai-model/": {
-  "title": "PRATHAM: Inside The Indian Army’s First Sovereign AI Model",
-  "source": "Inc42",
-  "official": false,
-  "summary": "The Indian Army has launched PRATHAM, its first sovereign military artificial intelligence (AI) model, as it looks to integrate indigenous…",
-  "when": "2026-12-18T08:51:56.641864+00:00"
- },
- "https://entrackr.com/snippets/truecaller-to-acquire-ai-voice-assistant-startup-taskgenie-creator-of-hirobin-12921223": {
-  "title": "Truecaller to acquire AI voice assistant startup TaskGenie, creator of hiRobin",
-  "source": "Entrackr",
-  "official": false,
-  "summary": "Truecaller has entered into an agreement to acquire 100% of the shares in TaskGenie, an India-based AI startup that develops the AI-powered call assistant application hiRobin. The proposed acquisition",
-  "when": "2026-12-18T08:33:56.641864+00:00"
- },
- "https://www.androidauthority.com/openai-skydive-android-port-3748007/": {
-  "title": "OpenAI’s Skydive gets an unofficial Android port and a smart glasses integration",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Developers aren't waiting for an official Android release.",
-  "when": "2026-12-18T07:45:56.641864+00:00"
- },
- "https://analyticsindiamag.com/deep-tech/where-indias-deep-tech-money-went-in-2026": {
-  "title": "Where India's Deep Tech Money Went in 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "From a $100 million space tech round to investments in quantum computing and AI chips, investors backed companies building India’s next-generation technology.",
-  "when": "2026-12-18T07:15:56.641864+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/huawei-targets-over-2-million-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say/articleshow/136842918.cms": {
-  "title": "Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal, sources say",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "The previously unreported target shows the ambition of one of China's leading technology companies to challenge Nvidia, whose processors have long underpinned the global AI boom, although Huawei canno",
-  "when": "2026-12-18T07:09:56.641864+00:00"
- },
- "https://www.livemint.com/technology/south-korea-eyes-ai-exports-as-foreign-interest-grows-deputy-pm-says-11797577428946.html": {
-  "title": "South Korea eyes AI exports as foreign interest grows, deputy PM says",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "SOUTHKOREA-AI/ (PIX):South Korea eyes AI exports as foreign interest grows, deputy PM says",
-  "when": "2026-12-18T07:03:56.641864+00:00"
- },
- "https://www.thehindu.com/business/Industry/artificial-intelligence-data-centres-are-getting-digital-twins-before-they-are-built/article71826262.ece": {
-  "title": "Artificial Intelligence data centres are getting digital twins before they are built",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Deloitte India, HCLTech and Ola Electric are developing virtual models to simulate data centre infrastructure, as companies seek to tackle the growing complexity of powering and cooling AI systems",
-  "when": "2026-12-18T06:57:56.641864+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-live-1-and-gemini-live-duplex-1/article71830141.ece": {
-  "title": "Google launches Gemini Live 1 and Gemini Live Duplex 1",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Google said that Gemini Live 1 and Gemini Live Duplex 1 focused on natural, real-time audio and video conversation",
-  "when": "2026-12-18T06:51:56.641864+00:00"
- },
- "https://www.medianama.com/2026/12/223-telangana-hc-set-aside-collector-ai-generated-land-orders/": {
-  "title": "AI can help draft, not decide: Telangana HC sets aside nearly 30 Collector orders over alleged AI use",
-  "source": "MediaNama",
-  "official": false,
-  "summary": "The Jangaon District Collector denied using AI to generate the orders, but the High Court remained unconvinced. The post AI can help draft, not decide: Telangana HC sets aside nearly 30 Collector orde",
-  "when": "2026-12-18T06:45:56.641864+00:00"
- },
- "https://inc42.com/buzz/blume-ventures-to-close-fifth-fund-at-%e2%82%b92400-cr-to-back-deeptech-ai-startups/": {
-  "title": "Blume Ventures To Close Fifth Fund At ₹2,400 Cr To Back Deeptech, AI Startups",
-  "source": "Inc42",
-  "official": false,
-  "summary": "VC firm Blume Ventures is set to close its fifth flagship fund, Fund V, at ₹2,400 Cr (about $260 Mn)…",
-  "when": "2026-12-18T06:33:56.641864+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece": {
-  "title": "Crypto in 2026: From a $6.3 billion Binance hack to Bitcoin’s fall",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "From the largest crypto heist on record to AI advances affecting current cryptographic standards, 2026 was an eventful year in the crypto sector",
-  "when": "2026-12-18T06:15:56.641864+00:00"
- },
- "https://analyticsindiamag.com/ai-news/openai-users-push-back-against-chatgpt-work-and-codex-usage-limit-merger": {
-  "title": "OpenAI Users Push Back Against ChatGPT, Work and Codex Usage Limit Merger",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Subscribers say the change is forcing them to ration access to reasoning models, coding tools and image generation despite paying for separate workflows.",
-  "when": "2026-12-18T05:51:56.641864+00:00"
- },
- "https://www.gadgets360.com/ai/news/openai-screenless-ai-speaker-expected-launch-timeline-features-report-12481343": {
-  "title": "OpenAI's First Hardware Device Tipped to Launch in H1 2027; Screenless Design, ChatGPT Integration Expected",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "OpenAI's reported hardware plans offer a glimpse into how the company could bring its AI services into a dedicated physical device. The upcoming speaker is expected to combine ChatGPT integration with",
-  "when": "2026-12-18T05:33:56.641864+00:00"
- },
- "https://analyticsindiamag.com/ai-news/mistral-5-is-europes-answer-to-deepseek-qwen-and-kimi": {
-  "title": "Mistral 5 is Europe’s Answer to DeepSeek, Qwen, and Kimi",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Mistral 5 Nano and Flash models were developed on NVIDIA’s DSX AI Factory Platform as part of the Nemotron Coalition. The models are available in preview.",
-  "when": "2026-12-18T05:27:56.641864+00:00"
- },
- "https://analyticsindiamag.com/ai-news/anthropic-brings-voice-dictation-and-live-translation-to-claude-desktop-app": {
-  "title": "Anthropic Brings Voice Dictation and Live Translation to Claude Desktop App",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Anthropic has also increased the number of languages supported by Claude’s dictation feature from 23 to 60. Claude is also extending its capabilities to Indian",
-  "when": "2026-12-18T05:09:56.641864+00:00"
- },
- "https://www.gadgets360.com/smart-home/news/google-wired-nest-cam-with-floodlight-code-development-report-12481260": {
-  "title": "Google Nest Cam With Floodlight (Wired, 2nd Gen) Tipped to Launch With 2K Video Support, Gemini Features",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Google is said to be working on an updated version of its wired Nest Cam with Floodlight. The new model is reportedly showing up in the company's code under the codename “Spargi.” It is expected to be",
-  "when": "2026-12-18T05:03:56.641864+00:00"
- },
- "https://www.livemint.com/technology/2026-was-the-year-more-people-stood-up-to-big-tech-and-pushed-back-against-ai-proliferation-11797570139317.html": {
-  "title": "2026 was the year more people stood up to Big Tech and pushed back against AI proliferation",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "2026 was the year more people stood up to Big Tech and pushed back against AI proliferation",
-  "when": "2026-12-18T05:03:56.641864+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/microsoft-365-copilot-quarterly-subscriber-growth-slows-sharply-report/article71829712.ece": {
-  "title": "Microsoft 365 Copilot quarterly subscriber growth slows sharply: Report",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "The company ‌did not disclose the figure in its October earnings ‌report, breaking its practice ‌over ⁠the previous three quarters",
-  "when": "2026-12-18T04:27:56.641864+00:00"
- },
- "https://yourstory.com/2026/12/funding-sugarfit-17m-bertelsmann-india-investments": {
-  "title": "Healthcare startup Sugar.fit raises $17M led by Bertelsmann India Investments",
-  "source": "YourStory",
-  "official": false,
-  "summary": "The fresh capital will be deployed towards strengthening the company's technology and AI capabilities, expanding its clinical network and physical healthcare infrastructure, broadening its integrated ",
-  "when": "2026-12-18T04:27:56.641864+00:00"
- },
- "https://analyticsindiamag.com/ai-trends/agentic-ai-got-its-own-exams-in-2026": {
-  "title": "Agentic AI Got Its Own Exams in 2026. Here's What is Tested",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "A 2026 review of agentic AI certifications from Anthropic, Google, Microsoft, GitHub, NVIDIA, LangChain and ADaSci: format, price, validity and gaps.",
-  "when": "2026-12-18T04:27:56.641864+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/five-takeaways-from-us-commerce-chiefs-senate-hearing-on-nvidia-chips/articleshow/136838897.cms": {
-  "title": "Five takeaways from US commerce chief Howard Lutnick's Senate hearing on Nvidia, chips",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "US Commerce Secretary Howard Lutnick was grilled before a Senate committee Thursday as lawmakers from both sides of the aisle questioned how his department managed the sale of advanced chips key to de",
-  "when": "2026-12-18T03:57:56.641864+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/anthropic-rolls-out-dictation-tool-for-desktop-expands-language-support/article71829689.ece": {
-  "title": "Anthropic rolls out dictation tool for desktop, expands language support",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "People using voice mode can now also ask Claude to carry out tasks such as building slides or ‌updating a spreadsheet",
-  "when": "2026-12-18T03:45:56.641864+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/meta-plans-enterprise-version-of-muse-ai-assistant-in-first-half-of-2027/articleshow/136838526.cms": {
-  "title": "Meta plans enterprise version of Muse AI assistant in first half of 2027",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Meta Platforms is planning to launch an enterprise version of its Muse artificial intelligence assistant in the first half of 2027, The Information reported on Thursday, citing an internal memo from C",
-  "when": "2026-12-18T03:27:56.641864+00:00"
- },
- "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/": {
-  "title": "OpenAI rolls out its first ChatGPT app for Apple Watch with Dots support",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "OpenAI is rolling out its first ChatGPT app for Apple Watch. You can now reach your Dot from your watch face or your Mac’s menu bar. more…",
-  "when": "2026-12-18T02:57:56.641864+00:00"
- },
- "https://yourstory.com/2026/12/openais-new-ai-can-read-your-lips-cityflo-comeback": {
-  "title": "OpenAI’s new AI can read your lips? Cityflo’s comeback from near shutdown",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Recent experiments with OpenAI’s latest flagship model, GPT-6.3 Astra, suggest it may be capable of both, raising fresh privacy concerns.",
-  "when": "2026-12-18T02:57:56.641864+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause/articleshow/136837596.cms": {
-  "title": "AI startup Mercor confirms second cyberattack this year after Anthropic pause",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Mercor faced a cyberattack, its CEO said on Thursday, a day after Forbes reported that Anthropic suspended its work with the AI startup, marking a second instance of a security breach this year.",
-  "when": "2026-12-18T02:21:56.641864+00:00"
- },
- "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law": {
-  "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-  "source": "The Verge",
-  "official": false,
-  "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby res",
-  "when": "2026-12-18T02:03:56.641864+00:00"
- },
- "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/": {
-  "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-  "when": "2026-12-18T01:33:56.641864+00:00"
- },
  "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/": {
   "title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
   "source": "Engadget",
@@ -929,20 +698,6 @@
   "official": false,
   "summary": "The Andhra Pradesh HC barred the state from evicting farmers for Reliance’s AI data centre. Farmers allege the government allotted nearly 855 acres before initiating land acquisition. The post Relianc",
   "when": "2026-12-18T09:45:13.245660+00:00"
- },
- "https://openai.com/index/how-we-built-intelligent-ui": {
-  "title": "How we built Intelligent UI in ChatGPT",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-  "when": "2026-12-18T07:57:13.245660+00:00"
- },
- "https://openai.com/index/introducing-gpt-live-1-2": {
-  "title": "Introducing GPT-Live-1.2 with full-duplex video",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
-  "when": "2026-12-18T07:57:13.245660+00:00"
  },
  "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
   "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
@@ -3344,5 +3099,40 @@
   "official": false,
   "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted",
   "when": "2026-12-25T12:01:38.346949+00:00"
+ },
+ "https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding/": {
+  "title": "Why Bengaluru Draws Half Of India’s AI Startup Funding",
+  "source": "Inc42",
+  "official": false,
+  "summary": "Three of India’s five biggest AI funding rounds in the first nine months of 2026 had a Bengaluru connection. Sarvam…",
+  "when": "2026-12-26T08:07:31.880714+00:00"
+ },
+ "https://analyticsindiamag.com/ai-trends/ai-slop-crying-fruit-and-nvidia-memes-trends-that-rule-our-feeds": {
+  "title": "Crying Fruits and Jensen Huang Parodies: How 2026 Broke Our Feeds",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From crying fruit to Jensen Huang’s movie makeovers, AI slop rules our feeds. Here is a throwback to 2026 social media trends.",
+  "when": "2026-12-26T06:13:31.880714+00:00"
+ },
+ "https://www.livemint.com/technology/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-a-front-line-village-11798261251796.html": {
+  "title": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+  "when": "2026-12-26T05:01:31.880714+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/masayoshi-sons-500-billion-data-centre-bet-tested-by-unit-ipo-pause/articleshow/137052710.cms": {
+  "title": "Masayoshi Son’s $500 billion data centre bet tested by unit IPO pause",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "SoftBank is putting on hold a plan to list its unit, SB Energy Inc., which is spearheading the development, according to people familiar with the matter. That may complicate efforts to bankroll a proj",
+  "when": "2026-12-26T03:37:31.880714+00:00"
+ },
+ "https://analyticsindiamag.com/ai-highlights/cypher-2026-talks-people-still-quote": {
+  "title": "The Cypher 2026 Talks People Still Quote, Two Months On",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The lines from Cypher 2026 that still get repeated, from Sarvam AI, Paytm, Moby and Tiger Analytics, with a chart of what the 93 recorded sessions covered.",
+  "when": "2026-12-26T01:31:31.880714+00:00"
  }
 }
