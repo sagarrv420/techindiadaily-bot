@@ -116,11 +116,22 @@ def broken(st):
     return any((vs.get(p) or {}).get("status") == "error" for p in ("uploading_phase", "processing_phase"))
 
 
+def container_state(cid, fields="status_code"):
+    """status_code (and video_status) of a container. Instagram has no video_status for a video it fetched from a
+    public address and answers 2207065, which stopped every such post (27 Dec 2026): then ask without it."""
+    try:
+        return call("GET", cid, {"fields": fields + ",video_status"})
+    except SystemExit as e:
+        if "2207065" not in str(e):
+            raise
+        return call("GET", cid, {"fields": fields})
+
+
 def is_ready(cid, tries):
     """True when the container is FINISHED within tries*5 s, False if Instagram is still processing it,
     None if the container is broken (upload it again)."""
     for _ in range(tries):
-        st = call("GET", cid, {"fields": "status_code,video_status"})
+        st = container_state(cid)
         s = st.get("status_code")
         if s == "FINISHED": return True
         if s in ("ERROR", "EXPIRED"): sys.exit(f"Media container {cid} failed processing ({s})")
@@ -187,7 +198,7 @@ def upload_video(uri, data, ctype=None):
 
 def container_status(cid):
     try:
-        return call("GET", cid, {"fields": "status_code,status,video_status"})
+        return container_state(cid, "status_code,status")
     except SystemExit as e:
         return {"error": str(e)[:300]}
 
@@ -280,7 +291,7 @@ def main():
     if a.story: key += "#story"
     if os.path.exists(log) and any(l.split()[1:2] == [key] for l in open(log)):
         sys.exit(f"Already published ({key} is in posted.log). Not posting again.")
-    full = call("GET", a.container, {"fields": "status_code,video_status"}) if a.container else {}
+    full = container_state(a.container) if a.container else {}
     if a.container and broken(full):  # never going to finish: upload the video again in this same run
         print(f"Uploaded container {a.container} broke at Instagram ({json.dumps(full.get('video_status'))[:240]}); uploading again.", flush=True)
         a.container = None
