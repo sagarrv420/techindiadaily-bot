@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Ninety-two crore rupees were siphoned off the Bank of Maharashtra by cyber fraudsters.",
+  "kicker": "HOOK",
+  "fact": "₹92 crore siphoned off in fraud?",
+  "detail": "Over 1,000 unauthorized transactions executed",
+  "card": "Cyber fraudsters siphoned off ₹92,54,71,502 from Bank of Maharashtra accounts between December 14 and 17.",
+  "card_source": "YourStory",
+  "prompt": "Exterior view of an Indian bank branch with customers walking inside during daytime, documentary style",
+  "search": "mobile phone retail store",
+  "dur": 5.01
+ },
+ {
+  "line": "Meanwhile, Lava launched the Shark 3 5G in India for thirteen thousand nine hundred ninety rupees.",
+  "kicker": "LAVA SHARK",
+  "fact": "Lava launches 5G phone at ₹13,999?",
+  "detail": "Features Unisoc T8200 and 6000mAh battery",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian retail store display showing smartphones inside a brightly lit mobile shop in Mumbai",
+  "search": "mobile phone retail store",
+  "dur": 6.12
+ },
+ {
+  "line": "Then Meta brought its personal AI agent Muse to WhatsApp for Indian iPhone users.",
+  "kicker": "META MUSE",
+  "fact": "Meta's Muse AI agent arrives in India",
+  "detail": "Handles emails, travel, and payments via UPI",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding iPhone displaying a chat application interface while sitting in a living room",
+  "search": "person using smartphone chat",
+  "dur": 5.11
+ },
+ {
+  "line": "And Apple rushed out iOS twenty seven point three point one to fix active exploits.",
+  "kicker": "APPLE iOS",
+  "fact": "Apple fixes active exploits in iOS update",
+  "detail": "Patches MobileBackup vulnerability in SQLite",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smartphone screen showing software update notification sitting on a wooden table in bright daylight",
+  "search": "smartphone software update screen",
+  "dur": 5.12
+ },
+ {
+  "line": "Which of these four stories surprised you the most this week?",
+  "kicker": "OUR TAKE",
+  "fact": "Which story surprised you the most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Two friends sitting at an outdoor cafe in Bangalore discussing news on a phone together",
+  "search": "friends talking cafe smartphone",
+  "dur": 3.23
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Which story surprised you the most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of a smiling Indian person holding a smartphone outdoors with soft morning sunlight",
+  "search": "smiling person smartphone outdoors",
+  "dur": 3.31
+ }
+]

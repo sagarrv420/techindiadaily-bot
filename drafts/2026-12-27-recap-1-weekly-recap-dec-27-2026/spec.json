@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THIS WEEK",
+   "big": "This week in tech for India",
+   "mid": "21 Dec to 27 Dec 2026 🗓",
+   "small": "Swipe for the stories that matter.",
+   "foot": "27 Dec 2026",
+   "prompt": "Wide shot of a modern Indian city skyline at dusk with glowing neon tech office windows, cinematic lighting",
+   "search": "indian city skyline dusk"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BANK FRAUD",
+   "big": "₹92 Cr",
+   "mid": "siphoned off from Bank of Maharashtra",
+   "small": "Cyber fraudsters targeted corporate accounts including the Maharashtra government and BCCI between Dec 14 and 17.",
+   "foot": "Source: YourStory, Livemint",
+   "prompt": "Bank facade in an Indian city street with people walking past during daytime, documentary photography",
+   "search": "bank exterior street daytime"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE LAUNCH",
+   "big": "₹13,999",
+   "mid": "Lava Shark 3 5G launch price",
+   "small": "Powered by Unisoc T8200 and a 6,000mAh battery, this homegrown 5G phone launched across Indian offline stores.",
+   "foot": "Source: Livemint, The Hindu",
+   "prompt": "Indian customer holding a new budget smartphone outside a retail shop in a busy market, bright daylight",
+   "search": "person holding budget smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "AI AGENT",
+   "big": "Muse",
+   "mid": "Meta's new AI agent in India",
+   "small": "Launched Dec 16 on WhatsApp for iPhone users to handle payments, travel bookings and emails securely via UPI.",
+   "foot": "Source: Livemint, Engadget",
+   "prompt": "Young Indian woman using a smartphone messaging app while sitting in a modern Delhi cafe, natural window light",
+   "search": "person using messaging app"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Which story mattered most to you?",
+   "mid": "Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Close-up of a person reading tech news on a smartphone screen outdoors in an Indian garden, natural lighting",
+   "search": "reading smartphone outdoors garden"
+  }
+ ]
+}

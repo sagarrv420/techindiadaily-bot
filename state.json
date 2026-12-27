@@ -1603,6 +1603,16 @@
       "created": "2026-12-27T15:08:35.756767+05:30",
       "leak": true,
       "msg_id": 940
+    },
+    "2026-12-27-recap-1-weekly-recap-dec-27-2026": {
+      "status": "approved",
+      "title": "This week in tech: what India needs to know (21 Dec - 27 Dec 2026)",
+      "kind": "recap",
+      "rank": 1,
+      "batch": "2026-12-27-recap",
+      "created": "2026-12-27T16:04:50.688901+05:30",
+      "leak": false,
+      "msg_id": 944
     }
   },
   "queue": [
@@ -1610,6 +1620,11 @@
       "draft": "2026-12-27-pm-1-ai-cyberattacks-2026",
       "what": "reel",
       "at": "2026-12-27T18:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-27-recap-1-weekly-recap-dec-27-2026",
+      "what": "reel",
+      "at": "2026-12-27T19:00:00+05:30"
     }
   ],
   "last_publish": "2026-12-27T10:38:26.073667+05:30",
@@ -1618,6 +1633,6 @@
     "sent": "2026-12-13T19:01:59.188406+05:30",
     "week": "2026-W50"
   },
-  "recap_tried": "2026-12-13",
+  "recap_tried": "2026-12-27",
   "webhook_warned": "2026-12-27"
 }
