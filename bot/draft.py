@@ -12,7 +12,7 @@ import argparse, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
                     batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, IMAGE_POSTS, REEL_POOL, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
-                    RECAP_SLOT, is_phone)
+                    RECAP_SLOT, topic)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -235,7 +235,7 @@ def research_batch(avoid, n=5, covered=()):
         messages=[{"role": "user", "content": f"""Today is {today} (India time). You are the ideation agent for @techindiadaily, an Instagram page that explains global tech news for India.
 1. Collect: search for technology news from the last 24 hours (official newsrooms such as Apple, Google, OpenAI, Samsung, ISRO, plus established tech outlets; Indian tech sites for India prices and launch dates).
    Trust rule: keep a story only if it has an official source or at least 2 trusted outlets. Drop rumours, leaks and single-source claims.
-2. Score about 10 different stories: big name (0-3), India impact: India launch, price in rupees, Indian users affected (0-3), freshness: broke in the last 12 hours (0-2), visual: a product, gadget or demo to show (0-2), share: would Indian readers send it to family or friends (0-3; 3 = a scam or security warning, a money saver such as a price cut or deal, a free tool with steps, or a rule change in daily life like UPI, SIM or telecom). Give the total scaled to 10 (total x 10 / 13, rounded). The page is new and grows when people forward posts, so favour stories people send on.
+2. Score about 10 different stories: big name (0-3), India impact: India launch, price in rupees, Indian users affected (0-3), freshness: broke in the last 12 hours (0-2), visual: something real to show, such as a product, app, rocket, car or place (0-2), share: would Indian readers send it to family or friends (0-3; 3 = a scam or security warning, a money saver such as a price cut or deal, a free tool with steps, or a rule change in daily life like UPI, SIM or telecom). Give the total scaled to 10 (total x 10 / 13, rounded). The page is new and grows when people forward posts, so favour stories people send on.
 3. Return the top {n}, best first. Skip anything that repeats these already-covered stories:
 {avoid or '(none yet)'}
 For each: title, score, why (one line), notes = 6-10 concrete facts with numbers plus an "India angle" line (India price/launch/impact, or "not announced"), and the source URLs."""}])
@@ -570,9 +570,7 @@ def _topic_words(t):
     return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 and w not in TOPIC_STOP}
 
 
-# Reels about hardware reach the most people: Starlink 107, Huawei 95, OPPO 93, iQOO 85 accounts; app, policy and
-# round-up reels 1-38 (insights, 2026-12-08). Two of the top four had no India angle, so this is about a product to show,
-# not India. Sagar asked Claude to decide from the numbers (2026-12-08): the reel goes to a phone/gadget story.
+# Leaks may be reels only when they are about a product (Sagar, 2026-12-27; all four phone-leak reels reached 95+ accounts).
 GADGET = re.compile(r"\b(phones?|smartphones?|iphone|galaxy|pixel|oneplus|redmi|xiaomi|oppo|vivo|iqoo|realme|poco|"
                     r"motorola|lava|cmf|infinix|tecno|razr|reno|honor|huawei|foldable|fold|tablets?|ipad|pad|laptops?|macbook|chromebook|"
                     r"smartwatch|watch|earbuds|buds|airpods|headphones?|tv|console|playstation|xbox|camera|gpu|"
@@ -591,33 +589,39 @@ def is_gadget(story):
     return bool(GADGET.search(title)) and not NOT_PRODUCT.search(title)
 
 
+def recent_reel_titles(state, last):
+    return [t for _, t in sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
+                                 if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]]
+
+
 def recent_reel_topics(state, last=3):
-    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
-                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    return set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
+    return set().union(*[_topic_words(t) for t in recent_reel_titles(state, last)])
+
+
+def recent_reel_kinds(state, last=2):
+    return {topic(t) for t in recent_reel_titles(state, last)} - {None}
 
 
 def choose_reels(state, stories, count):
-    """(reel stories, the other stories in their old order). Phone and gadget stories come first: they reached about 95
-    accounts each in December 2026, other reels about 11. Phone leaks may be reels when labelled (Sagar, 2026-12-27; all
-    four leak reels reached 95+); a confirmed gadget still goes before a leaked one, and other leaks never become reels.
-    A company from the last few reels, or already picked, waits its turn unless nothing else is strong enough.
-    The second (12:30 PM) reel is made only when a phone or gadget story is left: other reels at midday reached 6 people
-    (Sagar, 2026-12-27)."""
-    left, reels, seen = list(stories), [], recent_reel_topics(state)
+    """(reel stories, the other stories in their old order). The biggest news goes first, whatever it is about, and the
+    day is mixed: a story of the same kind (common.topic) as the last two reels, or as one already picked, needs 2 more
+    points to win, and so does a leak (Sagar, 2026-12-27: all the latest tech news, not only phones). Only product leaks
+    may be reels, always labelled. A company from the last few reels waits its turn unless nothing else is strong enough."""
+    left, reels, seen, kinds = list(stories), [], recent_reel_topics(state), recent_reel_kinds(state)
     while left and len(reels) < count:
-        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))
-              and (not reels or is_phone(st.get("title")))]
+        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))]
         if not ok:
             if reels:
                 break
             ok = [st for st in left if not st.get("leak")] or left  # a weak day still gets its main reel
-        pick = min(ok, key=lambda st: (bool(_topic_words(st.get("title")) & seen), not is_gadget(st), bool(st.get("leak")),
+        pick = min(ok, key=lambda st: (bool(_topic_words(st.get("title")) & seen),
+                                       2 * (topic(st.get("title")) in kinds) + 2 * bool(st.get("leak")) - st.get("score", 0),
                                        left.index(st)))
-        print(f"reel {len(reels) + 1}: {pick.get('title')}")
+        print(f"reel {len(reels) + 1} ({topic(pick.get('title')) or 'other'}): {pick.get('title')}")
         left.remove(pick)
         reels.append(pick)
         seen |= _topic_words(pick.get("title"))
+        kinds |= {topic(pick.get("title"))} - {None}
     return reels, left
 
 
@@ -745,10 +749,7 @@ def promote_spare(state, chat, batch, rank=1):
     sp = state.get("spares") or {}
     if sp.get("batch") != batch or not sp.get("stories"):
         say(chat, "No other story left in this batch, so this reel slot stays empty."); return
-    i = next((n for n, s in enumerate(sp["stories"]) if rank != 2 or is_phone(s.get("title"))), None)
-    if i is None:
-        say(chat, "No other phone story left in this batch, so the 12:30 PM reel slot stays empty."); return
-    st = sp["stories"].pop(i)
+    st = sp["stories"].pop(0)
     save_state(state)  # used up first, so a story that fails is never tried twice
     draft_id = make_post(state, st["notes"], "main", rank, batch, leak=st.get("leak", False))
     say(chat, f"🔁 \"{st['title'][:80]}\" is now the reel. Here it is:")

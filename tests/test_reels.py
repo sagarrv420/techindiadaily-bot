@@ -17,11 +17,26 @@ class ChooseReels(unittest.TestCase):
     def titles(self, stories, count=2, state=EMPTY):
         return [s["title"] for s in draft.choose_reels(state, stories, count)[0]]
 
-    def test_phone_leak_beats_app_news(self):
-        self.assertEqual(self.titles([story("BharatPe gets RBI approval"), story("Redmi Note 18 leaked", leak=True)], 1),
-                         ["Redmi Note 18 leaked"])
+    def test_biggest_news_wins_whatever_the_topic(self):
+        self.assertEqual(self.titles([story("OpenAI launches GPT-6 in India", 9), story("Lava Shark 3 5G launched", 7)], 1),
+                         ["OpenAI launches GPT-6 in India"])
+        self.assertEqual(self.titles([story("Lava Shark 3 5G launched", 9), story("UPI fee deferred", 7)], 1),
+                         ["Lava Shark 3 5G launched"])
 
-    def test_confirmed_phone_beats_leaked_phone(self):
+    def test_second_reel_is_another_kind_of_story(self):
+        stories = [story("Lava Shark 3 5G launched", 8), story("Vivo V80 launched", 8), story("ISRO launches Gaganyaan test", 7)]
+        self.assertEqual(self.titles(stories), ["Lava Shark 3 5G launched", "ISRO launches Gaganyaan test"])
+        stories[1]["score"] = 10  # much bigger news still wins
+        self.assertEqual(self.titles(stories), ["Vivo V80 launched", "ISRO launches Gaganyaan test"])
+        self.assertEqual(self.titles([story("Lava Shark 3 5G launched", 10), story("Vivo V80 launched", 10),
+                                      story("ISRO launches Gaganyaan test", 6)]), ["Lava Shark 3 5G launched", "Vivo V80 launched"])
+
+    def test_last_reels_kind_waits(self):
+        now = datetime.datetime.now(draft.IST).isoformat()
+        state = {"drafts": {"a": {"title": "Oppo Reno 17 teased", "kind": "main", "status": "published", "created": now}}}
+        self.assertEqual(self.titles([story("Vivo V80 launched", 8), story("UPI fee deferred", 7)], 1, state), ["UPI fee deferred"])
+
+    def test_confirmed_news_beats_a_leak_of_equal_score(self):
         self.assertEqual(self.titles([story("Pixel 11a leaked", leak=True), story("Lava Shark 3 5G launched in India")], 1),
                          ["Lava Shark 3 5G launched in India"])
 
@@ -121,16 +136,12 @@ class Spares(unittest.TestCase):
         self.assertFalse(poll.has_spare(st, "2026-12-28-pm"))
         self.assertFalse(poll.has_spare({}, None))
 
-    def test_midday_slot_takes_only_a_phone_spare(self):
-        st = {"spares": {"batch": "b", "stories": [story("UPI fee deferred")]}, "drafts": {}}
-        self.assertTrue(poll.has_spare(st, "b", 1))
-        self.assertFalse(poll.has_spare(st, "b", 2))
-        st["spares"]["stories"].append(story("Vivo V80 launched in India"))
-        self.assertTrue(poll.has_spare(st, "b", 2))
+    def test_next_story_of_any_topic_fills_the_slot(self):
+        st = {"spares": {"batch": "b", "stories": [story("UPI fee deferred"), story("Vivo V80 launched")]}, "drafts": {}}
         with mock.patch.multiple(draft, save_state=mock.DEFAULT, say=mock.DEFAULT, send_draft=mock.DEFAULT,
-                                 make_post=mock.Mock(side_effect=RuntimeError("stop"))) as m:
+                                 make_post=mock.Mock(side_effect=RuntimeError("stop"))):
             self.assertRaises(RuntimeError, draft.promote_spare, st, "1", "b", 2)
-        self.assertEqual([s["title"] for s in st["spares"]["stories"]], ["UPI fee deferred"])
+        self.assertEqual([s["title"] for s in st["spares"]["stories"]], ["Vivo V80 launched"])
 
 
 class Hooks(unittest.TestCase):
@@ -142,32 +153,19 @@ class Hooks(unittest.TestCase):
         self.assertEqual(hookscore.pick(["Is UPI free?", ""])[0], "Is UPI free?")  # better than no hook
 
 
-class PhoneStories(unittest.TestCase):
-    PHONES = ("OPPO Reno 17 Series Global Launch and Specs Leaked", "Nothing Unveils Ear (note) AI Note-Taking Earbuds for $199",
-              "Lava Shark 3 5G Launched in India with Unisoc T8200 and 6,000mAh Battery", "Vivo V80 launched with Android 17")
-    SOFTWARE = ("Google Rolls Out Major Android Auto Cielo Redesign to Beta Users", "Apple Releases iOS 27.3.1 to Fix Active Exploits",
-                "Oppo Rolls Out ColorOS 17 December Update in India with AI Scam Protection",
-                "Apple Launches Self Service Repair Programme in India", "Nothing Phone (3) gains AirDrop support via Google Quick Share")
-    OTHER = ("NPCI Indefinitely Defers UPI MDR Framework Implementation", "Tesla Delivers First Steering-Wheel-Less Cybercab in Austin",
-             "Dutch Court Bans Meta Smart Glasses Over Privacy Concerns", "Nothing changes for UPI users",
-             "Meta Outage Hits WhatsApp, Instagram and Facebook Globally", "iPhone maker Foxconn sued over layoffs")
+class Topics(unittest.TestCase):
+    def test_topic(self):
+        for title, want in (("Lava Shark 3 5G Launched in India", "phones and gadgets"), ("OpenAI launches GPT-6", "AI"),
+                            ("NPCI Indefinitely Defers UPI MDR Framework", "money and scams"), ("ISRO tests Gaganyaan capsule", "space"),
+                            ("Tesla Delivers First Steering-Wheel-Less Cybercab", "cars"),
+                            ("Dutch Court Bans Meta Smart Glasses", "rules and business"), ("Nothing changes for WhatsApp users", None)):
+            self.assertEqual(common.topic(title), want, title)
 
-    def test_youtube_gets_phone_and_software_stories(self):
-        for t in self.PHONES + self.SOFTWARE:
+    def test_youtube_gets_all_news_but_not_the_recap(self):
+        for t in ("UPI fee deferred", "OpenAI launches GPT-6", "Vivo V80 launched"):
             self.assertTrue(common.for_youtube({"title": t, "kind": "main"}), t)
-        for t in self.OTHER:
-            self.assertFalse(common.for_youtube({"title": t, "kind": "main"}), t)
-        self.assertFalse(common.for_youtube({"title": "Weekly Recap: iQOO 16s Pricing", "kind": "recap"}))
-        self.assertFalse(common.for_youtube({"title": "This week in AI on Android", "kind": "main", "series": "ai2027"}))
-
-    def test_midday_reel_needs_a_phone(self):
-        for t in self.PHONES:
-            self.assertTrue(common.is_phone(t), t)
-        for t in self.SOFTWARE[:3] + self.OTHER:
-            self.assertFalse(common.is_phone(t), t)
-        pick = lambda *s: [x["title"] for x in draft.choose_reels(EMPTY, list(s), 2)[0]]
-        self.assertEqual(pick(story("Lava Shark 3 5G launched"), story("UPI fee deferred")), ["Lava Shark 3 5G launched"])
-        self.assertEqual(len(pick(story("Lava Shark 3 5G launched"), story("Vivo V80 launched"))), 2)
+        self.assertTrue(common.for_youtube({"title": "This week in AI", "kind": "main", "series": "ai2027"}))
+        self.assertFalse(common.for_youtube({"title": "Weekly Recap", "kind": "recap"}))
 
 
 class YouTubeTitle(unittest.TestCase):

@@ -11,7 +11,7 @@ Everything runs in the cloud on **GitHub Actions**, with no laptop. Telegram (bo
 Each batch:
 1. **Collect** last-24h headlines (official newsrooms, tech outlets, Indian tech sites, MediaNama) from RSS (`bot/free_llm.py`).
 2. **Shortlist**: score ~10 stories (big name, India impact, fresh, visual, shareability). Trust rule: official source or 2+ outlets. Keep the top 3. Stories 2-3 need score ≥ `MIN_SCORE` (6/10) or their slot stays empty.
-3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1), phone and gadget stories first. **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
+3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1): the biggest news first, whatever the topic, and different kinds of story across the day (`common.topic`; Sagar, 2026-12-27: "i dont need only phone stories"). **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
 4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
 5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
 6. **Publish** at the slot times (`pipeline/publish.py`), then upload reels to YouTube Shorts (`pipeline/youtube.py`).
@@ -66,7 +66,7 @@ The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is mis
 
 ## Schedule and batches (IST)
 
-Quality over volume: 2-3 reels a day (9:00 AM, 6:00 PM IST, and 12:30 PM only when a second phone or gadget story is left, `common.is_phone`) and no image posts since 2026-12-27; the image slots below apply only when `common.IMAGE_POSTS` is on. A story posted in the last 10 days is skipped even when reworded (`free_llm.repeats`). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
+Quality over volume: 2-3 reels a day (9:00 AM, 6:00 PM IST, and 12:30 PM when a second story scores at least `MIN_SCORE`) and no image posts since 2026-12-27; the image slots below apply only when `common.IMAGE_POSTS` is on. A story posted in the last 10 days is skipped even when reworded (`free_llm.repeats`). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
 
 | Batch | Drafted | Posts |
 |---|---|---|
@@ -134,13 +134,13 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 - Channel "Techiee India Daily" @techindiadaily (id `UCIIhacNWpigXjJmqqmVXihw`) on the **hrvs26** Google account. Not Sagar's personal channel.
 - Google Cloud project "techindiadaily-bot" (YouTube Data API v3), published "In production", so sign-ins don't expire. Homepage/privacy site: https://sagarrv420.github.io/ (repo `sagarrv420.github.io`).
 - Sign-in is device flow: the code goes to Telegram, Sagar enters it at google.com/device as hrvs26. Token in `youtube_token.enc`. `/youtube` reconnects. Only the broad `youtube` scope works with device flow.
-- **Only phone, gadget and phone-software stories go to YouTube** (`common.for_youtube`; Sagar, 2026-12-27). No recap, AI bulletin, policy or company news. Titles come from the writer's `yt_title` (draft folder `yt_title.txt`): exact product and feature name first, because 73% of views came from YouTube search.
+- **Every news reel goes to YouTube, on any topic** (`common.for_youtube`; Sagar, 2026-12-27, replacing the phone-only rule of the same day). Only Sunday's recap stays off, because it repeats reels already there. Titles come from the writer's `yt_title` (draft folder `yt_title.txt`): exact product and feature name first, because 73% of views came from YouTube search.
 - After each such reel goes live on Instagram, `poll` uploads it as a **public** Short and sends the link; falls back to the Telegram kit. Skips a same-title video already on the channel. Quota ~100 uploads/day.
 
 ## Growth findings (Dec 2026)
 
 - ~4 followers, 23 posts on 2026-12-06. 7-day reach 279, all non-followers. **Reels drive all discovery** (25-107 reach each); carousels/image posts reach 0-2 at this size.
-- 2026-12-08: hardware reels (Starlink, Huawei, OPPO, iQOO) reached 85-107; app/policy/recap reels 1-38, so the reel slot prefers gadget stories (Sagar agreed).
+- 2026-12-08: hardware reels (Starlink, Huawei, OPPO, iQOO) reached 85-107; app/policy/recap reels 1-38, so the reel slot preferred gadget stories until 2026-12-27, when Sagar chose all tech news over reach from phones alone.
 - Shorter reels with the subject on screen and a strong opening hold viewers longest (see Reel style).
 - Use `insights.yml` to read numbers; don't guess.
 - Ideas not built yet: replace an image post with a second daily reel; 125-char caption feed-window check; a brand voice file for the writer. Instagram trial reels not useful yet.
