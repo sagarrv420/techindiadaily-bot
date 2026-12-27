@@ -391,7 +391,7 @@ def main():
                 s["clip"] = out; continue
             ms.upscale(out)
         else:
-            footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i)
+            footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i, bold=TEMPLATE == "bold")
         s["img"], s["stock"] = out, True
     for i, j in held.items():
         scenes[i].update({k: scenes[j][k] for k in ("img", "clip", "stock") if k in scenes[j]})
