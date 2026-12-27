@@ -349,27 +349,6 @@
   "summary": "Neel Nanda, who said he ran Google's interpretability team for three years, said on social media Friday that he doesn't think the field is on track to solve AI safety or interpretability in time. Inte",
   "when": "2026-12-19T03:33:13.245660+00:00"
  },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/chuck-schumer-says-putting-guardrails-on-ai-will-top-democrats-agenda-in-new-congress/articleshow/136867818.cms": {
-  "title": "Chuck Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Democrats are preparing a wave of AI legislation that will be a sharp departure from the approach of the Republican-led Congress, which largely prioritized AI development over regulation and declined ",
-  "when": "2026-12-19T03:27:13.245660+00:00"
- },
- "https://yourstory.com/2026/12/deepwork-times-ai": {
-  "title": "Why deep work is becoming more important in the age of AI",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Discover why deep work is becoming essential in the age of AI, from building critical thinking and creativity to improving focus & work quality.",
-  "when": "2026-12-19T03:27:13.245660+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices/articleshow/136867779.cms": {
-  "title": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "The findings point to what could be a growing problem in the industry. As autonomous agents take on more of the work of building AI, machines may end up making more of the key decisions about the tech",
-  "when": "2026-12-19T03:21:13.245660+00:00"
- },
  "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
   "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
   "source": "The Hindu Tech",
@@ -621,13 +600,6 @@
   "official": false,
   "summary": "The company has brought forward its target to transition critical products and services to stronger cryptography by two years, as emerging AI capabilities add urgency to the migration",
   "when": "2026-12-19T12:25:23.213230+00:00"
- },
- "https://blog.google/intl/en-in/products/introducing-gemini-helium/": {
-  "title": "Introducing Gemini Helium",
-  "source": "Google India Blog",
-  "official": true,
-  "summary": "Gemini Helium brings best-in-class intelligence speed and efficiency to high-volume workloads, parallel subagents, and everyday tasks.",
-  "when": "2026-12-19T03:31:23.213230+00:00"
  },
  "https://www.livemint.com/technology/tech-news/trust-meta-muse-ai-agent-tests-india-consent-payment-rules-11797823838582.html": {
   "title": "Matter of trust: Meta’s Muse AI agent tests India’s consent and payment rules",
