@@ -21,6 +21,13 @@ def problem(name, root=ROOT):
     return None
 
 
+def public_copy(name):
+    """The video's address in this public repo, for Instagram to fetch when its upload server refuses the file
+    (27 Dec 2026: 4 of 4 direct uploads refused, and the outside video host was down)."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    return f"https://raw.githubusercontent.com/{repo}/main/drafts/{name}/reel.mp4" if repo else ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name", help="folder name under drafts/")
@@ -32,6 +39,8 @@ def main():
     cmd = [sys.executable, "pipeline/publish.py", "--dir", os.path.join("drafts", a.name), "--reel", "--feed"]
     if a.container:
         cmd += ["--container", a.container]
+    if public_copy(a.name):
+        os.environ["REEL_VIDEO_URL"] = public_copy(a.name)  # publish.py tries it first, then the direct upload
     r = run(cmd)  # publish.py refuses anything already in posted.log
     print((r.stdout + r.stderr).replace(os.environ.get("IG_ACCESS_TOKEN") or "~~", "***")[-8000:], flush=True)
     if r.returncode:

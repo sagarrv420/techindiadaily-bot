@@ -267,10 +267,15 @@ class PostVideo(unittest.TestCase):
             for bad in ("", "..", "../x", "x/y"):
                 self.assertIsNotNone(post_video.problem(bad, root))
 
+    def test_instagram_gets_the_public_copy_of_that_video(self):
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "a/b"}):
+            url = post_video.public_copy("my-video")
+        self.assertEqual(url, "https://raw.githubusercontent.com/a/b/main/drafts/my-video/reel.mp4")
+
     def test_a_failed_post_does_not_count_as_the_last_post(self):
         for code, saves in ((1, 0), (3, 0), (0, 1)):
             r = mock.Mock(returncode=code, stdout="", stderr="")
-            with mock.patch.object(sys, "argv", ["x", "v"]), mock.patch.object(post_video, "problem", return_value=None), \
+            with mock.patch.dict(os.environ), mock.patch.object(sys, "argv", ["x", "v"]), mock.patch.object(post_video, "problem", return_value=None), \
                  mock.patch.object(post_video, "run", return_value=r), mock.patch.object(post_video, "load_state", return_value={}), \
                  mock.patch.object(post_video, "save_state") as save:
                 try:
