@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "GLOBAL TECH · PRIVACY",
+   "big": "100,000 euros daily fine for Meta smart glasses",
+   "mid": "Banned in the Netherlands over privacy 🕶️",
+   "small": "Swipe to see why the court stepped in.",
+   "foot": "24 Dec 2026",
+   "prompt": "Person walking on a busy European street wearing modern smart glasses while looking around",
+   "search": "person walking street wearing smart glasses"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE BAN",
+   "big": "€259",
+   "mid": "starting price for the camera glasses",
+   "small": "Sold via Ray-Ban and Oakley partnerships, these smart glasses are now banned in the Netherlands for secretly filming people in public.",
+   "foot": "Source: LiveMint",
+   "prompt": "Close up of smart glasses resting on a wooden table in a sunny cafe",
+   "search": "smart glasses on wooden table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE PENALTY",
+   "big": "€10M",
+   "mid": "maximum total fine cap for Meta",
+   "small": "Meta faces a daily penalty of 100,000 euros starting January 18, 2027, if it fails to comply with the Amsterdam court ruling.",
+   "foot": "Source: LiveMint",
+   "prompt": "Modern glass courthouse building facade in Europe during daylight",
+   "search": "modern glass courthouse building"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE REASON",
+   "big": "Unreliable",
+   "mid": "small recording light indicator",
+   "small": "Consumer groups argued that the tiny LED light fails to warn people they are being recorded without consent.",
+   "foot": "Source: LiveMint",
+   "prompt": "Person recording a video with a smartphone camera in a public park",
+   "search": "person recording video public park"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Should camera glasses require a loud shutter sound?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Person holding smart glasses in hand outdoors with soft natural lighting",
+   "search": "person holding smart glasses"
+  }
+ ]
+}

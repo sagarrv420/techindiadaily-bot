@@ -1,0 +1,79 @@
+[
+ {
+  "line": "One hundred thousand euros daily fine was just handed to Meta.",
+  "kicker": "HOOK",
+  "fact": "One hundred thousand euros daily fine?",
+  "detail": "Amsterdam court ban on camera glasses",
+  "card": "The Amsterdam District Court banned Meta from selling camera-equipped smart glasses in the Netherlands following a privacy lawsuit.",
+  "card_source": "LiveMint",
+  "prompt": "Person walking on a busy European street wearing modern smart glasses while looking around",
+  "search": "person checking smartphone indoor",
+  "dur": 3.66
+ },
+ {
+  "line": "An Amsterdam court banned its camera glasses for privacy violations.",
+  "kicker": "THE RULING",
+  "fact": "Camera glasses banned in Netherlands",
+  "detail": "Ruling announced on December 24",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern glass courthouse building facade in Europe during daylight",
+  "search": "smart glasses on wooden table",
+  "dur": 4.05
+ },
+ {
+  "line": "The court found the small recording light indicator completely unreliable.",
+  "kicker": "THE RULING",
+  "fact": "Camera glasses banned in Netherlands",
+  "detail": "Consumer groups brought the case",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of smart glasses resting on a wooden table in a sunny cafe",
+  "search": "smart glasses on wooden table",
+  "dur": 4.22
+ },
+ {
+  "line": "Meta must comply by January eighteen, twenty twenty seven.",
+  "kicker": "THE PENALTY",
+  "fact": "Ten million euro penalty cap",
+  "detail": "Daily penalty starts January 18",
+  "card": "Meta faces a daily penalty of €100,000 for non-compliance, up to a total cap of €10 million.",
+  "card_source": "LiveMint",
+  "prompt": "Digital clock displaying date on a modern desk setup in bright daylight",
+  "search": "crowd walking city sidewalk",
+  "dur": 3.64
+ },
+ {
+  "line": "That penalty can reach ten million euros if ignored.",
+  "kicker": "THE PENALTY",
+  "fact": "Ten million euro penalty cap",
+  "detail": "Models sold starting from €259",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smart glasses in hand outdoors with soft natural lighting",
+  "search": "person holding smart glasses",
+  "dur": 3.15
+ },
+ {
+  "line": "Would you wear glasses that can secretly film people around you?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you wear secret camera glasses?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Crowd of people walking on a sunny city sidewalk during daytime",
+  "search": "crowd walking city sidewalk",
+  "dur": 3.47
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Would you wear secret camera glasses?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of person smiling while checking smartphone in a bright room",
+  "search": "person checking smartphone indoor",
+  "dur": 3.31
+ }
+]
