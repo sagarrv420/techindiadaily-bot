@@ -148,7 +148,7 @@ def options(query, used, videos=4, photos=3):
     seen, out = load_history()["clips"], []
     try:
         data = _get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-            {"key": PIXABAY, "q": query[:100], "video_type": "film", "safesearch": "true", "per_page": 30}))
+            {"key": PIXABAY, "q": query[:100], "video_type": "film", "safesearch": "true", "per_page": 100}))
         for h in data.get("hits", []):
             files = [f for f in h.get("videos", {}).values() if f.get("url") and (f.get("size") or 0) < MAX_BYTES
                      and min(f.get("width", 0), f.get("height", 0)) >= 720]
@@ -164,7 +164,7 @@ def options(query, used, videos=4, photos=3):
     try:
         data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
             {"key": PIXABAY, "q": query[:100], "image_type": "photo", "orientation": "vertical", "min_height": 1200,
-             "safesearch": "true", "per_page": 30}))
+             "safesearch": "true", "per_page": 100}))
         found = [{"id": "pb" + str(p["id"]), "url": p.get("fullHDURL") or p["largeImageURL"], "thumb": p["webformatURL"],
                   "kind": "photo", "tags": p.get("tags", "")} for p in data.get("hits", [])]
         out += sorted((c for c in found if c["id"] not in used and c["id"] not in seen),

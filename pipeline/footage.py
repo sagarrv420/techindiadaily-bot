@@ -4,7 +4,7 @@ Pixabay matches tags loosely: on 27 Dec 2026 "smart glasses on wooden table" (a 
 poured, because the clip's tags had "glass" and "wood". Tags can't tell, so Gemini now looks at the thumbnails of all
 candidates and picks one per line, or none. A line with no match gets a branded graphic (Sagar approved, 2026-12-27).
 """
-import base64, json, os, re, sys, urllib.request
+import base64, io, json, os, re, sys, urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -29,13 +29,43 @@ Reject a picture (-1) when it:
 - shows a different brand or product than the story's (a visible Samsung in an iPhone story); a generic unbranded device is fine
 - shows a green or blank placeholder screen, or an obviously old device in a story about a new one
 - is mainly about a person's looks instead of the subject
-Use each picture for at most one line. The first line matters most: give it the picture that shows the story's subject best."""
+- has its subject cut off or too blurred to recognise
+A picture that clearly shows the story's subject (a modern phone in a phone story, someone paying in a payments story) fits ANY
+line of that story, so use as many of these as you can and keep -1 for when no such picture is left.
+Use each picture for at most one line; prefer different-looking pictures. The first line matters most: give it the picture that shows the story's subject best."""
+
+
+# Specific searches often have no match on a free library, so the pool also gets a few broad ones for the story's subject.
+BROAD = [(r"phone|iphone|galaxy|pixel|oneplus|redmi|oppo|vivo|iqoo|realme|motorola|lava|nothing", ["smartphone", "smartphone screen hand"]),
+         (r"upi|payment|rbi|paytm|phonepe", ["mobile payment", "india shop"]), (r"bank|fraud|scam", ["cyber crime", "bank atm"]),
+         (r"hack|ransomware|breach|security flaw|malware", ["hacker laptop", "cyber security"]),
+         (r"glasses", ["smart glasses", "virtual reality glasses"]), (r"court|ban(s|ned)?|lawsuit|fine", ["judge gavel"]),
+         (r"drone", ["drone"]), (r"rocket|isro|satellite|starlink|space", ["rocket launch", "satellite"]),
+         (r"car|ev|tesla|cybercab", ["electric car", "self driving car"]), (r"whatsapp|instagram|messag\w+", ["chat smartphone", "social media"]),
+         (r"chips?|nvidia|snapdragon|processor", ["microchip", "circuit board"]), (r"watch", ["smartwatch"]),
+         (r"earbuds|buds|headphones?", ["wireless earbuds"]), (r"laptop|macbook|windows", ["laptop"]),
+         (r"ai|openai|chatgpt|gemini|claude", ["artificial intelligence", "robot"])]
+
+
+def broad(story, most=4):
+    out = []
+    for words, queries in BROAD:
+        if re.search(rf"\b({words})\b", story, re.I):
+            out += [q for q in queries if q not in out]
+    return out[:most]
 
 
 def _thumb(url):
+    """The thumbnail as the reel will show it: a tall slice from the middle, so a subject at the edge doesn't count."""
     req = urllib.request.Request(url, headers={"User-Agent": stock.UA})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return base64.b64encode(r.read()).decode()
+        im = Image.open(io.BytesIO(r.read())).convert("RGB")
+    w = min(im.width, round(im.height * W / H))
+    im = im.crop(((im.width - w) // 2, 0, (im.width - w) // 2 + w, im.height))
+    im.thumbnail((360, 640))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80)
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 def _gemini(prompt, images):
@@ -44,13 +74,14 @@ def _gemini(prompt, images):
     return free_llm.gemini(prompt, schema=PICK_SCHEMA, temperature=0.1, images=images)
 
 
-def pool(scenes, used):
+def pool(scenes, used, story=""):
     """Candidates for all lines together: a clip found for one line may fit another line better."""
     out, seen, queries = [], set(), []
     for s in scenes:
         q = re.sub(r"\bsatellite dish\b", "satellite antenna", s.get("search", ""), flags=re.I)
         if q and q not in queries:
             queries.append(q)
+    queries = broad(story) + [q for q in queries if q not in broad(story)]  # broad ones first: they match most often
     each = max(3, MAX_THUMBS // max(1, len(queries)))
     for q in queries:
         found = [c for c in stock.options(q, used) if c["id"] not in seen][:each]
@@ -62,7 +93,7 @@ def pool(scenes, used):
 def choose(scenes, story, used=(), ask=_gemini, thumb=_thumb):
     """{scene index: candidate}. Lines without a fitting picture are left out. If Gemini can't look, only candidates whose
     tags carry every word of the search are used."""
-    cands = pool(scenes, set(used))
+    cands = pool(scenes, set(used), story)
     if not cands:
         return {}
     try:
@@ -111,6 +142,9 @@ def figure(scene):
     return ""
 
 
+PHONE = re.compile(r"phone|galaxy|pixel|oneplus|redmi|oppo|vivo|iqoo|realme|razr|screen|display", re.I)
+
+
 def graphic(scene, path, n=0):
     """Navy brand background with the logo's pixel blocks; the line's key number sits between headline and captions."""
     im = Image.new("RGB", (W, H), NAVY)
@@ -122,6 +156,10 @@ def graphic(scene, path, n=0):
             x, y = col * (size + gap) + 6, row * (size + gap)
             colour = {0: SAFFRON, 7: WHITE, 14: GREEN}.get(k)
             d.rounded_rectangle((x, y, x + size, y + size), 10, fill=(*colour, 34) if colour else (255, 255, 255, 7))
+    if PHONE.search(" ".join(str(scene.get(k) or "") for k in ("line", "fact", "detail", "search"))):
+        for x0, y0, x1, y1, width, colour in ((330, 800, 750, 1640, 10, (255, 255, 255, 120)), (352, 822, 728, 1618, 3, (*SAFFRON, 110))):
+            d.rounded_rectangle((x0, y0, x1, y1), 64, outline=colour, width=width)
+        d.rounded_rectangle((480, 850, 600, 882), 16, fill=(255, 255, 255, 120))
     text = figure(scene) if not (scene.get("card") or "").strip() else ""
     if text:
         pt = 230
