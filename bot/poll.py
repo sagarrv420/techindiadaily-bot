@@ -447,7 +447,7 @@ def publish_item(state, chat, item):
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
         save_state(state)
         if what == "reel" and not for_youtube(info):
-            print(f"{draft_id}: the weekly recap stays off YouTube", flush=True)
+            print(f"{draft_id}: stays off YouTube (common.for_youtube)", flush=True)
         elif what == "reel" and youtube.connected():
             youtube_upload(chat, draft_id)
         elif what == "reel" and YOUTUBE_KIT:
