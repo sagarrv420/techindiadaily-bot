@@ -27,12 +27,13 @@ clean graphic instead, so answering -1 is fine.
 Reject a picture (-1) when it:
 - shows something unrelated to the line and the story (food, drinks, clothes, scenery, crafts, random portraits), even if one word matches
 - shows a different brand or product than the story's (a visible Samsung in an iPhone story); a generic unbranded device is fine
-- shows a green or blank placeholder screen, or an obviously old device in a story about a new one
-- is mainly about a person's looks instead of the subject
+- shows a green screen or green background, a blank placeholder screen, another app's buttons (YouTube like or subscribe), or an obviously old device in a story about a new one
+- is mainly about people, with the subject small or hard to see; a factory or office only fits if the story's product is visible in it
 - has its subject cut off or too blurred to recognise
 A picture that clearly shows the story's subject (a modern phone in a phone story, someone paying in a payments story) fits ANY
 line of that story, so use as many of these as you can and keep -1 for when no such picture is left.
-Use each picture for at most one line; prefer different-looking pictures. The first line matters most: give it the picture that shows the story's subject best."""
+Use each picture for at most one line; prefer different-looking pictures. The first line matters most: give it the picture where the story's subject is largest and clearest (the device itself,
+close up, for a device story)."""
 
 
 # Specific searches often have no match on a free library, so the pool also gets a few broad ones for the story's subject.

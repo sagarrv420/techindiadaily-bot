@@ -101,6 +101,12 @@ class Leaks(unittest.TestCase):
             self.assertIn("LEAKED · NOT CONFIRMED", open(os.path.join(d, "a.ass")).read())
 
 
+class Captions(unittest.TestCase):
+    def test_long_caption_shrinks(self):
+        self.assertEqual(make_story.cap_size("LEAKED GLASS"), 88)
+        self.assertLess(make_story.cap_size("BEZEL-FREE QUAD-CURVED DISPLAY"), 88)
+
+
 class Spares(unittest.TestCase):
     def test_spare_belongs_to_its_batch(self):
         st = {"spares": {"batch": "2026-12-28-am", "stories": [story("x")]}}

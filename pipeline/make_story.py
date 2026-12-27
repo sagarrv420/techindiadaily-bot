@@ -18,6 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ.setdefault("REEL_RATE", "+10%")  # calmer storytelling pace than the 30 s shorts
 import make_short as ms  # tts (+ silence trim), duration, sh, ai_image, upscale, chunks, ass_time, ass_esc
+from PIL import ImageFont
+
 import footage
 import stock
 
@@ -116,6 +118,12 @@ def box(x, y, w, h, colour, alpha, border=None):
     return f"{{\\pos({x},{y})\\an7\\p1\\1c{colour}&\\1a&H{alpha}&{b}\\shad0}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\\p0}}"
 
 
+def cap_size(text, size=88, room=W - 90):
+    """Caption size that fits the screen: "BEZEL-FREE QUAD-CURVED DISPLAY" was cut off at both edges (26 Dec 2026)."""
+    width = ImageFont.truetype(os.path.join(FONTS, "Montserrat-Black.ttf"), size).getlength(text) + len(text)
+    return size if width <= room else int(size * room / width)
+
+
 def build_ass(chapters, path, spoken, source, nxt="", total=None, leak=False):
     T = ms.ass_time
     head = f"""[Script Info]
@@ -204,11 +212,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 cd = speak * len(p) / total
                 words = clean(p).upper().split()
                 wl = sum(len(w) for w in words) or 1
+                fs = cap_size(" ".join(words))
                 wt = tt
                 for k, w in enumerate(words):
                     wd = cd * len(w) / wl
                     shown = " ".join(("{\\c" + ACC + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
-                    ev.append(f"Dialogue: 5,{T(wt)},{T(wt + wd)},Cap,,0,0,0,,{{\\pos(540,1250)}}{shown}")
+                    ev.append(f"Dialogue: 5,{T(wt)},{T(wt + wd)},Cap,,0,0,0,,{{\\pos(540,1250)\\fs{fs}}}{shown}")
                     wt += wd
                 tt += cd
             t = s1
