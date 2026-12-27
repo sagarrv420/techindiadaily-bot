@@ -2903,5 +2903,12 @@
   "official": false,
   "summary": "Artificial intelligence tools are expected to move beyond helping consumers discover and compare products to completing purchases on their behalf, creating a new competitive battleground for retailers",
   "when": "2026-12-26T09:43:54.639998+00:00"
+ },
+ "https://analyticsindiamag.com/ai-highlights/codekitchen-2026-ai-apps-developers-built": {
+  "title": "What 1,214 Approach Notes Reveal About How Indian Developers Build AI Apps",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Code Kitchen 2026 audition notes show Firestore as the default database, scheduled jobs in half of designs, retrieval in a quarter and agents in one in twenty.",
+  "when": "2026-12-27T01:31:51.944673+00:00"
  }
 }
