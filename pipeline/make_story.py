@@ -31,8 +31,8 @@ FONTS = os.path.join(HERE, "..", "brand", "fonts")
 ENDCARD = os.path.join(HERE, "..", "brand", "endcard.png")
 LOGO = os.path.join(HERE, "..", "brand", "watermark.png")
 # The look: "classic" = label, headline and fact cards at the top, waveform (4 Dec 2026); "bold" = full-screen picture with a
-# short headline low on the screen, its last line in a saffron box, and captions under it (samples shown to Sagar, 27 Dec 2026).
-TEMPLATE = os.environ.get("REEL_TEMPLATE", "classic")
+# short headline low on the screen, its last line in a saffron box, and captions under it (Sagar picked it from three samples, 27 Dec 2026).
+TEMPLATE = os.environ.get("REEL_TEMPLATE", "bold")
 SERIES = os.environ.get("REEL_SERIES", "INDIA TECH IN 30 SECONDS")
 MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s ones 2.7-5.4 s (Dec 2026)
 END = 2.0               # closing card
