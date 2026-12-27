@@ -129,6 +129,24 @@ class Captions(unittest.TestCase):
         self.assertLess(make_story.cap_size("BEZEL-FREE QUAD-CURVED DISPLAY"), 88)
 
 
+class BoldLook(unittest.TestCase):
+    def test_headline_fits_and_keeps_every_word(self):
+        for title in ("₹22,495 crore lost to cyber fraud", "UPI fee deferred", "$6.3 billion crypto withdrawals paused",
+                      "Google Rolls Out Major Android Auto Cielo Redesign to Beta Users", ""):
+            lines, size = make_story.fit_headline(title)
+            self.assertEqual(" ".join(lines), title.upper())
+            font = make_story.ImageFont.truetype(os.path.join(make_story.FONTS, "Anton-Regular.ttf"), size)
+            self.assertLessEqual(max(font.getlength(x) for x in lines), make_story.BOLD_ROOM - 40, title)
+
+    def test_leak_label_stays_on(self):
+        scene = {"line": "Vivo V80 leaked online", "kicker": "HOOK", "fact": "Vivo V80 leaked", "dur": 3.0}
+        with mock.patch.object(make_story, "TEMPLATE", "bold"), tempfile.TemporaryDirectory() as d:
+            make_story.build_ass(make_story.chapters_of([scene]), os.path.join(d, "a.ass"), 3.0, "", "", 5.0, leak=True)
+            text = open(os.path.join(d, "a.ass")).read()
+        self.assertIn("LEAKED · NOT CONFIRMED", text)
+        self.assertIn("VIVO V80", text)
+
+
 class Spares(unittest.TestCase):
     def test_spare_belongs_to_its_batch(self):
         st = {"spares": {"batch": "2026-12-28-am", "stories": [story("x")]}}
