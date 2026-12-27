@@ -66,7 +66,7 @@ The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is mis
 
 ## Schedule and batches (IST)
 
-Quality over volume: 3 reels a day (9:00 AM, 12:30 PM, 6:00 PM IST) and no image posts since 2026-12-27; the image slots below apply only when `common.IMAGE_POSTS` is on. A story posted in the last 10 days is skipped even when reworded (`free_llm.repeats`). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
+Quality over volume: 2-3 reels a day (9:00 AM, 6:00 PM IST, and 12:30 PM only when a second phone or gadget story is left, `common.is_phone`) and no image posts since 2026-12-27; the image slots below apply only when `common.IMAGE_POSTS` is on. A story posted in the last 10 days is skipped even when reworded (`free_llm.repeats`). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
 
 | Batch | Drafted | Posts |
 |---|---|---|
@@ -93,6 +93,7 @@ Switches:
 
 - **About 30 s** (Sagar's choice 2026-12-06, PR 7; overrides the earlier ~50 s test). 6-7 lines, 65-75 words, 3-4 chapters, `MAX_LEN 35`, series line "INDIA TECH IN 30 SECONDS". Reels that ran 48-56 s held viewers only 2.7-5.4 s; the 29 s one held 7.6 s.
 - **Storytelling**, not key bullets: connected lines (setup, condition, proof, twist, what's next, question). Style reference Sagar likes: AI Pulse short `youtube.com/shorts/TYnE50ECOoA` (chapter labels, big headline, fact cards with source, series label).
+- **State the fact, never ask** (Sagar, 2026-12-27): 48 of the first 53 reels opened with a question and people left after ~3 s. Hooks name the product and the number ("Reno 17 may cost over ₹50,000"); `hookscore.pick` uses a question only if every option is one. The closing question stays.
 - **Hook first**: the first spoken line must be the hook (`make_story.say_hook_first` reads the on-screen hook aloud when line 1 doesn't say it), and the opening scene's stock footage must show the story's subject (`make_story.fix_generic_searches`), never a generic keyboard or hall. Gemini still tends to write plain first lines; keep an eye on it.
 - Backgrounds match each line's topic. Facts: ₹ price, India launch date, India impact.
 - Voice `en-IN-NeerjaNeural` (Sagar's pick, ~2.2 words/s), word-by-word captions, transitions, progress bar, logo, same end card daily. Music: 12 Pixabay tracks in `pipeline/music/` (no YouTube Content ID, -14 LUFS; Sagar found the old synth beds dull, 2026-12-09), mixed at 0.16 under the voice and 0.45 on the end card (`make_story.MUSIC_VOL`).
@@ -133,7 +134,8 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 - Channel "Techiee India Daily" @techindiadaily (id `UCIIhacNWpigXjJmqqmVXihw`) on the **hrvs26** Google account. Not Sagar's personal channel.
 - Google Cloud project "techindiadaily-bot" (YouTube Data API v3), published "In production", so sign-ins don't expire. Homepage/privacy site: https://sagarrv420.github.io/ (repo `sagarrv420.github.io`).
 - Sign-in is device flow: the code goes to Telegram, Sagar enters it at google.com/device as hrvs26. Token in `youtube_token.enc`. `/youtube` reconnects. Only the broad `youtube` scope works with device flow.
-- After each reel goes live on Instagram, `poll` uploads it as a **public** Short and sends the link; falls back to the Telegram kit. Skips a same-title video already on the channel. Quota ~100 uploads/day.
+- **Only phone, gadget and phone-software stories go to YouTube** (`common.for_youtube`; Sagar, 2026-12-27). No recap, AI bulletin, policy or company news. Titles come from the writer's `yt_title` (draft folder `yt_title.txt`): exact product and feature name first, because 73% of views came from YouTube search.
+- After each such reel goes live on Instagram, `poll` uploads it as a **public** Short and sends the link; falls back to the Telegram kit. Skips a same-title video already on the channel. Quota ~100 uploads/day.
 
 ## Growth findings (Dec 2026)
 

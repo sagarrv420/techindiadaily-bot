@@ -12,7 +12,7 @@ import argparse, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
                     batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, IMAGE_POSTS, REEL_POOL, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
-                    RECAP_SLOT)
+                    RECAP_SLOT, is_phone)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -36,10 +36,10 @@ SPEC_SCHEMA = {
             "additionalProperties": False}},
         "caption": {"type": "string"},
         "reel_hook": {"type": "string", "description": "on-screen hook for the first 2 seconds of the reel, 3-7 words, "
-                      "with the most shocking number, ₹ amount or a sharp question"},
+                      "that states the news as a fact: product or company name plus the most striking number, ₹ price or date; never a question"},
         "hook_options": {"type": "array", "items": {"type": "string"},
                          "description": "3 OTHER candidate hooks for the same story, each 3-7 words and a different angle "
-                                        "(a number/₹ lead, a sharp question, what changes for Indians); same rules as reel_hook"},
+                                        "(a number/₹ lead, the surprising consequence, what changes for Indians); same rules as reel_hook, never a question"},
         "scenes": {"type": "array", "description": "explainer reel of about 30 seconds told as a story in 3-4 chapters: 6-7 lines, each leads into the next and carries a fact", "items": {
             "type": "object",
             "properties": {"line": {"type": "string", "description": "spoken story line, 8-13 words, carries a fact and flows from the previous line"},
@@ -51,11 +51,13 @@ SPEC_SCHEMA = {
                            "prompt": {"type": "string"},
                            "search": {"type": "string", "description": "2-4 plain words for a stock video search of the physical thing in THIS line"}},
             "required": ["line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"], "additionalProperties": False}},
+        "yt_title": {"type": "string", "description": "YouTube title of 25-55 characters that starts with the exact product and feature name "
+                     "people type into search, e.g. 'OPPO Reno 17 India price and launch date'; no emoji, hashtag or question"},
         "next_up": {"type": "string", "description": "reel end-card teaser under 40 characters: the story's next concrete date or "
                     "reveal Indians are waiting for (e.g. 'India price reveal: 10 Dec'); empty string if the notes have none"},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "next_up", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "yt_title", "next_up", "sources"],
     "additionalProperties": False,
 }
 
@@ -80,19 +82,20 @@ Format: ONE story per post, a 5-slide carousel (3-5 allowed):
 tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
 Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then one line asking readers to send it to the person who needs it, naming who (e.g. "Send this to a friend who pays with UPI every day 📲"; never generic like "share this post"), then a Follow line with the same reason as the reel's last line (e.g. "Follow @techindiadaily, we'll post the India price on launch day 🔔"; if the story has no next step: "Follow @techindiadaily so you never miss the India price and launch date 🔔"), then one line of 3-4 specific topic hashtags: company, product or topic people search for (e.g. #iPhone17 #Apple #Smartphones); the bot adds #TechNews and #TechNewsIndia itself (Instagram allows at most 5).
 Reel (reel_hook + scenes): a faceless explainer of about 30 seconds (27-33 s; viewers leave longer reels early) told as a STORY in 3-4 chapters, read aloud by a calm Indian-English news presenter (style: a "tech news in 60 seconds" explainer). Not a list of bullet points: the narration flows like a friend telling you what happened, each line leading into the next ("But first...", "So...", "Then...", "Here's the catch...", "That's why..."). Yet it must be packed with information: by the end the viewer has learned 4-5 concrete facts (numbers, ₹, dates, names, places), never one idea stretched out. Keep only the facts that matter most to Indian viewers.
-- reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). Lead with the most striking number, ₹ amount, date or a sharp question (style examples from other stories, never copy them: "iPhone price CUT by ₹10,000?", "1 crore users. 1 bad update."). No vague hooks like "Big news!" or "X moves closer".
-- hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, a sharp question, what changes for Indians), same rules. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
+- reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). State the news as a fact, never as a question: name the product or company and give the most striking number, ₹ price or date (style examples from other stories, never copy them: "iPhone price cut by ₹10,000", "1 crore users. 1 bad update."). Viewers leave after 3 seconds, so the hook itself must tell them something. Unconfirmed news keeps its doubt as a statement ("may cost ₹50,000", "leaked: 4 new iPhones"). No vague hooks like "Big news!" or "X moves closer".
+- hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, the surprising consequence, what changes for Indians), same rules, never a question. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
 - scenes: 6-7 lines, 65-75 spoken words in total (more will not fit in 30 seconds); each line is one short spoken sentence of 8-13 words. Group them into 3-4 chapters with kicker = chapter label, 1-2 lines each:
-  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) says the most surprising number, ₹ amount or consequence for Indians, or asks the hook question out loud; never open with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and opens a loop: it promises a payoff later ("...but there's a catch", "and the India price is the surprise"), and that answer only comes in the middle chapter, so viewers stay to hear it.
+  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) states the most surprising number, ₹ amount or consequence for Indians as a fact; never open with a question or with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and opens a loop: it promises a payoff later ("...but there's a catch", "and the India price is the surprise"), and that answer only comes in the middle chapter, so viewers stay to hear it.
      The first scene's search must show the story's subject itself (e.g. "foldable smartphone", "rocket launch", "person paying smartphone"), never a building, hall, room, desk, keyboard or someone typing.
   2-3. One or two middle chapters, labelled by what they explain (e.g. THE CONDITION, THE PRICE, THE SPECS, THE DEAL): the key details and numbers as a chain of cause and effect, including the India angle: India price in ₹ / launch date / what changes for Indian users (say "not announced yet" only once if unknown).
      Put the next step or date in the last middle line if the notes have one (no separate WHAT'S NEXT chapter).
   Last chapter, OUR TAKE: one line with an honest opinion on what it means for Indians ending in a short question to the viewer, then the last line is the follow line: it starts "Follow Techiee India Daily" and gives a concrete reason tied to THIS story's next step from the notes, under 16 words (e.g. "Follow Techiee India Daily, we'll post the India price on launch day." or "Follow Techiee India Daily to know the day it reaches India."). Viewers follow for a payoff they still want, not for "daily news". Only if the story has no next step: "Follow Techiee India Daily for tomorrow's big tech story."
+  yt_title: the title on YouTube, where most viewers find the page by searching. Start with the exact product and feature name people type, then what the video answers, 25-55 characters ("Android Auto Cielo update: what's new", "OPPO Reno 17 India price and launch date"). No emoji, hashtag, question or clickbait, and only what the notes support; a leaked story has "leak" or "leaked" in it.
   next_up: the same next step as an on-screen teaser for the end card, under 40 characters, digits and ₹ ("India price reveal: 10 Dec", "Sale starts 12 Dec", "India launch date: soon"); a coming event, never a status like "pending"; "" if the notes have no next step.
   No filler that adds no fact ("Let's find out", "Stay tuned"), no repeating.
   Flow example (an INVENTED story, only to show how lines connect; never reuse its facts): "Apple just cut iPhone prices in India this morning." / "But why now? The answer is in Chennai." / "Apple now builds the iPhone there, skipping a 20 percent import tax." / "So the base model drops to 69,900 rupees." / "Here's the catch: only the 128 GB version is cheaper." ...
   Bad (bullet style, don't do this): "SpaceX showed compliance to officials." / "It accepted all DoT conditions." / "Hundreds of antennas are installed." (each line stands alone, no story).
-- On-screen text, read in 2 seconds: kicker = chapter label (ALL-CAPS, 1-3 words; same value on every line of that chapter; first chapter HOOK, last OUR TAKE); fact = chapter headline of 3-6 words, sentence case, leading with the number/₹/date ("₹8,600 a month?", "Launch date: not yet", "Your data stays in India"), the same on every line of the chapter; the first chapter's fact = reel_hook, the last chapter's fact = the question; detail = a short line under 45 characters with an EXTRA fact the voice does NOT say (same on every line of the chapter; empty for OUR TAKE).
+- On-screen text, read in 2 seconds: kicker = chapter label (ALL-CAPS, 1-3 words; same value on every line of that chapter; first chapter HOOK, last OUR TAKE); fact = chapter headline of 3-6 words, sentence case, leading with the number/₹/date ("₹8,600 a month", "Launch date: not yet", "Your data stays in India"), the same on every line of the chapter; the first chapter's fact = reel_hook, the last chapter's fact = the question; detail = a short line under 45 characters with an EXTRA fact the voice does NOT say (same on every line of the chapter; empty for OUR TAKE).
 - Fact cards: on 1-2 lines (never the first or last line, never two in a row), card = 1-2 plain sentences (80-150 characters) stating the key fact behind that line, written like a quote from the source but in your own words, and card_source = the publication or body it comes from ("Livemint", "Telecom ministry", "Company statement"). All other lines: card = "" and card_source = "". Never put emojis in on-screen text.
 - Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"); on-screen text uses digits and ₹. No emojis, hashtags or URLs in lines or on-screen text.
 - Photo prompts (prompt): real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
@@ -267,8 +270,8 @@ def recent_reels_note(n=8):
             + ("\n- on-screen hooks used: " + "; ".join(f'"{h}"' for h in hooks if h) if hooks else "")
             + ("\nStock searches used again and again lately (pick other, more specific footage for this story): "
                + ", ".join(common[:15]) if common else "")
-            + "\nOpen with a different kind of hook than the recent ones (vary between a ₹/number lead, a question, a "
-              "consequence for Indians, a surprising contrast) and use searches that show THIS story's own subject.\n")
+            + "\nOpen with a different kind of hook than the recent ones (vary between a ₹/number lead, a "
+              "consequence for Indians, a surprising contrast; never a question) and use searches that show THIS story's own subject.\n")
 
 
 def write(notes, extra="", single=False):
@@ -325,6 +328,8 @@ def save(post, d):
         scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
         json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
         open(os.path.join(d, "narration.txt"), "w").write(" ".join(s["line"] for s in scenes) + "\n")
+        if (post.get("yt_title") or "").strip():
+            open(os.path.join(d, "yt_title.txt"), "w").write(" ".join(post["yt_title"].split()) + "\n")
     open(os.path.join(d, "sources.txt"), "w").write("\n".join(post["sources"]) + "\n")
     open(os.path.join(d, "notes.md"), "w").write(post.get("_notes", ""))
 
@@ -387,7 +392,7 @@ def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
     for f in os.listdir(d):
-        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt"):
+        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt", "yt_title.txt"):
             os.remove(os.path.join(d, f))
 
 
@@ -437,7 +442,7 @@ This is the weekly series reel "AI India 2027: this week in AI" (the week's AI d
 The notes hold this week's AI developments, most important first. Never add a development or a fact that is not in the notes.
 Reel (scenes): still about 30 seconds, 7-8 lines, at most 80 spoken words in total.
 - HOOK (1 line): the week's most striking AI number, ₹ amount or consequence for Indians, said out loud. reel_hook = a 3-7 word
-  on-screen hook leading with that number or a sharp question; hook_options in the same style.
+  on-screen hook stating that number as a fact, never a question; hook_options in the same style.
 - Then one chapter per development (3-4 of them, in the order of the notes), 1 line each (8-12 words, one fact with its number,
   ₹ or date and what it means for Indians). kicker = a short ALL-CAPS label naming the company or topic ("OPENAI", "GOOGLE",
   "INDIA AI"); fact = that development in 3-6 words; detail = an extra fact from the notes; search = the physical subject
@@ -596,10 +601,13 @@ def choose_reels(state, stories, count):
     """(reel stories, the other stories in their old order). Phone and gadget stories come first: they reached about 95
     accounts each in December 2026, other reels about 11. Phone leaks may be reels when labelled (Sagar, 2026-12-27; all
     four leak reels reached 95+); a confirmed gadget still goes before a leaked one, and other leaks never become reels.
-    A company from the last few reels, or already picked, waits its turn unless nothing else is strong enough."""
+    A company from the last few reels, or already picked, waits its turn unless nothing else is strong enough.
+    The second (12:30 PM) reel is made only when a phone or gadget story is left: other reels at midday reached 6 people
+    (Sagar, 2026-12-27)."""
     left, reels, seen = list(stories), [], recent_reel_topics(state)
     while left and len(reels) < count:
-        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))]
+        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))
+              and (not reels or is_phone(st.get("title")))]
         if not ok:
             if reels:
                 break
@@ -737,7 +745,10 @@ def promote_spare(state, chat, batch, rank=1):
     sp = state.get("spares") or {}
     if sp.get("batch") != batch or not sp.get("stories"):
         say(chat, "No other story left in this batch, so this reel slot stays empty."); return
-    st = sp["stories"].pop(0)
+    i = next((n for n, s in enumerate(sp["stories"]) if rank != 2 or is_phone(s.get("title"))), None)
+    if i is None:
+        say(chat, "No other phone story left in this batch, so the 12:30 PM reel slot stays empty."); return
+    st = sp["stories"].pop(i)
     save_state(state)  # used up first, so a story that fails is never tried twice
     draft_id = make_post(state, st["notes"], "main", rank, batch, leak=st.get("leak", False))
     say(chat, f"🔁 \"{st['title'][:80]}\" is now the reel. Here it is:")

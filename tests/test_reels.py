@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import draft, footage, free_llm, make_story, poll, stock  # noqa: E402
+import common, draft, footage, free_llm, hookscore, make_story, poll, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -115,6 +115,77 @@ class Spares(unittest.TestCase):
         self.assertTrue(poll.has_spare(st, "2026-12-28-am"))
         self.assertFalse(poll.has_spare(st, "2026-12-28-pm"))
         self.assertFalse(poll.has_spare({}, None))
+
+    def test_midday_slot_takes_only_a_phone_spare(self):
+        st = {"spares": {"batch": "b", "stories": [story("UPI fee deferred")]}, "drafts": {}}
+        self.assertTrue(poll.has_spare(st, "b", 1))
+        self.assertFalse(poll.has_spare(st, "b", 2))
+        st["spares"]["stories"].append(story("Vivo V80 launched in India"))
+        self.assertTrue(poll.has_spare(st, "b", 2))
+        with mock.patch.multiple(draft, save_state=mock.DEFAULT, say=mock.DEFAULT, send_draft=mock.DEFAULT,
+                                 make_post=mock.Mock(side_effect=RuntimeError("stop"))) as m:
+            self.assertRaises(RuntimeError, draft.promote_spare, st, "1", "b", 2)
+        self.assertEqual([s["title"] for s in st["spares"]["stories"]], ["UPI fee deferred"])
+
+
+class Hooks(unittest.TestCase):
+    def test_statement_beats_question(self):
+        self.assertEqual(hookscore.pick(["Reno 17 tipped at ₹50,000+?", "Reno 17 may cost over ₹50,000"])[0],
+                         "Reno 17 may cost over ₹50,000")
+        self.assertEqual(hookscore.pick(["Is UPI free?", ""])[0], "Is UPI free?")  # better than no hook
+
+
+class PhoneStories(unittest.TestCase):
+    PHONES = ("OPPO Reno 17 Series Global Launch and Specs Leaked", "Nothing Unveils Ear (note) AI Note-Taking Earbuds for $199",
+              "Lava Shark 3 5G Launched in India with Unisoc T8200 and 6,000mAh Battery", "Vivo V80 launched with Android 17")
+    SOFTWARE = ("Google Rolls Out Major Android Auto Cielo Redesign to Beta Users", "Apple Releases iOS 27.3.1 to Fix Active Exploits",
+                "Oppo Rolls Out ColorOS 17 December Update in India with AI Scam Protection",
+                "Apple Launches Self Service Repair Programme in India", "Nothing Phone (3) gains AirDrop support via Google Quick Share")
+    OTHER = ("NPCI Indefinitely Defers UPI MDR Framework Implementation", "Tesla Delivers First Steering-Wheel-Less Cybercab in Austin",
+             "Dutch Court Bans Meta Smart Glasses Over Privacy Concerns", "Nothing changes for UPI users",
+             "Meta Outage Hits WhatsApp, Instagram and Facebook Globally", "iPhone maker Foxconn sued over layoffs")
+
+    def test_youtube_gets_phone_and_software_stories(self):
+        for t in self.PHONES + self.SOFTWARE:
+            self.assertTrue(common.for_youtube({"title": t, "kind": "main"}), t)
+        for t in self.OTHER:
+            self.assertFalse(common.for_youtube({"title": t, "kind": "main"}), t)
+        self.assertFalse(common.for_youtube({"title": "Weekly Recap: iQOO 16s Pricing", "kind": "recap"}))
+        self.assertFalse(common.for_youtube({"title": "This week in AI on Android", "kind": "main", "series": "ai2027"}))
+
+    def test_midday_reel_needs_a_phone(self):
+        for t in self.PHONES:
+            self.assertTrue(common.is_phone(t), t)
+        for t in self.SOFTWARE[:3] + self.OTHER:
+            self.assertFalse(common.is_phone(t), t)
+        pick = lambda *s: [x["title"] for x in draft.choose_reels(EMPTY, list(s), 2)[0]]
+        self.assertEqual(pick(story("Lava Shark 3 5G launched"), story("UPI fee deferred")), ["Lava Shark 3 5G launched"])
+        self.assertEqual(len(pick(story("Lava Shark 3 5G launched"), story("Vivo V80 launched"))), 2)
+
+
+class YouTubeTitle(unittest.TestCase):
+    def title(self, caption, yt="", leak=False):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "caption.txt"), "w").write(caption)
+            json.dump({"slides": [{"leak": leak}]}, open(os.path.join(d, "spec.json"), "w"))
+            if yt:
+                open(os.path.join(d, "yt_title.txt"), "w").write(yt)
+            return youtube.shorts_text(d)[0]
+
+    def test_writer_title_is_used(self):
+        self.assertEqual(self.title("x", "Android Auto Cielo update: what's new 🚗 #Shorts"), "Android Auto Cielo update: what's new")
+
+    def test_leak_is_always_said(self):
+        self.assertEqual(self.title("x", "iPhone 20 Pro design and display", True), "iPhone 20 Pro design and display (leak)")
+        self.assertEqual(self.title("x", "iPhone 20 Pro leaked design", True), "iPhone 20 Pro leaked design")
+
+    def test_old_drafts_use_the_caption_cut_between_words(self):
+        self.assertEqual(self.title("🚨 LEAK: LEAK: Apple's quad-curved iPhone 20 Pro design panels leak online 📱\nmore"),
+                         "Leak: Apple's quad-curved iPhone 20 Pro design panels leak online")
+        long = "Tesla delivers its first steering-wheel-less Cybercab to a private buyer in Austin, Texas, today"
+        t = self.title(long)
+        self.assertLessEqual(len(t), 70)
+        self.assertTrue(long.startswith(t + " "), t)
 
 
 if __name__ == "__main__":

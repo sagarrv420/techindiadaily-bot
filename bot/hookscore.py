@@ -1,11 +1,12 @@
 """Score reel hooks (the on-screen headline of the first 2 seconds) and pick the best of several.
 
 Adapted from hookscore.py in github.com/Jakeschincariol/instagram-agent-skill (MIT, see bot/THIRD_PARTY.md),
-retuned for our news hooks: 3-8 words of big on-screen text, ₹ / crore / lakh / specs count as concrete,
-and a question counts as tension. Five checks, 0-100 each:
+retuned for our news hooks: 3-8 words of big on-screen text, ₹ / crore / lakh / specs count as concrete.
+A question is used only when every option is one: 48 of the first 53 reels opened with a question and people left after
+about 3 seconds, so hooks now state the fact (Sagar, 2026-12-27). Five checks, 0-100 each:
   LENGTH       3-8 words, under ~45 characters (two lines of big text)
   SPECIFICITY  numbers, ₹ amounts, dates, names
-  STAKES       something at stake: cut, ban, leak, free, first, a question...
+  STAKES       something at stake: cut, ban, leak, free, first, a price...
   FRONTLOAD    the interesting word is in the first 3-4 words; no "So", "Big news", "Today"
   NOT VAGUE    no empty hooks ("Big news!", "X moves closer", "You won't believe")
 The author's own test: good at catching bad hooks, cannot tell which of two good hooks will travel.
@@ -66,7 +67,7 @@ def check_specificity(text):
 
 def check_stakes(text):
     low = [w.lower().strip(".,'’") for w in _words(text)]
-    n = len({w for w in low if w in STAKES}) + ("?" in text) + ("₹" in text)
+    n = len({w for w in low if w in STAKES}) + ("₹" in text)
     return {0: 25.0, 1: 70.0}.get(n, 100.0)
 
 
@@ -101,7 +102,7 @@ def score(hook):
 
 def pick(options):
     """Best hook among non-empty options: (hook, score, ranked list of (score, hook)).
-    Ties keep the earlier option, so the writer's own reel_hook (listed first) wins a tie."""
+    Statements come before questions. Ties keep the earlier option, so the writer's own reel_hook (listed first) wins a tie."""
     seen, ranked = set(), []
     for i, h in enumerate(options):
         h = " ".join((h or "").split())
@@ -110,7 +111,7 @@ def pick(options):
             ranked.append((score(h)[0], -i, h))
     if not ranked:
         return "", 0.0, []
-    ranked.sort(reverse=True)
+    ranked.sort(key=lambda r: ("?" not in r[2], r[0], r[1]), reverse=True)
     best = ranked[0]
     return best[2], best[0], [(s, h) for s, _, h in ranked]
 

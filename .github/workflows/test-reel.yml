@@ -85,6 +85,12 @@ jobs:
           scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
           json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
           draft.write_hook(post, d)  # hook.txt + next.txt (end-card teaser)
+          if post.get("yt_title"):
+              open(os.path.join(d, "yt_title.txt"), "w").write(post["yt_title"] + "\n")
+          open(os.path.join(d, "caption.txt"), "w").write(post["caption"] + "\n")
+          sys.path.insert(0, "pipeline")
+          import youtube
+          print("YOUTUBE TITLE:", youtube.shorts_text(d)[0])
           print("next_up:", post.get("next_up"), "| caption:", post.get("caption"))
           print(json.dumps({"hook": post.get("reel_hook"), "scenes": scenes}, indent=1, ensure_ascii=False))
           print("words:", sum(len(s["line"].split()) for s in scenes))

@@ -1,5 +1,5 @@
 """Shared helpers: repo paths, state file, Telegram API, Claude client."""
-import datetime, json, os, subprocess, sys, time, urllib.parse, urllib.request
+import datetime, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STATE = os.path.join(ROOT, "state.json")
@@ -156,6 +156,33 @@ def schedule_lines(batch, n=BATCH_SIZE, reels=None, images=IMAGE_POSTS):
     posts = [(slot_at(batch, "reel", r), f"{r}️⃣ Reel {when('reel', r)}") for r in reels if r <= max(n, 1)]
     posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1) if images and r not in reels]
     return [line for _, line in sorted(posts)]
+
+
+# Which stories are for phone users (audit, 27 Dec 2026). The typical phone or gadget reel reached 85 people on Instagram and
+# 14 views on YouTube; other stories 12 and 2. Company and policy news that only mentions a phone doesn't count.
+PHONE = re.compile(r"\b(phones?|smartphones?|iphones?|galaxy|pixel|oneplus|redmi|xiaomi|oppo|vivo|iqoo|realme|poco|motorola|"
+                   r"nothing (phone|ear)|lava|cmf|infinix|tecno|razr|reno|honor|huawei|foldables?|tablets?|ipads?|macbooks?|laptops?|"
+                   r"chromebooks?|smartwatch(es)?|galaxy watch|apple watch|pixel watch|earbuds|airpods|headphones|smart ?tvs?|"
+                   r"playstation|ps5|ps6|xbox)\b", re.I)
+PHONE_SOFTWARE = re.compile(r"\b(android|ios|ipados|coloros|one ui|hyperos|oxygenos|nothing os|airdrop|quick share|carplay|"
+                            r"self service repair)\b", re.I)
+POLICY = re.compile(r"\b(bans?|banned|court|lawsuit|sue[sd]?|fined|regulator|antitrust|probes?|settle[sd]?|settlement|outage|"
+                    r"ipo|stake|layoffs?)\b", re.I)
+
+
+def is_phone(title):
+    """A phone or gadget people can buy. Software updates don't count: they reached 10-21 on Instagram."""
+    return bool(PHONE.search(title or "")) and not POLICY.search(title) and not PHONE_SOFTWARE.search(
+        re.sub(r"\b(with|on|runs?|running|and) (android|ios)\b", " ", title, flags=re.I))
+
+
+def for_youtube(info):
+    """Only phone, gadget and phone-software stories go to YouTube (Sagar, 27 Dec 2026). Phone features do best there, because
+    73% of the channel's views come from people searching for them. info = the draft's entry in state.json."""
+    title = info.get("title") or ""
+    if info.get("kind") == "recap" or info.get("series"):
+        return False
+    return bool(PHONE.search(title) or PHONE_SOFTWARE.search(title)) and not POLICY.search(title)
 
 
 def fmt_slot(hhmm):
