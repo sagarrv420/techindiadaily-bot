@@ -1,7 +1,7 @@
 """Make Instagram drafts and send them to Telegram for approval (Daily Auto News Framework).
 
 Usage:
-  python bot/draft.py --batch              # batch (morning before noon IST, evening after): top 4 stories -> #1 reel, #2-#4 image posts
+  python bot/draft.py --batch              # batch (morning before noon IST, evening after): best stories -> 2 reels (1 in the evening)
   python bot/draft.py                      # one extra reel draft (the /draft command)
   python bot/draft.py --promote DRAFT_ID   # turn a single-image story into the reel (reel story was rejected)
   python bot/draft.py --edit DRAFT_ID "change request"
@@ -11,7 +11,7 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
+                    batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, IMAGE_POSTS, REEL_POOL, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
                     RECAP_SLOT)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -211,12 +211,20 @@ def recent_links(days=7):
     return out
 
 
-def research_batch(avoid, n=5):
+def recent_covered(state, days=10):
+    """Titles of the stories posted or queued in the last `days` days, for the reworded-repeat check."""
+    cut = (datetime.datetime.now(IST) - datetime.timedelta(days=days)).isoformat()
+    return [v["title"] for v in state["drafts"].values()
+            if v.get("title") and v.get("created", "") >= cut and not v.get("series") and v.get("kind") != "recap"
+            and v.get("status") in ("pending", "approved", "published")]
+
+
+def research_batch(avoid, n=5, covered=()):
     """Framework steps 1-2: collect last-24h news, score, keep the top n (best first)."""
     today = datetime.datetime.now(IST).strftime("%d %B %Y")
     if not USE_CLAUDE:
         import free_llm
-        return free_llm.research_batch(avoid, today, n, used_links=recent_links())
+        return free_llm.research_batch(avoid, today, n, used_links=recent_links(), covered=covered)
     m = ask_claude(
         max_tokens=32000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": BATCH_SCHEMA}},
         tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 15,
@@ -336,6 +344,7 @@ def label_leak(d):
     cap = open(c).read().strip()
     if not cap.startswith("🚨 LEAK"):
         first, _, rest = cap.partition("\n")
+        first = re.sub(r"^\W*leak(ed)?\s*:\s*", "", first, flags=re.I)  # the writer often adds its own: "LEAK: LEAK: ..."
         cap = f"🚨 LEAK: {first}\n⚠️ Not officially confirmed yet.\n{rest}"
     open(c, "w").write(cap.strip() + "\n")
 
@@ -548,80 +557,65 @@ def new_recap(state, chat):
 
 
 TOPIC_STOP = {"india", "indian", "launch", "launched", "launches", "launching", "price", "new", "with", "from", "after", "will",
-              "2026", "2027", "users", "update", "first", "says", "this", "that", "your", "leak", "leaked", "date"}
+              "2026", "2027", "users", "update", "first", "says", "this", "that", "your", "leak", "leaks", "leaked", "date",
+              "series", "phone", "phones", "smartphone", "specs", "battery", "camera", "design", "global", "teased", "tipped"}
 
 
 def _topic_words(t):
     return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 and w not in TOPIC_STOP}
 
 
-def vary_reel_topic(state, stories, last=3):
-    """The reel goes to story 1, but not if it is about the same company/product as one of the last few reels and another
-    confirmed story is strong enough (Sagar, 2026-12-08: don't use the same content again and again for reels)."""
-    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
-                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
-    if not stories or not seen or not (_topic_words(stories[0].get("title")) & seen):
-        return stories
-    for i, st in enumerate(stories[1:], 1):
-        if not st.get("leak") and st.get("score", 0) >= MIN_SCORE and not (_topic_words(st.get("title")) & seen):
-            print(f"reel topic repeats a recent reel; reel goes to: {st.get('title')}")
-            return [st] + stories[:i] + stories[i + 1:]
-    return stories
-
-
 # Reels about hardware reach the most people: Starlink 107, Huawei 95, OPPO 93, iQOO 85 accounts; app, policy and
 # round-up reels 1-38 (insights, 2026-12-08). Two of the top four had no India angle, so this is about a product to show,
 # not India. Sagar asked Claude to decide from the numbers (2026-12-08): the reel goes to a phone/gadget story.
 GADGET = re.compile(r"\b(phones?|smartphones?|iphone|galaxy|pixel|oneplus|redmi|xiaomi|oppo|vivo|iqoo|realme|poco|"
-                    r"motorola|honor|huawei|foldable|fold|tablets?|ipad|pad|laptops?|macbook|chromebook|"
+                    r"motorola|lava|cmf|infinix|tecno|razr|reno|honor|huawei|foldable|fold|tablets?|ipad|pad|laptops?|macbook|chromebook|"
                     r"smartwatch|watch|earbuds|buds|airpods|headphones?|tv|console|playstation|xbox|camera|gpu|"
                     r"chipsets?|snapdragon|dimensity|exynos|processor|satellite|starlink|rocket|drone|robot|ev|scooter|"
                     r"gadgets?|wearables?|glasses|headset)\b", re.I)
 
 
+# A gadget word isn't enough: "Meta Smart Glasses Banned" reached 18, the DJI ban 20 and the ColorOS update 10 (Dec 2026).
+# These are policy or software stories, so they don't count as a product to show.
+NOT_PRODUCT = re.compile(r"\b(ban(s|ned)?|court|lawsuit|sued?|fine[sd]?|regulator|privacy|antitrust|probe|settle[sd]?|settlement|"
+                         r"outage|patch(es)?|ios|ipados|coloros|one ui|hyperos|oxygenos|beta)\b", re.I)
+
+
 def is_gadget(story):
-    return bool(GADGET.search(story.get("title") or ""))
+    title = story.get("title") or ""
+    return bool(GADGET.search(title)) and not NOT_PRODUCT.search(title)
 
 
-def prefer_gadget_reel(state, stories, last=3):
-    """Move a confirmed, strong phone/gadget story into the reel slot when story 1 is about an app, policy or company news.
-    Skips gadget stories about a company/product from the last few reels (vary_reel_topic's rule)."""
-    if not stories or is_gadget(stories[0]):
-        return stories
+def recent_reel_topics(state, last=3):
     reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
                    if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
-    for i, st in enumerate(stories[1:], 1):
-        if is_gadget(st) and not st.get("leak") and st.get("score", 0) >= MIN_SCORE and not (_topic_words(st.get("title")) & seen):
-            print(f"reel goes to a gadget story: {st.get('title')}")
-            return [st] + stories[:i] + stories[i + 1:]
-    return stories
+    return set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
 
 
-def pick_second_reel(state, stories, last=3):
-    """Morning batch (REEL_RANKS): story 2 is a reel too. Put the best confirmed phone/gadget story there that is not about
-    the same company/product as story 1 or the last few reels; else the best confirmed story strong enough for a reel.
-    Returns (stories, True) when story 2 is to be a reel, (stories, False) when no story fits (story 2 stays an image post).
-    Leaks never take a reel slot (CLAUDE.md)."""
-    if len(stories) < 2:
-        return stories, False
-    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
-                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(_topic_words(stories[0].get("title")), *[_topic_words(t) for _, t in reels])
-    ok = [(i, st) for i, st in enumerate(stories[1:], 1) if not st.get("leak") and st.get("score", 0) >= MIN_SCORE]
-    pick = (next((i for i, st in ok if is_gadget(st) and not (_topic_words(st.get("title")) & seen)), None)
-            or next((i for i, st in ok if not (_topic_words(st.get("title")) & seen)), None)
-            or next((i for i, _ in ok), None))
-    if pick is None:
-        return stories, False
-    print(f"second reel (12:30 PM): {stories[pick].get('title')}")
-    return stories[:1] + [stories[pick]] + stories[1:pick] + stories[pick + 1:], True
+def choose_reels(state, stories, count):
+    """(reel stories, the other stories in their old order). Phone and gadget stories come first: they reached about 95
+    accounts each in December 2026, other reels about 11. Phone leaks may be reels when labelled (Sagar, 2026-12-27; all
+    four leak reels reached 95+); a confirmed gadget still goes before a leaked one, and other leaks never become reels.
+    A company from the last few reels, or already picked, waits its turn unless nothing else is strong enough."""
+    left, reels, seen = list(stories), [], recent_reel_topics(state)
+    while left and len(reels) < count:
+        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))]
+        if not ok:
+            if reels:
+                break
+            ok = [st for st in left if not st.get("leak")] or left  # a weak day still gets its main reel
+        pick = min(ok, key=lambda st: (bool(_topic_words(st.get("title")) & seen), not is_gadget(st), bool(st.get("leak")),
+                                       left.index(st)))
+        print(f"reel {len(reels) + 1}: {pick.get('title')}")
+        left.remove(pick)
+        reels.append(pick)
+        seen |= _topic_words(pick.get("title"))
+    return reels, left
 
 
 def new_batch(state, chat):
-    """Morning (6 AM) or evening (3 PM) run: top 4 -> #1 reel, #2-#4 image posts, each sent with its own buttons.
-    Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
+    """Morning (6 AM) or evening (3 PM) run: the best stories become the batch's reels, each sent with its own buttons
+    (plus image posts from the rest when common.IMAGE_POSTS is on).
     The evening run skips every story already drafted today (recent_titles), so it brings fresh news."""
     batch = batch_id()
     if not USE_CLAUDE:
@@ -635,19 +629,20 @@ def new_batch(state, chat):
             free_llm.collect_ai_news()
         except Exception as e:
             print(f"AI news log skipped: {e}")
-    stories = research_batch(recent_titles(state), BATCH_SIZE)
-    stories = vary_reel_topic(state, stories)
-    stories = prefer_gadget_reel(state, stories)
-    weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
-    stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
+    stories = research_batch(recent_titles(state), BATCH_SIZE if IMAGE_POSTS else REEL_POOL, recent_covered(state))
+    picked, rest = choose_reels(state, stories, len(reel_ranks(batch)))
+    weak = [s for s in rest if s.get("score", 10) < MIN_SCORE]
+    rest = [s for s in rest if s not in weak]  # quality over volume: skip weak stories
     for s in weak:
         print(f"skipped weak story (score {s.get('score')}): {s.get('title')}")
-    reels = (1,)
-    if 2 in reel_ranks(batch):
-        stories, second = pick_second_reel(state, stories)
-        reels = (1, 2) if second else (1,)
+    reels = tuple(range(1, len(picked) + 1))
+    # Without image posts there is no second draft to turn into a reel when one is rejected, so the other stories' notes wait here
+    state["spares"] = {"batch": batch, "stories": [
+        {k: s.get(k) for k in ("title", "notes", "leak")} for s in rest if not s.get("leak") or is_gadget(s)][:3]}
+    save_state(state)
+    stories = picked + (rest if IMAGE_POSTS else [])
     roundup = None
-    if roundup_due(batch):
+    if IMAGE_POSTS and roundup_due(batch):
         try:
             import free_llm
             notes, links = free_llm.phone_roundup(datetime.datetime.now(IST).strftime("%d %B %Y"))
@@ -661,7 +656,7 @@ def new_batch(state, chat):
         try:  # the weekly AI India 2027 bulletin takes the last image slot, so the post count stays the same
             import free_llm
             ai, _ = free_llm.ai_bulletin(datetime.datetime.now(IST).strftime("%d %B %Y"))
-            if ai:
+            if ai and IMAGE_POSTS:
                 stories = stories[:max(1, BATCH_SIZE - 1 - (1 if roundup else 0))]
         except Exception as e:
             print(f"AI India 2027 bulletin skipped: {e}")
@@ -674,10 +669,11 @@ def new_batch(state, chat):
             if rank == 1:
                 raise
     if ai:
-        try:
-            ids.append(make_post(state, ai, "single", AI2027_CAROUSEL_RANK, batch, extra=AI2027_EXTRA, series="ai2027"))
-        except Exception as e:
-            print(f"AI India 2027 bulletin failed: {e}")
+        if IMAGE_POSTS:
+            try:
+                ids.append(make_post(state, ai, "single", AI2027_CAROUSEL_RANK, batch, extra=AI2027_EXTRA, series="ai2027"))
+            except Exception as e:
+                print(f"AI India 2027 bulletin failed: {e}")
         try:  # the same week's AI news as a reel at 5 PM (Sagar, 2026-12-11)
             ids.append(make_post(state, ai, "main", AI2027_REEL_RANK, batch, extra=AI2027_REEL_EXTRA, series="ai2027"))
             reels = tuple(reels) + (AI2027_REEL_RANK,)
@@ -698,13 +694,14 @@ def new_batch(state, chat):
         head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
                 "approved posts go out at these times (IST):")
     lines = [head] + schedule_lines(batch, max([len(ids)] + [state["drafts"][i].get("rank", 0) for i in ids]), reels)
-    if weak:
+    if weak and IMAGE_POSTS:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     if ai:
-        lines.append("🤖 AI India 2027: this week's AI bulletin goes out as a carousel at 4 PM and as a reel at 5 PM.")
-    lines.append("If you reject a reel story (or it fails a check), the best image story becomes that reel.")
+        lines.append("🤖 AI India 2027: this week's AI bulletin goes out as a reel at 5 PM."
+                     + (" Its carousel goes out at 4 PM." if IMAGE_POSTS else ""))
+    lines.append("If you reject a reel story (or it fails a check), the next best story becomes that reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
         send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
@@ -731,6 +728,19 @@ def promote(state, chat, spare_id, rank=1):
     draft_id = make_post(state, notes, "main", rank, info.get("batch") or batch_id(),
                          leak=info.get("leak", False))
     say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
+    send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+    save_state(state)
+
+
+def promote_spare(state, chat, batch, rank=1):
+    """A reel was rejected or failed its checks: make the next story of that batch (kept by new_batch) into the reel."""
+    sp = state.get("spares") or {}
+    if sp.get("batch") != batch or not sp.get("stories"):
+        say(chat, "No other story left in this batch, so this reel slot stays empty."); return
+    st = sp["stories"].pop(0)
+    save_state(state)  # used up first, so a story that fails is never tried twice
+    draft_id = make_post(state, st["notes"], "main", rank, batch, leak=st.get("leak", False))
+    say(chat, f"🔁 \"{st['title'][:80]}\" is now the reel. Here it is:")
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
     save_state(state)
 
@@ -768,6 +778,7 @@ def main():
     ap.add_argument("--if-missing", action="store_true",
                     help="with --batch: do nothing if this morning's/evening's batch was already made (GitHub's schedule can run late or twice)")
     ap.add_argument("--promote", metavar="DRAFT_ID")
+    ap.add_argument("--promote-spare", metavar="BATCH", help="make the batch's next spare story into a reel")
     ap.add_argument("--rank", type=int, default=1, help="with --promote: the reel slot (rank) it takes over")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
     ap.add_argument("--recap", action="store_true", help="Sunday: the weekly recap reel of the week's posted stories")
@@ -781,6 +792,8 @@ def main():
             edit_draft(state, chat, *a.edit)
         elif a.promote:
             promote(state, chat, a.promote, a.rank)
+        elif a.promote_spare:
+            promote_spare(state, chat, a.promote_spare, a.rank)
         elif a.recap:
             new_recap(state, chat)
         elif a.batch:

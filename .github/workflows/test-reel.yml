@@ -4,7 +4,7 @@ name: Test reel (no posting)
 on:
   push:
     branches: ["claude/**"]
-    paths: ["bot/proofread.py", "pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "bot/draft.py", "bot/free_llm.py", "pipeline/music/**", ".github/workflows/test-reel.yml"]
+    paths: ["bot/proofread.py", "pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "pipeline/footage.py", "bot/draft.py", "bot/free_llm.py", "pipeline/music/**", ".github/workflows/test-reel.yml"]
   workflow_dispatch:
     inputs:
       draft: { description: "draft folder with notes.md, or recap for the weekly recap reel", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
@@ -61,7 +61,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           IMAGE_PROVIDER: pollinations
-          DRAFT: ${{ inputs.draft || '2026-12-04-1-starlink-india-launch-security' }}
+          DRAFT: ${{ inputs.draft || '2026-12-26-am-1-iphone-20-pro-quad-curved-leak' }}
         run: |
           python - <<'PY'
           import json, os, shutil, sys
@@ -79,6 +79,8 @@ jobs:
           else:
               notes = open(os.path.join(src, "notes.md")).read()
               post = draft.write(notes)
+              if notes.startswith("LEAK:"):  # same flag draft.label_leak sets, so the preview shows the LEAKED label
+                  json.dump({"slides": [{"leak": True}]}, open(os.path.join(d, "spec.json"), "w"))
           json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)
           scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
           json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)

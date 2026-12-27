@@ -31,7 +31,11 @@ SLOTS = BATCHES["am"]["slots"]  # morning slots (kept for older callers)
 # The reel's story is no longer reposted as a carousel: viewers saw the same story twice a day (Claude, from Sagar's
 # reel review, 2026-12-08). Its old carousel slot now carries a 4th story as an image post, so a batch is still 4 posts.
 # "carousel" stays in the slots only for items queued before this change.
-BATCH_SIZE = 4  # stories per batch: 1 reel + 3 image posts
+BATCH_SIZE = 4  # stories per batch when image posts are on: 1 reel + 3 image posts
+# Image posts are off (Sagar, 2026-12-27): 76 of them reached 44 accounts in total, while phone reels reach about 95 each.
+# Only the reel slots are filled now (9 AM, 12:30 PM, 6 PM; Saturday's AI reel; Sunday's recap). True brings them back.
+IMAGE_POSTS = False
+REEL_POOL = 6   # stories researched per batch when only reels are made, so there is a choice and a spare
 MIN_SCORE = 6   # image-post stories (2-3) must score at least this out of 10, else the slot is left empty
 REEL_STYLE = os.environ.get("REEL_STYLE", "story")  # story = ~30 s chapter explainer (Sagar chose 30 s over 50 s, 2026-12-06); short = <30 s
 POST_HOURS = (7, 23)  # IST [from, to): nothing posts between 11 PM and 7 AM, even late items (Claude, 2026-12-07)
@@ -142,7 +146,7 @@ def slot_at(batch, what, rank=None):
     return t
 
 
-def schedule_lines(batch, n=BATCH_SIZE, reels=None):
+def schedule_lines(batch, n=BATCH_SIZE, reels=None, images=IMAGE_POSTS):
     """Human-readable posting times of a batch, in posting order, for Telegram."""
     def when(what, rank=None):
         t = slot_at(batch, what, rank)
@@ -150,7 +154,7 @@ def schedule_lines(batch, n=BATCH_SIZE, reels=None):
         return fmt_slot(slot_hhmm(batch, what, rank)) + nxt
     reels = reel_ranks(batch) if reels is None else reels
     posts = [(slot_at(batch, "reel", r), f"{r}️⃣ Reel {when('reel', r)}") for r in reels if r <= max(n, 1)]
-    posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1) if r not in reels]
+    posts += [(slot_at(batch, "image", r), f"{r}️⃣ Image post {when('image', r)}") for r in range(2, n + 1) if images and r not in reels]
     return [line for _, line in sorted(posts)]
 
 
@@ -295,6 +299,10 @@ def render(d, reel=True):
     if os.path.exists(os.path.join(d, "scenes.json")) and REEL_STYLE == "story":
         r = run([sys.executable, "pipeline/make_story.py", d])  # ~30 s explainer in chapters
         print(r.stdout[-500:], r.stderr[-1000:])
+    spec = json.load(open(os.path.join(d, "spec.json")))
+    if any(s.get("leak") for s in spec["slides"]) and (r is None or r.returncode != 0):
+        # only make_story puts the LEAKED label on the video, and an unlabelled leak must never be posted
+        raise RuntimeError("the reel of a leaked story could not be made with its LEAKED label")
     if os.path.exists(os.path.join(d, "scenes.json")) and (r is None or r.returncode != 0):
         r = run([sys.executable, "pipeline/make_short.py", d])  # faceless short under 30 s
         print(r.stdout[-500:], r.stderr[-1000:])

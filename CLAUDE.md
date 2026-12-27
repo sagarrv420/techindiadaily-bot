@@ -11,12 +11,12 @@ Everything runs in the cloud on **GitHub Actions**, with no laptop. Telegram (bo
 Each batch:
 1. **Collect** last-24h headlines (official newsrooms, tech outlets, Indian tech sites, MediaNama) from RSS (`bot/free_llm.py`).
 2. **Shortlist**: score ~10 stories (big name, India impact, fresh, visual, shareability). Trust rule: official source or 2+ outlets. Keep the top 3. Stories 2-3 need score ≥ `MIN_SCORE` (6/10) or their slot stays empty.
-3. **Write**: story 1 (and morning story 2) becomes a reel (reel only since 2026-12-08: no repeat carousel; the reel slot prefers a confirmed phone/gadget story, `draft.prefer_gadget_reel`); stories 2-4 become 3-slide image posts (cover, details, FOR INDIA; `SINGLE_FORMAT=slides3`). Captions name the source, ask a question, carry hashtags. Facts only from the articles.
+3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1), phone and gadget stories first. **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
 4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
 5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
 6. **Publish** at the slot times (`pipeline/publish.py`), then upload reels to YouTube Shorts (`pipeline/youtube.py`).
 
-Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "🚨 LEAK / Not officially confirmed yet" in the caption, `draft.label_leak`) and never take the reel slot while a confirmed story exists.
+Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "🚨 LEAK / Not officially confirmed yet" in the caption, `draft.label_leak`) and only phone/gadget leaks may be reels (Sagar, 2026-12-27; all four leak reels had reached 95+). A confirmed gadget goes first. The reel shows LEAKED · NOT CONFIRMED the whole time (`make_story.is_leak`); if that version can't be made, the leak isn't posted.
 
 ## Key files
 
@@ -35,6 +35,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "�
 | `bot/manual_kit.py` | Sends a reel + IG caption + YouTube title/description/tags to Telegram for posting by hand |
 | `bot/commit.sh` | Commits `drafts/ state.json posted.log phone_launches.json youtube_token.enc` back to the repo after each run; prunes media older than 3 days |
 | `pipeline/make_story.py` | Current reel maker (`REEL_STYLE=story`): ~30 s chapter explainer, `MAX_LEN = 35` |
+| `pipeline/footage.py` | Gemini looks at the stock thumbnails and picks one that shows each line, or none; lines without a match get a branded graphic (2026-12-27) |
 | `pipeline/make_short.py` | Older <30 s reel maker (`REEL_STYLE=short`), also the fallback |
 | `pipeline/publish.py` | Instagram Graph API publishing (images, carousels, reels; resumable upload, broken-container detection, live-account duplicate check, `--story`) |
 | `pipeline/publish_fb.py` | Facebook Page posting (built, switched off) |
@@ -65,7 +66,7 @@ The GitHub crons stay as a backup. `poll.py` has **catch-up**: if a batch is mis
 
 ## Schedule and batches (IST)
 
-Quality over volume: 4 stories per batch = 4 posts. 3 reels a day (2026-12-09: morning story 2 is a reel too, `common.REEL_RANKS`, picked by `draft.pick_second_reel`, gadget story preferred). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
+Quality over volume: 3 reels a day (9:00 AM, 12:30 PM, 6:00 PM IST) and no image posts since 2026-12-27; the image slots below apply only when `common.IMAGE_POSTS` is on. A story posted in the last 10 days is skipped even when reworded (`free_llm.repeats`). Nothing between 11 PM and 7 AM. Never two posts within 45 min (`MIN_GAP_MIN`); at most one post per check.
 
 | Batch | Drafted | Posts |
 |---|---|---|
@@ -156,7 +157,7 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 
 - **The bot commits to `main` every ~30 min** (`bot: poll ...` commits touching `state.json`, `drafts/`, `posted.log`). Always `git pull --rebase` before starting and before pushing. Don't commit local changes to the state files.
 - Work on a branch and open a PR; Sagar merges. Pushes to `claude/**` run `test-reel.yml` (safe, posts nothing). Never push untested publishing changes straight to `main`.
-- Never run `bot/poll.py`, `bot/draft.py` or `pipeline/publish.py` locally with real tokens: they post live and change `state.json`. Test with `test-reel.yml`, `insights.yml` (read-only), or `python bot/hookscore.py "hook"`.
+- Never run `bot/poll.py`, `bot/draft.py` or `pipeline/publish.py` locally with real tokens: they post live and change `state.json`. Test with `python -m unittest discover tests` (no network), `test-reel.yml`, `insights.yml` (read-only), or `python bot/hookscore.py "hook"`.
 - Local render setup mirrors `bot/setup_render.sh`: ffmpeg, Noto emoji + Inter fonts, `edge-tts pillow opencv-contrib-python-headless==4.10.0.84`, `playwright@1.49.1` + Chromium. Python 3.12, Node 20.
 - Gemini models: fallback list in `free_llm.py` (gemini-3.5-flash, -lite, flash-latest); 2.5 Flash is retired for new keys.
 - GitHub minutes: private repo has 2,000 free min/month; the schedule uses ~1,600-1,900. If short, poll hourly or make the repo public.

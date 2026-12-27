@@ -136,12 +136,15 @@ def _wait(sec):
     time.sleep(sec * SLEEP)
 
 
-def gemini(prompt, system=None, schema=None, tries=3, temperature=0.7):
+def gemini(prompt, system=None, schema=None, tries=3, temperature=0.7, images=()):
     """generateContent with retries. A model this key can't use (404/403) is dropped for good; a busy model (503/429/500)
     gets `tries` attempts with backoff, then the next model is tried; after all models, wait and go round again."""
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+    parts = [{"text": prompt}]
+    for i, b64 in enumerate(images):  # base64 JPEGs, numbered so the answer can point at them
+        parts += [{"text": f"Picture {i}:"}, {"inlineData": {"mimeType": "image/jpeg", "data": b64}}]
+    body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"temperature": temperature}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
@@ -276,14 +279,45 @@ company figures. End with one "Source: <url>" line per article.
     return notes, links
 
 
-def research_batch(avoid, today, n=5, used_links=()):
+REPEAT_SCHEMA = {"type": "object", "properties": {"repeats": {"type": "array", "items": {"type": "object", "properties": {
+    "new": {"type": "integer"}, "posted": {"type": "integer"}}, "required": ["new", "posted"]}}}, "required": ["repeats"]}
+
+
+def repeats(titles, covered):
+    """Indexes of `titles` that retell a story in `covered`. The title check misses rewordings: WhatsApp interoperability
+    ran on 25 and 26 Dec 2026 under two unrelated titles. If Gemini fails, nothing is dropped here (the title check in
+    poll.check_draft still runs)."""
+    if not titles or not covered:
+        return set()
+    try:
+        got = json.loads(gemini("""Which NEW headlines are the same news event as an ALREADY POSTED one? The same event reported again,
+reworded or from another angle counts. A real new step does not (a leak, then the official launch; a proposal, then the final rule),
+and neither does different news about the same company or product line.
+
+ALREADY POSTED:
+""" + "\n".join(f"{i}. {t}" for i, t in enumerate(covered)) + "\n\nNEW:\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(titles)),
+                                schema=REPEAT_SCHEMA, temperature=0))["repeats"]
+    except Exception as e:
+        print(f"repeat check skipped: {str(e)[:200]}", flush=True)
+        return set()
+    out = set()
+    for r in got:
+        if 0 <= r["new"] < len(titles) and 0 <= r["posted"] < len(covered):
+            out.add(r["new"])
+            print(f"skipped repeat: {titles[r['new']]} (posted: {covered[r['posted']]})", flush=True)
+    return out
+
+
+def research_batch(avoid, today, n=5, used_links=(), covered=()):
     """Top n stories, best first: [{"title", "score", "why", "notes", "sources", "leak"}].
-    Story 1 (the reel) is always a confirmed story when there is one; leaks go to the image posts.
+    Story 1 is a confirmed story when there is one; draft.choose_reels picks the reels.
     used_links: article URLs behind recent posts; a story built on one of them is a repeat and is skipped
     (Sagar, 2026-12-08: no repeated content; the title check alone missed re-worded headlines)."""
     out, used_links = [], {_norm_link(u) for u in used_links}
 
     def take(stories):
+        same = repeats([st["title"] for st in stories], list(covered) + [x["title"] for x in out])
+        stories = [st for i, st in enumerate(stories) if i not in same]
         for st in stories:
             if len(out) == n:
                 return

@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ.setdefault("REEL_RATE", "+10%")  # calmer storytelling pace than the 30 s shorts
 import make_short as ms  # tts (+ silence trim), duration, sh, ai_image, upscale, chunks, ass_time, ass_esc
+import footage
 import stock
 
 FPS, W, H = 30, 1080, 1920
@@ -115,7 +116,7 @@ def box(x, y, w, h, colour, alpha, border=None):
     return f"{{\\pos({x},{y})\\an7\\p1\\1c{colour}&\\1a&H{alpha}&{b}\\shad0}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\\p0}}"
 
 
-def build_ass(chapters, path, spoken, source, nxt="", total=None):
+def build_ass(chapters, path, spoken, source, nxt="", total=None, leak=False):
     T = ms.ass_time
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -156,6 +157,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Detail,,0,0,0,,{e}\\pos(540,1535)\\c{ACC}&}}"
                   + "\\N".join(textwrap.wrap(body, 32)[:2]))
         ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Label,,0,0,0,,{e}\\pos(540,1680)\\c&H00FFFFFF&}}Follow so you don't miss it")
+    if leak:  # leaks may be reels, but the label stays on screen the whole time (Sagar, 2026-12-27)
+        ev.append(f"Dialogue: 6,{T(0)},{T(spoken)},Shape,,0,0,0,," + box(70, 165, 660, 62, "&H002626DC", "00"))
+        ev.append(f"Dialogue: 7,{T(0)},{T(spoken)},Label,,0,0,0,,{{\\pos(94,174)\\c&H00FFFFFF&}}LEAKED · NOT CONFIRMED")
     if source:
         ev.append(f"Dialogue: 2,{T(0)},{T(spoken)},Src,,0,0,0,,{{\\pos(70,1690)}}{source}")
     t, first = 0.0, True
@@ -239,6 +243,14 @@ def say_hook_first(scenes, hook):
     scenes.insert(0, dict(scenes[0], line=spoken(hook), card="", card_source=""))
 
 
+def is_leak(d):
+    """draft.label_leak marks the slides of a leaked story in spec.json."""
+    try:
+        return any(s.get("leak") for s in json.load(open(os.path.join(d, "spec.json")))["slides"])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
 def main():
     d = sys.argv[1]
     scenes = [s for s in json.load(open(os.path.join(d, "scenes.json"))) if s.get("line", "").strip()]
@@ -246,7 +258,6 @@ def main():
     hook = open(hook_file).read().strip() if os.path.exists(hook_file) else ""
     work = os.path.join(d, "short")
     os.makedirs(work, exist_ok=True)
-    slides = sorted(glob.glob(os.path.join(d, "slide-*.png")) + glob.glob(os.path.join(d, "bg-*.png")))
 
     say_hook_first(scenes, hook)
     ensure_follow_line(scenes)
@@ -273,24 +284,21 @@ def main():
     if hook and chapters:
         chapters[0]["title"] = clean(hook)
 
-    # 2. a picture per line: stock HD clip -> stock HD photo -> AI image -> carousel slide
-    used = set()
+    # 2. a picture per line: stock footage that Gemini has checked against the story, else a branded graphic
     fix_generic_searches(scenes)
+    title = hook or scenes[0]["line"]
+    picks = footage.choose(scenes, title + ". " + " ".join(s["line"] for s in scenes))
     for i, s in enumerate(scenes):
-        clip, img = os.path.join(work, f"v{i}.mp4"), os.path.join(work, f"i{i}.jpg")
-        q = re.sub(r"\bsatellite dish\b", "satellite antenna", s.get("search", ""), flags=re.I)
-        if os.path.exists(clip) or (not os.path.exists(img) and stock.video(q, s["dur"] + XF, clip, used)):
-            s["clip"] = clip; continue
-        if os.path.exists(img) or stock.photo(q, img, used):
-            ms.upscale(img); s["img"], s["stock"] = img, True; continue
-        if not ms.ai_image(s.get("prompt") or s["line"], img):
-            src = slides[i % len(slides)] if slides else None
-            if not src:
-                raise RuntimeError("no picture for line %d" % i)
-            ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf",
-                   f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", img])
-            s["stock"] = True
-        ms.upscale(img); s["img"] = img
+        c = picks.get(i)
+        out = os.path.join(work, f"v{i}.mp4" if c and c["kind"] == "video" else f"i{i}.jpg")
+        if c and stock.fetch(c, out):
+            if c["kind"] == "video":
+                s["clip"] = out; continue
+            ms.upscale(out)
+        else:
+            footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i)
+        s["img"], s["stock"] = out, True
+    print(f"pictures: {len(picks)} of {len(scenes)} lines have matched footage, the rest use a graphic")
 
     # 3. one clip per line (each XF longer for the crossfade), natural colours, slow zoom on stills
     grad = os.path.join(work, "grad.png")
@@ -339,7 +347,7 @@ def main():
                 srcs.append(part.strip())
     source = ("Source: " + ", ".join(srcs))[:64] if srcs else ""
     ass = os.path.join(work, "story.ass")
-    build_ass(chapters, ass, spoken, source, nxt, total)
+    build_ass(chapters, ass, spoken, source, nxt, total, leak=is_leak(d))
 
     # 5. compose: crossfades, shade, logo, waveform, text, voice + music
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
