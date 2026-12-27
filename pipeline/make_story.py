@@ -36,6 +36,8 @@ TEMPLATE = os.environ.get("REEL_TEMPLATE", "bold")
 SERIES = os.environ.get("REEL_SERIES", "INDIA TECH IN 30 SECONDS")
 MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s ones 2.7-5.4 s (Dec 2026)
 END = 2.0               # closing card
+SHORT_LEN, SHORT_END = 20.0, 1.5  # the short format (format.txt says "short"; bot/draft.py SHORT_RANKS)
+SEND_LINE = "Send this to a friend who follows tech."
 XF = 0.45               # crossfade between scenes
 PAD = 0.22              # breath after each line
 # Music: real Pixabay tracks (no YouTube Content ID), loudness-normalised to -14 LUFS, replace the synth beds that
@@ -60,6 +62,17 @@ def ensure_follow_line(scenes):
     """The reel always ends on a spoken follow line; the writer is asked for one tied to the story's next step."""
     if scenes and "follow" not in scenes[-1]["line"].lower():
         scenes.append(dict(scenes[-1], line=FOLLOW_LINE, card="", card_source=""))
+
+
+def ensure_send_line(scenes):
+    """A short reel ends by asking for a share, not a follow: Instagram ranks reels by sends (Sagar said yes, 2026-12-27)."""
+    if scenes and not re.match(r"(send|share) this", scenes[-1]["line"].strip(), re.I):
+        scenes.append(dict(scenes[-1], line=SEND_LINE, kicker="SEND THIS", fact="Send this to a friend", card="", card_source=""))
+
+
+def is_short(d):
+    f = os.path.join(d, "format.txt")
+    return os.path.exists(f) and open(f).read().strip() == "short"
 
 
 def clean(t):
@@ -352,15 +365,17 @@ def main():
     os.makedirs(work, exist_ok=True)
 
     say_hook_first(scenes, hook)
-    ensure_follow_line(scenes)
+    short = is_short(d)
+    max_len, end_len = (SHORT_LEN, SHORT_END) if short else (MAX_LEN, END)
+    (ensure_send_line if short else ensure_follow_line)(scenes)
     nf = os.path.join(d, "next.txt")
     nxt = open(nf).read().strip() if os.path.exists(nf) else ""
 
-    # 1. voice per line; speed up a little if the whole thing would pass MAX_LEN
+    # 1. voice per line; speed up a little if the whole thing would pass max_len
     for i, s in enumerate(scenes):
         ms.tts(s["line"], os.path.join(work, f"a{i}.mp3"))
     raw = [ms.duration(os.path.join(work, f"a{i}.mp3")) for i in range(len(scenes))]
-    budget = MAX_LEN - END - PAD * len(scenes)
+    budget = max_len - end_len - PAD * len(scenes)
     if sum(raw) > budget:
         f = min(sum(raw) / budget, 1.15)
         print(f"  voice {sum(raw):.1f}s > {budget:.1f}s budget, speeding up x{f:.2f}")
@@ -423,9 +438,9 @@ def main():
         vids.append((out, dur))
     end = os.path.join(work, "end.mp4")
     ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", ENDCARD, "-vf", f"scale={W}:{H},format=yuv420p",
-           "-frames:v", str(int(END * FPS)), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", end])
-    vids.append((end, END))
-    total = spoken + END
+           "-frames:v", str(int(end_len * FPS)), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", end])
+    vids.append((end, end_len))
+    total = spoken + end_len
 
     # 4. voice track + waveform
     with open(os.path.join(work, "alist.txt"), "w") as f:

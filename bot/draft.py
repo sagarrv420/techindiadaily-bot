@@ -396,9 +396,41 @@ def clean(d):
             os.remove(os.path.join(d, f))
 
 
+# The 12:30 PM reel is a short one (Sagar said yes, 2026-12-27): people watched 3.4 s of ~32 s reels. A test against the 9 AM and
+# 6 PM reels, to compare around 4 Jan 2027. An empty dict makes every reel ~30 s again.
+SHORT_RANKS = {"am": (2,)}
+SHORT_EXTRA = """
+This reel is a SHORT one: 15-20 seconds. These rules replace the reel length, line count, chapters and last line above.
+- scenes: exactly 5 lines, 34-40 spoken words in total, one short sentence each (6-9 words). Only the facts a viewer would repeat
+  to a friend; leave the rest for the caption.
+  1. kicker HOOK: says reel_hook out loud, with the same number, ₹ price or date.
+  2-3. kicker = what they explain: the two facts that matter most, one per line.
+  4. kicker FOR INDIA: what it means for people in India, from the notes ("India price: not announced yet" if that's all there is).
+  5. kicker SEND THIS: starts "Send this to" and names who needs this news, in under 11 words ("Send this to someone who pays with
+     UPI daily."). fact = the same in 3-6 words ("Send to a UPI user"). No follow line and no question.
+- card and card_source = "" on every line except card_source on line 2 (the publication). hook_options = [].
+"""
+
+
+def is_short(batch, rank, kind="main", series=None):
+    return kind == "main" and not series and rank in SHORT_RANKS.get(period_of(batch), ())
+
+
+def mark_short(d, short):
+    """format.txt tells pipeline/make_story.py which length to make."""
+    f = os.path.join(d, "format.txt")
+    if short:
+        open(f, "w").write("short\n")
+    elif os.path.exists(f):
+        os.remove(f)
+
+
 def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None):
     """Write + render one post. kind: main (reel; its slides are no longer posted as a carousel), single (image post) or recap (weekly recap reel)."""
-    post = write(notes, extra, single=(kind == "single"))
+    short = is_short(batch, rank, kind, series)
+    post = write(notes, extra + (SHORT_EXTRA if short else ""), single=(kind == "single"))
+    if short:
+        post["hook_options"] = []  # line 1 says reel_hook, so another hook would have to be read out on top
     post["_notes"] = notes
     slug = re.sub(r"[^a-z0-9]+", "-", post["slug"].lower()).strip("-")[:40] or "post"
     draft_id = f"{batch}-{rank}-{slug}"
@@ -410,9 +442,12 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None
         label_leak(d)
     if kind != "single":
         write_hook(post, d)
+    mark_short(d, short)
     render(d, reel=(kind != "single"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
                                  "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
+    if short:
+        state["drafts"][draft_id]["short"] = True
     if series:  # a weekly series post (AI India 2027): never handed to another story, never blocked as a repeat of its twin
         state["drafts"][draft_id]["series"] = series
     save_state(state)
@@ -763,6 +798,8 @@ def edit_draft(state, chat, draft_id, request):
     single = info.get("kind") == "single"
     if info.get("kind") == "recap":
         request += "\n" + RECAP_EXTRA
+    if info.get("short"):
+        request += "\n" + SHORT_EXTRA
     if info.get("series") == "ai2027":
         request += "\n" + (AI2027_EXTRA if single else AI2027_REEL_EXTRA)
     notes = open(os.path.join(d, "notes.md")).read() if os.path.exists(os.path.join(d, "notes.md")) else ""
