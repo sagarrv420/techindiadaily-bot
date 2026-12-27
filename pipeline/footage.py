@@ -31,13 +31,13 @@ court in a court story): 3 = the subject is large, sharp and obvious; 2 = clearl
 lines = the lines whose own words the picture illustrates directly. Usually none.
 Always give subject 0 and no lines to a picture that shows food, drinks, clothes, crafts or scenery that isn't the story; a brand
 other than the story's (a visible Samsung in an iPhone story; an unbranded device is fine); a green screen or green background;
-foreign banknotes in a story about Indian money; an empty placeholder screen; YouTube like or subscribe buttons; an obviously old device in a story about a new one; or a factory
+foreign banknotes in a story about Indian money; readable signs or screens in a script not used in India (Russian, Chinese, Arabic); an empty placeholder screen; YouTube like or subscribe buttons; an obviously old device in a story about a new one; or a factory
 or office where the story's product can't be seen."""
 
 
 # Specific searches often have no match on a free library, so the pool also gets a few broad ones for the story's subject.
 BROAD = [(r"phone|iphone|galaxy|pixel|oneplus|redmi|oppo|vivo|iqoo|realme|motorola|lava|nothing", ["smartphone", "smartphone screen hand"]),
-         (r"upi|payment|rbi|paytm|phonepe", ["mobile payment", "india shop"]), (r"bank|fraud|scam", ["cyber crime", "bank atm"]),
+         (r"upi|payment|rbi|paytm|phonepe", ["digital payment", "qr code smartphone", "indian rupee", "contactless payment"]), (r"bank|fraud|scam", ["cyber crime", "bank atm"]),
          (r"hack|ransomware|breach|security flaw|malware", ["hacker laptop", "cyber security"]),
          (r"glasses", ["smart glasses", "virtual reality glasses"]), (r"court|ban(s|ned)?|lawsuit|fine", ["judge gavel"]),
          (r"drone", ["drone"]), (r"rocket|isro|satellite|starlink|space", ["rocket launch", "satellite"]),
@@ -172,8 +172,9 @@ def figure(scene):
 PHONE = re.compile(r"phone|galaxy|pixel|oneplus|redmi|oppo|vivo|iqoo|realme|razr|screen|display", re.I)
 
 
-def graphic(scene, path, n=0):
-    """Navy brand background with the logo's pixel blocks; the line's key number sits between headline and captions."""
+def graphic(scene, path, n=0, bold=False):
+    """Navy brand background with the logo's pixel blocks; the line's key number sits between headline and captions, or high up
+    with brighter blocks for the bold look, whose headline covers the lower half."""
     im = Image.new("RGB", (W, H), NAVY)
     d = ImageDraw.Draw(im, "RGBA")
     size, gap = 84, 12
@@ -182,15 +183,17 @@ def graphic(scene, path, n=0):
             k = (row * 7 + col * 13 + n * 5) % 23
             x, y = col * (size + gap) + 6, row * (size + gap)
             colour = {0: SAFFRON, 7: WHITE, 14: GREEN}.get(k)
-            d.rounded_rectangle((x, y, x + size, y + size), 10, fill=(*colour, 34) if colour else (255, 255, 255, 7))
-    if PHONE.search(" ".join(str(scene.get(k) or "") for k in ("line", "fact", "detail", "search"))):
+            d.rounded_rectangle((x, y, x + size, y + size), 10, fill=(*colour, 150 if bold else 34) if colour else (255, 255, 255, 7))
+    if not bold and PHONE.search(" ".join(str(scene.get(k) or "") for k in ("line", "fact", "detail", "search"))):
         for x0, y0, x1, y1, width, colour in ((330, 800, 750, 1640, 10, (255, 255, 255, 120)), (352, 822, 728, 1618, 3, (*SAFFRON, 110))):
             d.rounded_rectangle((x0, y0, x1, y1), 64, outline=colour, width=width)
         d.rounded_rectangle((480, 850, 600, 882), 16, fill=(255, 255, 255, 120))
     text = figure(scene) if not (scene.get("card") or "").strip() else ""
     if text:
-        pt = 230
+        pt, y = (330, 520) if bold else (230, 1010)
+        if bold:
+            d.rectangle((0, y - 230, W, y + 230), fill=(*NAVY, 235))
         while pt > 90 and ImageFont.truetype(FONT, pt).getlength(text) > W - 160:
             pt -= 10
-        d.text((W // 2, 1010), text, font=ImageFont.truetype(FONT, pt), fill=SAFFRON, anchor="mm")
+        d.text((W // 2, y), text, font=ImageFont.truetype(FONT, pt), fill=SAFFRON, anchor="mm")
     im.save(path, quality=95)

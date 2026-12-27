@@ -30,6 +30,9 @@ PANEL = "&H00150B05"    # dark navy panel behind labels and cards
 FONTS = os.path.join(HERE, "..", "brand", "fonts")
 ENDCARD = os.path.join(HERE, "..", "brand", "endcard.png")
 LOGO = os.path.join(HERE, "..", "brand", "watermark.png")
+# The look: "classic" = label, headline and fact cards at the top, waveform (4 Dec 2026); "bold" = full-screen picture with a
+# short headline low on the screen, its last line in a saffron box, and captions under it (Sagar picked it from three samples, 27 Dec 2026).
+TEMPLATE = os.environ.get("REEL_TEMPLATE", "bold")
 SERIES = os.environ.get("REEL_SERIES", "INDIA TECH IN 30 SECONDS")
 MAX_LEN = 35.0          # ~30 s: the 29 s reel held viewers 7.6 s, the 48-56 s ones 2.7-5.4 s (Dec 2026)
 END = 2.0               # closing card
@@ -147,15 +150,16 @@ Style: Cap,Montserrat Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    ev = [f"Dialogue: 2,{T(0)},{T(spoken)},Series,,0,0,0,,{{\\pos(190,92)\\c{GREY}&}}TECHIEE INDIA DAILY  /  {{\\c&H00FFFFFF&}}{SERIES}"
+    bold = TEMPLATE == "bold"
+    ev = [] if bold else [f"Dialogue: 2,{T(0)},{T(spoken)},Series,,0,0,0,,{{\\pos(190,92)\\c{GREY}&}}TECHIEE INDIA DAILY  /  {{\\c&H00FFFFFF&}}{SERIES}"
           f"  {{\\c{ACC}&}}DAY {series_day()}"]
     # mid-reel follow reminder (no voice, the story keeps going): from ~45% of the reel for 3 s
     if spoken > 14:
         f0 = round(spoken * 0.45, 2)
         pw = 17 * len(FOLLOW_PILL) + 76
-        x = (W - pw) // 2
-        ev.append(f"Dialogue: 6,{T(f0)},{T(f0 + 3)},Shape,,0,0,0,,{{\\fad(200,200)}}" + box(x, 1440, pw, 76, PANEL, "20", ACC))
-        ev.append(f"Dialogue: 7,{T(f0)},{T(f0 + 3)},Label,,0,0,0,,{{\\fad(200,200)\\pos({x + 36},1458)\\c&H00FFFFFF&}}"
+        x, y = (BOLD_X, 340) if bold else ((W - pw) // 2, 1440)
+        ev.append(f"Dialogue: 6,{T(f0)},{T(f0 + 3)},Shape,,0,0,0,,{{\\fad(200,200)}}" + box(x, y, pw, 76, PANEL, "20", ACC))
+        ev.append(f"Dialogue: 7,{T(f0)},{T(f0 + 3)},Label,,0,0,0,,{{\\fad(200,200)\\pos({x + 36},{y + 18})\\c&H00FFFFFF&}}"
                   f"{{\\c{ACC}&}}+ FOLLOW{{\\c&H00FFFFFF&}}{FOLLOW_PILL[6:]}")
     # end card: name the story's next step so a follow has a payoff, else the daily promise
     if total and total > spoken:
@@ -165,6 +169,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Detail,,0,0,0,,{e}\\pos(540,1535)\\c{ACC}&}}"
                   + "\\N".join(textwrap.wrap(body, 32)[:2]))
         ev.append(f"Dialogue: 6,{T(spoken)},{T(total)},Label,,0,0,0,,{e}\\pos(540,1680)\\c&H00FFFFFF&}}Follow so you don't miss it")
+    if bold:
+        ev += bold_events(chapters, spoken, source, leak)
+        open(path, "w").write(head + "\n".join(ev) + "\n")
+        return
     if leak:  # leaks may be reels, but the label stays on screen the whole time (Sagar, 2026-12-27)
         ev.append(f"Dialogue: 6,{T(0)},{T(spoken)},Shape,,0,0,0,," + box(70, 165, 660, 62, "&H002626DC", "00"))
         ev.append(f"Dialogue: 7,{T(0)},{T(spoken)},Label,,0,0,0,,{{\\pos(94,174)\\c&H00FFFFFF&}}LEAKED · NOT CONFIRMED")
@@ -203,31 +211,94 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                               + "\\N".join(textwrap.wrap(c["detail"], 30)[:2]))
                 prev_card = False
             first = False
-            # word-by-word captions, spoken word in saffron
-            parts = ms.chunks(s["line"])
-            total = sum(len(p) for p in parts) or 1
-            speak = s.get("voice", s["dur"] - PAD)
-            tt = s0 + 0.05
-            for p in parts:
-                cd = speak * len(p) / total
-                words = clean(p).upper().split()
-                wl = sum(len(w) for w in words) or 1
-                fs = cap_size(" ".join(words))
-                wt = tt
-                for k, w in enumerate(words):
-                    wd = cd * len(w) / wl
-                    shown = " ".join(("{\\c" + ACC + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
-                    ev.append(f"Dialogue: 5,{T(wt)},{T(wt + wd)},Cap,,0,0,0,,{{\\pos(540,1250)\\fs{fs}}}{shown}")
-                    wt += wd
-                tt += cd
+            ev += captions(s, s0, "\\pos(540,1250)")
             t = s1
     open(path, "w").write(head + "\n".join(ev) + "\n")
+
+
+def captions(s, s0, place, size=88, room=W - 90):
+    """Word-by-word captions of one line of voice, the spoken word in saffron."""
+    T, ev = ms.ass_time, []
+    parts = ms.chunks(s["line"])
+    letters = sum(len(p) for p in parts) or 1
+    speak = s.get("voice", s["dur"] - PAD)
+    tt = s0 + 0.05
+    for p in parts:
+        cd = speak * len(p) / letters
+        words = clean(p).upper().split()
+        wl = sum(len(w) for w in words) or 1
+        fs = cap_size(" ".join(words), size, room)
+        wt = tt
+        for k, w in enumerate(words):
+            wd = cd * len(w) / wl
+            shown = " ".join(("{\\c" + ACC + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
+            ev.append(f"Dialogue: 5,{T(wt)},{T(wt + wd)},Cap,,0,0,0,,{{{place}\\fs{fs}}}{shown}")
+            wt += wd
+        tt += cd
+    return ev
+
+
+BOLD_X, BOLD_ROOM = 64, 870   # left edge and text width: Instagram's buttons cover the right 150 px, its caption the bottom 320
+ANTON_LINE, ANTON_ASC = 1.733, 1.404  # libass sizes a font by its full line (Windows metrics), PIL by its em
+BOLD_BASE = 1330              # the headline grows upwards from here, so the captions below never move
+
+
+def fit_headline(text, room=BOLD_ROOM - 40, biggest=134, smallest=84, most=3):
+    """(lines, letter size): the biggest Anton size at which the headline fits in `most` lines without splitting a word."""
+    words = text.upper().split() or [""]
+    for size in range(biggest, smallest - 1, -5):
+        font, lines = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), size), [[]]
+        for w in words:
+            if lines[-1] and font.getlength(" ".join(lines[-1] + [w])) > room:
+                lines.append([])
+            lines[-1].append(w)
+        if len(lines) <= most and all(font.getlength(" ".join(x)) <= room for x in lines):
+            break
+    if len(lines) > 1 and len(lines[-1]) == 1 and len(lines[-2]) > 2:  # no single word alone in the box
+        lines[-1].insert(0, lines[-2].pop())
+        if font.getlength(" ".join(lines[-1])) > room:
+            lines[-2].append(lines[-1].pop(0))
+    return [" ".join(x) for x in lines], size
+
+
+def bold_events(chapters, spoken, source, leak):
+    """The "bold" look: one headline per line of voice, the spoken words under it, and nothing else but the source."""
+    T, ev, t, shown = ms.ass_time, [], 0.0, None
+    if leak:  # the label stays on screen the whole time (Sagar, 2026-12-27)
+        ev.append(f"Dialogue: 6,{T(0)},{T(spoken)},Shape,,0,0,0,," + box(BOLD_X, 250, 660, 62, "&H002626DC", "00"))
+        ev.append(f"Dialogue: 7,{T(0)},{T(spoken)},Label,,0,0,0,,{{\\pos({BOLD_X + 24},259)\\c&H00FFFFFF&}}LEAKED · NOT CONFIRMED")
+    if source:
+        ev.append(f"Dialogue: 2,{T(0)},{T(spoken)},Src,,0,0,0,,{{\\pos({BOLD_X},1530)}}{source}")
+    for ci, c in enumerate(chapters):
+        for si, s in enumerate(c["scenes"]):
+            s0, s1 = t, t + s["dur"]
+            title = c["title"] if ci == 0 and si == 0 else clean(s.get("fact")) or c["title"]
+            lines, size = fit_headline(title)
+            font = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), size)
+            fs = round(size * ANTON_LINE)
+            caps = font.getbbox("H")[3] - font.getbbox("H")[1]  # height of a capital letter
+            step = caps + 46
+            fx = "\\fad(180,0)" if shown not in (None, title) else ""  # on screen from frame 1; no blink while it stays the same
+            for i, line in enumerate(lines):
+                y = BOLD_BASE - (len(lines) - 1 - i) * step  # the letters stand on this line
+                boxed = i == len(lines) - 1
+                if boxed:
+                    ev.append(f"Dialogue: 3,{T(s0)},{T(s1)},Shape,,0,0,0,,{{{fx}}}"
+                              + box(BOLD_X, y - caps - 20, int(font.getlength(line)) + 40, caps + 40, ACC, "00"))
+                ev.append(f"Dialogue: 4,{T(s0)},{T(s1)},Quote,,0,0,0,,{{{fx}\\fs{fs}\\pos({BOLD_X + (20 if boxed else 0)},{round(y - size * ANTON_ASC)})"
+                          + ("\\c&H0020110B&}" if boxed else "\\c&H00FFFFFF&\\shad4\\4a&H60&}") + line)
+            shown = title
+            ev += captions(s, s0, f"\\an4\\pos({BOLD_X},1430)\\bord4", 78, BOLD_ROOM)
+            t = s1
+    return ev
 
 
 def gradient(path):
     """Soft dark shade at the top (labels, headline, cards) and bottom (source line, waveform) only;
     the pictures keep their natural colours."""
     a = "255*max(0.72*pow(max(0,1-Y/900),1.3),0.75*pow(max(0,(Y-1050)/870),1.5))"
+    if TEMPLATE == "bold":  # light shade behind the logo, a strong one behind the headline and captions
+        a = "255*max(0.45*max(0,1-Y/300),0.8*min(1,max(0,(Y-700)/600)))"
     ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=black:s={W}x{H}", "-vf",
            f"format=rgba,geq=r=0:g=0:b=0:a='{a}'", "-frames:v", "1", path])
 
@@ -250,6 +321,18 @@ def say_hook_first(scenes, hook):
     if words and len(words & first) >= 0.6 * len(words):
         return
     scenes.insert(0, dict(scenes[0], line=spoken(hook), card="", card_source=""))
+
+
+def hold(picked, count):
+    """{line without a picture: line whose picture it borrows}. A neighbour's shot stays on (each at most once more), because
+    a full-screen look with a plain graphic behind the headline reads as an empty screen (test reels, 27 Dec 2026)."""
+    out = {}
+    for i in range(count):
+        if i not in picked:
+            near = next((j for j in (i - 1, i + 1, i - 2, i + 2) if j in picked and j not in out.values()), None)
+            if near is not None:
+                out[i] = near
+    return out
 
 
 def is_leak(d):
@@ -297,7 +380,10 @@ def main():
     fix_generic_searches(scenes)
     title = hook or scenes[0]["line"]
     picks = footage.choose(scenes, title + ". " + " ".join(s["line"] for s in scenes))
+    held = hold(picks, len(scenes)) if TEMPLATE == "bold" else {}
     for i, s in enumerate(scenes):
+        if i in held:
+            continue
         c = picks.get(i)
         out = os.path.join(work, f"v{i}.mp4" if c and c["kind"] == "video" else f"i{i}.jpg")
         if c and stock.fetch(c, out):
@@ -305,8 +391,11 @@ def main():
                 s["clip"] = out; continue
             ms.upscale(out)
         else:
-            footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i)
+            footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i, bold=TEMPLATE == "bold")
         s["img"], s["stock"] = out, True
+    for i, j in held.items():
+        scenes[i].update({k: scenes[j][k] for k in ("img", "clip", "stock") if k in scenes[j]})
+        scenes[i]["skip"] = scenes[j]["dur"] if j < i else 0  # a clip carries on where it stopped
     print(f"pictures: {len(picks)} of {len(scenes)} lines have matched footage, the rest use a graphic")
 
     # 3. one clip per line (each XF longer for the crossfade), natural colours, slow zoom on stills
@@ -319,6 +408,7 @@ def main():
         out = os.path.join(work, f"s{i}.mp4")
         if s.get("clip"):
             ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", s["clip"], "-an", "-vf",
+                   (f"trim=start={s['skip']},setpts=PTS-STARTPTS," if s.get("skip") else "") +
                    f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},"
                    "eq=contrast=1.04:saturation=1.08,format=yuv420p", "-frames:v", str(frames),
                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
@@ -373,7 +463,7 @@ def main():
         last = f"x{i}"
     fc.append(f"[{gi}:v]format=rgba[g];[{last}][g]overlay=0:0:shortest=1:enable='lt(t,{spoken:.2f})'[v0]")
     fc.append(f"[{li}:v]scale=96:-1,format=rgba[lg];[v0][lg]overlay=70:60:enable='lt(t,{spoken:.2f})'[v1]")
-    fc.append(f"[v1][{wi}:v]overlay=0:{H - 150}:eof_action=pass[v2]")
+    fc.append(f"[v1][{wi}:v]overlay=0:{H - 150}:eof_action=pass[v2]" if TEMPLATE != "bold" else f"[{wi}:v]nullsink;[v1]null[v2]")
     fc.append(f"[v2]subtitles='{ass}':fontsdir='{FONTS}'[v]")
     music = glob.glob(os.path.join(HERE, "music", "*.mp3"))
     if music:
@@ -388,7 +478,7 @@ def main():
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", os.path.join(d, "reel.mp4")]
     ms.sh(cmd)
-    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice")} for s in scenes],
+    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice", "skip")} for s in scenes],
               open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
     print(f"story: {os.path.join(d, 'reel.mp4')} {total:.1f}s, {len(chapters)} chapters, {len(scenes)} lines")
 
