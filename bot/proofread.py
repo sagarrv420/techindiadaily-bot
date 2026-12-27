@@ -48,7 +48,7 @@ def _pieces(post):
     out = []
     if post.get("caption"):
         out.append((("caption",), post["caption"]))
-    for k in ("reel_hook", "next_up"):
+    for k in ("reel_hook", "yt_title", "next_up"):
         if post.get(k):
             out.append(((k,), post[k]))
     for i, h in enumerate(post.get("hook_options") or []):

@@ -4,6 +4,9 @@ Free daily Instagram posts for **@techindiadaily**, following the "Tech India Da
 
 ## How it works
 
+**Since 27 Dec 2026 the bot makes reels only** (9:00 AM and 6:00 PM IST, plus 12:30 PM when a second phone or gadget story is left;
+labelled phone leaks allowed). Only phone, gadget and phone-software reels also go to YouTube. The image posts described below are off; `IMAGE_POSTS` in `bot/common.py` turns them back on.
+
 ```
 6:00 AM IST morning batch and 3:00 PM IST evening batch (GitHub schedule; the evening one skips stories already drafted that day)
    1. Collect: last-24h headlines from official newsrooms (Apple, Google, OpenAI, Samsung) + tech outlets + Indian tech sites

@@ -131,6 +131,60 @@ def _candidates_video(query, min_dur, used):
     return _fresh_first(out, used, good=lambda c: c[3] > c[2] and c[4] >= min_dur)  # shuffle only vertical, long-enough clips
 
 
+def _stem(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "glasses")) else w
+
+
+def exact(query, tags):
+    """True when every meaningful word of the query is a tag. Whole words: "glasses" is not "glass"."""
+    words = {_stem(w) for w in query.lower().replace(",", " ").split() if w not in STOP}
+    return bool(words) and words <= {_stem(w) for w in tags.lower().replace(",", " ").split()}
+
+
+def options(query, used, videos=4, photos=3):
+    """Unused clips and photos for `query` with a thumbnail each, for footage.choose to look at (Pixabay only)."""
+    if not PIXABAY or not query:
+        return []
+    seen, out = load_history()["clips"], []
+    try:
+        data = _get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+            {"key": PIXABAY, "q": query[:100], "video_type": "film", "safesearch": "true", "per_page": 100}))
+        for h in data.get("hits", []):
+            files = [f for f in h.get("videos", {}).values() if f.get("url") and (f.get("size") or 0) < MAX_BYTES
+                     and min(f.get("width", 0), f.get("height", 0)) >= 720]
+            thumb = next((f["thumbnail"] for f in reversed(list(h.get("videos", {}).values())) if f.get("thumbnail")), "")
+            if files and thumb:
+                f = min(files, key=lambda f: f.get("size") or 0)
+                out.append({"id": "pb" + str(h["id"]), "url": f["url"], "thumb": thumb, "kind": "video", "tags": h.get("tags", ""),
+                            "tall": f["height"] > f["width"]})
+    except Exception as e:
+        print(f"  stock video search failed ({query}): {type(e).__name__}")
+    out = sorted((c for c in out if c["id"] not in used and c["id"] not in seen),
+                 key=lambda c: (not c["tall"], -relevance(query, c["tags"])[0]))[:videos]
+    try:
+        data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
+            {"key": PIXABAY, "q": query[:100], "image_type": "photo", "orientation": "vertical", "min_height": 1200,
+             "safesearch": "true", "per_page": 100}))
+        found = [{"id": "pb" + str(p["id"]), "url": p.get("fullHDURL") or p["largeImageURL"], "thumb": p["webformatURL"],
+                  "kind": "photo", "tags": p.get("tags", "")} for p in data.get("hits", [])]
+        out += sorted((c for c in found if c["id"] not in used and c["id"] not in seen),
+                      key=lambda c: -relevance(query, c["tags"])[0])[:photos]
+    except Exception as e:
+        print(f"  stock photo search failed ({query}): {type(e).__name__}")
+    return out
+
+
+def fetch(option, out):
+    """Download a chosen option and remember it, so later reels don't show it again."""
+    try:
+        if _download(option["url"], out):
+            _remember(option["id"])
+            return True
+    except Exception as e:
+        print(f"  stock download failed ({option['id']}): {type(e).__name__}")
+    return False
+
+
 def video(query, min_dur, out, used):
     """Save an HD clip for `query` (vertical preferred; horizontal ones get centre-cropped later). `used` = ids taken."""
     if not (PIXABAY or PEXELS) or not query:

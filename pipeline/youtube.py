@@ -70,14 +70,39 @@ def expires_at():
 
 
 # ---------- text for the Short (also used by the Telegram kit) ----------
+TITLE_MAX = 70  # longer titles are cut off in the app
+
+
+def cut(text, n=TITLE_MAX):
+    """A title without emojis, hashtags or angle brackets (YouTube refuses those), cut between words."""
+    t = re.sub(r"#\w+|[<>]|[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]", "", text)
+    t = re.sub(r"^\W*(leak(ed)?\s*:\s*)+", "Leak: ", " ".join(t.split()), flags=re.I)
+    if len(t) > n:
+        t = t[:n + 1].rsplit(" ", 1)[0]
+        t = re.sub(r"(\s+(and|or|with|for|in|on|of|to|a|an|the|by|from|at))+$", "", t, flags=re.I)
+    return t.strip(" ,;:-|")
+
+
+def yt_title(d):
+    """The writer's search title (yt_title.txt): 73% of the channel's views came from YouTube search (27 Dec 2026), and the
+    Instagram caption used before was often cut off. A leaked story always says so. "" when the draft has none."""
+    f = os.path.join(d, "yt_title.txt")
+    t = cut(open(f).read()) if os.path.exists(f) else ""
+    try:
+        leak = any(s.get("leak") for s in json.load(open(os.path.join(d, "spec.json")))["slides"])
+    except (OSError, ValueError, KeyError):
+        leak = False
+    if t and leak and not re.search(r"\bleak", t, re.I):
+        t = cut(t, TITLE_MAX - 7) + " (leak)"
+    return t
+
+
 def shorts_text(d):
     """(title, description, tags) for DIR's reel, from its Instagram caption."""
     hook_f = os.path.join(d, "hook.txt")
     hook = open(hook_f).read().strip() if os.path.exists(hook_f) else ""
     cap = open(os.path.join(d, "caption.txt")).read().strip()
-    first = cap.splitlines()[0].strip() if cap else hook
-    first = first.replace("<", "").replace(">", "")  # YouTube refuses titles with angle brackets
-    title = (first if len(first) <= 90 else first[:89].rstrip() + "…") + " #Shorts"
+    title = yt_title(d) or cut(cap.splitlines()[0] if cap else hook)
     body, _ = hashtags.split(cap)
     line, tags = hashtags.youtube(cap)   # topic tag, #TechNews #Shorts #TechNewsIndia, more topics (max 10)
     desc = re.sub(r"(?m)^Follow @techindiadaily\b.*$", FOLLOW_YT, body)  # any wording of the IG follow line
@@ -328,10 +353,15 @@ def main():
             url, privacy, note = upload(a.upload)
             print(f"YOUTUBE: {url} {privacy or '-'} {note}".rstrip(), flush=True)
         if a.catch_up is not None:
-            from common import load_state, owner, say
+            from common import for_youtube, load_state, owner, say
             chat = owner(load_state())
             token = access_token()
+            drafts = load_state()["drafts"]
             for d in live_reels(a.catch_up):
+                info = drafts.get(os.path.basename(d))
+                if info and not for_youtube(info):
+                    print(f"{d}: not a phone story, stays off YouTube", flush=True)
+                    continue
                 try:
                     url, privacy, note = upload(d, token)
                 except YTError as e:

@@ -1,7 +1,7 @@
 """Make Instagram drafts and send them to Telegram for approval (Daily Auto News Framework).
 
 Usage:
-  python bot/draft.py --batch              # batch (morning before noon IST, evening after): top 4 stories -> #1 reel, #2-#4 image posts
+  python bot/draft.py --batch              # batch (morning before noon IST, evening after): best stories -> 2 reels (1 in the evening)
   python bot/draft.py                      # one extra reel draft (the /draft command)
   python bot/draft.py --promote DRAFT_ID   # turn a single-image story into the reel (reel story was rejected)
   python bot/draft.py --edit DRAFT_ID "change request"
@@ -11,8 +11,8 @@ import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (auto_mode, ROOT, MODEL, BATCHES, claude, load_state, save_state, owner, say, send_draft, render, fmt_slot,
-                    batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
-                    RECAP_SLOT)
+                    batch_id, period_of, schedule_lines, reel_ranks, BATCH_SIZE, IMAGE_POSTS, REEL_POOL, MIN_SCORE, has_batch, batch_scheduled, in_batch_window, is_recap,
+                    RECAP_SLOT, is_phone)
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
@@ -36,10 +36,10 @@ SPEC_SCHEMA = {
             "additionalProperties": False}},
         "caption": {"type": "string"},
         "reel_hook": {"type": "string", "description": "on-screen hook for the first 2 seconds of the reel, 3-7 words, "
-                      "with the most shocking number, ₹ amount or a sharp question"},
+                      "that states the news as a fact: product or company name plus the most striking number, ₹ price or date; never a question"},
         "hook_options": {"type": "array", "items": {"type": "string"},
                          "description": "3 OTHER candidate hooks for the same story, each 3-7 words and a different angle "
-                                        "(a number/₹ lead, a sharp question, what changes for Indians); same rules as reel_hook"},
+                                        "(a number/₹ lead, the surprising consequence, what changes for Indians); same rules as reel_hook, never a question"},
         "scenes": {"type": "array", "description": "explainer reel of about 30 seconds told as a story in 3-4 chapters: 6-7 lines, each leads into the next and carries a fact", "items": {
             "type": "object",
             "properties": {"line": {"type": "string", "description": "spoken story line, 8-13 words, carries a fact and flows from the previous line"},
@@ -51,11 +51,13 @@ SPEC_SCHEMA = {
                            "prompt": {"type": "string"},
                            "search": {"type": "string", "description": "2-4 plain words for a stock video search of the physical thing in THIS line"}},
             "required": ["line", "kicker", "fact", "detail", "card", "card_source", "prompt", "search"], "additionalProperties": False}},
+        "yt_title": {"type": "string", "description": "YouTube title of 25-55 characters that starts with the exact product and feature name "
+                     "people type into search, e.g. 'OPPO Reno 17 India price and launch date'; no emoji, hashtag or question"},
         "next_up": {"type": "string", "description": "reel end-card teaser under 40 characters: the story's next concrete date or "
                     "reveal Indians are waiting for (e.g. 'India price reveal: 10 Dec'); empty string if the notes have none"},
         "sources": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "next_up", "sources"],
+    "required": ["slug", "title", "slides", "caption", "reel_hook", "hook_options", "scenes", "yt_title", "next_up", "sources"],
     "additionalProperties": False,
 }
 
@@ -80,19 +82,20 @@ Format: ONE story per post, a 5-slide carousel (3-5 allowed):
 tag = short ALL-CAPS label ("THE LAUNCH", "INDIA PRICE", "WHY IT MATTERS"). icon = "" or one emoji. prompt = a vivid photo-style image prompt for the background (no text in the image). theme = closest of space|agri|ai|fintech|ev|default, same for all slides.
 Caption: 2-3 short lines (first line = headline with searchable keywords such as company, product, "India", "price", plus one emoji), then "Source: <publication names>", then a question to get comments, then one line asking readers to send it to the person who needs it, naming who (e.g. "Send this to a friend who pays with UPI every day 📲"; never generic like "share this post"), then a Follow line with the same reason as the reel's last line (e.g. "Follow @techindiadaily, we'll post the India price on launch day 🔔"; if the story has no next step: "Follow @techindiadaily so you never miss the India price and launch date 🔔"), then one line of 3-4 specific topic hashtags: company, product or topic people search for (e.g. #iPhone17 #Apple #Smartphones); the bot adds #TechNews and #TechNewsIndia itself (Instagram allows at most 5).
 Reel (reel_hook + scenes): a faceless explainer of about 30 seconds (27-33 s; viewers leave longer reels early) told as a STORY in 3-4 chapters, read aloud by a calm Indian-English news presenter (style: a "tech news in 60 seconds" explainer). Not a list of bullet points: the narration flows like a friend telling you what happened, each line leading into the next ("But first...", "So...", "Then...", "Here's the catch...", "That's why..."). Yet it must be packed with information: by the end the viewer has learned 4-5 concrete facts (numbers, ₹, dates, names, places), never one idea stretched out. Keep only the facts that matter most to Indian viewers.
-- reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). Lead with the most striking number, ₹ amount, date or a sharp question (style examples from other stories, never copy them: "iPhone price CUT by ₹10,000?", "1 crore users. 1 bad update."). No vague hooks like "Big news!" or "X moves closer".
-- hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, a sharp question, what changes for Indians), same rules. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
+- reel_hook: the headline of the first chapter, on screen from frame 1 (3-7 words). State the news as a fact, never as a question: name the product or company and give the most striking number, ₹ price or date (style examples from other stories, never copy them: "iPhone price cut by ₹10,000", "1 crore users. 1 bad update."). Viewers leave after 3 seconds, so the hook itself must tell them something. Unconfirmed news keeps its doubt as a statement ("may cost ₹50,000", "leaked: 4 new iPhones"). No vague hooks like "Big news!" or "X moves closer".
+- hook_options: 3 more candidate hooks for the same story, each a different angle (lead with the number/₹, the surprising consequence, what changes for Indians), same rules, never a question. The bot scores all four and puts the strongest on screen, so make each one usable on its own and true to the notes (a leak must still read as a leak).
 - scenes: 6-7 lines, 65-75 spoken words in total (more will not fit in 30 seconds); each line is one short spoken sentence of 8-13 words. Group them into 3-4 chapters with kicker = chapter label, 1-2 lines each:
-  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) says the most surprising number, ₹ amount or consequence for Indians, or asks the hook question out loud; never open with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and opens a loop: it promises a payoff later ("...but there's a catch", "and the India price is the surprise"), and that answer only comes in the middle chapter, so viewers stay to hear it.
+  1. HOOK: viewers decide to stay or swipe in under 2 seconds, so the FIRST spoken line (under 12 words) states the most surprising number, ₹ amount or consequence for Indians as a fact; never open with a question or with a plain background sentence like "Huawei is taking its phone global" or "X just revealed details". The next line sets up the story (what happened, who, when) and opens a loop: it promises a payoff later ("...but there's a catch", "and the India price is the surprise"), and that answer only comes in the middle chapter, so viewers stay to hear it.
      The first scene's search must show the story's subject itself (e.g. "foldable smartphone", "rocket launch", "person paying smartphone"), never a building, hall, room, desk, keyboard or someone typing.
   2-3. One or two middle chapters, labelled by what they explain (e.g. THE CONDITION, THE PRICE, THE SPECS, THE DEAL): the key details and numbers as a chain of cause and effect, including the India angle: India price in ₹ / launch date / what changes for Indian users (say "not announced yet" only once if unknown).
      Put the next step or date in the last middle line if the notes have one (no separate WHAT'S NEXT chapter).
   Last chapter, OUR TAKE: one line with an honest opinion on what it means for Indians ending in a short question to the viewer, then the last line is the follow line: it starts "Follow Techiee India Daily" and gives a concrete reason tied to THIS story's next step from the notes, under 16 words (e.g. "Follow Techiee India Daily, we'll post the India price on launch day." or "Follow Techiee India Daily to know the day it reaches India."). Viewers follow for a payoff they still want, not for "daily news". Only if the story has no next step: "Follow Techiee India Daily for tomorrow's big tech story."
+  yt_title: the title on YouTube, where most viewers find the page by searching. Start with the exact product and feature name people type, then what the video answers, 25-55 characters ("Android Auto Cielo update: what's new", "OPPO Reno 17 India price and launch date"). No emoji, hashtag, question or clickbait, and only what the notes support; a leaked story has "leak" or "leaked" in it.
   next_up: the same next step as an on-screen teaser for the end card, under 40 characters, digits and ₹ ("India price reveal: 10 Dec", "Sale starts 12 Dec", "India launch date: soon"); a coming event, never a status like "pending"; "" if the notes have no next step.
   No filler that adds no fact ("Let's find out", "Stay tuned"), no repeating.
   Flow example (an INVENTED story, only to show how lines connect; never reuse its facts): "Apple just cut iPhone prices in India this morning." / "But why now? The answer is in Chennai." / "Apple now builds the iPhone there, skipping a 20 percent import tax." / "So the base model drops to 69,900 rupees." / "Here's the catch: only the 128 GB version is cheaper." ...
   Bad (bullet style, don't do this): "SpaceX showed compliance to officials." / "It accepted all DoT conditions." / "Hundreds of antennas are installed." (each line stands alone, no story).
-- On-screen text, read in 2 seconds: kicker = chapter label (ALL-CAPS, 1-3 words; same value on every line of that chapter; first chapter HOOK, last OUR TAKE); fact = chapter headline of 3-6 words, sentence case, leading with the number/₹/date ("₹8,600 a month?", "Launch date: not yet", "Your data stays in India"), the same on every line of the chapter; the first chapter's fact = reel_hook, the last chapter's fact = the question; detail = a short line under 45 characters with an EXTRA fact the voice does NOT say (same on every line of the chapter; empty for OUR TAKE).
+- On-screen text, read in 2 seconds: kicker = chapter label (ALL-CAPS, 1-3 words; same value on every line of that chapter; first chapter HOOK, last OUR TAKE); fact = chapter headline of 3-6 words, sentence case, leading with the number/₹/date ("₹8,600 a month", "Launch date: not yet", "Your data stays in India"), the same on every line of the chapter; the first chapter's fact = reel_hook, the last chapter's fact = the question; detail = a short line under 45 characters with an EXTRA fact the voice does NOT say (same on every line of the chapter; empty for OUR TAKE).
 - Fact cards: on 1-2 lines (never the first or last line, never two in a row), card = 1-2 plain sentences (80-150 characters) stating the key fact behind that line, written like a quote from the source but in your own words, and card_source = the publication or body it comes from ("Livemint", "Telecom ministry", "Company statement"). All other lines: card = "" and card_source = "". Never put emojis in on-screen text.
 - Say numbers the way people speak ("79,900 rupees", "35 million dollars, that's about 325 crore rupees"); on-screen text uses digits and ₹. No emojis, hashtags or URLs in lines or on-screen text.
 - Photo prompts (prompt): real people, places, products or objects (Indian context when relevant); never money, documents, screens with text, signs or charts, because image models garble text. Describe wide or medium shots of a whole scene with lots of detail (people with Indian features in Indian places when relevant); never close-ups, bokeh, blur, night or shallow depth of field.
@@ -211,12 +214,20 @@ def recent_links(days=7):
     return out
 
 
-def research_batch(avoid, n=5):
+def recent_covered(state, days=10):
+    """Titles of the stories posted or queued in the last `days` days, for the reworded-repeat check."""
+    cut = (datetime.datetime.now(IST) - datetime.timedelta(days=days)).isoformat()
+    return [v["title"] for v in state["drafts"].values()
+            if v.get("title") and v.get("created", "") >= cut and not v.get("series") and v.get("kind") != "recap"
+            and v.get("status") in ("pending", "approved", "published")]
+
+
+def research_batch(avoid, n=5, covered=()):
     """Framework steps 1-2: collect last-24h news, score, keep the top n (best first)."""
     today = datetime.datetime.now(IST).strftime("%d %B %Y")
     if not USE_CLAUDE:
         import free_llm
-        return free_llm.research_batch(avoid, today, n, used_links=recent_links())
+        return free_llm.research_batch(avoid, today, n, used_links=recent_links(), covered=covered)
     m = ask_claude(
         max_tokens=32000, output_config={"effort": "medium", "format": {"type": "json_schema", "schema": BATCH_SCHEMA}},
         tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 15,
@@ -259,8 +270,8 @@ def recent_reels_note(n=8):
             + ("\n- on-screen hooks used: " + "; ".join(f'"{h}"' for h in hooks if h) if hooks else "")
             + ("\nStock searches used again and again lately (pick other, more specific footage for this story): "
                + ", ".join(common[:15]) if common else "")
-            + "\nOpen with a different kind of hook than the recent ones (vary between a ₹/number lead, a question, a "
-              "consequence for Indians, a surprising contrast) and use searches that show THIS story's own subject.\n")
+            + "\nOpen with a different kind of hook than the recent ones (vary between a ₹/number lead, a "
+              "consequence for Indians, a surprising contrast; never a question) and use searches that show THIS story's own subject.\n")
 
 
 def write(notes, extra="", single=False):
@@ -317,6 +328,8 @@ def save(post, d):
         scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
         json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
         open(os.path.join(d, "narration.txt"), "w").write(" ".join(s["line"] for s in scenes) + "\n")
+        if (post.get("yt_title") or "").strip():
+            open(os.path.join(d, "yt_title.txt"), "w").write(" ".join(post["yt_title"].split()) + "\n")
     open(os.path.join(d, "sources.txt"), "w").write("\n".join(post["sources"]) + "\n")
     open(os.path.join(d, "notes.md"), "w").write(post.get("_notes", ""))
 
@@ -336,6 +349,7 @@ def label_leak(d):
     cap = open(c).read().strip()
     if not cap.startswith("🚨 LEAK"):
         first, _, rest = cap.partition("\n")
+        first = re.sub(r"^\W*leak(ed)?\s*:\s*", "", first, flags=re.I)  # the writer often adds its own: "LEAK: LEAK: ..."
         cap = f"🚨 LEAK: {first}\n⚠️ Not officially confirmed yet.\n{rest}"
     open(c, "w").write(cap.strip() + "\n")
 
@@ -378,7 +392,7 @@ def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
     for f in os.listdir(d):
-        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt"):
+        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt", "yt_title.txt"):
             os.remove(os.path.join(d, f))
 
 
@@ -428,7 +442,7 @@ This is the weekly series reel "AI India 2027: this week in AI" (the week's AI d
 The notes hold this week's AI developments, most important first. Never add a development or a fact that is not in the notes.
 Reel (scenes): still about 30 seconds, 7-8 lines, at most 80 spoken words in total.
 - HOOK (1 line): the week's most striking AI number, ₹ amount or consequence for Indians, said out loud. reel_hook = a 3-7 word
-  on-screen hook leading with that number or a sharp question; hook_options in the same style.
+  on-screen hook stating that number as a fact, never a question; hook_options in the same style.
 - Then one chapter per development (3-4 of them, in the order of the notes), 1 line each (8-12 words, one fact with its number,
   ₹ or date and what it means for Indians). kicker = a short ALL-CAPS label naming the company or topic ("OPENAI", "GOOGLE",
   "INDIA AI"); fact = that development in 3-6 words; detail = an extra fact from the notes; search = the physical subject
@@ -548,80 +562,68 @@ def new_recap(state, chat):
 
 
 TOPIC_STOP = {"india", "indian", "launch", "launched", "launches", "launching", "price", "new", "with", "from", "after", "will",
-              "2026", "2027", "users", "update", "first", "says", "this", "that", "your", "leak", "leaked", "date"}
+              "2026", "2027", "users", "update", "first", "says", "this", "that", "your", "leak", "leaks", "leaked", "date",
+              "series", "phone", "phones", "smartphone", "specs", "battery", "camera", "design", "global", "teased", "tipped"}
 
 
 def _topic_words(t):
     return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 and w not in TOPIC_STOP}
 
 
-def vary_reel_topic(state, stories, last=3):
-    """The reel goes to story 1, but not if it is about the same company/product as one of the last few reels and another
-    confirmed story is strong enough (Sagar, 2026-12-08: don't use the same content again and again for reels)."""
-    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
-                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
-    if not stories or not seen or not (_topic_words(stories[0].get("title")) & seen):
-        return stories
-    for i, st in enumerate(stories[1:], 1):
-        if not st.get("leak") and st.get("score", 0) >= MIN_SCORE and not (_topic_words(st.get("title")) & seen):
-            print(f"reel topic repeats a recent reel; reel goes to: {st.get('title')}")
-            return [st] + stories[:i] + stories[i + 1:]
-    return stories
-
-
 # Reels about hardware reach the most people: Starlink 107, Huawei 95, OPPO 93, iQOO 85 accounts; app, policy and
 # round-up reels 1-38 (insights, 2026-12-08). Two of the top four had no India angle, so this is about a product to show,
 # not India. Sagar asked Claude to decide from the numbers (2026-12-08): the reel goes to a phone/gadget story.
 GADGET = re.compile(r"\b(phones?|smartphones?|iphone|galaxy|pixel|oneplus|redmi|xiaomi|oppo|vivo|iqoo|realme|poco|"
-                    r"motorola|honor|huawei|foldable|fold|tablets?|ipad|pad|laptops?|macbook|chromebook|"
+                    r"motorola|lava|cmf|infinix|tecno|razr|reno|honor|huawei|foldable|fold|tablets?|ipad|pad|laptops?|macbook|chromebook|"
                     r"smartwatch|watch|earbuds|buds|airpods|headphones?|tv|console|playstation|xbox|camera|gpu|"
                     r"chipsets?|snapdragon|dimensity|exynos|processor|satellite|starlink|rocket|drone|robot|ev|scooter|"
                     r"gadgets?|wearables?|glasses|headset)\b", re.I)
 
 
+# A gadget word isn't enough: "Meta Smart Glasses Banned" reached 18, the DJI ban 20 and the ColorOS update 10 (Dec 2026).
+# These are policy or software stories, so they don't count as a product to show.
+NOT_PRODUCT = re.compile(r"\b(ban(s|ned)?|court|lawsuit|sued?|fine[sd]?|regulator|privacy|antitrust|probe|settle[sd]?|settlement|"
+                         r"outage|patch(es)?|ios|ipados|coloros|one ui|hyperos|oxygenos|beta)\b", re.I)
+
+
 def is_gadget(story):
-    return bool(GADGET.search(story.get("title") or ""))
+    title = story.get("title") or ""
+    return bool(GADGET.search(title)) and not NOT_PRODUCT.search(title)
 
 
-def prefer_gadget_reel(state, stories, last=3):
-    """Move a confirmed, strong phone/gadget story into the reel slot when story 1 is about an app, policy or company news.
-    Skips gadget stories about a company/product from the last few reels (vary_reel_topic's rule)."""
-    if not stories or is_gadget(stories[0]):
-        return stories
+def recent_reel_topics(state, last=3):
     reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
                    if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
-    for i, st in enumerate(stories[1:], 1):
-        if is_gadget(st) and not st.get("leak") and st.get("score", 0) >= MIN_SCORE and not (_topic_words(st.get("title")) & seen):
-            print(f"reel goes to a gadget story: {st.get('title')}")
-            return [st] + stories[:i] + stories[i + 1:]
-    return stories
+    return set().union(*[_topic_words(t) for _, t in reels]) if reels else set()
 
 
-def pick_second_reel(state, stories, last=3):
-    """Morning batch (REEL_RANKS): story 2 is a reel too. Put the best confirmed phone/gadget story there that is not about
-    the same company/product as story 1 or the last few reels; else the best confirmed story strong enough for a reel.
-    Returns (stories, True) when story 2 is to be a reel, (stories, False) when no story fits (story 2 stays an image post).
-    Leaks never take a reel slot (CLAUDE.md)."""
-    if len(stories) < 2:
-        return stories, False
-    reels = sorted((v.get("created", ""), v.get("title", "")) for v in state["drafts"].values()
-                   if v.get("kind") == "main" and v.get("status") in ("approved", "published"))[-last:]
-    seen = set().union(_topic_words(stories[0].get("title")), *[_topic_words(t) for _, t in reels])
-    ok = [(i, st) for i, st in enumerate(stories[1:], 1) if not st.get("leak") and st.get("score", 0) >= MIN_SCORE]
-    pick = (next((i for i, st in ok if is_gadget(st) and not (_topic_words(st.get("title")) & seen)), None)
-            or next((i for i, st in ok if not (_topic_words(st.get("title")) & seen)), None)
-            or next((i for i, _ in ok), None))
-    if pick is None:
-        return stories, False
-    print(f"second reel (12:30 PM): {stories[pick].get('title')}")
-    return stories[:1] + [stories[pick]] + stories[1:pick] + stories[pick + 1:], True
+def choose_reels(state, stories, count):
+    """(reel stories, the other stories in their old order). Phone and gadget stories come first: they reached about 95
+    accounts each in December 2026, other reels about 11. Phone leaks may be reels when labelled (Sagar, 2026-12-27; all
+    four leak reels reached 95+); a confirmed gadget still goes before a leaked one, and other leaks never become reels.
+    A company from the last few reels, or already picked, waits its turn unless nothing else is strong enough.
+    The second (12:30 PM) reel is made only when a phone or gadget story is left: other reels at midday reached 6 people
+    (Sagar, 2026-12-27)."""
+    left, reels, seen = list(stories), [], recent_reel_topics(state)
+    while left and len(reels) < count:
+        ok = [st for st in left if st.get("score", 0) >= MIN_SCORE and (not st.get("leak") or is_gadget(st))
+              and (not reels or is_phone(st.get("title")))]
+        if not ok:
+            if reels:
+                break
+            ok = [st for st in left if not st.get("leak")] or left  # a weak day still gets its main reel
+        pick = min(ok, key=lambda st: (bool(_topic_words(st.get("title")) & seen), not is_gadget(st), bool(st.get("leak")),
+                                       left.index(st)))
+        print(f"reel {len(reels) + 1}: {pick.get('title')}")
+        left.remove(pick)
+        reels.append(pick)
+        seen |= _topic_words(pick.get("title"))
+    return reels, left
 
 
 def new_batch(state, chat):
-    """Morning (6 AM) or evening (3 PM) run: top 4 -> #1 reel, #2-#4 image posts, each sent with its own buttons.
-    Image stories scoring under MIN_SCORE are dropped, so a slot stays empty rather than carrying a weak post.
+    """Morning (6 AM) or evening (3 PM) run: the best stories become the batch's reels, each sent with its own buttons
+    (plus image posts from the rest when common.IMAGE_POSTS is on).
     The evening run skips every story already drafted today (recent_titles), so it brings fresh news."""
     batch = batch_id()
     if not USE_CLAUDE:
@@ -635,19 +637,20 @@ def new_batch(state, chat):
             free_llm.collect_ai_news()
         except Exception as e:
             print(f"AI news log skipped: {e}")
-    stories = research_batch(recent_titles(state), BATCH_SIZE)
-    stories = vary_reel_topic(state, stories)
-    stories = prefer_gadget_reel(state, stories)
-    weak = [s for s in stories[1:] if s.get("score", 10) < MIN_SCORE]
-    stories = stories[:1] + [s for s in stories[1:] if s not in weak]  # quality over volume: skip weak image stories
+    stories = research_batch(recent_titles(state), BATCH_SIZE if IMAGE_POSTS else REEL_POOL, recent_covered(state))
+    picked, rest = choose_reels(state, stories, len(reel_ranks(batch)))
+    weak = [s for s in rest if s.get("score", 10) < MIN_SCORE]
+    rest = [s for s in rest if s not in weak]  # quality over volume: skip weak stories
     for s in weak:
         print(f"skipped weak story (score {s.get('score')}): {s.get('title')}")
-    reels = (1,)
-    if 2 in reel_ranks(batch):
-        stories, second = pick_second_reel(state, stories)
-        reels = (1, 2) if second else (1,)
+    reels = tuple(range(1, len(picked) + 1))
+    # Without image posts there is no second draft to turn into a reel when one is rejected, so the other stories' notes wait here
+    state["spares"] = {"batch": batch, "stories": [
+        {k: s.get(k) for k in ("title", "notes", "leak")} for s in rest if not s.get("leak") or is_gadget(s)][:3]}
+    save_state(state)
+    stories = picked + (rest if IMAGE_POSTS else [])
     roundup = None
-    if roundup_due(batch):
+    if IMAGE_POSTS and roundup_due(batch):
         try:
             import free_llm
             notes, links = free_llm.phone_roundup(datetime.datetime.now(IST).strftime("%d %B %Y"))
@@ -661,7 +664,7 @@ def new_batch(state, chat):
         try:  # the weekly AI India 2027 bulletin takes the last image slot, so the post count stays the same
             import free_llm
             ai, _ = free_llm.ai_bulletin(datetime.datetime.now(IST).strftime("%d %B %Y"))
-            if ai:
+            if ai and IMAGE_POSTS:
                 stories = stories[:max(1, BATCH_SIZE - 1 - (1 if roundup else 0))]
         except Exception as e:
             print(f"AI India 2027 bulletin skipped: {e}")
@@ -674,10 +677,11 @@ def new_batch(state, chat):
             if rank == 1:
                 raise
     if ai:
-        try:
-            ids.append(make_post(state, ai, "single", AI2027_CAROUSEL_RANK, batch, extra=AI2027_EXTRA, series="ai2027"))
-        except Exception as e:
-            print(f"AI India 2027 bulletin failed: {e}")
+        if IMAGE_POSTS:
+            try:
+                ids.append(make_post(state, ai, "single", AI2027_CAROUSEL_RANK, batch, extra=AI2027_EXTRA, series="ai2027"))
+            except Exception as e:
+                print(f"AI India 2027 bulletin failed: {e}")
         try:  # the same week's AI news as a reel at 5 PM (Sagar, 2026-12-11)
             ids.append(make_post(state, ai, "main", AI2027_REEL_RANK, batch, extra=AI2027_REEL_EXTRA, series="ai2027"))
             reels = tuple(reels) + (AI2027_REEL_RANK,)
@@ -698,13 +702,14 @@ def new_batch(state, chat):
         head = (f"{b['icon']} {b['name']} batch: {len(ids)} stories. Please approve by {fmt_slot(b['approve_by'])} IST; "
                 "approved posts go out at these times (IST):")
     lines = [head] + schedule_lines(batch, max([len(ids)] + [state["drafts"][i].get("rank", 0) for i in ids]), reels)
-    if weak:
+    if weak and IMAGE_POSTS:
         lines.append(f"Only {len(ids)} strong stories this time, so {len(weak)} image slot(s) stay empty.")
     if roundup_id:
         lines.append("📱 Sunday special: the last post is this week's new phones in India with prices. Check each price against the sources.")
     if ai:
-        lines.append("🤖 AI India 2027: this week's AI bulletin goes out as a carousel at 4 PM and as a reel at 5 PM.")
-    lines.append("If you reject a reel story (or it fails a check), the best image story becomes that reel.")
+        lines.append("🤖 AI India 2027: this week's AI bulletin goes out as a reel at 5 PM."
+                     + (" Its carousel goes out at 4 PM." if IMAGE_POSTS else ""))
+    lines.append("If you reject a reel story (or it fails a check), the next best story becomes that reel.")
     say(chat, "\n".join(lines))
     for draft_id in ids:
         send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
@@ -731,6 +736,22 @@ def promote(state, chat, spare_id, rank=1):
     draft_id = make_post(state, notes, "main", rank, info.get("batch") or batch_id(),
                          leak=info.get("leak", False))
     say(chat, f"🔁 Story {info.get('rank', 2)} (\"{info['title'][:80]}\") is now the reel. Here it is:")
+    send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
+    save_state(state)
+
+
+def promote_spare(state, chat, batch, rank=1):
+    """A reel was rejected or failed its checks: make the next story of that batch (kept by new_batch) into the reel."""
+    sp = state.get("spares") or {}
+    if sp.get("batch") != batch or not sp.get("stories"):
+        say(chat, "No other story left in this batch, so this reel slot stays empty."); return
+    i = next((n for n, s in enumerate(sp["stories"]) if rank != 2 or is_phone(s.get("title"))), None)
+    if i is None:
+        say(chat, "No other phone story left in this batch, so the 12:30 PM reel slot stays empty."); return
+    st = sp["stories"].pop(i)
+    save_state(state)  # used up first, so a story that fails is never tried twice
+    draft_id = make_post(state, st["notes"], "main", rank, batch, leak=st.get("leak", False))
+    say(chat, f"🔁 \"{st['title'][:80]}\" is now the reel. Here it is:")
     send_draft(chat, draft_id, os.path.join(ROOT, "drafts", draft_id), state["drafts"][draft_id])
     save_state(state)
 
@@ -768,6 +789,7 @@ def main():
     ap.add_argument("--if-missing", action="store_true",
                     help="with --batch: do nothing if this morning's/evening's batch was already made (GitHub's schedule can run late or twice)")
     ap.add_argument("--promote", metavar="DRAFT_ID")
+    ap.add_argument("--promote-spare", metavar="BATCH", help="make the batch's next spare story into a reel")
     ap.add_argument("--rank", type=int, default=1, help="with --promote: the reel slot (rank) it takes over")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
     ap.add_argument("--recap", action="store_true", help="Sunday: the weekly recap reel of the week's posted stories")
@@ -781,6 +803,8 @@ def main():
             edit_draft(state, chat, *a.edit)
         elif a.promote:
             promote(state, chat, a.promote, a.rank)
+        elif a.promote_spare:
+            promote_spare(state, chat, a.promote_spare, a.rank)
         elif a.recap:
             new_recap(state, chat)
         elif a.batch:

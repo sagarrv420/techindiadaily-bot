@@ -26,7 +26,7 @@ import datetime, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, IST, BATCHES, MIN_GAP_MIN, POST_HOURS, fmt_slot, slot_at, slot_hhmm, period_of, load_state, save_state,
                     owner, tg, say, run, batch_id, has_batch, batch_scheduled, auto_mode, RECAP_DAY, RECAP_MAKE_FROM,
-                    RECAP_SLOT)
+                    RECAP_SLOT, for_youtube, is_phone)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
 import youtube  # noqa: E402  (YouTube Shorts upload, pipeline/youtube.py)
 
@@ -71,8 +71,17 @@ def approve(state, chat, draft_id, auto=False):
 AUTO_MAX_AGE_H = 12  # only drafts made in the last 12 h are auto-approved; older leftovers wait for a tap
 
 
+def _stem(w):
+    """bans, banned, banning -> ban, so a reworded headline still matches (Meta glasses ran on 25 and 27 Dec 2026)."""
+    for end in ("ned", "ning", "ing", "ed", "es", "s"):
+        if w.endswith(end) and len(w) - len(end) >= 3:
+            return w[:-len(end)]
+    return w
+
+
 def _words(t):
-    return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3 or w.isdigit()}
+    return {_stem(w) for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if (len(w) > 3 and w not in ("over", "with", "from", "after", "into"))
+            or w.isdigit()}
 
 
 def _similar(a, b):
@@ -181,6 +190,9 @@ def auto_approve(state, chat):
                 drop(state, spare, "promoted")
                 say(chat, f"🤖 Not posting {k}: {why}. Story {state['drafts'][spare].get('rank', 2)} becomes the reel instead.")
                 make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
+            elif has_spare(state, info.get("batch"), info.get("rank") or 1):
+                say(chat, f"🤖 Not posting {k}: {why}. The next story becomes the reel instead.")
+                make_draft(["--promote-spare", info["batch"], "--rank", str(info.get("rank") or 1)])
             else:
                 say(chat, f"🤖 Not posting {k}: {why}. No other story left in this batch, so this reel slot stays empty.")
         else:
@@ -222,6 +234,13 @@ def spare_story(state, batch):
     return min(c)[2] if c else None
 
 
+def has_spare(state, batch, rank=1):
+    """A story of this batch is left for the reel slot. The 12:30 PM reel (rank 2) is phone stories only."""
+    sp = state.get("spares") or {}
+    return bool(batch and sp.get("batch") == batch
+                and any(rank != 2 or is_phone(s.get("title")) for s in sp.get("stories") or []))
+
+
 AUTO_STORY = False  # True = every published reel is also posted to the Story (Sagar switched this off, 2026-12-04)
 AUTO_FACEBOOK = False  # True = every Instagram post also goes to the Facebook Page right after (Sagar: Instagram only for now, 2026-12-04)
 YOUTUBE_KIT = True  # after a reel goes live, send the video + a ready title/description to Telegram for YouTube Shorts (growth plan, 2026-12-05)
@@ -229,7 +248,7 @@ YOUTUBE_KIT = True  # after a reel goes live, send the video + a ready title/des
 
 
 def youtube_kit(chat, draft_id):
-    """YouTube shares ad money with creators in India and Instagram doesn't, so every reel also goes to YouTube Shorts.
+    """YouTube shares ad money with creators in India and Instagram doesn't, so phone and gadget reels also go to YouTube Shorts.
     Before YouTube is connected (or if an upload fails), this sends Sagar the file and the words to copy so he can
     upload from his phone. A failure here never touches the Instagram post."""
     d = os.path.join(ROOT, "drafts", draft_id)
@@ -428,7 +447,9 @@ def publish_item(state, chat, item):
             info["status"] = "published"
         say(chat, f"🎉 Live on Instagram ({what}): {m.group(1)}")
         save_state(state)
-        if what == "reel" and youtube.connected():
+        if what == "reel" and not for_youtube(info):
+            print(f"{draft_id}: not a phone story, stays off YouTube", flush=True)
+        elif what == "reel" and youtube.connected():
             youtube_upload(chat, draft_id)
         elif what == "reel" and YOUTUBE_KIT:
             youtube_kit(chat, draft_id)
@@ -623,13 +644,16 @@ def main():
                 drop(state, spare, "promoted")
                 say(chat, "❌ Rejected. Making the next story into the reel, give me a few minutes...")
                 make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
+            elif not info.get("series") and has_spare(state, info.get("batch"), info.get("rank") or 1):
+                say(chat, "❌ Rejected. Making the next story into the reel, give me a few minutes...")
+                make_draft(["--promote-spare", info["batch"], "--rank", str(info.get("rank") or 1)])
             else:
                 say(chat, "❌ Rejected. No other story left in this batch; send /draft for a fresh one.")
         elif act == "skip":
             drop(state, arg, "skipped")
             say(chat, f"⏭ Skipped {arg}.")
         elif act == "batch":
-            say(chat, "🛠 Making a new batch of 4 stories, this takes 10-20 minutes...")
+            say(chat, "🛠 Making a new batch, this takes 10-20 minutes...")
             make_draft(["--batch"])
         elif act == "new":
             say(chat, "🛠 Making a new reel draft, give me a few minutes...")
