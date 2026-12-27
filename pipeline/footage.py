@@ -16,24 +16,23 @@ W, H = 1080, 1920
 MAX_THUMBS = 40
 NAVY, SAFFRON, WHITE, GREEN = (11, 17, 32), (255, 153, 51), (255, 255, 255), (46, 184, 32)
 
-PICK_SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {
-    "line": {"type": "integer"}, "picture": {"type": "integer", "description": "picture number, or -1 for none"},
-    "shows": {"type": "string", "description": "what the chosen picture shows, a few words"}},
-    "required": ["line", "picture", "shows"]}}}, "required": ["picks"]}
+RATE_SCHEMA = {"type": "object", "properties": {"pictures": {"type": "array", "items": {"type": "object", "properties": {
+    "picture": {"type": "integer"},
+    "shows": {"type": "string", "description": "what is really in the picture, a few words"},
+    "subject": {"type": "integer", "description": "0-3: how clearly it shows the story's subject"},
+    "lines": {"type": "array", "items": {"type": "integer"}, "description": "lines whose own words this picture illustrates"}},
+    "required": ["picture", "shows", "subject", "lines"]}}}, "required": ["pictures"]}
 
-RULES = """You choose the pictures for a short tech-news video. Each spoken line needs one picture that a viewer would
-instantly connect with THIS story. Be strict: a wrong picture makes people scroll away, and lines without a picture get a
-clean graphic instead, so answering -1 is fine.
-Reject a picture (-1) when it:
-- shows something unrelated to the line and the story (food, drinks, clothes, scenery, crafts, random portraits), even if one word matches
-- shows a different brand or product than the story's (a visible Samsung in an iPhone story); a generic unbranded device is fine
-- shows a green screen or green background, a blank placeholder screen, another app's buttons (YouTube like or subscribe), or an obviously old device in a story about a new one
-- is mainly about people, with the subject small or hard to see; a factory or office only fits if the story's product is visible in it
-- has its subject cut off or too blurred to recognise
-A picture that clearly shows the story's subject (a modern phone in a phone story, someone paying in a payments story) fits ANY
-line of that story, so use as many of these as you can and keep -1 for when no such picture is left.
-Use each picture for at most one line; prefer different-looking pictures. The first line matters most: give it the picture where the story's subject is largest and clearest (the device itself,
-close up, for a device story)."""
+RULES = """You check stock pictures for a short tech-news video. Viewers scroll away when a picture has nothing to do with the story.
+Rate EVERY picture. First say what is really in it, then:
+subject (0-3) = how clearly it shows the story's subject (a phone in a phone story, someone paying in a payments story, a gavel or
+court in a court story): 3 = the subject is large, sharp and obvious; 2 = clearly there, but shared with a person or scene;
+1 = small, blurred or only loosely related; 0 = unrelated.
+lines = the lines whose own words the picture illustrates directly. Usually none.
+Always give subject 0 and no lines to a picture that shows food, drinks, clothes, crafts or scenery that isn't the story; a brand
+other than the story's (a visible Samsung in an iPhone story; an unbranded device is fine); a green screen or green background;
+an empty placeholder screen; YouTube like or subscribe buttons; an obviously old device in a story about a new one; or a factory
+or office where the story's product can't be seen."""
 
 
 # Specific searches often have no match on a free library, so the pool also gets a few broad ones for the story's subject.
@@ -72,7 +71,7 @@ def _thumb(url):
 def _gemini(prompt, images):
     sys.path.append(os.path.join(HERE, "..", "bot"))
     import free_llm
-    return free_llm.gemini(prompt, schema=PICK_SCHEMA, temperature=0.1, images=images)
+    return free_llm.gemini(prompt, schema=RATE_SCHEMA, temperature=0.1, images=images)
 
 
 def pool(scenes, used, story=""):
@@ -91,6 +90,28 @@ def pool(scenes, used, story=""):
     return out[:MAX_THUMBS]
 
 
+def assign(ratings, count):
+    """{line: picture}: the clearest subject opens the reel, then each line gets a picture of its own words, then any
+    remaining clear picture of the subject. The rest stay without one."""
+    left = {r["picture"]: r for r in ratings if r["subject"] >= 2 or r["lines"]}
+    picks = {}
+
+    def give(line, fits):
+        best = max((n for n in left if fits(left[n])), key=lambda n: (left[n]["subject"], -n), default=None)
+        if best is not None:
+            picks[line] = best
+            del left[best]
+
+    give(0, lambda r: r["subject"] >= 2)
+    for i in range(count):
+        if i not in picks:
+            give(i, lambda r: i in r["lines"])
+    for i in range(count):
+        if i not in picks:
+            give(i, lambda r: r["subject"] >= 2)
+    return picks
+
+
 def choose(scenes, story, used=(), ask=_gemini, thumb=_thumb):
     """{scene index: candidate}. Lines without a fitting picture are left out. If Gemini can't look, only candidates whose
     tags carry every word of the search are used."""
@@ -104,19 +125,18 @@ def choose(scenes, story, used=(), ask=_gemini, thumb=_thumb):
                 images.append(thumb(c["thumb"]))
                 shown.append(c)
             except Exception as e:
-                print(f"  thumbnail skipped ({c['id']}): {e}")
+                print(f"  thumbnail skipped ({c['id']}): {type(e).__name__}")
         if not shown:
             raise RuntimeError("no thumbnails")
         lines = "\n".join(f"{i}. {s['line']}" for i, s in enumerate(scenes))
         prompt = (f"{RULES}\n\nStory: {story}\n\nLines:\n{lines}\n\n{len(shown)} pictures follow, numbered 0 to {len(shown) - 1} "
-                  "in order. Return one pick for every line.")
-        picks, taken = {}, set()
-        for p in json.loads(ask(prompt, images))["picks"]:
-            i, n = p["line"], p["picture"]
-            if 0 <= i < len(scenes) and i not in picks and 0 <= n < len(shown) and n not in taken:
-                picks[i] = shown[n]
-                taken.add(n)
-                print(f"  line {i}: {shown[n]['id']} ({p.get('shows', '')[:60]})")
+                  "in order.")
+        ratings = {r["picture"]: r for r in json.loads(ask(prompt, images))["pictures"] if 0 <= r["picture"] < len(shown)}
+        for n, r in sorted(ratings.items()):
+            print(f"  picture {n}: {r['shows'][:50]} | subject {r['subject']} | lines {r['lines']}")
+        picks = {i: shown[n] for i, n in assign(list(ratings.values()), len(scenes)).items()}
+        for i, c in sorted(picks.items()):
+            print(f"  line {i}: {c['id']}")
         return picks
     except Exception as e:
         print(f"  picture check unavailable, using exact tag matches only: {str(e)[:200]}")

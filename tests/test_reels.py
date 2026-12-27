@@ -71,10 +71,12 @@ class Footage(unittest.TestCase):
         with mock.patch.object(footage, "pool", return_value=self.cands):
             return {i: c["id"] for i, c in footage.choose(self.scenes, "s", ask=ask, thumb=lambda u: "x").items()}
 
-    def test_no_match_and_double_use_are_left_out(self):
-        self.assertEqual(self.choose(lambda p, i: json.dumps({"picks": [
-            {"line": 0, "picture": 1, "shows": ""}, {"line": 1, "picture": 1, "shows": ""}]})), {0: "2"})
-        self.assertEqual(self.choose(lambda p, i: json.dumps({"picks": [{"line": 0, "picture": -1, "shows": ""}]})), {})
+    def test_ratings_decide(self):
+        rate = lambda *r: lambda p, i: json.dumps({"pictures": [
+            {"picture": n, "shows": "", "subject": s, "lines": l} for n, s, l in r]})
+        self.assertEqual(self.choose(rate((0, 0, []), (1, 3, []))), {0: "2"})          # milk is never used
+        self.assertEqual(self.choose(rate((0, 2, []), (1, 3, []))), {0: "2", 1: "1"})  # clearest first, the other fills in
+        self.assertEqual(self.choose(rate((0, 1, [1]), (1, 1, []))), {1: "1"})         # fits one line's own words only
 
     def test_without_gemini_only_exact_tags(self):
         def busy(p, i):
