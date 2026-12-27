@@ -405,9 +405,12 @@ This reel is a SHORT one: 15-20 seconds. These rules replace the reel length, li
   to a friend; leave the rest for the caption.
   1. kicker HOOK: says reel_hook out loud, with the same number, ₹ price or date.
   2-3. kicker = what they explain: the two facts that matter most, one per line.
-  4. kicker FOR INDIA: what it means for people in India, from the notes ("India price: not announced yet" if that's all there is).
+  4. kicker FOR INDIA: what changes, or stays the same, for ordinary people in India, from the notes ("Paying by UPI stays free for
+     you"). Only a story about a product on sale talks about its India price or launch date.
   5. kicker SEND THIS: starts "Send this to" and names who needs this news, in under 11 words ("Send this to someone who pays with
      UPI daily."). fact = the same in 3-6 words ("Send to a UPI user"). No follow line and no question.
+- Everyday words a school student knows; say what a term means instead of using it ("the fee shops pay on UPI", never "the MDR
+  framework").
 - card and card_source = "" on every line except card_source on line 2 (the publication). hook_options = [].
 """
 
