@@ -1,0 +1,34 @@
+name: Post one ready-made video on Instagram (manual, posts LIVE)
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Folder under drafts/ holding reel.mp4 and caption.txt"
+        type: string
+        required: true
+      container:
+        description: "Only after a PENDING_CONTAINER answer: the id it gave, so the video isn't uploaded twice"
+        type: string
+        default: ""
+concurrency: { group: bot, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Post the video
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NAME: ${{ inputs.name }}
+          CONTAINER: ${{ inputs.container }}
+        run: |
+          git pull -q --rebase || true   # a run that waited in the queue may have an old posted.log
+          python bot/post_video.py "$NAME" --container "$CONTAINER"
+      - name: Save state
+        if: always()
+        run: bash bot/commit.sh "post video"
