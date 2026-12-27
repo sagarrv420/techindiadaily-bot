@@ -9,6 +9,7 @@ on:
     inputs:
       draft: { description: "draft folder with notes.md, or recap for the weekly recap reel", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
       template: { description: "reel look: classic or bold", required: false, default: "bold" }
+      short: { description: "true = the short 15-20 s format", required: false, default: "false" }
 jobs:
   reel:
     runs-on: ubuntu-latest
@@ -64,6 +65,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           IMAGE_PROVIDER: pollinations
+          SHORT: ${{ inputs.short || 'false' }}
           DRAFT: ${{ inputs.draft || '2026-12-26-am-1-iphone-20-pro-quad-curved-leak' }}
         run: |
           python - <<'PY'
@@ -81,7 +83,11 @@ jobs:
               post = draft.write(notes, draft.RECAP_EXTRA)
           else:
               notes = open(os.path.join(src, "notes.md")).read()
-              post = draft.write(notes)
+              short = os.environ["SHORT"] == "true"
+              post = draft.write(notes, draft.SHORT_EXTRA if short else "")
+              if short:
+                  post["hook_options"] = []
+              draft.mark_short(d, short)
               if notes.startswith("LEAK:"):  # same flag draft.label_leak sets, so the preview shows the LEAKED label
                   json.dump({"slides": [{"leak": True}]}, open(os.path.join(d, "spec.json"), "w"))
           json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)

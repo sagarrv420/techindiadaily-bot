@@ -129,6 +129,35 @@ class Captions(unittest.TestCase):
         self.assertLess(make_story.cap_size("BEZEL-FREE QUAD-CURVED DISPLAY"), 88)
 
 
+class ShortReel(unittest.TestCase):
+    def test_only_the_midday_reel_is_short(self):
+        self.assertTrue(draft.is_short("2026-12-28-am", 2))
+        for batch, rank, kind, series in (("2026-12-28-am", 1, "main", None), ("2026-12-28-pm", 1, "main", None),
+                                          ("2026-12-28-am", 2, "single", None), ("2027-01-02-am", 4, "main", "ai2027")):
+            self.assertFalse(draft.is_short(batch, rank, kind, series), (batch, rank, kind))
+
+    def test_make_post_marks_it(self):
+        post = {"slug": "x", "title": "X", "reel_hook": "UPI fee deferred", "hook_options": ["Other hook"]}
+        with tempfile.TemporaryDirectory() as root, mock.patch.multiple(
+                draft, ROOT=root, write=mock.DEFAULT, save=mock.DEFAULT, write_hook=mock.DEFAULT, render=mock.DEFAULT,
+                save_state=mock.DEFAULT) as m:
+            m["write"].side_effect = lambda *a, **k: dict(post)
+            m["save"].side_effect = lambda p, d: os.makedirs(d)
+            state = {"drafts": {}}
+            short, long = draft.make_post(state, "n", "main", 2, "2026-12-28-am"), draft.make_post(state, "n", "main", 1, "2026-12-28-am")
+            self.assertTrue(make_story.is_short(os.path.join(root, "drafts", short)))
+            self.assertFalse(make_story.is_short(os.path.join(root, "drafts", long)))
+            self.assertIn("SHORT one", m["write"].call_args_list[0].args[1])
+            self.assertNotIn("SHORT one", m["write"].call_args_list[1].args[1])
+        self.assertTrue(state["drafts"][short]["short"])
+
+    def test_ends_with_a_share(self):
+        scenes = [{"line": "UPI fee is on hold."}]
+        make_story.ensure_send_line(scenes)
+        make_story.ensure_send_line(scenes)
+        self.assertEqual([s["line"] for s in scenes], ["UPI fee is on hold.", make_story.SEND_LINE])
+
+
 class BoldLook(unittest.TestCase):
     def test_headline_fits_and_keeps_every_word(self):
         for title in ("₹22,495 crore lost to cyber fraud", "UPI fee deferred", "$6.3 billion crypto withdrawals paused",
