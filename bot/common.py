@@ -167,13 +167,15 @@ TOPICS = [
     ("money and scams", re.compile(r"\b(upi|rbi|npci|banks?|banking|payments?|paytm|phonepe|bharatpe|cred|frauds?|scams?|"
                                    r"fraudsters|aadhaar)\b", re.I)),
     ("space", re.compile(r"\b(isro|nasa|spacex|starlink|satellites?|rockets?|gaganyaan|chandrayaan|moon|mars|orbit)\b", re.I)),
-    ("cars", re.compile(r"\b(evs?|tesla|cybercab|robotaxi|electric (car|scooter|bike|vehicle)s?|ola electric|ather)\b", re.I)),
+    ("cars and robots", re.compile(r"\b(evs?|tesla|cybercab|robotaxi|electric (car|scooter|bike|vehicle)s?|ola electric|ather|robots?|humanoids?)\b", re.I)),
     ("phones and gadgets", re.compile(
         r"\b(phones?|smartphones?|iphones?|galaxy|pixel|oneplus|redmi|xiaomi|oppo|vivo|iqoo|realme|poco|motorola|"
         r"nothing (phone|ear)|lava|cmf|infinix|tecno|razr|reno|honor|huawei|foldables?|tablets?|ipads?|macbooks?|laptops?|"
         r"chromebooks?|smartwatch(es)?|galaxy watch|apple watch|pixel watch|earbuds|airpods|headphones|smart ?tvs?|"
         r"playstation|ps5|ps6|xbox)\b", re.I)),
     ("AI", re.compile(r"\b(ai|openai|chatgpt|gpt|claude|anthropic|gemini|deepmind|deepseek|copilot|llms?|agents?)\b", re.I)),
+    ("apps", re.compile(r"\b(whatsapp|instagram|facebook|youtube|telegram|snapchat|messaging|browsers?|chrome|google (maps|search)|apps?)\b",
+                        re.I)),
 ]
 
 

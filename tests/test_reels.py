@@ -157,8 +157,9 @@ class Topics(unittest.TestCase):
     def test_topic(self):
         for title, want in (("Lava Shark 3 5G Launched in India", "phones and gadgets"), ("OpenAI launches GPT-6", "AI"),
                             ("NPCI Indefinitely Defers UPI MDR Framework", "money and scams"), ("ISRO tests Gaganyaan capsule", "space"),
-                            ("Tesla Delivers First Steering-Wheel-Less Cybercab", "cars"),
-                            ("Dutch Court Bans Meta Smart Glasses", "rules and business"), ("Nothing changes for WhatsApp users", None)):
+                            ("Tesla Delivers First Steering-Wheel-Less Cybercab", "cars and robots"),
+                            ("Dutch Court Bans Meta Smart Glasses", "rules and business"), ("WhatsApp adds usernames", "apps"),
+                            ("Nothing changes for users", None)):
             self.assertEqual(common.topic(title), want, title)
 
     def test_youtube_gets_all_news_but_not_the_recap(self):

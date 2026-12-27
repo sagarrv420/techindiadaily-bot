@@ -224,8 +224,8 @@ global tech news for Indian readers (India price in rupees, India launch date, w
 The page is new and grows when readers forward posts to friends, so favour stories people send on: warnings about scams
 and security risks, money savers (price cuts, deals, buy or wait), free tools Indians can use today, and rule changes in daily life
 (UPI, SIM, telecom, government apps). Big launches with the India price still count.
-Cover all of tech, not one corner of it: phones and gadgets, AI, apps, payments and scams, space, electric cars, startups and
-government tech rules. When the headlines allow it, no more than 4 of the 10 stories may be about phones.
+Cover all of tech, not one corner of it: AI and jobs, phones and gadgets, apps and the internet (outages too), UPI, scams and data
+leaks, space and science, electric cars and robots, Indian startups and big companies, and government tech rules. When the headlines allow it, no more than 4 of the 10 stories may be about phones.
 From the headlines below, find the 10 most interesting DIFFERENT stories. For each, list every other headline about the same story in "also",
 and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip stories that repeat these already-covered ones:
 {avoid or '(none yet)'}
