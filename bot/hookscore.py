@@ -102,7 +102,7 @@ def score(hook):
 
 def pick(options):
     """Best hook among non-empty options: (hook, score, ranked list of (score, hook)).
-    Statements come before questions. Ties keep the earlier option, so the writer's own reel_hook (listed first) wins a tie."""
+    Statements come before questions. On a tie a ₹ price wins, then the earlier option, so the writer's own reel_hook (listed first) wins a tie."""
     seen, ranked = set(), []
     for i, h in enumerate(options):
         h = " ".join((h or "").split())
@@ -111,7 +111,7 @@ def pick(options):
             ranked.append((score(h)[0], -i, h))
     if not ranked:
         return "", 0.0, []
-    ranked.sort(key=lambda r: ("?" not in r[2], r[0], r[1]), reverse=True)
+    ranked.sort(key=lambda r: ("?" not in r[2], r[0], "₹" in r[2], r[1]), reverse=True)
     best = ranked[0]
     return best[2], best[0], [(s, h) for s, _, h in ranked]
 

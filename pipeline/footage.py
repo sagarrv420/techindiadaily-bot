@@ -109,6 +109,12 @@ def assign(ratings, count):
     for i in range(count):
         if i not in picks:
             give(i, lambda r: r["subject"] >= 2)
+    # Gemini is stricter on some days (one phone reel got a single clear picture, 27 Dec), and a reel of one repeated graphic
+    # is dull: pictures with the subject small in them fill in until half the lines have footage.
+    left = {r["picture"]: r for r in ratings if r["subject"] == 1 and r["picture"] not in picks.values()}
+    for i in sorted(range(count), key=lambda i: (i % 2, i)):
+        if picks and i not in picks and len(picks) < (count + 1) // 2:
+            give(i, lambda r: True)
     return picks
 
 

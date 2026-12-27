@@ -78,6 +78,11 @@ class Footage(unittest.TestCase):
         self.assertEqual(self.choose(rate((0, 2, []), (1, 3, []))), {0: "2", 1: "1"})  # clearest first, the other fills in
         self.assertEqual(self.choose(rate((0, 1, [1]), (1, 1, []))), {1: "1"})         # fits one line's own words only
 
+    def test_small_pictures_fill_at_most_half(self):
+        r = [{"picture": n, "subject": 2 if n == 0 else 1, "lines": []} for n in range(9)] + [{"picture": 9, "subject": 0, "lines": []}]
+        self.assertEqual(sorted(footage.assign(r, 7)), [0, 2, 4, 6])
+        self.assertEqual(footage.assign(r[1:], 7), {})  # nothing clear at all: graphics only
+
     def test_without_gemini_only_exact_tags(self):
         def busy(p, i):
             raise RuntimeError("busy")
@@ -132,6 +137,8 @@ class Hooks(unittest.TestCase):
     def test_statement_beats_question(self):
         self.assertEqual(hookscore.pick(["Reno 17 tipped at ₹50,000+?", "Reno 17 may cost over ₹50,000"])[0],
                          "Reno 17 may cost over ₹50,000")
+        self.assertEqual(hookscore.pick(["Oppo Reno 17 teased for India launch", "₹70,000 expected price for Oppo Reno 17"])[0],
+                         "₹70,000 expected price for Oppo Reno 17")
         self.assertEqual(hookscore.pick(["Is UPI free?", ""])[0], "Is UPI free?")  # better than no hook
 
 
