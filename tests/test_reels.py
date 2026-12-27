@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import common, draft, footage, free_llm, hookscore, make_story, poll, stock, youtube  # noqa: E402
+import common, draft, footage, free_llm, hookscore, make_story, poll, post_video, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -253,6 +253,31 @@ class YouTubeTitle(unittest.TestCase):
         t = self.title(long)
         self.assertLessEqual(len(t), 70)
         self.assertTrue(long.startswith(t + " "), t)
+
+
+class PostVideo(unittest.TestCase):
+    def test_only_a_complete_draft_folder_can_be_posted(self):
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, "drafts", "x")
+            os.makedirs(d)
+            self.assertIn("reel.mp4", post_video.problem("x", root))
+            for f in ("reel.mp4", "caption.txt"):
+                open(os.path.join(d, f), "w").write("a")
+            self.assertIsNone(post_video.problem("x", root))
+            for bad in ("", "..", "../x", "x/y"):
+                self.assertIsNotNone(post_video.problem(bad, root))
+
+    def test_a_failed_post_does_not_count_as_the_last_post(self):
+        for code, saves in ((1, 0), (3, 0), (0, 1)):
+            r = mock.Mock(returncode=code, stdout="", stderr="")
+            with mock.patch.object(sys, "argv", ["x", "v"]), mock.patch.object(post_video, "problem", return_value=None), \
+                 mock.patch.object(post_video, "run", return_value=r), mock.patch.object(post_video, "load_state", return_value={}), \
+                 mock.patch.object(post_video, "save_state") as save:
+                try:
+                    post_video.main()
+                except SystemExit as e:
+                    self.assertEqual(e.code, code)
+                self.assertEqual(save.call_count, saves)
 
 
 if __name__ == "__main__":

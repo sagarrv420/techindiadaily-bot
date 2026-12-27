@@ -55,6 +55,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "ðŸ
 | `insights.yml` | "Instagram numbers (read-only)": per-post reach/views/likes/shares/saves/follows/watch time + account totals. Also runs on `claude/**` pushes touching those files |
 | `manual-kit.yml` | Input `draft`: send that reel to Telegram for posting by hand |
 | `delete-post.yml` | No inputs: print the token's permissions. `media_id` + `shortcode`: delete that post (shortcode must match) |
+| `post-video.yml` | **Posts LIVE.** Input `name`: a `drafts/` folder with a ready `reel.mp4` + `caption.txt` made outside the news pipeline (`bot/post_video.py`). Only for a video Sagar asked to post; main only; keeps the 45-min gap for the next reel |
 | `youtube-connect.yml` | (Re)connect YouTube / upload recent reels |
 | `youtube-branding.yml` | Channel banner and keywords |
 
