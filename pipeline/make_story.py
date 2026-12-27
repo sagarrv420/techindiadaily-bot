@@ -298,7 +298,7 @@ def gradient(path):
     the pictures keep their natural colours."""
     a = "255*max(0.72*pow(max(0,1-Y/900),1.3),0.75*pow(max(0,(Y-1050)/870),1.5))"
     if TEMPLATE == "bold":  # light shade behind the logo, a strong one behind the headline and captions
-        a = "255*max(0.45*max(0,1-Y/300),0.88*min(1,max(0,(Y-700)/650)))"
+        a = "255*max(0.45*max(0,1-Y/300),0.8*min(1,max(0,(Y-700)/600)))"
     ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=black:s={W}x{H}", "-vf",
            f"format=rgba,geq=r=0:g=0:b=0:a='{a}'", "-frames:v", "1", path])
 
@@ -321,6 +321,18 @@ def say_hook_first(scenes, hook):
     if words and len(words & first) >= 0.6 * len(words):
         return
     scenes.insert(0, dict(scenes[0], line=spoken(hook), card="", card_source=""))
+
+
+def hold(picked, count):
+    """{line without a picture: line whose picture it borrows}. A neighbour's shot stays on (each at most once more), because
+    a full-screen look with a plain graphic behind the headline reads as an empty screen (test reels, 27 Dec 2026)."""
+    out = {}
+    for i in range(count):
+        if i not in picked:
+            near = next((j for j in (i - 1, i + 1, i - 2, i + 2) if j in picked and j not in out.values()), None)
+            if near is not None:
+                out[i] = near
+    return out
 
 
 def is_leak(d):
@@ -368,7 +380,10 @@ def main():
     fix_generic_searches(scenes)
     title = hook or scenes[0]["line"]
     picks = footage.choose(scenes, title + ". " + " ".join(s["line"] for s in scenes))
+    held = hold(picks, len(scenes)) if TEMPLATE == "bold" else {}
     for i, s in enumerate(scenes):
+        if i in held:
+            continue
         c = picks.get(i)
         out = os.path.join(work, f"v{i}.mp4" if c and c["kind"] == "video" else f"i{i}.jpg")
         if c and stock.fetch(c, out):
@@ -378,6 +393,9 @@ def main():
         else:
             footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i)
         s["img"], s["stock"] = out, True
+    for i, j in held.items():
+        scenes[i].update({k: scenes[j][k] for k in ("img", "clip", "stock") if k in scenes[j]})
+        scenes[i]["skip"] = scenes[j]["dur"] if j < i else 0  # a clip carries on where it stopped
     print(f"pictures: {len(picks)} of {len(scenes)} lines have matched footage, the rest use a graphic")
 
     # 3. one clip per line (each XF longer for the crossfade), natural colours, slow zoom on stills
@@ -390,6 +408,7 @@ def main():
         out = os.path.join(work, f"s{i}.mp4")
         if s.get("clip"):
             ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", s["clip"], "-an", "-vf",
+                   (f"trim=start={s['skip']},setpts=PTS-STARTPTS," if s.get("skip") else "") +
                    f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},"
                    "eq=contrast=1.04:saturation=1.08,format=yuv420p", "-frames:v", str(frames),
                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
@@ -459,7 +478,7 @@ def main():
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", os.path.join(d, "reel.mp4")]
     ms.sh(cmd)
-    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice")} for s in scenes],
+    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice", "skip")} for s in scenes],
               open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
     print(f"story: {os.path.join(d, 'reel.mp4')} {total:.1f}s, {len(chapters)} chapters, {len(scenes)} lines")
 

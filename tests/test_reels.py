@@ -138,6 +138,11 @@ class BoldLook(unittest.TestCase):
             font = make_story.ImageFont.truetype(os.path.join(make_story.FONTS, "Anton-Regular.ttf"), size)
             self.assertLessEqual(max(font.getlength(x) for x in lines), make_story.BOLD_ROOM - 40, title)
 
+    def test_empty_line_keeps_a_neighbours_shot(self):
+        self.assertEqual(make_story.hold({0: 1, 2: 1, 4: 1, 6: 1}, 7), {1: 0, 3: 2, 5: 4})
+        self.assertEqual(make_story.hold({1: 1}, 4), {0: 1})  # one picture is never stretched over the whole reel
+        self.assertEqual(make_story.hold({}, 3), {})
+
     def test_leak_label_stays_on(self):
         scene = {"line": "Vivo V80 leaked online", "kicker": "HOOK", "fact": "Vivo V80 leaked", "dur": 3.0}
         with mock.patch.object(make_story, "TEMPLATE", "bold"), tempfile.TemporaryDirectory() as d:
