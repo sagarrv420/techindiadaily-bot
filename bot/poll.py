@@ -526,7 +526,21 @@ def webhook_warning(state):
         save_state(state)
 
 
+def clear_webhook():
+    """poll.py --clear-webhook (manual run only): remove another app's webhook so commands reach this bot again. Old
+    messages waiting in Telegram are dropped, so a stale /postnow can't fire. The other app sets its webhook again if
+    its Telegram trigger is still on, so give it its own bot first (Hunter asked for the fix, 2026-12-26)."""
+    me = tg("getMe") or {}
+    print(f"Telegram bot in use: @{me.get('username', '?')}", flush=True)
+    tg("deleteWebhook", {"drop_pending_updates": True})
+    info = tg("getWebhookInfo")
+    ok = info is not None and not info.get("url")
+    print("Webhook cleared: commands reach this bot again" if ok else "Webhook is STILL set", flush=True)
+
+
 def main():
+    if "--clear-webhook" in sys.argv:
+        clear_webhook()
     state = load_state()
     updates = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": 0,
                                 "allowed_updates": ["message", "callback_query"]})

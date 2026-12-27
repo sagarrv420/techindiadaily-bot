@@ -12,6 +12,10 @@ on:
         description: "Send the weekly numbers report to Telegram now"
         type: boolean
         default: false
+      clear_webhook:
+        description: "Disconnect another app from this Telegram bot so /pause and the buttons work again"
+        type: boolean
+        default: false
       video_url:
         description: "Public copy of one draft's reel.mp4 for Instagram to fetch (the URL must contain the draft folder name)"
         type: string
@@ -48,7 +52,7 @@ jobs:
           REEL_VIDEO_URL: ${{ inputs.video_url }}
         run: |
           git pull -q --rebase || true   # a run that waited in the queue may have an old state.json
-          python bot/poll.py ${{ inputs.now && '--now' || '' }} ${{ inputs.weekly && '--weekly' || '' }}
+          python bot/poll.py ${{ inputs.now && '--now' || '' }} ${{ inputs.weekly && '--weekly' || '' }} ${{ inputs.clear_webhook && '--clear-webhook' || '' }}
       - name: Facebook permission check (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.fbtest != '' }}
         env:
