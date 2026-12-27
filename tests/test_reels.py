@@ -214,11 +214,20 @@ class Topics(unittest.TestCase):
                             ("Nothing changes for users", None)):
             self.assertEqual(common.topic(title), want, title)
 
-    def test_youtube_gets_all_news_but_not_the_recap(self):
-        for t in ("UPI fee deferred", "OpenAI launches GPT-6", "Vivo V80 launched"):
-            self.assertTrue(common.for_youtube({"title": t, "kind": "main"}), t)
-        self.assertTrue(common.for_youtube({"title": "This week in AI", "kind": "main", "series": "ai2027"}))
-        self.assertFalse(common.for_youtube({"title": "Weekly Recap", "kind": "recap"}))
+    def test_instagram_reels_stay_off_youtube(self):
+        for info in ({"title": "Vivo V80 launched", "kind": "main"}, {"kind": "main", "series": "ai2027"}, {"kind": "recap"}, {}):
+            self.assertFalse(common.for_youtube(info), info)
+        with mock.patch.object(common, "REELS_TO_YOUTUBE", True):
+            self.assertTrue(common.for_youtube({"title": "UPI fee deferred", "kind": "main"}))
+            self.assertFalse(common.for_youtube({"title": "Weekly Recap", "kind": "recap"}))
+
+    def test_catch_up_uploads_nothing(self):
+        with mock.patch.object(sys, "argv", ["youtube.py", "--catch-up", "48"]), mock.patch.multiple(
+                youtube, access_token=mock.DEFAULT, live_reels=mock.DEFAULT, upload=mock.DEFAULT) as m, \
+                mock.patch.multiple(common, load_state=mock.Mock(return_value={"drafts": {}}), owner=mock.DEFAULT, say=mock.DEFAULT):
+            m["live_reels"].return_value = ["drafts/x"]
+            youtube.main()
+            m["upload"].assert_not_called()
 
 
 class YouTubeTitle(unittest.TestCase):

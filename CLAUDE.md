@@ -14,7 +14,7 @@ Each batch:
 3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1): the biggest news first, whatever the topic, and different kinds of story across the day (`common.topic`; Sagar, 2026-12-27: "i dont need only phone stories"). **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
 4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
 5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
-6. **Publish** at the slot times (`pipeline/publish.py`), then upload reels to YouTube Shorts (`pipeline/youtube.py`).
+6. **Publish** at the slot times (`pipeline/publish.py`), on Instagram only (YouTube copies are off, see YouTube Shorts below).
 
 Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "🚨 LEAK / Not officially confirmed yet" in the caption, `draft.label_leak`) and only phone/gadget leaks may be reels (Sagar, 2026-12-27; all four leak reels had reached 95+). A confirmed gadget goes first. The reel shows LEAKED · NOT CONFIRMED the whole time (`make_story.is_leak`); if that version can't be made, the leak isn't posted.
 
@@ -136,7 +136,7 @@ Never print, log, echo or commit a secret value. Set them in GitHub: Settings > 
 - Channel "Techiee India Daily" @techindiadaily (id `UCIIhacNWpigXjJmqqmVXihw`) on the **hrvs26** Google account. Not Sagar's personal channel.
 - Google Cloud project "techindiadaily-bot" (YouTube Data API v3), published "In production", so sign-ins don't expire. Homepage/privacy site: https://sagarrv420.github.io/ (repo `sagarrv420.github.io`).
 - Sign-in is device flow: the code goes to Telegram, Sagar enters it at google.com/device as hrvs26. Token in `youtube_token.enc`. `/youtube` reconnects. Only the broad `youtube` scope works with device flow.
-- **Every news reel goes to YouTube, on any topic** (`common.for_youtube`; Sagar, 2026-12-27, replacing the phone-only rule of the same day). Only Sunday's recap stays off, because it repeats reels already there. Titles come from the writer's `yt_title` (draft folder `yt_title.txt`): exact product and feature name first, because 73% of views came from YouTube search.
+- **Instagram's reels are not uploaded to YouTube** (`common.REELS_TO_YOUTUBE = False`; Sagar, 2026-12-27: "stop the youtube reels same content from instagram"). No Telegram upload kit either, and `/youtube` and the catch-up upload nothing. True brings back uploads of every reel but the recap; the points below apply then. Titles come from the writer's `yt_title` (draft folder `yt_title.txt`): exact product and feature name first, because 73% of views came from YouTube search.
 - After each such reel goes live on Instagram, `poll` uploads it as a **public** Short and sends the link; falls back to the Telegram kit. Skips a same-title video already on the channel. Quota ~100 uploads/day.
 
 ## Growth findings (Dec 2026)

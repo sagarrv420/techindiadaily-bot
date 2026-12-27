@@ -184,10 +184,15 @@ def topic(title):
     return next((name for name, words in TOPICS if words.search(title or "")), None)
 
 
+# Instagram's reels no longer go to YouTube (Sagar, 27 Dec 2026: "can you stop the youtube reels same content from instagram").
+# True brings the automatic uploads back. Shorts already on the channel stay there.
+REELS_TO_YOUTUBE = False
+
+
 def for_youtube(info):
-    """Every news reel goes to YouTube; Sunday's recap doesn't, because it retells reels already there.
-    info = the draft's entry in state.json."""
-    return info.get("kind") != "recap"
+    """Whether a reel posted on Instagram is also uploaded to YouTube. Sunday's recap never is, because it retells other
+    reels. info = the draft's entry in state.json."""
+    return REELS_TO_YOUTUBE and info.get("kind") != "recap"
 
 
 def fmt_slot(hhmm):

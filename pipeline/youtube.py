@@ -359,8 +359,8 @@ def main():
             drafts = load_state()["drafts"]
             for d in live_reels(a.catch_up):
                 info = drafts.get(os.path.basename(d))
-                if info and not for_youtube(info):
-                    print(f"{d}: the weekly recap stays off YouTube", flush=True)
+                if not for_youtube(info or {}):
+                    print(f"{d}: stays off YouTube (common.for_youtube)", flush=True)
                     continue
                 try:
                     url, privacy, note = upload(d, token)
