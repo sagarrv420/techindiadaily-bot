@@ -44,7 +44,7 @@ MUSIC_VOL, MUSIC_END = 0.16, 0.45
 # a mid-reel follow reminder with a concrete benefit, a spoken follow line tied to the story's next step and an end
 # card that names that next step ("NEXT: India price reveal: 10 Dec").
 SERIES_START = datetime.date(2026, 12, 4)  # first post on @techindiadaily
-FOLLOW_PILL = "FOLLOW  for India prices & launch dates"
+FOLLOW_PILL = "FOLLOW  for daily tech news"
 FOLLOW_LINE = "Follow Techiee India Daily for tomorrow's big tech story."
 
 

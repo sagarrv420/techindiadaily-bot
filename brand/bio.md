@@ -7,15 +7,13 @@ Profile picture: profile.png (1080x1080). Watermark for slides: watermark.png. F
 Name: Techiee India Daily | Tech News
 Username: @techindiadaily
 Category: Media/News Company (or Digital Creator)
-Bio (suggested 2026-12-09 for follower conversion; Instagram's API can't change it, Sagar pastes it in the app):
-📱 New phones & tech, explained for India 🇮🇳
-💰 India price + launch date in 30 seconds
-🎬 New reel every day: "India Tech in 30 Seconds"
-👇 Follow so you never miss a launch
-Also pin the 3 best reels to the top of the grid (Starlink, Huawei Pura X Max, OPPO Reno 17: 93-107 reach each),
-so profile visitors see reels, not the zero-reach image posts.
-Old bio (live until changed): 🌍 Global tech news, explained for India 🇮🇳 / 📱 Gadgets • AI • Space • Startups /
-💰 India prices, launches & what it means / 🔔 A new tech byte daily
+Bio (Instagram's API can't change it, Sagar pastes it in the app; suggested 2026-12-27 when he chose all tech news):
+🇮🇳 India's daily tech news in 30 seconds
+📱 Phones • AI • Apps • UPI • Space • EVs
+🔔 Follow so you never miss an update
+Live since 2026-12-27 until changed: 📱 New phones & leaks, explained for India 🇮🇳 / 💰 India price & launch date in 30 seconds /
+🔔 Follow so you never miss a launch
+Pinned reels (2026-12-27): OPPO Reno 17 price, OPPO Reno 17 leak, Starlink.
 
 ## Facebook
 Page name: Techiee India Daily
