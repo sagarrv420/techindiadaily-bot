@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import common, draft, footage, free_llm, hookscore, make_story, poll, post_video, stock, youtube  # noqa: E402
+import common, draft, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -255,6 +255,22 @@ class YouTubeTitle(unittest.TestCase):
         self.assertTrue(long.startswith(t + " "), t)
 
 
+class FetchedVideo(unittest.TestCase):
+    def test_a_video_instagram_fetched_itself_can_be_checked(self):
+        def call(method, path, params=None, files=None):
+            if "video_status" in params["fields"]:
+                sys.exit('API error 400 on 1: {"error":{"error_subcode":2207065}}')
+            return {"status_code": "FINISHED"}
+        with mock.patch.object(publish, "call", call):
+            self.assertTrue(publish.is_ready("1", 1))
+            self.assertEqual(publish.container_status("1"), {"status_code": "FINISHED"})
+
+    def test_other_errors_still_stop_the_check(self):
+        with mock.patch.object(publish, "call", side_effect=SystemExit("API error 400: Invalid OAuth")):
+            with self.assertRaises(SystemExit):
+                publish.is_ready("1", 1)
+
+
 class PostVideo(unittest.TestCase):
     def test_only_a_complete_draft_folder_can_be_posted(self):
         with tempfile.TemporaryDirectory() as root:
@@ -268,9 +284,9 @@ class PostVideo(unittest.TestCase):
                 self.assertIsNotNone(post_video.problem(bad, root))
 
     def test_instagram_gets_the_public_copy_of_that_video(self):
-        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "a/b"}):
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "a/b", "GITHUB_SHA": "c1"}):
             url = post_video.public_copy("my-video")
-        self.assertEqual(url, "https://raw.githubusercontent.com/a/b/main/drafts/my-video/reel.mp4")
+        self.assertEqual(url, "https://raw.githubusercontent.com/a/b/c1/drafts/my-video/reel.mp4")
 
     def test_a_failed_post_does_not_count_as_the_last_post(self):
         for code, saves in ((1, 0), (3, 0), (0, 1)):
