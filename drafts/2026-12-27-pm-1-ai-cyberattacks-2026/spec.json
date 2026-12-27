@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · CYBER SECURITY",
+   "big": "10.75 Lakh Cyber Incidents in India in H1 2026",
+   "mid": "The 2026 security crisis 🛡️",
+   "small": "Swipe to see how AI threats hit India and the world.",
+   "foot": "26 Dec 2026",
+   "icon": "🛡️",
+   "prompt": "Cybersecurity operations center with multiple monitor screens showing digital security data graphs in a modern room, wide shot",
+   "search": "cybersecurity command center monitors",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE GLOBAL HACK",
+   "big": "$6.3B",
+   "mid": "Crypto withdrawals paused by Binance",
+   "small": "A WSJ report revealed North Korean hackers compromised five employee computers, driving a massive $6.3 billion security scare.",
+   "foot": "Source: TechCrunch",
+   "icon": "💻",
+   "prompt": "Software developer working at dual monitor desk in modern office, medium shot, daytime lighting",
+   "search": "software engineer workspace monitors",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE INDIA TOLL",
+   "big": "₹22,495 Cr",
+   "mid": "Lost to financial fraud in 2025",
+   "small": "Citizens filed 24.03 lakh complaints on India's NCRP portal. Meanwhile, Kaspersky recorded 4.52 lakh backdoor attacks on Indian SMBs.",
+   "foot": "Source: YourStory",
+   "icon": "💸",
+   "prompt": "Worried person looking at mobile phone screen sitting on a park bench during daytime, realistic setting",
+   "search": "person looking worried smartphone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE DEFENSE",
+   "big": "3 Hours",
+   "mid": "New takedown window for platforms",
+   "small": "Under IT rules taking effect in 2026, platforms must label AI content and comply with government removal orders within 3 hours.",
+   "foot": "Source: YourStory",
+   "icon": "⚖️",
+   "prompt": "Indian government office building exterior with flag in bright daylight, architectural photography",
+   "search": "government building delhi exterior",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Is your data safe online?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🔒",
+   "prompt": "Secure digital padlock graphic overlay on modern glass office building facade, daytime",
+   "search": "digital security lock concept",
+   "leak": true
+  }
+ ]
+}

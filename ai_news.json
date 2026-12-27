@@ -251,62 +251,6 @@
   "summary": "Google has introduced Gemini Helium, a new AI model built for speed, efficiency, and high-volume tasks. It improves on Gemini Hydrogen with lower latency and cost while matching or beating it across c",
   "when": "2026-12-19T10:09:13.245660+00:00"
  },
- "https://www.gadgets360.com/mobiles/features/year-end-special-2026-products-that-impressed-me-the-most-12462207": {
-  "title": "Year-End Special 2026: 5 Products That Impressed Me the Most This Year",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Unlike every other year, product launches in 2026 were flooded with the use of the word AI. While not all of them made the best use of AI, there were some that changed the way we do daily tasks. AI as",
-  "when": "2026-12-19T08:27:13.245660+00:00"
- },
- "https://www.livemint.com/technology/higherincome-households-account-for-46-of-ai-spending-while-lower-and-middle-income-users-catch-up-report-11797664682574.html": {
-  "title": "Higher-income households account for 46% of AI spending, while lower- and middle-income users catch up: Report",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Higher-income households account for the largest share of consumer spending on artificial intelligence, while middle- and lower-income groups record faster growth rates from smaller bases, according t",
-  "when": "2026-12-19T07:15:13.245660+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/microsoft-sued-over-technology-used-in-ai-processing-chips/articleshow/136870384.cms": {
-  "title": "Microsoft sued over technology used in AI processing chips",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Patent owner Neural AI said in a complaint filed on Thursday that Microsoft infringes three of its patents related to using graphics processing units (GPUs) to handle demanding AI tasks.",
-  "when": "2026-12-19T07:03:13.245660+00:00"
- },
- "https://yourstory.com/2026/12/saas-firm-savitar-raises-45-million-for-energy-and-utilities-ai-platform": {
-  "title": "SaaS firm Savitar raises $45M for energy and utilities AI platform",
-  "source": "YourStory",
-  "official": false,
-  "summary": "The funding will support Savitar’s expansion in the US and Middle East and strengthen its Indian product engineering and data teams.",
-  "when": "2026-12-19T06:09:13.245660+00:00"
- },
- "https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw": {
-  "title": "Govt to call Meta over WhatsApp cutting off rival AI agents amid Muse launch: Vaishnaw",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Meta has started deactivating third-party AI assistance as part of its WhatsApp Business Solution terms from December 14 – two days before it rolled out AI personal assistant Muse on WhatsApp in India",
-  "when": "2026-12-19T05:45:13.245660+00:00"
- },
- "https://analyticsindiamag.com/ai-startups/can-this-indian-ai-startup-help-end-six-infectious-diseases": {
-  "title": "Can This Indian AI Startup Help End 6 Infectious Diseases?",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Froncort AI is using geospatial AI to help ASHA workers decide where to screen patients for TB, whom to approach, and where to send samples.",
-  "when": "2026-12-19T05:27:13.245660+00:00"
- },
- "https://analyticsindiamag.com/ai-news/anthropic-launches-rattle-a-new-programming-language-to-verify-ai-generated-code": {
-  "title": "Anthropic Debuts Rattle, a Programming Language Built to Verify AI Code",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Rattle uses a dependent type system and a proof assistant called AnTT to mathematically verify programs. Anthropic warns against deploying it in production.",
-  "when": "2026-12-19T05:27:13.245660+00:00"
- },
- "https://www.livemint.com/technology/faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-nyt-reports-11797657547317.html": {
-  "title": "FAA officials push for AI to take some air traffic control duties, NYT reports",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "USA-AVIATION-TECHNOLOGY:FAA officials push for AI to take some air traffic control duties, NYT reports",
-  "when": "2026-12-19T05:21:13.245660+00:00"
- },
  "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
   "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
   "source": "The Hindu Tech",
@@ -2812,5 +2756,26 @@
   "official": false,
   "summary": "Code Kitchen 2026 audition notes show Firestore as the default database, scheduled jobs in half of designs, retrieval in a quarter and agents in one in twenty.",
   "when": "2026-12-27T01:31:51.944673+00:00"
+ },
+ "https://yourstory.com/2026/12/ai-driven-cyberattacks-cut-across-sectors-in-2026": {
+  "title": "AI-driven cyberattacks cut across sectors in 2026",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Cybersecurity incidents dealt with by CERT-In stood at 10.75 lakh in the first half of 2026, compared with 29.44 lakh in the entire 2025, and 20.41 lakh in 2024.",
+  "when": "2026-12-27T08:20:26.532811+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/features/most-innovative-unique-gadgets-launched-2026-honor-robot-phone-ray-ban-meta-glasses-asus-zenbook-duo-12499950": {
+  "title": "Most Innovative and Unique Gadgets Launched in 2026: Ray-Ban Meta Glasses, Asus Zenbook Duo and More",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Here we have curated a list of the most innovative and unique gadgets launched in 2026 and what makes them worth considering. Our picks include the Honor Robot Phone, Plaud Note Pro and NotePin S AI n",
+  "when": "2026-12-27T07:32:26.532811+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/the-best-of-aim-2026-25-stories-on-indias-ai-space-and-tech-turning-points": {
+  "title": "The Best of AIM 2026: 25 Stories on India’s AI, Space, and Tech Turning Points",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "These 25 stories from AIM reflected all sectors of India’s AI and deep tech innovation, and captured the opportunities and anxieties of the people building and",
+  "when": "2026-12-27T05:32:26.532811+00:00"
  }
 }

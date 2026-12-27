@@ -1,0 +1,79 @@
+[
+ {
+  "line": "22,495 crore rupees lost to cyber fraud?",
+  "kicker": "HOOK",
+  "fact": "10.75 lakh cyber incidents in India?",
+  "detail": "10.75 lakh incidents in H1 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "Cybersecurity analyst reviewing alert dashboards on multiple screens in a modern tech office",
+  "search": "smartphone security notification",
+  "dur": 4.11
+ },
+ {
+  "line": "Ten point seven five lakh cyber incidents hit India in early twenty twenty six alone.",
+  "kicker": "HOOK",
+  "fact": "10.75 lakh cyber incidents in India?",
+  "detail": "10.75 lakh incidents in H1 2026",
+  "card": "India's CERT-In handled 10.75 lakh cybersecurity incidents in the first half of 2026.",
+  "card_source": "YourStory",
+  "prompt": "Cybersecurity analyst reviewing alert dashboards on multiple screens in a modern tech office",
+  "search": "security analyst viewing monitors",
+  "dur": 4.67
+ },
+ {
+  "line": "And citizens lost twenty two thousand four hundred ninety five crore rupees to financial fraud.",
+  "kicker": "THE FRAUD",
+  "fact": "₹22,495 crore financial fraud losses",
+  "detail": "24.03 lakh NCRP complaints filed",
+  "card": "Citizens filed 24.03 lakh complaints on the NCRP portal representing massive financial losses.",
+  "card_source": "YourStory",
+  "prompt": "Indian bank customer looking at mobile banking app with concerned expression indoors",
+  "search": "person checking banking app",
+  "dur": 4.93
+ },
+ {
+  "line": "Globally, North Korean hackers compromised Binance employees in a six billion dollar crypto scare.",
+  "kicker": "GLOBAL HACKS",
+  "fact": "$6.3 billion crypto withdrawals paused",
+  "detail": "5 Binance employee accounts breached",
+  "card": "A $6.3 billion hack prompted Binance to pause withdrawals after employee computers were compromised.",
+  "card_source": "TechCrunch",
+  "prompt": "Cryptocurrency trading charts displayed on computer screens in a brightly lit office",
+  "search": "crypto trading graphs screen",
+  "dur": 5.69
+ },
+ {
+  "line": "To fight back, India enforced a strict three hour deadline for AI deepfake takedowns.",
+  "kicker": "THE DEFENSE",
+  "fact": "3-hour AI content takedown rule",
+  "detail": "IT rules effective Feb 2026",
+  "card": "New IT rules reduced platform compliance times for government takedown orders from 36 to 3 hours.",
+  "card_source": "YourStory",
+  "prompt": "Legal professionals reviewing digital policy documents in a modern corporate boardroom",
+  "search": "person looking out window",
+  "dur": 5.03
+ },
+ {
+  "line": "Will new digital rules actually protect your personal data from AI attackers?",
+  "kicker": "OUR TAKE",
+  "fact": "Will new digital rules protect you?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Thoughtful person looking out a large office window during daytime, professional setting",
+  "search": "person looking out window",
+  "dur": 4.37
+ },
+ {
+  "line": "Follow Techiee India Daily to stay ahead of India's cybersecurity alerts.",
+  "kicker": "OUR TAKE",
+  "fact": "Will new digital rules protect you?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smartphones displaying security verification notifications on a wooden table in daylight",
+  "search": "smartphone security notification",
+  "dur": 4.25
+ }
+]

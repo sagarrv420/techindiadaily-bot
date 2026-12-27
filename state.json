@@ -1593,9 +1593,25 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhcJFhBMa0K/"
       }
+    },
+    "2026-12-27-pm-1-ai-cyberattacks-2026": {
+      "status": "approved",
+      "title": "Rise of AI-Powered Cyberattacks and Global Security Incidents in 2026",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-27-pm",
+      "created": "2026-12-27T15:08:35.756767+05:30",
+      "leak": true,
+      "msg_id": 940
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-27-pm-1-ai-cyberattacks-2026",
+      "what": "reel",
+      "at": "2026-12-27T18:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-27T10:38:26.073667+05:30",
   "weekly": {
     "followers": 6,
