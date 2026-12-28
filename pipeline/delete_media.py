@@ -4,6 +4,7 @@
 Usage:
   python3 pipeline/delete_media.py                                  # show what the token may do
   python3 pipeline/delete_media.py --media ID --shortcode SHORTCODE  # delete that post
+  python3 pipeline/delete_media.py --media find --shortcode SHORTCODE  # only show the id of that recent post, delete nothing
 The shortcode (the part after /p/ or /reel/ in the link) must match the media id, so a typo can't delete the wrong post.
 Needs instagram_manage_contents on IG_ACCESS_TOKEN. Never prints the token.
 """
@@ -29,6 +30,12 @@ except SystemExit as e:
 page = ids(); ig = page["instagram_business_account"]
 print(f"Instagram account: @{ig.get('username')}")
 if not a.media:
+    sys.exit(0)
+
+if a.media == "find":  # posted.log keeps links, not ids (2026-12-28)
+    recent = call("GET", f"{ig['id']}/media", {"fields": "id,permalink", "limit": "50"}).get("data", [])
+    hit = [x["id"] for x in recent if a.shortcode and f"/{a.shortcode}/" in x.get("permalink", "")]
+    print("MEDIA_ID:", hit[0] if hit else "not found among the last 50 posts", "(nothing deleted)")
     sys.exit(0)
 
 m = call("GET", a.media, {"fields": "id,permalink,caption,timestamp,owner"})

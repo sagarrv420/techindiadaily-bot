@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       media_id:
-        description: "Instagram media id to delete (leave empty to only check the token's permissions)"
+        description: "Instagram media id to delete (empty = only check the token, find = only show the id for the shortcode)"
         type: string
         default: ""
       shortcode:
