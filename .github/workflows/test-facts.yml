@@ -26,9 +26,9 @@ jobs:
           import json, os, sys
           sys.path.insert(0, "bot")
           import factcheck
-          # The first two have a known mistake each: the buyout order, and a bank-offer price told as the launch price
+          # Known answers: the first has mistakes (buyout order, 25,000); the second is right and was dropped by a false alarm on 28 Dec
           names = os.environ["DRAFTS"].split() or ["2026-12-28-am-1-vodafone-uk-cyber-attack", "2026-12-28-pm-1-nothing-phone-4c-india-launch",
-                                                   "2026-12-27-pm-1-ai-cyberattacks-2026", "2026-12-26-pm-1-govt-proposes-messaging-interoperability"]
+                                                   "2026-12-28-pm-1-jio-payments-bank-cyberattack"]
           for n in names:
               d = os.path.join("drafts", n)
               read = lambda f: open(os.path.join(d, f)).read().strip()

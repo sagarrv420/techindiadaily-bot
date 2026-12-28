@@ -36,7 +36,8 @@ opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiad
 Report a piece only when you can say which words of the sources it goes against, or that no source says it.
 For each problem give: id; why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
 piece rewritten so that it is true, same style and about the same length, same line breaks, emojis and hashtags. A piece marked
-HOOK must have at most 8 words when fixed. If everything is true, return an empty list."""
+HOOK must have at most 8 words when fixed. "[= 21,999]" after a number in words is our note with its exact value: trust it, and
+leave such notes out of "fixed". If everything is true, return an empty list."""
 
 SCHEMA = {"type": "object", "properties": {"problems": {"type": "array", "items": {"type": "object", "properties": {
     "id": {"type": "integer"}, "why": {"type": "string"}, "evidence": {"type": "string"}, "fixed": {"type": "string"}},
@@ -50,7 +51,64 @@ CLOSING = re.compile(r"\W*(follow|send this|share this)\b", re.I)
 
 def unsourced_closing(text, problem):
     return bool(CLOSING.match(text) and "\n" not in text
-                and (problem.get("evidence") or "not in the sources").strip(" .[]").lower().startswith("not in the source"))
+                and ((problem.get("evidence") or "not in the sources").strip(" .[]").lower().startswith("not in the source")
+                     or re.search(r"techiee|@techindiadaily", problem["why"], re.I)))  # our own name or handle, both are right
+
+
+# The voice says prices in words, and the model misreads them: "twenty-one thousand nine hundred ninety-nine" was called
+# "not ₹21,999" three times and a correct reel was dropped (28 Dec 2026, 6 PM). So the checker also gets each one in digits.
+_UNITS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                     "sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * n for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+_BIG = {"thousand": 10 ** 3, "lakh": 10 ** 5, "million": 10 ** 6, "crore": 10 ** 7, "billion": 10 ** 9}
+_WORD = "|".join(sorted([*_UNITS, *_TENS, *_BIG, "hundred", "point"], key=len, reverse=True))
+_SPOKEN = re.compile(rf"\b(?:{_WORD})(?:(?:[\s-]+|\s+and\s+)(?:{_WORD}))+\b", re.I)
+
+
+def spoken_number(words):
+    """"twenty-one thousand nine hundred ninety-nine" -> "21,999"; None when it isn't one plain number ("twenty twenty-six")."""
+    ws = [w for w in re.split(r"[\s-]+", words.lower()) if w != "and"]
+    if "point" in ws:  # "three point six three crore" -> "3.63 crore"
+        i = ws.index("point")
+        whole, rest = spoken_value(ws[:i]), ws[i + 1:]
+        digits = [str(_UNITS[w]) for w in rest if _UNITS.get(w, 10) < 10]
+        tail = rest[len(digits):]
+        if whole is None or not digits or len(tail) > 1 or any(w not in _BIG for w in tail):
+            return None
+        return f"{whole:,}.{''.join(digits)}" + (f" {tail[0]}" if tail else "")
+    if ws[-1] in ("lakh", "crore", "million", "billion") and not any(w in _BIG for w in ws[:-1]):
+        n = spoken_value(ws[:-1])  # "sixty eight lakh" -> "68 lakh", the way the articles write it
+        return None if n is None else f"{n:,} {ws[-1]}"
+    n = spoken_value(ws)
+    return None if n is None else f"{n:,}"
+
+
+def spoken_value(ws):
+    total, part, room = 0, 0, 1000  # room: the next word must be smaller than this, so "five six" is no number
+    last_big = float("inf")
+    for w in ws:
+        if w in _BIG:
+            if not part or _BIG[w] >= last_big:
+                return None
+            total, part, room, last_big = total + part * _BIG[w], 0, 1000, _BIG[w]
+        elif w == "hundred":
+            if not 0 < part < 100 or room <= 1 and part >= 100:
+                return None
+            part, room = part * 100, 100
+        else:
+            v = _TENS.get(w, _UNITS.get(w))
+            if v is None or v >= room:
+                return None
+            part, room = part + v, 10 if w in _TENS else 1
+    return total + part if ws else None
+
+
+def with_digits(text):
+    """The text as the checker sees it: every number in words is followed by the same number in digits."""
+    def add(m):
+        n = spoken_number(m.group(0))
+        return m.group(0) + (f" [= {n}]" if n else "")
+    return _SPOKEN.sub(add, text)
 
 
 class Unavailable(Exception):
@@ -81,7 +139,7 @@ def ask_gemini(prompt):
 
 def problems_in(pieces, src, ask=None):
     """pieces = [(label, text)]. Returns [{"id", "why", "evidence", "fixed"}] with valid ids only."""
-    listing = "\n\n".join(f"[{n}] {label}\n{text}" for n, (label, text) in enumerate(pieces))
+    listing = "\n\n".join(f"[{n}] {label}\n{with_digits(text)}" for n, (label, text) in enumerate(pieces))
     try:
         got = json.loads((ask or ask_gemini)(f"SOURCES\n{src}\n\n=====\nPIECES\n{listing}"))["problems"]
         out = [p for p in got if isinstance(p["id"], int) and 0 <= p["id"] < len(pieces) and p["why"]
@@ -89,6 +147,7 @@ def problems_in(pieces, src, ask=None):
     except Exception as e:
         raise Unavailable(f"the fact check could not run: {str(e)[:200]}")
     for p in out:
+        p["fixed"] = re.sub(r" ?\[= [^\]]*\]", "", p.get("fixed") or "")  # our note, never part of the post
         print(f"fact check: WRONG {pieces[p['id']][0]}: {pieces[p['id']][1][:120]!r}: {p['why']} [{p.get('evidence', '')[:160]}]", flush=True)
     return out
 

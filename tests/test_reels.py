@@ -242,6 +242,24 @@ class FactCheck(unittest.TestCase):
         sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
         self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
 
+    def test_our_name_in_the_follow_line_is_never_wrong(self):
+        name = wrong(0, why="The sources refer to the channel as @techindiadaily, not Techiee India Daily.")
+        self.assertEqual(factcheck.problems_in([("VOICE", "Follow Techiee India Daily to track this.")], "s", says([name])), [])
+
+    def test_numbers_in_words_are_also_given_in_digits(self):
+        for words, digits in (("twenty-one thousand nine hundred ninety-nine", "21,999"), ("three point six three crore", "3.63 crore"),
+                              ("Twenty-three thousand nine hundred and ninety-nine", "23,999"), ("sixty eight lakh", "68 lakh"),
+                              ("one lakh thirty-four thousand nine hundred", "134,900"), ("two thousand twenty-six", "2,026"),
+                              ("five thousand two hundred", "5,200"), ("twenty twenty-six", None), ("five six", None)):
+            self.assertEqual(factcheck.spoken_number(words), digits, words)
+        seen = []
+        factcheck.problems_in([("VOICE", "It costs twenty-one thousand nine hundred ninety-nine rupees.")], "s",
+                              lambda p: seen.append(p) or '{"problems": []}')
+        self.assertIn("ninety-nine [= 21,999] rupees", seen[0])
+        post = {"reel_hook": "It costs eight hundred rupees"}
+        factcheck.fix(post, "s", says([wrong(0, "It costs nine hundred [= 900] rupees")]))
+        self.assertEqual(post["reel_hook"], "It costs nine hundred rupees")
+
     def test_no_answer_is_never_a_pass(self):
         def down(_):
             raise RuntimeError("503")
