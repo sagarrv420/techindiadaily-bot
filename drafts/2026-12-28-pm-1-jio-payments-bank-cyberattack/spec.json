@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH · INDIA",
+   "big": "₹3.63 crore stolen in massive bank breach",
+   "mid": "Jio Payments Bank & 10 others hit 💳",
+   "small": "Swipe to see how it happened.",
+   "foot": "26 Dec 2026",
+   "prompt": "Modern bank branch interior in India with digital security screens and a customer using mobile banking",
+   "search": "bank branch counter digital screen"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE BREACH",
+   "big": "11",
+   "mid": "financial institutions impacted",
+   "small": "Axis Bank is the 11th firm hit, joining Jio Payments Bank, Bank of Maharashtra, Kotak Mahindra Bank, and others in a wave of cyber incidents.",
+   "foot": "Source: MediaNama, YourStory",
+   "prompt": "Cyber security operations center with multiple monitors showing threat detection graphs in blue light",
+   "search": "cyber security monitoring room"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE LOSS",
+   "big": "₹3.63 Cr",
+   "mid": "stolen via 110 unauthorized IMPS transfers",
+   "small": "Hackers breached an outsourced software firm, EpikInDiFi, to access Jio Payments Bank accounts on December 19.",
+   "foot": "Source: MediaNama",
+   "prompt": "Close up of a smartphone displaying a banking application notification with security alert",
+   "search": "mobile banking security alert notification"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE RECOVERY",
+   "big": "₹68 Lakh",
+   "mid": "frozen in mule accounts by cyber police",
+   "small": "Navi Mumbai police traced and froze funds across primary mule accounts in Jammu and Kashmir and Rajasthan after an FIR was filed.",
+   "foot": "Source: MediaNama",
+   "prompt": "Indian police cyber cell officers analyzing financial transaction logs on computer monitors",
+   "search": "cyber police station computer"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Is your digital money safe in banks?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Person holding a smartphone making a secure digital payment in a bright Indian retail store",
+   "search": "person paying smartphone merchant counter"
+  }
+ ]
+}

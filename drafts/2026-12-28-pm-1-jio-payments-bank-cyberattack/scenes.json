@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Three point six three crore rupees was stolen from Jio Payments Bank recently.",
+  "kicker": "HOOK",
+  "fact": "₹3.63 crore stolen in bank breach",
+  "detail": "110 unauthorized IMPS transactions carried out",
+  "card": "Hackers stole Rs 3.63 crore from Jio Payments Bank through 110 unauthorized IMPS transactions on December 19.",
+  "card_source": "MediaNama",
+  "prompt": "Person looking worried at a smartphone banking app showing a failed transaction notice",
+  "search": "person looking smartphone screen worried",
+  "dur": 4.59
+ },
+ {
+  "line": "Hackers breached an outsourced software firm to access internal accounts directly.",
+  "kicker": "THE BREACH",
+  "fact": "Outsourced software firm EpikInDiFi breached",
+  "detail": "Third-party vendor managed virtual accounts",
+  "card": "",
+  "card_source": "",
+  "prompt": "Software developers working on computers in a modern technology office in India",
+  "search": "cyber police analyzing computer screens",
+  "dur": 5.07
+ },
+ {
+  "line": "Axis Bank just reported an incident, making it the eleventh firm hit.",
+  "kicker": "THE IMPACT",
+  "fact": "11 financial institutions hit in wave",
+  "detail": "Axis Bank claims business continuity unaffected",
+  "card": "Axis Bank announced a cyber incident, becoming the 11th financial firm affected alongside SBI Life, Kotak, and others.",
+  "card_source": "YourStory",
+  "prompt": "Exterior facade of a modern Axis Bank branch building in an Indian city during daytime",
+  "search": "person using secure mobile banking",
+  "dur": 4.38
+ },
+ {
+  "line": "Navi Mumbai cyber police froze sixty eight lakh rupees in mule accounts.",
+  "kicker": "THE RECOVERY",
+  "fact": "₹68 lakh frozen in mule accounts",
+  "detail": "Accounts traced to Jammu and Kashmir and Rajasthan",
+  "card": "",
+  "card_source": "",
+  "prompt": "Cyber cell police officers reviewing financial transaction records on a large computer screen",
+  "search": "cyber police analyzing computer screens",
+  "dur": 4.66
+ },
+ {
+  "line": "Can Indian banks stop these third party vendor breaches before they happen?",
+  "kicker": "OUR TAKE",
+  "fact": "Can banks stop vendor cyber attacks?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Confident person using mobile banking app securely while sitting in a bright cafe",
+  "search": "person using secure mobile banking",
+  "dur": 4.08
+ },
+ {
+  "line": "Follow @techindiadaily to track this cyber investigation.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow @techindiadaily to track this",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of hands holding a smartphone scrolling through a news feed in daylight",
+  "search": "hands scrolling smartphone news feed",
+  "dur": 3.61
+ }
+]

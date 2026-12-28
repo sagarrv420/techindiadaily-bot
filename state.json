@@ -1634,24 +1634,38 @@
       }
     },
     "2026-12-28-pm-1-nothing-phone-4c-india-launch": {
-      "status": "approved",
-      "title": "Nothing Phone (4c) Launched as Brand's Most Affordable Smartphone",
+      "status": "rejected",
+      "title": "Nothing Phone (4c) Launched in India at ₹23,999",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-28-pm",
       "created": "2026-12-28T14:29:28.568384+05:30",
       "leak": false,
-      "msg_id": 958
+      "msg_id": 962,
+      "facts_fixed": true,
+      "facts": "wrong",
+      "facts_wrong": [
+        "\"An instant bank discount drops the final cost to twenty-one thousand nine hundre\": The bank discount is ₹2,000, making the effective price ₹21,999, not twenty-one thousand nine hundred."
+      ]
+    },
+    "2026-12-28-pm-1-jio-payments-bank-cyberattack": {
+      "status": "published",
+      "title": "Cyberattack wave hits 11 Indian financial institutions as Jio Payments Bank loses Rs 3.63 crore",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-28-pm",
+      "created": "2026-12-28T18:17:57.286094+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 966,
+      "facts_checked": "2026-12-28T18:18:37.046768+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhfiiuFNOwG/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-28-pm-1-nothing-phone-4c-india-launch",
-      "what": "reel",
-      "at": "2026-12-28T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-28T09:01:54.763103+05:30",
+  "queue": [],
+  "last_publish": "2026-12-28T18:18:37.048246+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
@@ -1662,11 +1676,6 @@
   "spares": {
     "batch": "2026-12-28-pm",
     "stories": [
-      {
-        "title": "Now, Jio Payments Bank loses Rs 3.6 cr in cyberattack",
-        "notes": "**Story Title:**\nCyberattack Wave Hits 11 Indian Financial Institutions; Jio Payments Bank Loses Rs 3.63 Crore\n\n**Concrete Facts:**\n1. **Rs 3.63 Crore Stolen:** Hackers stole Rs 3.63 crore from Jio Payments Bank by carrying out 110 unauthorized Immediate Payment Service (IMPS) transactions on December 19.\n2. **11 Financial Institutions Impacted:** Axis Bank announced a cyber incident, making it the 11th financial firm affected in recent days alongside Karur Vysya Bank, Saraswat Co-operative Bank, Jio Payments Bank, Bank of Maharashtra, Kotak Mahindra Bank, Indian Bank, Punjab & Sind Bank, Bank of India, CSB Bank, and SBI Life Insurance.\n3. **Third-Party Breach:** Hackers gained access to Jio Payments Bank's network by breaching EpikInDiFi Software & Solutions Pvt Ltd, an outsourced software firm managing agent virtual accounts.\n4. **Rs 68 Lakh Frozen:** Navi Mumbai cyber police froze approximately Rs 68 lakh of the stolen Rs 3.63 crore across primary mule accounts located primarily in Baramulla (Jammu and Kashmir) and Rajasthan.\n5. **FIR Filed on December 24:** Jio Payments Bank’s nodal manager registered a First Information Report (FIR) on December 24 at the Navi Mumbai cyber police station under provisions of the IT Act and sections covering cheating and joint criminal liability.\n6. **Axis Bank Service Continuity (Company Claim):** Axis Bank reported in a late Sunday filing that preliminary assessments show no impact on bank operations or business continuity, with digital banking and payment services continuing uninterrupted.\n7. **8 Banks Under Cyber Alerts:** At least 8 Indian banks—State Bank of India (SBI), Bank of India, Bank of Maharashtra, Bank of Baroda, Kotak Mahindra Bank, Indian Bank, Punjab & Sind Bank, and CSB Bank—came under scrutiny following cyber alerts ranging from unauthorized transactions to potential data breaches.\n8. **RBI Advisory in November:** In November, the Reserve Bank of India (RBI) issued a confidential advisory mandating security audits by CERT-In-empanelled auditors, beneficiary safelisting, and tighter transaction limits for banks and fintech partners.\n9. **Stolen Funds Refunded:** Bank of Maharashtra confirmed in stock exchange filings that it had returned stolen funds to affected corporate and government accounts.\n\n**India Angle:**\nIndia price/launch: not announced\n\nSource: https://www.medianama.com/2026/12/223-jio-payments-bank-cyberattack/\nSource: https://www.gadgets360.com/internet/news/indian-banks-cyberattack-sbi-boi-6-indian-banks-under-cyber-alerts-12520255\nSource: https://yourstory.com/2026/12/axis-bank-detects-cyber-attack-11th-financial-institution-to-be-impacted",
-        "leak": false
-      },
       {
         "title": "10,000 Nvidia B300 GPUs in Chennai: L&T unveils LTN Compute with Nvidia as founding investor",
         "notes": "### Story Title\n**L&T and Nvidia Partner to Build Gigawatt-Scale AI Factory via LTN Compute in India**\n\n---\n\n### Concrete Facts & Figures\n\n1. **Nvidia's Direct Investment:** Nvidia acquired a 14.04% stake in LTN Compute by subscribing to 2,186 equity shares (at ₹10 lakh per share) for ₹218.60 crore, according to a December 14 regulatory filing.\n2. **Vyoma.AI’s Stake:** L&T’s wholly-owned digital infrastructure subsidiary, Vyoma.AI, invested ₹1,238.50 crore for 12,385 shares, maintaining an 85.96% majority stake.\n3. **Company Valuation:** The combined allotment raised approximately ₹1,457 crore in fresh equity, valuing LTN Compute at roughly ₹1,557 crore across 15,571 total paid-up shares.\n4. **AI Factory Scale:** The partnership aims to build a gigawatt-scale (1,000 MW) AI factory in India leveraging Nvidia’s DSX blueprint platform for training and inference workloads.\n5. **GPU Infrastructure:** LTN Compute plans to host a cluster of 10,000 Nvidia B300 GPUs at its Chennai campus for US-based cloud provider Together AI.\n6. **Chennai Campus Capacity:** Phase 1 of the Chennai facility is designed for 250 MW with 150 MVA of power infrastructure ready; ground was broken on a 52 MW AI-ready data center at the site in October.\n7. **Major Infrastructure Order:** On November 23, LTN Compute secured a multi-year order to deploy additional Nvidia B300 GPUs in Chennai, with reported figures estimating the deal at ₹2,500 crore to ₹5,000 crore.\n8. **Deployment Timeline:** The Together AI GPU capacity deployment in Chennai is targeted for commissioning in January 2027.\n\n---\n\n### India Angle\n\n* **India price/launch:** not announced\n\n* **What it means for Indian users:** \n  * **Local Data Sovereignty:** Per company figures, the infrastructure aims to strengthen India's sovereign AI capabilities, allowing sensitive data for Indian banks, government bodies, and healthcare organizations to remain within national borders using confidential computing.\n  * **Enterprise & Developer Access:** According to company figures, Indian developers, researchers, hyperscalers, neoclouds, and local enterprises will gain direct access to localized high-performance compute infrastructure aligned with government initiatives such as Digital India, the IndiaAI Mission, and Viksit Bharat 2047.\n\n---\n\nSource: https://indianstartupnews.com/news/10000-nvidia-b300-gpus-in-chennai-lt-unveils-ltn-compute-with-nvidia-as-founding-investor-12955944  \nSource: https://analyticsindiamag.com/ai-news/lts-ltn-compute-plans-gigawatt-scale-ai-factory-in-india-backed-by-nvidia",
