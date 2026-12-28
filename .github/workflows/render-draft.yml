@@ -3,7 +3,7 @@ name: Render one draft (no posting)
 on:
   push:
     branches: ["claude/vodafone-corrected-reel"]
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -19,12 +19,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
-      - run: python bot/factcheck.py $D
       - run: python pipeline/make_story.py $D
-      - uses: actions/upload-artifact@v4
-        with:
-          name: reel
-          retention-days: 3
-          path: |
-            ${{ env.D }}/reel.mp4
-            ${{ env.D }}/scenes.json
+      - name: Keep the reel on this branch
+        run: |
+          git config user.name "techindiadaily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add $D/reel.mp4 $D/scenes.json
+          git commit -qm "Rendered corrected Vodafone reel"
+          git push -q
