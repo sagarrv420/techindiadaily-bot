@@ -1,0 +1,90 @@
+[
+ {
+  "line": "CK Hutchison buyout follows Vodafone UK data breach",
+  "kicker": "HOOK",
+  "fact": "Twenty-five thousand customers affected",
+  "detail": "Dec 22 incident",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a security specialist reviewing server logs on a computer screen in a brightly lit network operations centre",
+  "search": "network engineer checking server",
+  "dur": 3.85
+ },
+ {
+  "line": "Twenty-five thousand customers were hit in a cyber attack on Vodafone UK.",
+  "kicker": "HOOK",
+  "fact": "Twenty-five thousand customers affected",
+  "detail": "Dec 22 incident",
+  "card": "Vodafone UK suffered a cyber attack involving an unauthorised third party gaining access to digital systems on December 22.",
+  "card_source": "Livemint",
+  "prompt": "Medium shot of a security specialist reviewing server logs on a computer screen in a brightly lit network operations centre",
+  "search": "network engineer checking server",
+  "dur": 4.42
+ },
+ {
+  "line": "An unauthorised third party gained access to parts of their digital systems.",
+  "kicker": "THE BREACH",
+  "fact": "Unauthorised access to digital systems",
+  "detail": "Systems breached",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close medium shot of security warning alerts flashing on a computer monitor in a bright office",
+  "search": "security alert dashboard screen",
+  "dur": 4.49
+ },
+ {
+  "line": "This comes after Vodafone completed a four point three billion pound buyout.",
+  "kicker": "THE SCALE",
+  "fact": "Four point three billion pound buyout",
+  "detail": "CK Hutchison deal",
+  "card": "Vodafone completed a £4.3 billion buyout of the UK operations of CK Hutchison earlier in 2026.",
+  "card_source": "TechCrunch",
+  "prompt": "Wide shot of a corporate office building exterior with glass facade reflecting daytime sunlight",
+  "search": "busy street telecom store",
+  "dur": 4.52
+ },
+ {
+  "line": "The combined VodafoneThree business serves approximately twenty-eight million mobile customers.",
+  "kicker": "THE SCALE",
+  "fact": "Twenty-eight million mobile users",
+  "detail": "VodafoneThree base",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of people walking down a busy city pedestrian walkway past modern telecom storefronts",
+  "search": "busy street telecom store",
+  "dur": 5.21
+ },
+ {
+  "line": "Britain is experiencing more than one hundred cyber attacks a week.",
+  "kicker": "THE CONTEXT",
+  "fact": "More than one hundred weekly attacks",
+  "detail": "ICO report",
+  "card": "The UK Information Commissioner's Office reported receiving 3,270 cyber attack reports in the first nine months of 2026.",
+  "card_source": "ICO report via Livemint",
+  "prompt": "Medium shot of data analysts reviewing security metrics on large display boards in a brightly lit room",
+  "search": "data analytics security team",
+  "dur": 3.77
+ },
+ {
+  "line": "Could this happen to major telecom networks in India too?",
+  "kicker": "OUR TAKE",
+  "fact": "Could this happen to networks in India?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide view of a modern Indian city skyline with towering telecommunication antennas under bright afternoon daylight",
+  "search": "telecom antennas city skyline",
+  "dur": 3.18
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily for more news",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a person scrolling through tech news on a smartphone while sitting at a bright cafe table",
+  "search": "person reading news on smartphone",
+  "dur": 3.31
+ }
+]

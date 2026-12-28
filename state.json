@@ -1619,9 +1619,25 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhdDvVUheJ0/"
       }
+    },
+    "2026-12-28-am-1-vodafone-uk-cyber-attack": {
+      "status": "approved",
+      "title": "Vodafone UK Suffers Cyber Attack Just Before Christmas",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-28-am",
+      "created": "2026-12-28T06:11:21.716119+05:30",
+      "leak": false,
+      "msg_id": 953
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-28-am-1-vodafone-uk-cyber-attack",
+      "what": "reel",
+      "at": "2026-12-28T09:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-27T20:15:37.135399+05:30",
   "weekly": {
     "followers": 6,
@@ -1629,5 +1645,9 @@
     "week": "2026-W52"
   },
   "recap_tried": "2026-12-27",
-  "webhook_warned": "2026-12-28"
+  "webhook_warned": "2026-12-28",
+  "spares": {
+    "batch": "2026-12-28-am",
+    "stories": []
+  }
 }

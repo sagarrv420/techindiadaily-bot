@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "CYBERSECURITY · GLOBAL",
+   "big": "Cyber attack hits Vodafone UK before Christmas",
+   "mid": "Unauthorised access to digital systems 🛡️",
+   "small": "Swipe to see who was affected.",
+   "foot": "27 Dec 2026",
+   "prompt": "Wide view of a modern telecommunications network operations centre with server racks and glowing screens, busy tech engineers working in daytime office",
+   "search": "server room racks datacenter"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE ATTACK",
+   "big": "25,000",
+   "mid": "customers affected in UK breach",
+   "small": "Fewer than 25,000 customers had their data accessed when an unauthorised third party broke into Vodafone UK's systems on December 22.",
+   "foot": "Source: Livemint",
+   "prompt": "Medium shot of an office worker sitting at a desk with dual computer monitors showing code and network graphs in a bright tech office",
+   "search": "cybersecurity analyst monitoring screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE SCALE",
+   "big": "28 Million",
+   "mid": "combined mobile users in VodafoneThree",
+   "small": "Vodafone completed a £4.3 billion buyout of CK Hutchison's UK operations earlier in 2026, creating a giant network serving millions.",
+   "foot": "Source: TechCrunch (company figures)",
+   "prompt": "Wide shot of people walking past a large telecommunications retail storefront on a busy high street in daylight",
+   "search": "telecom retail store facade"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE CONTEXT",
+   "big": "100+",
+   "mid": "cyber attacks hit Britain every week",
+   "small": "The UK Information Commissioner's Office reported receiving 3,270 personal data cyber attack reports in just the first nine months of 2026.",
+   "foot": "Source: ICO report via Livemint",
+   "prompt": "Medium shot of a security operations centre desk with multiple screens displaying global threat maps and data streams",
+   "search": "threat monitoring dashboard screens"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Are big telecom networks safe from hackers?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Wide view of a modern city skyline with communication towers under bright daylight and clear blue sky",
+   "search": "telecommunication tower skyline daylight"
+  }
+ ]
+}
