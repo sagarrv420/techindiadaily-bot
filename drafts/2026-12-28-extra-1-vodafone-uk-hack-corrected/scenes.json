@@ -1,0 +1,82 @@
+[
+ {
+  "line": "A hack at Vodafone UK has hit fewer than twenty-five thousand customers.",
+  "kicker": "HOOK",
+  "fact": "Fewer than 25,000 customers hit",
+  "detail": "",
+  "card": "",
+  "card_source": "TechCrunch, The Next Web, ICO",
+  "prompt": "",
+  "search": "hacker laptop dark"
+ },
+ {
+  "line": "On December twenty-second, it found an intruder in parts of its systems.",
+  "kicker": "THE BREACH",
+  "fact": "Intruder found on 22 December",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "server room"
+ },
+ {
+  "line": "For some customers, bank account numbers may have been exposed.",
+  "kicker": "THE DATA",
+  "fact": "Bank details may be exposed",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "bank card payment"
+ },
+ {
+  "line": "But Vodafone says passwords and PINs were not included.",
+  "kicker": "THE DATA",
+  "fact": "Passwords and PINs not included",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "typing password laptop"
+ },
+ {
+  "line": "The network has about twenty-eight million customers in Britain.",
+  "kicker": "THE SCALE",
+  "fact": "About 28 million customers in total",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "mobile tower"
+ },
+ {
+  "line": "Britain now sees over one hundred cyber attacks on personal data every week.",
+  "kicker": "THE CONTEXT",
+  "fact": "Over 100 attacks a week in Britain",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "cyber security screen"
+ },
+ {
+  "line": "Could this happen to telecom networks in India too?",
+  "kicker": "OUR TAKE",
+  "fact": "Could this happen in India?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "telecom tower city"
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "",
+  "search": "network cables"
+ }
+]

@@ -1,0 +1,30 @@
+name: Render one draft (no posting)
+# Temporary, this branch only: renders the corrected Vodafone reel for Sagar to look at. Posts nothing.
+on:
+  push:
+    branches: ["claude/vodafone-corrected-reel"]
+permissions: { contents: read }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      REEL_TEMPLATE: bold
+      D: drafts/2026-12-28-extra-1-vodafone-uk-hack-corrected
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q pillow edge-tts "opencv-contrib-python-headless==4.10.0.84"
+      - run: python bot/factcheck.py $D
+      - run: python pipeline/make_story.py $D
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          retention-days: 3
+          path: |
+            ${{ env.D }}/reel.mp4
+            ${{ env.D }}/scenes.json
