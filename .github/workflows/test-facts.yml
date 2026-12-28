@@ -1,0 +1,42 @@
+name: Fact check test (read-only)
+# Runs the fact check (bot/factcheck.py) on drafts already in the repo and prints what it finds, and what it would correct.
+# Posts nothing, sends nothing to Telegram, commits nothing (Sagar, 2026-12-28).
+on:
+  workflow_dispatch:
+    inputs:
+      drafts: { description: "draft folder names, separated by spaces", required: false, default: "" }
+  push:
+    branches: ["claude/**"]
+    paths: ["bot/factcheck.py", ".github/workflows/test-facts.yml"]
+permissions: { contents: read }
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check drafts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRAFTS: ${{ inputs.drafts }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "bot")
+          import factcheck
+          # The first two have a known mistake each: the buyout order, and a bank-offer price told as the launch price
+          names = os.environ["DRAFTS"].split() or ["2026-12-28-am-1-vodafone-uk-cyber-attack", "2026-12-28-pm-1-nothing-phone-4c-india-launch",
+                                                   "2026-12-27-pm-1-ai-cyberattacks-2026", "2026-12-26-pm-1-govt-proposes-messaging-interoperability"]
+          for n in names:
+              d = os.path.join("drafts", n)
+              read = lambda f: open(os.path.join(d, f)).read().strip()
+              print("=====", n, flush=True)
+              src = factcheck.sources(read("notes.md"), read("sources.txt").split())
+              post = {"caption": read("caption.txt"), "reel_hook": read("hook.txt"), "scenes": json.load(open(os.path.join(d, "scenes.json")))}
+              left = factcheck.fix(post, src)
+              print("STILL WRONG:", left or "nothing", flush=True)
+              print(json.dumps({"hook": post["reel_hook"], "caption": post["caption"],
+                                "scenes": [{k: s.get(k) for k in ("line", "fact")} for s in post["scenes"]]}, indent=1, ensure_ascii=False), flush=True)
+          PY

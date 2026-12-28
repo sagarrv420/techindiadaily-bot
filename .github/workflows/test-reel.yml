@@ -90,6 +90,7 @@ jobs:
               draft.mark_short(d, short)
               if notes.startswith("LEAK:"):  # same flag draft.label_leak sets, so the preview shows the LEAKED label
                   json.dump({"slides": [{"leak": True}]}, open(os.path.join(d, "spec.json"), "w"))
+          print("FACT CHECK:", draft.check_facts(post, notes))
           json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)
           scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
           json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)

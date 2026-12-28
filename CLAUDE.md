@@ -30,6 +30,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "ðŸ
 | `bot/proofread.py` | Gemini spelling/grammar check of every post before rendering; a fix is kept only if numbers, â‚¹, hashtags, emojis and line breaks stay the same; re-splits one-line captions (Sagar, 2026-12-09) |
 | `bot/textclean.py` + `bot/slop.json` | Strips AI tells (em dashes, "game-changer", hidden chars) from all captions, voiceover and on-screen text |
 | `bot/hookscore.py` | Scores the writer's reel hooks, puts the best on screen |
+| `bot/factcheck.py` | Two fact checks against the notes and the articles (Sagar, 2026-12-28: "double checks always before publishing"): when a post is written (`draft.check_facts`, corrects) and right before publishing (`poll.facts_hold`: corrects once, then the next story; waits if Gemini is down). Test: `test-facts.yml` |
 | `bot/insights.py` | Read-only Instagram numbers dump |
 | `bot/weekly.py` | Sunday 7 PM IST Telegram report (`/report`) |
 | `bot/manual_kit.py` | Sends a reel + IG caption + YouTube title/description/tags to Telegram for posting by hand |

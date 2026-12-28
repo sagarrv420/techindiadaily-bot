@@ -105,6 +105,8 @@ def check_draft(state, draft_id):
         problems.append("the caption is missing or too short")
     elif re.search(r"\{\{|\}\}|lorem ipsum|TODO|as an ai\b|\[insert", cap, re.I):
         problems.append("the caption has placeholder text in it")
+    if info.get("facts") == "wrong":  # first fact check (draft.check_facts): still not true after its corrections
+        problems.append("the fact check found something wrong: " + "; ".join(info.get("facts_wrong") or ["see the log"]))
     src = open(os.path.join(d, "sources.txt")).read() if os.path.exists(os.path.join(d, "sources.txt")) else ""
     if not re.search(r"https?://\S+\.\S+", src):
         problems.append("no source link behind the facts")
@@ -176,28 +178,33 @@ def auto_approve(state, chat):
         if not problems:
             approve(state, chat, k, auto=True)
             continue
-        why = "; ".join(problems)
-        if info.get("kind") == "recap":
-            drop(state, k, "skipped")
-            say(chat, f"🤖 Not posting this week's recap ({k}): {why}.")
-        elif info.get("series"):  # the AI India 2027 reel/carousel: just skip it, never hand its slot to another story
-            drop(state, k, "skipped")
-            say(chat, f"🤖 Not posting {k} (weekly series): {why}.")
-        elif info.get("kind", "main") == "main":
-            drop(state, k, "rejected")
-            spare = spare_story(state, info.get("batch"))
-            if spare:
-                drop(state, spare, "promoted")
-                say(chat, f"🤖 Not posting {k}: {why}. Story {state['drafts'][spare].get('rank', 2)} becomes the reel instead.")
-                make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
-            elif has_spare(state, info.get("batch")):
-                say(chat, f"🤖 Not posting {k}: {why}. The next story becomes the reel instead.")
-                make_draft(["--promote-spare", info["batch"], "--rank", str(info.get("rank") or 1)])
-            else:
-                say(chat, f"🤖 Not posting {k}: {why}. No other story left in this batch, so this reel slot stays empty.")
+        not_posting(state, chat, k, "; ".join(problems))
+
+
+def not_posting(state, chat, k, why):
+    """Drop a draft that failed a check and say why. A failed reel hands its slot to the next story of its batch."""
+    info = state["drafts"].get(k, {})
+    if info.get("kind") == "recap":
+        drop(state, k, "skipped")
+        say(chat, f"🤖 Not posting this week's recap ({k}): {why}.")
+    elif info.get("series"):  # the AI India 2027 reel/carousel: just skip it, never hand its slot to another story
+        drop(state, k, "skipped")
+        say(chat, f"🤖 Not posting {k} (weekly series): {why}.")
+    elif info.get("kind", "main") == "main":
+        drop(state, k, "rejected")
+        spare = spare_story(state, info.get("batch"))
+        if spare:
+            drop(state, spare, "promoted")
+            say(chat, f"🤖 Not posting {k}: {why}. Story {state['drafts'][spare].get('rank', 2)} becomes the reel instead.")
+            make_draft(["--promote", spare, "--rank", str(info.get("rank") or 1)])
+        elif has_spare(state, info.get("batch")):
+            say(chat, f"🤖 Not posting {k}: {why}. The next story becomes the reel instead.")
+            make_draft(["--promote-spare", info["batch"], "--rank", str(info.get("rank") or 1)])
         else:
-            drop(state, k, "skipped")
-            say(chat, f"🤖 Not posting {k}: {why}. Its slot stays empty.")
+            say(chat, f"🤖 Not posting {k}: {why}. No other story left in this batch, so this reel slot stays empty.")
+    else:
+        drop(state, k, "skipped")
+        say(chat, f"🤖 Not posting {k}: {why}. Its slot stays empty.")
 
 
 def remind(state, chat):
@@ -370,7 +377,49 @@ def publish_fb(chat, draft_id, what):
     save_state(state)
 
 
+FACTS_GIVE_UP_H = 6  # a post whose facts can't be checked for this long after its slot is old news and is dropped
+
+
+def facts_hold(state, chat, item):
+    """Second fact check, right before publishing (bot/factcheck.py; Sagar, 2026-12-28: "double checks always before
+    publishing"). True = don't publish now: a wrong post is corrected once and checked again, then replaced by the next
+    story; when the check can't run, the post waits for the next poll. Nothing goes out unchecked."""
+    draft_id, info = item["draft"], state["drafts"].get(item["draft"], {})
+    if item["what"] == "story" or info.get("facts_checked"):
+        return False  # the Story repeats a reel that is already live; facts_checked is cleared by every edit
+    import factcheck
+    try:
+        wrong = factcheck.check_files(os.path.join(ROOT, "drafts", draft_id), single=item["what"] == "image",
+                                      times=1 if info.get("facts") == "ok" else 2)
+    except factcheck.Unavailable as e:
+        print(f"{draft_id}: not published, {e}", flush=True)
+        if now() - datetime.datetime.fromisoformat(item["at"]) > datetime.timedelta(hours=FACTS_GIVE_UP_H):
+            drop(state, draft_id, "skipped")
+            say(chat, f"🤖 Not posting {draft_id}: its facts couldn't be checked for {FACTS_GIVE_UP_H} hours.")
+        elif not info.get("facts_waiting"):
+            info["facts_waiting"] = True
+            save_state(state)
+            say(chat, f"⏳ {draft_id} is waiting: the fact check isn't available right now. I'll try again every 30 minutes "
+                      "and post it only once it's checked.")
+        return True
+    if not wrong:
+        info["facts_checked"] = now().isoformat()
+        save_state(state)
+        return False
+    why = "; ".join(wrong[:3])
+    if info.get("facts_fixed"):
+        not_posting(state, chat, draft_id, "the fact check still found something wrong: " + why)
+        return True
+    info["facts_fixed"] = True  # one correction only, so a post can never go round in circles
+    drop(state, draft_id, "pending")
+    say(chat, f"🔎 The fact check stopped {draft_id}: {why}\nI'm correcting it and will check it again before posting.")
+    make_draft(["--fix-facts", draft_id, "; ".join(wrong)])
+    return True
+
+
 def publish_item(state, chat, item):
+    if facts_hold(state, chat, item):
+        return
     q = state.get("queue", [])
     if item in q:
         q.remove(item)
