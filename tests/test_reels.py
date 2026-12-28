@@ -235,6 +235,13 @@ class FactCheck(unittest.TestCase):
         self.assertFalse(factcheck.usable(self.GOOD, "one two three four five six seven eight nine", "HOOK"))
         self.assertFalse(factcheck.usable("Hit #UPI", "Hit", "CAPTION"))
 
+    def test_follow_line_needs_no_source(self):
+        no_source = dict(wrong(0), evidence="not in the sources")
+        for text, left in (("Follow Techiee India Daily for tomorrow's big tech story.", 0), ("The sale starts on 8 January.", 1)):
+            self.assertEqual(len(factcheck.problems_in([("VOICE", text)], "s", says([no_source]))), left)
+        sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
+        self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
+
     def test_no_answer_is_never_a_pass(self):
         def down(_):
             raise RuntimeError("503")
