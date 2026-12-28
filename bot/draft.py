@@ -428,6 +428,20 @@ def mark_short(d, short):
         os.remove(f)
 
 
+def check_facts(post, notes):
+    """First of the two fact checks (bot/factcheck.py): correct wrong text before the post is rendered. The second runs
+    right before publishing (poll.facts_hold). Returns what to remember in state.json."""
+    import factcheck
+    try:
+        wrong = factcheck.fix(post, factcheck.sources(notes, post.get("sources") or ()))
+    except factcheck.Unavailable as e:
+        print(f"{e}; the check before publishing runs twice instead", flush=True)
+        return {"facts": "unchecked"}
+    import textclean
+    textclean.clean_post(post)  # a corrected line gets the same clean-up as a written one
+    return {"facts": "wrong", "facts_wrong": wrong[:3]} if wrong else {"facts": "ok"}
+
+
 def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None):
     """Write + render one post. kind: main (reel; its slides are no longer posted as a carousel), single (image post) or recap (weekly recap reel)."""
     short = is_short(batch, rank, kind, series)
@@ -435,6 +449,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None
     if short:
         post["hook_options"] = []  # line 1 says reel_hook, so another hook would have to be read out on top
     post["_notes"] = notes
+    facts = check_facts(post, notes)
     slug = re.sub(r"[^a-z0-9]+", "-", post["slug"].lower()).strip("-")[:40] or "post"
     draft_id = f"{batch}-{rank}-{slug}"
     while draft_id in state["drafts"]:
@@ -448,7 +463,7 @@ def make_post(state, notes, kind, rank, batch, extra="", leak=False, series=None
     mark_short(d, short)
     render(d, reel=(kind != "single"))
     state["drafts"][draft_id] = {"status": "pending", "title": post["title"], "kind": kind, "rank": rank,
-                                 "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak)}
+                                 "batch": batch, "created": datetime.datetime.now(IST).isoformat(), "leak": bool(leak), **facts}
     if short:
         state["drafts"][draft_id]["short"] = True
     if series:  # a weekly series post (AI India 2027): never handed to another story, never blocked as a repeat of its twin
@@ -795,10 +810,10 @@ def promote_spare(state, chat, batch, rank=1):
     save_state(state)
 
 
-def edit_draft(state, chat, draft_id, request):
+def edit_draft(state, chat, draft_id, request, by_owner=True):
     d = os.path.join(ROOT, "drafts", draft_id)
     info = state["drafts"][draft_id]
-    single = info.get("kind") == "single"
+    single, asked = info.get("kind") == "single", request
     if info.get("kind") == "recap":
         request += "\n" + RECAP_EXTRA
     if info.get("short"):
@@ -809,7 +824,10 @@ def edit_draft(state, chat, draft_id, request):
     current = {"spec": open(os.path.join(d, "spec.json")).read(), "caption": open(os.path.join(d, "caption.txt")).read()}
     post = write(notes, f"\nCurrent draft:\n{json.dumps(current, ensure_ascii=False)}\n\nThe page owner asked for this change: {request}\n"
                         "Apply the change and keep everything else the same unless the change requires it.", single=single)
+    if by_owner:  # Sagar may add a fact the articles don't have; the fact checks must not undo it
+        notes += f"\n\nThe page owner's own instruction for this post (true even if no article says it): {asked}\n"
     post["_notes"] = notes
+    facts = check_facts(post, notes)
     clean(d)
     save(post, d)
     if info.get("leak"):
@@ -818,7 +836,9 @@ def edit_draft(state, chat, draft_id, request):
         post["hook_options"] = []  # an edit keeps the hook as written, so a requested hook is never swapped out
         write_hook(post, d)
     render(d, reel=not single)
-    info.update(status="pending", title=post["title"])
+    for k in ("facts_wrong", "facts_checked"):
+        info.pop(k, None)
+    info.update(status="pending", title=post["title"], **facts)
     save_state(state)
     send_draft(chat, draft_id, d, info)
     save_state(state)
@@ -833,6 +853,7 @@ def main():
     ap.add_argument("--promote-spare", metavar="BATCH", help="make the batch's next spare story into a reel")
     ap.add_argument("--rank", type=int, default=1, help="with --promote: the reel slot (rank) it takes over")
     ap.add_argument("--edit", nargs=2, metavar=("DRAFT_ID", "REQUEST"))
+    ap.add_argument("--fix-facts", nargs=2, metavar=("DRAFT_ID", "PROBLEMS"), help="correct what the check before publishing found")
     ap.add_argument("--recap", action="store_true", help="Sunday: the weekly recap reel of the week's posted stories")
     a = ap.parse_args()
     state = load_state()
@@ -842,6 +863,9 @@ def main():
     try:
         if a.edit:
             edit_draft(state, chat, *a.edit)
+        elif a.fix_facts:
+            edit_draft(state, chat, a.fix_facts[0], "Correct these factual mistakes, using only the research notes: " + a.fix_facts[1],
+                       by_owner=False)
         elif a.promote:
             promote(state, chat, a.promote, a.rank)
         elif a.promote_spare:

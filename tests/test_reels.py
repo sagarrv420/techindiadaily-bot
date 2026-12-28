@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import common, draft, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
+import common, draft, factcheck, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -140,7 +140,7 @@ class ShortReel(unittest.TestCase):
         post = {"slug": "x", "title": "X", "reel_hook": "UPI fee deferred", "hook_options": ["Other hook"]}
         with tempfile.TemporaryDirectory() as root, mock.patch.multiple(
                 draft, ROOT=root, write=mock.DEFAULT, save=mock.DEFAULT, write_hook=mock.DEFAULT, render=mock.DEFAULT,
-                save_state=mock.DEFAULT) as m:
+                save_state=mock.DEFAULT, check_facts=mock.Mock(return_value={"facts": "ok"})) as m:
             m["write"].side_effect = lambda *a, **k: dict(post)
             m["save"].side_effect = lambda p, d: os.makedirs(d)
             state = {"drafts": {}}
@@ -203,6 +203,82 @@ class Hooks(unittest.TestCase):
         self.assertEqual(hookscore.pick(["Oppo Reno 17 teased for India launch", "₹70,000 expected price for Oppo Reno 17"])[0],
                          "₹70,000 expected price for Oppo Reno 17")
         self.assertEqual(hookscore.pick(["Is UPI free?", ""])[0], "Is UPI free?")  # better than no hook
+
+
+def says(*rounds):
+    """A checker that answers each call with the next list of problems, then with none."""
+    left = list(rounds)
+    return lambda prompt: json.dumps({"problems": left.pop(0) if left else []})
+
+
+def wrong(i, fixed="", why="the buyout came first"):
+    return {"id": i, "why": why, "evidence": "earlier in 2026", "fixed": fixed}
+
+
+class FactCheck(unittest.TestCase):
+    """28 Dec 2026: "CK Hutchison buyout follows Vodafone UK data breach" went live; the buyout came first."""
+    BAD, GOOD = "CK Hutchison buyout follows Vodafone UK data breach", "Vodafone UK hack hits under 25,000 customers"
+
+    def test_wrong_headline_is_corrected_and_checked_again(self):
+        post = {"reel_hook": self.BAD}
+        self.assertEqual(factcheck.fix(post, "s", says([wrong(0, self.GOOD)])), [])
+        self.assertEqual(post["reel_hook"], self.GOOD)
+
+    def test_wrong_hook_option_is_never_picked(self):
+        post = {"reel_hook": self.GOOD, "hook_options": [self.BAD, "Vodafone UK confirms cyber attack"]}
+        self.assertEqual(factcheck.fix(post, "s", says([wrong(1)])), [])
+        self.assertEqual(post["hook_options"], ["Vodafone UK confirms cyber attack"])
+
+    def test_still_wrong_is_reported(self):
+        post = {"reel_hook": self.BAD}
+        self.assertTrue(factcheck.fix(post, "s", says(*[[wrong(0, self.BAD)]] * 9)))
+        self.assertFalse(factcheck.usable(self.GOOD, "one two three four five six seven eight nine", "HOOK"))
+        self.assertFalse(factcheck.usable("Hit #UPI", "Hit", "CAPTION"))
+
+    def test_no_answer_is_never_a_pass(self):
+        def down(_):
+            raise RuntimeError("503")
+        for ask in (down, lambda p: "not json", lambda p: "{}"):
+            self.assertRaises(factcheck.Unavailable, factcheck.fix, {"reel_hook": "x"}, "s", ask)
+        self.assertRaises(factcheck.Unavailable, factcheck.sources, "")
+
+    def hold(self, result, **info):
+        """facts_hold on one approved reel. Returns (held, state, the draft.py calls)."""
+        at = datetime.datetime.now(draft.IST).isoformat()
+        item = {"draft": "a", "what": "reel", "at": at}
+        state = {"drafts": {"a": {"status": "approved", "kind": "main", "batch": "b", **info}}, "queue": [item]}
+        check = mock.Mock(side_effect=result if isinstance(result, Exception) else None, return_value=result)
+        with mock.patch.multiple(poll, save_state=mock.DEFAULT, say=mock.DEFAULT, make_draft=mock.DEFAULT) as m, \
+                mock.patch.object(factcheck, "check_files", check):
+            held = poll.facts_hold(state, "1", item)
+        self.times = check.call_args.kwargs["times"] if check.called else 0
+        return held, state, [c.args[0] for c in m["make_draft"].call_args_list]
+
+    def test_true_post_goes_out(self):
+        held, state, _ = self.hold([], facts="ok")
+        self.assertFalse(held)
+        self.assertTrue(state["drafts"]["a"]["facts_checked"])
+        self.assertEqual(self.times, 1)
+        self.hold([])  # never checked when it was written: checked twice now
+        self.assertEqual(self.times, 2)
+
+    def test_wrong_post_is_corrected_once_then_dropped(self):
+        held, state, calls = self.hold(["wrong"], facts="ok")
+        self.assertTrue(held)
+        self.assertEqual((state["queue"], calls), ([], [["--fix-facts", "a", "wrong"]]))
+        held, state, calls = self.hold(["wrong"], facts="ok", facts_fixed=True)
+        self.assertTrue(held)
+        self.assertEqual((state["drafts"]["a"]["status"], state["queue"], calls), ("rejected", [], []))
+
+    def test_post_waits_when_the_check_is_down(self):
+        held, state, calls = self.hold(factcheck.Unavailable("busy"), facts="ok")
+        self.assertTrue(held)
+        self.assertEqual((state["drafts"]["a"]["status"], len(state["queue"]), calls), ("approved", 1, []))
+
+    def test_nothing_is_published_while_held(self):
+        with mock.patch.object(poll, "facts_hold", return_value=True), mock.patch.object(poll, "run") as run:
+            poll.publish_item({"drafts": {}}, "1", {"draft": "a", "what": "reel"})
+        run.assert_not_called()
 
 
 class Topics(unittest.TestCase):
