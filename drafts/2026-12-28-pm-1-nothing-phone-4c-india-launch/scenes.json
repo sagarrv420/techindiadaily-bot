@@ -1,68 +1,79 @@
 [
  {
-  "line": "Nothing launched its cheapest phone in India at twenty-one thousand nine hundred rupees.",
+  "line": "Twenty-three thousand nine hundred ninety-nine rupees starts Nothing's new phone in India.",
   "kicker": "HOOK",
-  "fact": "Nothing Phone 4c launched at ₹21,999",
-  "detail": "Lowest price for any Nothing phone in India",
+  "fact": "₹23,999 Nothing Phone launch price",
+  "detail": "Nothing Phone (4c) in India",
   "card": "",
   "card_source": "",
-  "prompt": "A sleek modern smartphone displayed on a wooden stand in a well-lit showroom, wide shot",
-  "search": "unboxing smartphone box",
-  "dur": 4.56
+  "prompt": "Person unwrapping a new budget smartphone box on a brightly lit dining table",
+  "search": "unboxing budget smartphone",
+  "dur": 4.74
  },
  {
-  "line": "The Phone four c brings solid performance, but there is a catch.",
-  "kicker": "HOOK",
-  "fact": "Solid specs with hidden catch",
-  "detail": "Sale starts January 8 on Flipkart",
-  "card": "",
-  "card_source": "",
-  "prompt": "Hands holding a newly launched smartphone showcasing a colorful screen in bright daylight",
-  "search": "person holding smartphone modern",
-  "dur": 3.76
- },
- {
-  "line": "It packs a five thousand two hundred milliamp battery and Dimensity processor.",
-  "kicker": "THE SPECS",
-  "fact": "5,200 mAh battery & 50MP camera",
-  "detail": "MediaTek Dimensity 6300 5G chipset inside",
-  "card": "The Nothing Phone (4c) features a 6.67-inch 120Hz display, 5,200 mAh battery with 18W charging, and 50MP main camera.",
+  "line": "An instant bank discount drops the final cost to twenty-one thousand nine hundred ninety-nine rupees.",
+  "kicker": "THE PRICE",
+  "fact": "₹21,999 effective price with bank offer",
+  "detail": "Flipkart and retail stores",
+  "card": "Official launch price is ₹23,999, with ₹21,999 being the effective price after bank discounts.",
   "card_source": "Livemint",
-  "prompt": "A smartphone resting on a desk showing smooth menu transitions in bright indoor light",
-  "search": "smartphone display screen video",
-  "dur": 4.29
+  "prompt": "Shopper checking smartphone discounts on a mobile screen inside a bright store",
+  "search": "checking phone price online",
+  "dur": 5.63
  },
  {
-  "line": "To hit this price, Nothing dropped its signature transparent back and Glyphs.",
-  "kicker": "THE CATCH",
-  "fact": "No Glyphs or transparent back",
-  "detail": "Textured composite back replaces glass",
+  "line": "The device packs a big five thousand two hundred milliamp hour battery.",
+  "kicker": "THE SPECS",
+  "fact": "5,200 mAh battery capacity",
+  "detail": "22 hours video playback",
+  "card": "The phone houses a 5,200 mAh battery supporting 18W wired charging and 7.5W reverse wired charging.",
+  "card_source": "GSMArena",
+  "prompt": "Close up of a smartphone displaying battery percentage charging in a bright room",
+  "search": "smartphone battery charging display",
+  "dur": 3.74
+ },
+ {
+  "line": "To hit this price, Nothing dropped its signature transparent back and Glyph lights.",
+  "kicker": "THE COMPROMISE",
+  "fact": "0 Glyph lights on budget model",
+  "detail": "Textured composite back panel",
   "card": "",
   "card_source": "",
-  "prompt": "Rear panel view of a sleek textured back smartphone held in hand under bright studio lighting",
-  "search": "smartphone back cover design",
-  "dur": 4.5
+  "prompt": "Person examining the matte textured back cover of a smartphone under studio lights",
+  "search": "holding matte smartphone back",
+  "dur": 4.78
  },
  {
-  "line": "Would you trade iconic design for a cheaper budget price?",
+  "line": "Sales officially begin on January eighth across Flipkart and major offline retail stores.",
+  "kicker": "SALE DATE",
+  "fact": "Sale starts on January 8",
+  "detail": "Croma and Reliance Digital",
+  "card": "",
+  "card_source": "",
+  "prompt": "Retail store entrance with promotional tech sale banners in bright daytime sunlight",
+  "search": "electronics store exterior daytime",
+  "dur": 5.73
+ },
+ {
+  "line": "Would you buy a budget phone without those iconic transparent lights?",
   "kicker": "OUR TAKE",
-  "fact": "Would you buy it without Glyphs?",
+  "fact": "Would you buy without Glyphs?",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "An Indian man looking thoughtfully at a phone on a bright studio desk",
-  "search": "modern technology studio",
-  "dur": 3.24
+  "prompt": "Person holding a modern smartphone and smiling while looking at the screen outdoors",
+  "search": "person looking at smartphone",
+  "dur": 3.74
  },
  {
-  "line": "Follow Techiee India Daily, we'll cover the sale on January eighth.",
+  "line": "Follow Techiee India Daily to know when the sale goes live on 8 Jan.",
   "kicker": "OUR TAKE",
-  "fact": "Sale starts January 8, 2027",
+  "fact": "Follow for sale updates",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Clean modern studio setup with smartphone accessories on table under warm light",
-  "search": "modern technology studio",
-  "dur": 4.0
+  "prompt": "Close up of a person tapping follow button on a smartphone screen indoors",
+  "search": "tapping smartphone screen close",
+  "dur": 4.49
  }
 ]
