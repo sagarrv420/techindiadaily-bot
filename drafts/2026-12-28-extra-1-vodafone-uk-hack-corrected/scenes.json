@@ -7,7 +7,8 @@
   "card": "",
   "card_source": "TechCrunch, The Next Web, ICO",
   "prompt": "",
-  "search": "hacker laptop dark"
+  "search": "server room",
+  "dur": 4.2
  },
  {
   "line": "On December twenty-second, it found an intruder in parts of its systems.",
@@ -17,7 +18,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "server room"
+  "search": "server room",
+  "dur": 4.36
  },
  {
   "line": "For some customers, bank account numbers may have been exposed.",
@@ -27,7 +29,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "bank card payment"
+  "search": "bank card payment",
+  "dur": 3.91
  },
  {
   "line": "But Vodafone says passwords and PINs were not included.",
@@ -37,7 +40,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "typing password laptop"
+  "search": "mobile tower",
+  "dur": 3.34
  },
  {
   "line": "The network has about twenty-eight million customers in Britain.",
@@ -47,7 +51,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "mobile tower"
+  "search": "mobile tower",
+  "dur": 3.29
  },
  {
   "line": "Britain now sees over one hundred cyber attacks on personal data every week.",
@@ -57,7 +62,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "cyber security screen"
+  "search": "cyber security screen",
+  "dur": 4.68
  },
  {
   "line": "Could this happen to telecom networks in India too?",
@@ -67,7 +73,8 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "telecom tower city"
+  "search": "telecom tower city",
+  "dur": 2.82
  },
  {
   "line": "Follow Techiee India Daily for tomorrow's big tech story.",
@@ -77,6 +84,7 @@
   "card": "",
   "card_source": "",
   "prompt": "",
-  "search": "network cables"
+  "search": "network cables",
+  "dur": 3.31
  }
 ]
