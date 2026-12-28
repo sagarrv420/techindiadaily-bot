@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Nothing launched its cheapest phone in India at twenty-one thousand nine hundred rupees.",
+  "kicker": "HOOK",
+  "fact": "Nothing Phone 4c launched at ₹21,999",
+  "detail": "Lowest price for any Nothing phone in India",
+  "card": "",
+  "card_source": "",
+  "prompt": "A sleek modern smartphone displayed on a wooden stand in a well-lit showroom, wide shot",
+  "search": "unboxing smartphone box",
+  "dur": 4.56
+ },
+ {
+  "line": "The Phone four c brings solid performance, but there is a catch.",
+  "kicker": "HOOK",
+  "fact": "Solid specs with hidden catch",
+  "detail": "Sale starts January 8 on Flipkart",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands holding a newly launched smartphone showcasing a colorful screen in bright daylight",
+  "search": "person holding smartphone modern",
+  "dur": 3.76
+ },
+ {
+  "line": "It packs a five thousand two hundred milliamp battery and Dimensity processor.",
+  "kicker": "THE SPECS",
+  "fact": "5,200 mAh battery & 50MP camera",
+  "detail": "MediaTek Dimensity 6300 5G chipset inside",
+  "card": "The Nothing Phone (4c) features a 6.67-inch 120Hz display, 5,200 mAh battery with 18W charging, and 50MP main camera.",
+  "card_source": "Livemint",
+  "prompt": "A smartphone resting on a desk showing smooth menu transitions in bright indoor light",
+  "search": "smartphone display screen video",
+  "dur": 4.29
+ },
+ {
+  "line": "To hit this price, Nothing dropped its signature transparent back and Glyphs.",
+  "kicker": "THE CATCH",
+  "fact": "No Glyphs or transparent back",
+  "detail": "Textured composite back replaces glass",
+  "card": "",
+  "card_source": "",
+  "prompt": "Rear panel view of a sleek textured back smartphone held in hand under bright studio lighting",
+  "search": "smartphone back cover design",
+  "dur": 4.5
+ },
+ {
+  "line": "Would you trade iconic design for a cheaper budget price?",
+  "kicker": "OUR TAKE",
+  "fact": "Would you buy it without Glyphs?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian man looking thoughtfully at a phone on a bright studio desk",
+  "search": "modern technology studio",
+  "dur": 3.24
+ },
+ {
+  "line": "Follow Techiee India Daily, we'll cover the sale on January eighth.",
+  "kicker": "OUR TAKE",
+  "fact": "Sale starts January 8, 2027",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean modern studio setup with smartphone accessories on table under warm light",
+  "search": "modern technology studio",
+  "dur": 4.0
+ }
+]

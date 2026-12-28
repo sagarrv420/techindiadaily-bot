@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "NEW LAUNCH · INDIA",
+   "big": "Nothing's cheapest phone arrives in India",
+   "mid": "Meet the Nothing Phone (4c) 📱",
+   "small": "Swipe to see specs, price and compromise.",
+   "foot": "28 Dec 2026",
+   "icon": "📱",
+   "prompt": "A modern budget smartphone sitting on a clean wooden desk surface under bright daylight, wide camera shot",
+   "search": "budget smartphone on table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "₹21,999",
+   "mid": "effective price with bank offer",
+   "small": "Nothing Phone (4c) launches at ₹23,999 for 4GB/128GB. An instant ₹2,000 bank discount brings it down to ₹21,999 on Flipkart.",
+   "foot": "Source: Livemint",
+   "prompt": "Modern electronics store counter with smartphone boxes neatly displayed, daytime bright retail environment",
+   "search": "smartphone retail store display"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "BATTERY & SPECS",
+   "big": "5,200 mAh",
+   "mid": "battery with 22h video playback",
+   "small": "Powered by Dimensity 6300 chip with 120Hz HD+ display, 50MP main camera, 18W charging, and 7.5W reverse charging.",
+   "foot": "Source: GSMArena",
+   "prompt": "Wide shot of a modern smartphone resting on a bright studio desk next to headphones",
+   "search": "smartphone display screen smooth"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE COMPROMISE",
+   "big": "0 Glyphs",
+   "mid": "no transparent back or lights",
+   "small": "To lower the cost, Nothing removed its signature transparent back panel and Glyph lights, replacing them with a textured composite back.",
+   "foot": "Source: Android Authority",
+   "prompt": "A close view of a smartphone back cover showing clean textured dark panel design, studio illumination",
+   "search": "smartphone back panel detail"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a Nothing phone without Glyphs?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "📱",
+   "prompt": "Minimalist home office desk set up with modern gadgets under warm natural morning lighting",
+   "search": "modern desk tech setup"
+  }
+ ]
+}

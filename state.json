@@ -1632,9 +1632,25 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhejG4QMGgx/"
       }
+    },
+    "2026-12-28-pm-1-nothing-phone-4c-india-launch": {
+      "status": "approved",
+      "title": "Nothing Phone (4c) Launched as Brand's Most Affordable Smartphone",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-28-pm",
+      "created": "2026-12-28T14:29:28.568384+05:30",
+      "leak": false,
+      "msg_id": 958
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-28-pm-1-nothing-phone-4c-india-launch",
+      "what": "reel",
+      "at": "2026-12-28T18:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-28T09:01:54.763103+05:30",
   "weekly": {
     "followers": 6,
@@ -1644,7 +1660,23 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2026-12-28",
   "spares": {
-    "batch": "2026-12-28-am",
-    "stories": []
+    "batch": "2026-12-28-pm",
+    "stories": [
+      {
+        "title": "Now, Jio Payments Bank loses Rs 3.6 cr in cyberattack",
+        "notes": "**Story Title:**\nCyberattack Wave Hits 11 Indian Financial Institutions; Jio Payments Bank Loses Rs 3.63 Crore\n\n**Concrete Facts:**\n1. **Rs 3.63 Crore Stolen:** Hackers stole Rs 3.63 crore from Jio Payments Bank by carrying out 110 unauthorized Immediate Payment Service (IMPS) transactions on December 19.\n2. **11 Financial Institutions Impacted:** Axis Bank announced a cyber incident, making it the 11th financial firm affected in recent days alongside Karur Vysya Bank, Saraswat Co-operative Bank, Jio Payments Bank, Bank of Maharashtra, Kotak Mahindra Bank, Indian Bank, Punjab & Sind Bank, Bank of India, CSB Bank, and SBI Life Insurance.\n3. **Third-Party Breach:** Hackers gained access to Jio Payments Bank's network by breaching EpikInDiFi Software & Solutions Pvt Ltd, an outsourced software firm managing agent virtual accounts.\n4. **Rs 68 Lakh Frozen:** Navi Mumbai cyber police froze approximately Rs 68 lakh of the stolen Rs 3.63 crore across primary mule accounts located primarily in Baramulla (Jammu and Kashmir) and Rajasthan.\n5. **FIR Filed on December 24:** Jio Payments Bank’s nodal manager registered a First Information Report (FIR) on December 24 at the Navi Mumbai cyber police station under provisions of the IT Act and sections covering cheating and joint criminal liability.\n6. **Axis Bank Service Continuity (Company Claim):** Axis Bank reported in a late Sunday filing that preliminary assessments show no impact on bank operations or business continuity, with digital banking and payment services continuing uninterrupted.\n7. **8 Banks Under Cyber Alerts:** At least 8 Indian banks—State Bank of India (SBI), Bank of India, Bank of Maharashtra, Bank of Baroda, Kotak Mahindra Bank, Indian Bank, Punjab & Sind Bank, and CSB Bank—came under scrutiny following cyber alerts ranging from unauthorized transactions to potential data breaches.\n8. **RBI Advisory in November:** In November, the Reserve Bank of India (RBI) issued a confidential advisory mandating security audits by CERT-In-empanelled auditors, beneficiary safelisting, and tighter transaction limits for banks and fintech partners.\n9. **Stolen Funds Refunded:** Bank of Maharashtra confirmed in stock exchange filings that it had returned stolen funds to affected corporate and government accounts.\n\n**India Angle:**\nIndia price/launch: not announced\n\nSource: https://www.medianama.com/2026/12/223-jio-payments-bank-cyberattack/\nSource: https://www.gadgets360.com/internet/news/indian-banks-cyberattack-sbi-boi-6-indian-banks-under-cyber-alerts-12520255\nSource: https://yourstory.com/2026/12/axis-bank-detects-cyber-attack-11th-financial-institution-to-be-impacted",
+        "leak": false
+      },
+      {
+        "title": "10,000 Nvidia B300 GPUs in Chennai: L&T unveils LTN Compute with Nvidia as founding investor",
+        "notes": "### Story Title\n**L&T and Nvidia Partner to Build Gigawatt-Scale AI Factory via LTN Compute in India**\n\n---\n\n### Concrete Facts & Figures\n\n1. **Nvidia's Direct Investment:** Nvidia acquired a 14.04% stake in LTN Compute by subscribing to 2,186 equity shares (at ₹10 lakh per share) for ₹218.60 crore, according to a December 14 regulatory filing.\n2. **Vyoma.AI’s Stake:** L&T’s wholly-owned digital infrastructure subsidiary, Vyoma.AI, invested ₹1,238.50 crore for 12,385 shares, maintaining an 85.96% majority stake.\n3. **Company Valuation:** The combined allotment raised approximately ₹1,457 crore in fresh equity, valuing LTN Compute at roughly ₹1,557 crore across 15,571 total paid-up shares.\n4. **AI Factory Scale:** The partnership aims to build a gigawatt-scale (1,000 MW) AI factory in India leveraging Nvidia’s DSX blueprint platform for training and inference workloads.\n5. **GPU Infrastructure:** LTN Compute plans to host a cluster of 10,000 Nvidia B300 GPUs at its Chennai campus for US-based cloud provider Together AI.\n6. **Chennai Campus Capacity:** Phase 1 of the Chennai facility is designed for 250 MW with 150 MVA of power infrastructure ready; ground was broken on a 52 MW AI-ready data center at the site in October.\n7. **Major Infrastructure Order:** On November 23, LTN Compute secured a multi-year order to deploy additional Nvidia B300 GPUs in Chennai, with reported figures estimating the deal at ₹2,500 crore to ₹5,000 crore.\n8. **Deployment Timeline:** The Together AI GPU capacity deployment in Chennai is targeted for commissioning in January 2027.\n\n---\n\n### India Angle\n\n* **India price/launch:** not announced\n\n* **What it means for Indian users:** \n  * **Local Data Sovereignty:** Per company figures, the infrastructure aims to strengthen India's sovereign AI capabilities, allowing sensitive data for Indian banks, government bodies, and healthcare organizations to remain within national borders using confidential computing.\n  * **Enterprise & Developer Access:** According to company figures, Indian developers, researchers, hyperscalers, neoclouds, and local enterprises will gain direct access to localized high-performance compute infrastructure aligned with government initiatives such as Digital India, the IndiaAI Mission, and Viksit Bharat 2047.\n\n---\n\nSource: https://indianstartupnews.com/news/10000-nvidia-b300-gpus-in-chennai-lt-unveils-ltn-compute-with-nvidia-as-founding-investor-12955944  \nSource: https://analyticsindiamag.com/ai-news/lts-ltn-compute-plans-gigawatt-scale-ai-factory-in-india-backed-by-nvidia",
+        "leak": false
+      },
+      {
+        "title": "MeitY’s AI Consultation Paper on personal data, consent, and copyright",
+        "notes": "### **Story Title**\n**India’s Proposed AI Regulatory Framework: Liability, Safe Harbour, and Data Protection Standards**\n\n---\n\n### **Concrete Facts**\n\n1. **Consultation Release & Deadlines:** The Ministry of Electronics and Information Technology (MeitY) published a draft consultation paper titled *‘Regulatory Framework for Artificial Intelligence in India: Towards a Safe, Trusted, Innovative, Inclusive and Future-Ready AI Ecosystem’* containing 26 questions on December 24, 2026. Public feedback is open until January 31, 2027 (one article notes an initial comment deadline of January 15, 2027).\n2. **Intermediary vs. Service Provider Status:** Union IT Minister Ashwini Vaishnaw stated that the government views generative AI developers as \"service providers\" rather than \"intermediaries,\" which affects their default eligibility for safe harbour protections under Section 79 of the Information Technology Act, 2000.\n3. **Financial Liability Precedents:** The Reserve Bank of India’s (RBI) FREE-AI committee recommended in August 2025 that regulated financial entities employing third-party AI technologies remain fully liable for customer losses.\n4. **Existing Consumer Protection Limits:** Under RBI’s July 6, 2017 circular, bank customers carry zero liability for unauthorized transactions reported within 3 working days, limited liability if reported within 4 to 7 working days, and banks are required to credit funds back within 10 working days.\n5. **Telecom & Sectoral Precedents:** The consultation paper references existing legal frameworks including the Digital Personal Data Protection Act (DPDP Act), 2023, the Copyright Act, 1957, and TRAI’s draft telecom AI guidelines issued on October 30, 2026.\n6. **Proposal for an AI Regulator:** BJP MP Praveen Khandelwal wrote to the IT Minister requesting the establishment of a national AI Regulatory Board comprising representatives from government, industry, tech, legal, cybersecurity, and civil society sectors.\n7. **Data Sharing Framework:** The consultation discusses NITI Aayog and iSPIRT’s Data Empowerment and Protection Architecture (DEPA), which uses independent Consent Managers and standardized APIs for consent-based data sharing.\n8. **Cross-Border Oversight:** Question 19 of MeitY's consultation asks whether data processed by AI models should remain available in India for regulatory oversight, audit, investigation, and legal enforcement.\n\n---\n\n### **India Angle**\n\n* **India price/launch:** not announced\n* **What it means for Indian users:** Indian users may gain clearer legal protections and accountability mechanisms for AI-generated harms, deepfakes, and financial errors. If implemented, generative AI companies will not automatically be shielded from liability for harmful outputs. Users could also see stricter data privacy protections regarding how their personal inputs train AI models, alongside potential platform updates like interoperability between WhatsApp and other messaging apps.\n\n---\n\n### **Sources**\nSource: https://www.medianama.com/2026/12/223-meity-ai-consultation-personal-data-consent-copyright/  \nSource: https://www.medianama.com/2026/12/223-liable-harms-ai-agents-meity-ai-consultation-paper/  \nSource: https://inc42.com/buzz/ai-firms-are-service-providers-not-intermediaries-ashwini-vaishnaw/",
+        "leak": false
+      }
+    ]
   }
 }
