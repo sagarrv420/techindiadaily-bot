@@ -12,9 +12,11 @@ out of the top 15% and bottom 20%.
 
 make(DIR, picture) writes DIR/cover.jpg and DIR/cover.txt (the words on it, for the fact check before publishing).
 """
-import datetime, itertools, json, os, re
+import base64, datetime, io, itertools, json, os, re
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+import footage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "..", "brand", "fonts")
@@ -90,6 +92,38 @@ def headline(d):
     return " ".join(big.split())
 
 
+def crop(im):
+    """The picture as the cover uses it: full width, its middle in the part above the panel."""
+    return ImageOps.fit(im.convert("RGB"), (W, PICTURE_H), Image.LANCZOS)
+
+
+def best(stills, story, ask=None):
+    """The still that shows the story's subject best, or None (then the logo is shown). A clip that works in motion can be
+    a blur as a still (iPhone test reel, 29 Dec 2026: a finger over a soft screen), so Gemini rates the stills as the cover
+    would show them, with the same rules as the footage. If it can't look, the first still is used."""
+    if not stills:
+        return None
+    try:
+        images = []
+        for path in stills:
+            im = crop(Image.open(path)).crop((0, 240, W, PANEL - 60))  # what the profile grid shows of it
+            im.thumbnail((480, 480))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=80)
+            images.append(base64.b64encode(buf.getvalue()).decode())
+        prompt = (f"{footage.RULES}\nThis time the pictures are stills for the video's cover, so also give subject 0 to a still that "
+                  "is blurred, very dark or can't be recognised at a small size.\n\n"
+                  f"Story: {story}\n\nLines:\n0. {story}\n\n{len(images)} pictures follow, numbered 0 to {len(images) - 1} in order.")
+        rated = [r for r in json.loads((ask or footage._gemini)(prompt, images))["pictures"] if 0 <= r["picture"] < len(stills)]
+        for r in rated:
+            print(f"  still {r['picture']}: {r['shows'][:50]} | subject {r['subject']}")
+        top = max(rated, key=lambda r: (r["subject"], -r["picture"]))
+        return stills[top["picture"]] if top["subject"] else None
+    except Exception as e:
+        print(f"  cover stills not checked, using the first: {str(e)[:160]}")
+        return stills[0]
+
+
 def draw(text, picture=None, source="", leak=False, today=None):
     im = Image.new("RGB", (W, H), NAVY)
     dr = ImageDraw.Draw(im)
@@ -100,7 +134,7 @@ def draw(text, picture=None, source="", leak=False, today=None):
         dr.rounded_rectangle((x + 3, y + 3, x + cell - 4, y + cell - 4), 9, fill=colour)
 
     if picture is not None:
-        im.paste(ImageOps.fit(picture.convert("RGB"), (W, PICTURE_H), Image.LANCZOS), (0, 0))
+        im.paste(crop(picture), (0, 0))
         dr.rectangle((0, PANEL, W, H), fill=NAVY)
         for col, high in enumerate(SKYLINE):
             if high:

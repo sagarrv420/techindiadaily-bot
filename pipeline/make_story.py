@@ -358,16 +358,21 @@ def is_leak(d):
 
 
 def make_cover(d, work, scenes, source):
-    """cover.jpg for Instagram (pipeline/cover.py): the first line's picture, which footage.choose gives the clearest shot of
-    the subject. Without a cover the reel is still posted, with its first frame as before."""
+    """cover.jpg for Instagram (pipeline/cover.py): the clearest still of the reel's footage. Without a cover the reel is still posted, with its first frame as before."""
     try:
         for f in ("cover.jpg", "cover.txt"):
             if os.path.exists(os.path.join(d, f)):
                 os.remove(os.path.join(d, f))
-        still = None
-        if not scenes[0].get("graphic"):
-            still = os.path.join(work, "cover.png")
-            ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", os.path.join(work, "s0.mp4"), "-frames:v", "1", still])
+        stills = []
+        for i, s in enumerate(scenes):
+            if s.get("graphic") or "skip" in s:  # skip = the neighbour's picture, already in the list
+                continue
+            for k, at in enumerate((0.5, 0.5 + s["dur"] * 0.6) if s.get("clip") else (0.5,)):
+                f = os.path.join(work, f"cover{i}-{k}.png")
+                ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", os.path.join(work, f"s{i}.mp4"), "-frames:v", "1", f])
+                if os.path.exists(f):
+                    stills.append(f)
+        still = cover.best(stills, cover.headline(d))
         print("cover:", cover.make(d, still, source, leak=is_leak(d)))
     except Exception as e:
         print(f"cover skipped: {str(e)[:200]}")
