@@ -409,10 +409,10 @@ class Cover(unittest.TestCase):
                     {"picture": i, "shows": "x", "subject": n, "lines": []} for i, n in enumerate(subjects)]})
             self.assertEqual(cover.best(stills, "s", rated(1, 3)), stills[1])
             self.assertEqual(cover.best(stills, "s", rated(2, 2)), stills[0])
-            self.assertIsNone(cover.best(stills, "s", rated(0, 0)))
+            self.assertIsNone(cover.best(stills, "s", rated(1, 0)))
             self.assertIsNone(cover.best([], "s"))
             with mock.patch.object(cover.footage, "_gemini", side_effect=RuntimeError("quota")):
-                self.assertEqual(cover.best(stills, "s"), stills[0])
+                self.assertIsNone(cover.best(stills, "s"))
 
     def test_a_refused_cover_never_stops_the_reel(self):
         sent = []

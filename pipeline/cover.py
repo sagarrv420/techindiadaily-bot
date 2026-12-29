@@ -100,7 +100,8 @@ def crop(im):
 def best(stills, story, ask=None):
     """The still that shows the story's subject best, or None (then the logo is shown). A clip that works in motion can be
     a blur as a still (iPhone test reel, 29 Dec 2026: a finger over a soft screen), so Gemini rates the stills as the cover
-    would show them, with the same rules as the footage. If it can't look, the first still is used."""
+    would show them, with the same rules as the footage. An unsuitable or unchecked picture never becomes a cover: a
+    second test gave a portrait in lingerie for a phone story."""
     if not stills:
         return None
     try:
@@ -112,16 +113,17 @@ def best(stills, story, ask=None):
             im.save(buf, "JPEG", quality=80)
             images.append(base64.b64encode(buf.getvalue()).decode())
         prompt = (f"{footage.RULES}\nThis time the pictures are stills for the video's cover, so also give subject 0 to a still that "
-                  "is blurred, very dark or can't be recognised at a small size.\n\n"
+                  "is blurred, very dark or can't be recognised at a small size, and at most 1 to a still where a person's face or "
+                  "body is the main thing and the story's subject is small, cut off or at the edge.\n\n"
                   f"Story: {story}\n\nLines:\n0. {story}\n\n{len(images)} pictures follow, numbered 0 to {len(images) - 1} in order.")
         rated = [r for r in json.loads((ask or footage._gemini)(prompt, images))["pictures"] if 0 <= r["picture"] < len(stills)]
         for r in rated:
             print(f"  still {r['picture']}: {r['shows'][:50]} | subject {r['subject']}")
         top = max(rated, key=lambda r: (r["subject"], -r["picture"]))
-        return stills[top["picture"]] if top["subject"] else None
+        return stills[top["picture"]] if top["subject"] >= 2 else None
     except Exception as e:
-        print(f"  cover stills not checked, using the first: {str(e)[:160]}")
-        return stills[0]
+        print(f"  cover stills not checked, using the logo: {str(e)[:160]}")
+        return None
 
 
 def draw(text, picture=None, source="", leak=False, today=None):
