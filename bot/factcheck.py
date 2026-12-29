@@ -16,7 +16,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SLIDE_KEYS = ("big", "mid", "small")
 SCENE_KEYS = ("line", "fact", "detail", "card")
-ROUNDS = 2          # corrections tried before a post is given up
+ROUNDS = 3          # corrections tried before a post is given up
 HOOK_WORDS = 8      # draft.reel_hook cuts the hook after this many words
 MAX_ARTICLES, ARTICLE_CHARS = 4, 7000
 
@@ -35,12 +35,14 @@ Look hard at:
   ("foldable phone") is the fix.
 - Whose figure it is: a size, price, date or feature the sources take from leaks, rumours, tipsters or shop listings must not carry
   "company figures" or "official", and must not be told as settled fact: the fix says "leaks suggest", "may" or "expected". Look at
-  every figure in a caption by itself: one official figure does not make the others official.
+  every figure in a caption by itself: one official figure does not make the others official. When a piece has both kinds, the fix
+  puts the words right at their own figure: "12.6mm thick when closed (company figure). Leaks suggest a 5-inch outer display."
 - Any claim about India (price, date, availability, impact) the sources don't make.
 Headlines are short: leaving out details is fine unless what is left tells the reader something false.
 Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer (unless a wrong
 fact or product type is inside), mild opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
 Report a piece only when you can say which words of the sources it goes against, or that no source says it.
+Report every problem you see now, not only the first; one piece with two mistakes gets one "fixed" that solves both.
 For each problem give: id; product_type (true only when the piece names the wrong kind of product); why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
 piece rewritten so that it is true, same style and about the same length, same line breaks, emojis and hashtags. A piece marked
 HOOK must have at most 8 words when fixed. "[= 21,999]" after a number in words is our note with its exact value: trust it, and
