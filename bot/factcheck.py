@@ -37,6 +37,8 @@ Look hard at:
   "company figures" or "official", and must not be told as settled fact: the fix says "leaks suggest", "may" or "expected". Look at
   every figure in a caption by itself: one official figure does not make the others official. When a piece has both kinds, the fix
   puts the words right at their own figure: "12.6mm thick when closed (company figure). Leaks suggest a 5-inch outer display."
+  Only leaks need a label. A company's own figure told without "company figures" is true: never report that. Wording that already
+  says leaks, "may" or "expected" is enough.
 - Any claim about India (price, date, availability, impact) the sources don't make.
 Headlines are short: leaving out details is fine unless what is left tells the reader something false.
 Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer (unless a wrong
