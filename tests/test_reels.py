@@ -77,7 +77,7 @@ class Repeats(unittest.TestCase):
             self.assertEqual(free_llm.repeats(["a"], ["c"]), set())
 
 
-class Topics(unittest.TestCase):
+class EverydayStories(unittest.TestCase):
     def shortlist(self, *everyday, **kw):
         items = [{"title": f"Story {i}", "summary": "", "source": "X", "official": True, "age_h": 1} for i in range(len(everyday))]
         got = {"stories": [dict(index=i, also=[], big_name=3, india=3, visual=2, share=3, rumour=False, why="", everyday=e)
