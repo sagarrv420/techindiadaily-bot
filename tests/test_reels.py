@@ -296,14 +296,17 @@ class FactCheck(unittest.TestCase):
         sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
         self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
 
-    def test_only_a_clear_false_alarm_is_let_go(self):
-        """29 Dec 2026: "the sources do not mention 27" next to the quote "Razr Flex 27"."""
-        pieces = [("VOICE", "The Razr Flex 27 has a gold frame."), ("VOICE", "It is a flip phone.")]
-        answer = lambda *r: lambda p: json.dumps({"reports": [dict(zip(("id", "quote", "false_alarm"), x)) for x in r]})
-        for judge, left in ((answer((0, "Razr Flex 27", True), (1, "", False)), [1]), (answer(), [0, 1]), (answer((0, "", True)), [0, 1])):
-            found = factcheck.problems_in(pieces, "s", says([wrong(0), wrong(1)]), judge)
-            self.assertEqual([p["id"] for p in found], left)
-        self.assertRaises(factcheck.Unavailable, factcheck.problems_in, pieces, "s", says([wrong(0)]), lambda p: "busy")
+    def test_a_name_the_sources_use_is_not_wrong(self):
+        """29 Dec 2026: "the sources do not mention 27" while the notes say "Razr Flex 27"."""
+        src = "The Razr Flex 27 has a gold frame. Fewer than 25,000 customers were hit. Leaks suggest a 5-inch display."
+        no27 = "The sources do not mention 27 in the phone's name."
+        for text, fixed, why, left in (
+                ("The Razr Flex twenty-seven has a frame.", "The Razr Flex has a frame.", no27, 0),
+                ("The Razr Flex 28 has a frame.", "The Razr Flex has a frame.", no27, 1),
+                ("Hits 25,000 customers", "Hits fewer than 25,000 customers", "The sources do not say 25,000.", 1),
+                ("A 5-inch display (company figures)", "A 5-inch display", "The sources do not call it a company figure.", 1)):
+            got = factcheck.problems_in([("VOICE", text)], src, says([wrong(0, fixed, why)]))
+            self.assertEqual(len(got), left, text)
 
     def test_wrong_product_type_in_a_closing_line_is_caught(self):
         """29 Dec 2026: "flip phone" for the Razr Flex 27, a wide foldable, went live."""

@@ -11,6 +11,7 @@ If Gemini can't answer, Unavailable is raised and the post waits: nothing goes o
 
 Test: python bot/factcheck.py drafts/<name>   (read-only, needs GEMINI_API_KEY)
 """
+import difflib
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -149,45 +150,31 @@ def ask_gemini(prompt):
     return free_llm.gemini(prompt, system=SYSTEM, schema=SCHEMA, temperature=0)
 
 
-# The backup model also reports things that are true: "the sources do not mention 27 in the name" next to a quote that says
-# "Razr Flex 27" (29 Dec 2026). Every reported mistake is looked at once more on its own; only a clear false alarm is let go.
-JUDGE_SYSTEM = """An editor says that pieces of a news post are wrong. You get the SOURCES and the REPORTS. For each report compare the
-piece with the sources yourself, and say if it is a false alarm. false_alarm is true ONLY when the sources, including the research notes,
-clearly support the piece as it is written, or when the only complaint is that a company's own figure lacks the words "company figures".
-It is false when the piece has a wrong or stronger number, a wrong order, cause, date, price or product type, a leak told as fact or as a
-company figure, or a claim no source makes. If you are unsure, false. quote = the source words that support the piece, or ""."""
-JUDGE_SCHEMA = {"type": "object", "properties": {"reports": {"type": "array", "items": {"type": "object", "properties": {
-    "id": {"type": "integer"}, "quote": {"type": "string"}, "false_alarm": {"type": "boolean"}},
-    "required": ["id", "quote", "false_alarm"]}}}, "required": ["reports"]}
+# The backup model also calls a name wrong that the sources do use: "the sources do not mention 27 in the name", with "Razr
+# Flex 27" in the notes; the reel then lost its phone's name or was dropped (tests, 29 Dec 2026). When the fix only takes words
+# out, and each of them stands in the sources right after the same word as in the piece, it is a false alarm.
+def in_digits(text):
+    text = _SPOKEN.sub(lambda m: spoken_number(m.group(0)) or m.group(0), text)
+    return [w.strip(".,:;!?\"'()*[]").lower() for w in text.split()]
 
 
-def ask_judge(prompt):
-    import free_llm
-    return free_llm.gemini(prompt, system=JUDGE_SYSTEM, schema=JUDGE_SCHEMA, temperature=0)
+def removes_sourced_words(text, problem, src):
+    if not re.search(r"\bnot\b.{0,30}\b(mention|state|use|include|say|call)", problem["why"], re.I):
+        return False
+    old, new = in_digits(text), in_digits(problem.get("fixed") or "")
+    ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
+    all_src = " " + " ".join(in_digits(src)) + " "
+    return bool(new and ops) and all(
+        o[0] == "delete" and o[1] > 0 and f" {' '.join(old[o[1] - 1:o[2]])} " in all_src for o in ops)
 
 
-def real_ones(found, pieces, src, judge):
-    """The reports that stand. A report without a clear answer, or without a quote, stands too."""
-    if not found:
-        return []
-    listing = "\n\n".join(f"[{n}] PIECE: {with_digits(pieces[p['id']][1])}\nREPORT: {p['why']} (editor's evidence: {p.get('evidence') or 'none'})"
-                          for n, p in enumerate(found))
-    got = json.loads(judge(f"SOURCES\n{src}\n\n=====\nREPORTS\n{listing}"))["reports"]
-    alarms = {r["id"] for r in got if r["false_alarm"] is True and r["quote"].strip()}
-    for n in sorted(alarms & set(range(len(found)))):
-        print(f"fact check: false alarm: {pieces[found[n]['id']][1][:80]!r}: {found[n]['why']}", flush=True)
-    return [p for n, p in enumerate(found) if n not in alarms]
-
-
-def problems_in(pieces, src, ask=None, judge=None):
+def problems_in(pieces, src, ask=None):
     """pieces = [(label, text)]. Returns [{"id", "why", "evidence", "fixed"}] with valid ids only."""
     listing = "\n\n".join(f"[{n}] {label}\n{with_digits(text)}" for n, (label, text) in enumerate(pieces))
     try:
         got = json.loads((ask or ask_gemini)(f"SOURCES\n{src}\n\n=====\nPIECES\n{listing}"))["problems"]
         out = [p for p in got if isinstance(p["id"], int) and 0 <= p["id"] < len(pieces) and p["why"]
-               and not unsourced_closing(pieces[p["id"]][1], p)]
-        if judge or not ask:  # tests with their own checker bring their own judge
-            out = real_ones(out, pieces, src, judge or ask_judge)
+               and not unsourced_closing(pieces[p["id"]][1], p) and not removes_sourced_words(pieces[p["id"]][1], p, src)]
     except Exception as e:
         raise Unavailable(f"the fact check could not run: {str(e)[:200]}")
     for p in out:
