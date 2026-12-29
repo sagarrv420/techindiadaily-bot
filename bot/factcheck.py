@@ -149,13 +149,45 @@ def ask_gemini(prompt):
     return free_llm.gemini(prompt, system=SYSTEM, schema=SCHEMA, temperature=0)
 
 
-def problems_in(pieces, src, ask=None):
+# The backup model also reports things that are true: "the sources do not mention 27 in the name" next to a quote that says
+# "Razr Flex 27" (29 Dec 2026). Every reported mistake is looked at once more on its own; only a clear false alarm is let go.
+JUDGE_SYSTEM = """An editor says that pieces of a news post are wrong. You get the SOURCES and the REPORTS. For each report compare the
+piece with the sources yourself, and say if it is a false alarm. false_alarm is true ONLY when the sources, including the research notes,
+clearly support the piece as it is written, or when the only complaint is that a company's own figure lacks the words "company figures".
+It is false when the piece has a wrong or stronger number, a wrong order, cause, date, price or product type, a leak told as fact or as a
+company figure, or a claim no source makes. If you are unsure, false. quote = the source words that support the piece, or ""."""
+JUDGE_SCHEMA = {"type": "object", "properties": {"reports": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "integer"}, "quote": {"type": "string"}, "false_alarm": {"type": "boolean"}},
+    "required": ["id", "quote", "false_alarm"]}}}, "required": ["reports"]}
+
+
+def ask_judge(prompt):
+    import free_llm
+    return free_llm.gemini(prompt, system=JUDGE_SYSTEM, schema=JUDGE_SCHEMA, temperature=0)
+
+
+def real_ones(found, pieces, src, judge):
+    """The reports that stand. A report without a clear answer, or without a quote, stands too."""
+    if not found:
+        return []
+    listing = "\n\n".join(f"[{n}] PIECE: {with_digits(pieces[p['id']][1])}\nREPORT: {p['why']} (editor's evidence: {p.get('evidence') or 'none'})"
+                          for n, p in enumerate(found))
+    got = json.loads(judge(f"SOURCES\n{src}\n\n=====\nREPORTS\n{listing}"))["reports"]
+    alarms = {r["id"] for r in got if r["false_alarm"] is True and r["quote"].strip()}
+    for n in sorted(alarms & set(range(len(found)))):
+        print(f"fact check: false alarm: {pieces[found[n]['id']][1][:80]!r}: {found[n]['why']}", flush=True)
+    return [p for n, p in enumerate(found) if n not in alarms]
+
+
+def problems_in(pieces, src, ask=None, judge=None):
     """pieces = [(label, text)]. Returns [{"id", "why", "evidence", "fixed"}] with valid ids only."""
     listing = "\n\n".join(f"[{n}] {label}\n{with_digits(text)}" for n, (label, text) in enumerate(pieces))
     try:
         got = json.loads((ask or ask_gemini)(f"SOURCES\n{src}\n\n=====\nPIECES\n{listing}"))["problems"]
         out = [p for p in got if isinstance(p["id"], int) and 0 <= p["id"] < len(pieces) and p["why"]
                and not unsourced_closing(pieces[p["id"]][1], p)]
+        if judge or not ask:  # tests with their own checker bring their own judge
+            out = real_ones(out, pieces, src, judge or ask_judge)
     except Exception as e:
         raise Unavailable(f"the fact check could not run: {str(e)[:200]}")
     for p in out:

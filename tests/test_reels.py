@@ -296,6 +296,15 @@ class FactCheck(unittest.TestCase):
         sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
         self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
 
+    def test_only_a_clear_false_alarm_is_let_go(self):
+        """29 Dec 2026: "the sources do not mention 27" next to the quote "Razr Flex 27"."""
+        pieces = [("VOICE", "The Razr Flex 27 has a gold frame."), ("VOICE", "It is a flip phone.")]
+        answer = lambda *r: lambda p: json.dumps({"reports": [dict(zip(("id", "quote", "false_alarm"), x)) for x in r]})
+        for judge, left in ((answer((0, "Razr Flex 27", True), (1, "", False)), [1]), (answer(), [0, 1]), (answer((0, "", True)), [0, 1])):
+            found = factcheck.problems_in(pieces, "s", says([wrong(0), wrong(1)]), judge)
+            self.assertEqual([p["id"] for p in found], left)
+        self.assertRaises(factcheck.Unavailable, factcheck.problems_in, pieces, "s", says([wrong(0)]), lambda p: "busy")
+
     def test_wrong_product_type_in_a_closing_line_is_caught(self):
         """29 Dec 2026: "flip phone" for the Razr Flex 27, a wide foldable, went live."""
         flip = dict(wrong(0), evidence="not in the sources", product_type=True)
