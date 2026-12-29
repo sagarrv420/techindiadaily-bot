@@ -29,9 +29,16 @@ Look hard at:
 - Numbers, dates, prices and units. "Fewer than 25,000" is not "25,000"; "up to" and "about" matter when the piece states an exact figure.
 - Price: a price that needs a bank offer, exchange or coupon is not the launch price or the "starting" price unless the piece says so.
 - Status: a leak, plan, proposal, claim or test told as if it were confirmed, launched or decided.
+- Kind of product: the piece must name the type the sources name, or a wider word that covers it. A foldable phone is not a "flip
+  phone" unless the sources call it a flip or clamshell; a tablet is not a laptop, a beta is not a release, a chip is not a phone.
+  This counts in questions and "Send this to a friend who loves ..." lines too. When the sources don't settle it, the wider word
+  ("foldable phone") is the fix.
+- Whose figure it is: a size, price, date or feature the sources take from leaks, rumours, tipsters or shop listings must not carry
+  "company figures" or "official", and must not be told as settled fact: the fix says "leaks suggest", "may" or "expected". Look at
+  every figure in a caption by itself: one official figure does not make the others official.
 - Any claim about India (price, date, availability, impact) the sources don't make.
 Headlines are short: leaving out details is fine unless what is left tells the reader something false.
-Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer, mild
+Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", what a question to the viewer asks (only a wrong fact inside it), mild
 opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
 Report a piece only when you can say which words of the sources it goes against, or that no source says it.
 For each problem give: id; why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
