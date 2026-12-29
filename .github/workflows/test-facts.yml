@@ -26,8 +26,10 @@ jobs:
           import json, os, sys
           sys.path.insert(0, "bot")
           import factcheck
-          # Known answers: the first has mistakes (buyout order, 25,000); the second is right and was dropped by a false alarm on 28 Dec
+          # Known answers: the first has mistakes (buyout order, 25,000); the second is right and was dropped by a false alarm on 28 Dec;
+          # the Motorola one calls a wide foldable a flip phone and gives a leaked screen size as a company figure
           names = os.environ["DRAFTS"].split() or ["2026-12-28-am-1-vodafone-uk-cyber-attack", "2026-12-28-pm-1-nothing-phone-4c-india-launch",
+                                                   "2026-12-29-am-1-motorola-razr-flex-27-launch", "2026-12-29-am-2-anthropic-claude-hidden-tool",
                                                    "2026-12-28-pm-1-jio-payments-bank-cyberattack"]
           for n in names:
               d = os.path.join("drafts", n)

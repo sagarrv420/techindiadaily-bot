@@ -242,6 +242,11 @@ class FactCheck(unittest.TestCase):
         sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
         self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
 
+    def test_wrong_product_type_in_a_closing_line_is_caught(self):
+        """29 Dec 2026: "flip phone" for the Razr Flex 27, a wide foldable, went live."""
+        flip = dict(wrong(0), evidence="not in the sources", product_type=True)
+        self.assertEqual(len(factcheck.problems_in([("VOICE", "Send this to a friend who loves flip phones.")], "s", says([flip]))), 1)
+
     def test_our_name_in_the_follow_line_is_never_wrong(self):
         name = wrong(0, why="The sources refer to the channel as @techindiadaily, not Techiee India Daily.")
         self.assertEqual(factcheck.problems_in([("VOICE", "Follow Techiee India Daily to track this.")], "s", says([name])), [])

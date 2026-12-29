@@ -38,17 +38,17 @@ Look hard at:
   every figure in a caption by itself: one official figure does not make the others official.
 - Any claim about India (price, date, availability, impact) the sources don't make.
 Headlines are short: leaving out details is fine unless what is left tells the reader something false.
-Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", what a question to the viewer asks (only a wrong fact inside it), mild
-opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
+Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer (unless a wrong
+fact or product type is inside), mild opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
 Report a piece only when you can say which words of the sources it goes against, or that no source says it.
-For each problem give: id; why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
+For each problem give: id; product_type (true only when the piece names the wrong kind of product); why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
 piece rewritten so that it is true, same style and about the same length, same line breaks, emojis and hashtags. A piece marked
 HOOK must have at most 8 words when fixed. "[= 21,999]" after a number in words is our note with its exact value: trust it, and
 leave such notes out of "fixed". If everything is true, return an empty list."""
 
 SCHEMA = {"type": "object", "properties": {"problems": {"type": "array", "items": {"type": "object", "properties": {
-    "id": {"type": "integer"}, "why": {"type": "string"}, "evidence": {"type": "string"}, "fixed": {"type": "string"}},
-    "required": ["id", "why", "evidence", "fixed"]}}}, "required": ["problems"]}
+    "id": {"type": "integer"}, "product_type": {"type": "boolean"}, "why": {"type": "string"}, "evidence": {"type": "string"}, "fixed": {"type": "string"}},
+    "required": ["id", "product_type", "why", "evidence", "fixed"]}}}, "required": ["problems"]}
 
 
 # "Follow Techiee India Daily for tomorrow's big tech story." was called wrong because no article names our page (backup
@@ -58,6 +58,7 @@ CLOSING = re.compile(r"\W*(follow|send this|share this)\b", re.I)
 
 def unsourced_closing(text, problem):
     return bool(CLOSING.match(text) and "\n" not in text
+                and not problem.get("product_type")  # "a friend who loves flip phones" for a wide foldable (29 Dec 2026)
                 and ((problem.get("evidence") or "not in the sources").strip(" .[]").lower().startswith("not in the source")
                      or re.search(r"techiee|@techindiadaily", problem["why"], re.I)))  # our own name or handle, both are right
 
