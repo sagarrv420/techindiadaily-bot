@@ -1,0 +1,9 @@
+OpenAI now lets users build and preview iPhone apps directly inside ChatGPT without Xcode 📱
+The browser-based feature runs a subset of Apple's SwiftUI, though a Mac running Xcode is still needed for final native installation.
+Source: Gadgets360, 9to5Mac
+
+Will this make app building easier for developers? Tell us below 👇
+Send this to a friend who builds iOS apps 📲
+Follow @techindiadaily for India's tech news, simplified.
+
+#OpenAI #ChatGPT #iOSDev #TechNews #TechNewsIndia

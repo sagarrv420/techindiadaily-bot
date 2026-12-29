@@ -3,77 +3,66 @@
   "line": "674 fake loan apps blocked",
   "kicker": "HOOK",
   "fact": "674 fake loan apps blocked",
-  "detail": "Government blocks 674 illegal apps",
+  "detail": "Government block on illegal lending apps",
   "card": "",
   "card_source": "",
   "prompt": "Indian smartphone user looking seriously at mobile banking notifications in a brightly lit modern living room",
   "search": "person looking at smartphone screen",
-  "dur": 2.88
+  "dur": 2.96
  },
  {
   "line": "Six hundred seventy-four fraudulent digital lending apps were blocked across India recently.",
   "kicker": "HOOK",
   "fact": "674 fake loan apps blocked",
-  "detail": "Government blocks 674 illegal apps",
-  "card": "The Indian government has blocked 674 fraudulent digital lending applications as of November 30, 2026, to protect borrowers from predatory practices.",
-  "card_source": "YourStory",
+  "detail": "Government block on illegal lending apps",
+  "card": "",
+  "card_source": "",
   "prompt": "Indian smartphone user looking seriously at mobile banking notifications in a brightly lit modern living room",
   "search": "person looking at smartphone screen",
-  "dur": 5.04
+  "dur": 5.18
  },
  {
-  "line": "But why did the government step in now? Because harassment complaints tripled in two years.",
-  "kicker": "THE REASON",
-  "fact": "24,964 complaints filed in FY26",
-  "detail": "Recovery complaints triple in two years",
-  "card": "Complaints related to recovery and unfair practices more than tripled from 8,024 in FY24 to 24,964 in FY26.",
+  "line": "Recovery complaints surged from eight thousand twenty-four to twenty-four thousand nine hundred sixty-four.",
+  "kicker": "THE COMPLAINTS",
+  "fact": "24,964 recovery complaints in FY26",
+  "detail": "Complaints rose over two fiscal years",
+  "card": "Complaints related to recovery and unfair practices rose from 8,024 in FY24 to 24,964 in FY26.",
   "card_source": "Medianama",
   "prompt": "Worried Indian man reviewing loan documents and bills at his dining table under warm indoor lighting",
   "search": "stressed person checking bills",
-  "dur": 5.7
+  "dur": 5.54
  },
  {
-  "line": "The central bank even cancelled registrations of eight non-banking financial companies for rule violations.",
+  "line": "And the Reserve Bank cancelled eight non-banking financial company licences for violations.",
   "kicker": "THE RBI ACTION",
   "fact": "8 NBFC licences cancelled by RBI",
-  "detail": "Central bank punishes violating lenders",
-  "card": "Over the past three years, the central bank cancelled the registration certificates of 8 non-banking financial companies for regulatory violations.",
-  "card_source": "Medianama",
+  "detail": "Crackdown on rogue lenders",
+  "card": "",
+  "card_source": "",
   "prompt": "Reserve Bank of India headquarters building facade in Mumbai with clear blue sky and flag flying",
   "search": "woman using secure mobile banking",
-  "dur": 6.08
+  "dur": 5.43
  },
  {
-  "line": "Now borrowers gain stronger protections against abusive calls and hidden charges starting this January.",
+  "line": "Borrowers now gain a directory to verify RBI-registered digital lending apps safely.",
   "kicker": "OUR TAKE",
-  "fact": "New rules protect borrowers from January",
-  "detail": "Stricter RBI rules take effect Jan 1",
+  "fact": "Have you ever faced a loan app scam?",
+  "detail": "",
   "card": "",
   "card_source": "",
   "prompt": "Indian woman using a secure digital banking app on her phone while smiling safely indoors",
   "search": "woman using secure mobile banking",
-  "dur": 5.69
+  "dur": 5.7
  },
  {
-  "line": "Have you checked the official RBI directory before taking a loan?",
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
   "kicker": "OUR TAKE",
-  "fact": "Have you checked the RBI directory?",
+  "fact": "Have you ever faced a loan app scam?",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Indian couple checking loan verification details together on a tablet device in a bright living room",
-  "search": "people checking tablet computer",
-  "dur": 3.67
- },
- {
-  "line": "Follow Techiee India Daily to know how to verify legal lending apps.",
-  "kicker": "OUR TAKE",
-  "fact": "Follow Techiee India Daily for updates",
-  "detail": "",
-  "card": "",
-  "card_source": "",
-  "prompt": "Indian millennial reading technology news updates on a smartphone while sitting at a cafe table",
-  "search": "person reading phone cafe",
-  "dur": 3.96
+  "prompt": "Indian woman using a secure digital banking app on her phone while smiling safely indoors",
+  "search": "woman using secure mobile banking",
+  "dur": 3.31
  }
 ]

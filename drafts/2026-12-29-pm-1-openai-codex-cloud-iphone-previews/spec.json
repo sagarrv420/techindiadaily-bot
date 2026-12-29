@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI · OPENAI",
+   "big": "Build iPhone apps right inside ChatGPT",
+   "mid": "OpenAI's Codex Cloud update 📱",
+   "small": "Swipe to see how it works.",
+   "foot": "28 Dec 2026",
+   "prompt": "Software developer looking at code on a large computer monitor in a bright modern office, wide angle",
+   "search": "software developer computer screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE FEATURE",
+   "big": "No Xcode",
+   "mid": "needed for live app previews",
+   "small": "Users can build and test app elements directly in a web browser while chatting with ChatGPT without setting up an Xcode environment.",
+   "foot": "Source: Gadgets360",
+   "prompt": "Web browser interface showing live preview of a mobile game running on a laptop screen, daytime",
+   "search": "browser window app preview"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "HOW IT WORKS",
+   "big": "SwiftUI",
+   "mid": "browser previews now supported",
+   "small": "The preview runs entirely in the browser and supports a subset of Apple's SwiftUI for quick prototyping.",
+   "foot": "Source: 9to5Mac",
+   "prompt": "Close up of mobile app user interface design layout on a computer display, bright lighting",
+   "search": "mobile app user interface"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE CATCH",
+   "big": "Mac still",
+   "mid": "required for native installation",
+   "small": "The browser preview does not install the app natively on an iPhone. Developers still need a Mac running Xcode to build and sign final apps.",
+   "foot": "Source: OpenAI",
+   "prompt": "Apple laptop computer sitting on a wooden desk near a window in daylight, clean setup",
+   "search": "apple macbook desk setup"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Will this make app building easier?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Young Indian software engineer smiling while working on a laptop in a bright modern co-working space",
+   "search": "indian software engineer laptop"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Xcode still needed for final native iPhone apps.",
+  "kicker": "HOOK",
+  "fact": "Zero Xcode needed for iPhone app previews.",
+  "detail": "OpenAI updates Codex Cloud",
+  "card": "OpenAI announced live iPhone and iPad app previews inside Codex Cloud, allowing users to test app elements directly in a web browser.",
+  "card_source": "Gadgets360",
+  "prompt": "Software developer looking at code on a large computer monitor in a bright office, wide shot",
+  "search": "iphone next to laptop",
+  "dur": 2.96
+ },
+ {
+  "line": "Users can build game elements and add features just by chatting with ChatGPT.",
+  "kicker": "THE FEATURE",
+  "fact": "Chat with ChatGPT to build apps.",
+  "detail": "Browser-based SwiftUI previews",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person typing prompts into an artificial intelligence chatbot interface on a laptop screen",
+  "search": "iphone next to laptop",
+  "dur": 4.36
+ },
+ {
+  "line": "The preview runs right in the browser and supports a subset of Apple SwiftUI.",
+  "kicker": "THE FEATURE",
+  "fact": "Browser previews use SwiftUI subset.",
+  "detail": "Browser-based SwiftUI previews",
+  "card": "",
+  "card_source": "",
+  "prompt": "Web browser showing a live mobile application preview on a desktop display in daylight",
+  "search": "browser window app preview",
+  "dur": 4.02
+ },
+ {
+  "line": "Here is the catch: the preview link does not install the app natively on your iPhone.",
+  "kicker": "THE CATCH",
+  "fact": "No native iPhone installation yet.",
+  "detail": "Requires Mac running Xcode",
+  "card": "",
+  "card_source": "",
+  "prompt": "Apple iPhone smartphone resting beside a modern laptop computer on a wooden desk",
+  "search": "iphone next to laptop",
+  "dur": 4.79
+ },
+ {
+  "line": "You still need a Mac running Xcode to finally build and sign the native app.",
+  "kicker": "THE CATCH",
+  "fact": "Mac with Xcode still required.",
+  "detail": "Requires Mac running Xcode",
+  "card": "Opening the private preview link does not install the app natively. Users still require a Mac running Xcode to ultimately build and sign the app.",
+  "card_source": "OpenAI",
+  "prompt": "Apple laptop computer sitting on a clean wooden desk near a bright window",
+  "search": "browser window app preview",
+  "dur": 3.86
+ },
+ {
+  "line": "These previews are currently available to ChatGPT Plus, Pro, and Business users with Codex access.",
+  "kicker": "AVAILABILITY",
+  "fact": "Available for Plus, Pro, and Business.",
+  "detail": "India price and release unannounced",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person using a modern subscription dashboard on a computer screen in an office",
+  "search": "software subscription dashboard",
+  "dur": 5.86
+ },
+ {
+  "line": "Will you test this feature for your next app project? Tell us in the comments.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you test this app builder feature?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian software developer thinking while looking at a computer screen in a bright office",
+  "search": "software subscription dashboard",
+  "dur": 4.24
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for daily tech stories.",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian technology professional smiling while using a smartphone in a modern workspace",
+  "search": "indian person using smartphone",
+  "dur": 2.99
+ }
+]
