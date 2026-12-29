@@ -199,9 +199,12 @@ SCORE_SCHEMA = {"type": "object", "properties": {"stories": {"type": "array", "i
               "fake app, security flaw, data leak hitting Indians), money (price cut, deal, buy-or-wait, cheaper plan), a free tool "
               "or feature with steps, or a rule that changes daily life (UPI, SIM, telecom tariffs, government apps); "
               "0 = industry or business news few people forward"},
+    "everyday": {"type": "boolean", "description": "true if it touches an ordinary Indian's phone or gadgets, the apps and AI tools they use, or "
+                 "their money (UPI, banks, scams, bills, prices); false for company deals, funding, developer tools, foreign policy or a "
+                 "local problem abroad"},
     "rumour": {"type": "boolean", "description": "true if it is a leak, rumour or unconfirmed report"},
     "why": {"type": "string"}},
-    "required": ["index", "also", "big_name", "india", "visual", "share", "rumour", "why"]}}}, "required": ["stories"]}
+    "required": ["index", "also", "big_name", "india", "visual", "share", "everyday", "rumour", "why"]}}}, "required": ["stories"]}
 
 
 # Headline words that mean "not confirmed yet" (Gemini sometimes misses them). Leaks are allowed but labelled (Sagar, 2026-12-04).
@@ -224,8 +227,9 @@ global tech news for Indian readers (India price in rupees, India launch date, w
 The page is new and grows when readers forward posts to friends, so favour stories people send on: warnings about scams
 and security risks, money savers (price cuts, deals, buy or wait), free tools Indians can use today, and rule changes in daily life
 (UPI, SIM, telecom, government apps). Big launches with the India price still count.
-Cover all of tech, not one corner of it: AI and jobs, phones and gadgets, apps and the internet (outages too), UPI, scams and data
-leaks, space and science, electric cars and robots, Indian startups and big companies, and government tech rules. When the headlines allow it, no more than 4 of the 10 stories may be about phones.
+The page is about what touches a reader's phone, apps or money: phones and gadgets (India price, launch, leaks), AI people really use
+(ChatGPT, Gemini, AI features on phones), WhatsApp, UPI and other everyday apps, scams and security. Mark every other story everyday=false.
+When the headlines allow it, about half of the 10 stories are about phones and gadgets.
 From the headlines below, find the 10 most interesting DIFFERENT stories. For each, list every other headline about the same story in "also",
 and score it. Mark leaks, rumours and "reportedly" stories as rumour=true. Skip stories that repeat these already-covered ones:
 {avoid or '(none yet)'}
@@ -249,7 +253,13 @@ Headlines:
         raw = min(s["big_name"], 3) + min(s["india"], 3) + fresh + min(s["visual"], 2) + min(s.get("share", 0), 3)  # out of 13
         score = round(raw * 10 / 13)  # kept out of 10 for MIN_SCORE and the Telegram messages
         used.update(idx)
-        ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group, "leak": leak})
+        ranked.append({"title": items[idx[0]]["title"], "score": score, "why": s.get("why", ""), "group": group, "leak": leak,
+                       "everyday": s.get("everyday", True)})
+    if only is None:  # phones, everyday AI and apps, money; the rest only on a day with nothing else (Sagar, 2026-12-29)
+        off = [r["title"] for r in ranked if not r["everyday"]]
+        ranked = [r for r in ranked if r["everyday"]] or ranked
+        if off:
+            print("not about phones, apps or money: " + "; ".join(t[:60] for t in off), flush=True)
     ranked.sort(key=lambda r: -r["score"])
     print(f"shortlist ({hours}h, {len(items)} headlines): {len(got)} scored, {len(ranked)} pass the trust rule"
           + (f"; single-source, dropped: {'; '.join(t[:60] for t in untrusted)}" if untrusted else ""), flush=True)

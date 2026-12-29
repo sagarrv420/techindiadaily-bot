@@ -362,6 +362,8 @@ def reel_hook(post):
     try:
         import hookscore
         options = [hook] + [h for h in (post.get("hook_options") or []) if isinstance(h, str)]
+        # a longer hook would be cut off in mid-sentence ("... rupees starts Nothing's", 28 Dec 2026)
+        options = [h for h in options if len(h.split()) <= 8] or options
         best, best_score, ranked = hookscore.pick(options)
         if best:
             if len(ranked) > 1:

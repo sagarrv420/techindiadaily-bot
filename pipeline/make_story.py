@@ -233,18 +233,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def captions(s, s0, place, size=88, room=W - 90):
     """Word-by-word captions of one line of voice, the spoken word in saffron."""
     T, ev = ms.ass_time, []
-    parts = ms.chunks(s["line"])
-    letters = sum(len(p) for p in parts) or 1
+    parts = ms.caption_parts(s["line"])
+    letters = sum(n for p in parts for _, n in p) or 1
     speak = s.get("voice", s["dur"] - PAD)
     tt = s0 + 0.05
     for p in parts:
-        cd = speak * len(p) / letters
-        words = clean(p).upper().split()
-        wl = sum(len(w) for w in words) or 1
+        cd = speak * sum(n for _, n in p) / letters
+        words = [w for w, _ in p]
         fs = cap_size(" ".join(words), size, room)
         wt = tt
-        for k, w in enumerate(words):
-            wd = cd * len(w) / wl
+        for k, (_, n) in enumerate(p):
+            wd = speak * n / letters
             shown = " ".join(("{\\c" + ACC + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
             ev.append(f"Dialogue: 5,{T(wt)},{T(wt + wd)},Cap,,0,0,0,,{{{place}\\fs{fs}}}{shown}")
             wt += wd
