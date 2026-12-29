@@ -296,6 +296,23 @@ class FactCheck(unittest.TestCase):
         sale = dict(wrong(0), evidence="on sale from 8 January")  # a date the articles contradict is still caught
         self.assertEqual(len(factcheck.problems_in([("VOICE", "Follow us, the sale is on 5 January.")], "s", says([sale]))), 1)
 
+    def test_a_name_the_sources_use_is_not_wrong(self):
+        """29 Dec 2026: "the sources do not mention 27" while the notes say "Razr Flex 27"."""
+        src = "The Razr Flex 27 has a gold frame. Fewer than 25,000 customers were hit. Leaks suggest a 5-inch display."
+        no27 = "The sources do not mention 27 in the phone's name."
+        for text, fixed, why, left in (
+                ("The Razr Flex twenty-seven has a frame.", "The Razr Flex has a frame.", no27, 0),
+                ("The Razr Flex 28 has a frame.", "The Razr Flex has a frame.", no27, 1),
+                ("Hits 25,000 customers", "Hits fewer than 25,000 customers", "The sources do not say 25,000.", 1),
+                ("A 5-inch display (company figures)", "A 5-inch display", "The sources do not call it a company figure.", 1)):
+            got = factcheck.problems_in([("VOICE", text)], src, says([wrong(0, fixed, why)]))
+            self.assertEqual(len(got), left, text)
+
+    def test_wrong_product_type_in_a_closing_line_is_caught(self):
+        """29 Dec 2026: "flip phone" for the Razr Flex 27, a wide foldable, went live."""
+        flip = dict(wrong(0), evidence="not in the sources", product_type=True)
+        self.assertEqual(len(factcheck.problems_in([("VOICE", "Send this to a friend who loves flip phones.")], "s", says([flip]))), 1)
+
     def test_our_name_in_the_follow_line_is_never_wrong(self):
         name = wrong(0, why="The sources refer to the channel as @techindiadaily, not Techiee India Daily.")
         self.assertEqual(factcheck.problems_in([("VOICE", "Follow Techiee India Daily to track this.")], "s", says([name])), [])

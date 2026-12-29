@@ -11,12 +11,13 @@ If Gemini can't answer, Unavailable is raised and the post waits: nothing goes o
 
 Test: python bot/factcheck.py drafts/<name>   (read-only, needs GEMINI_API_KEY)
 """
+import difflib
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SLIDE_KEYS = ("big", "mid", "small")
 SCENE_KEYS = ("line", "fact", "detail", "card")
-ROUNDS = 2          # corrections tried before a post is given up
+ROUNDS = 3          # corrections tried before a post is given up
 HOOK_WORDS = 8      # draft.reel_hook cuts the hook after this many words
 MAX_ARTICLES, ARTICLE_CHARS = 4, 7000
 
@@ -29,19 +30,30 @@ Look hard at:
 - Numbers, dates, prices and units. "Fewer than 25,000" is not "25,000"; "up to" and "about" matter when the piece states an exact figure.
 - Price: a price that needs a bank offer, exchange or coupon is not the launch price or the "starting" price unless the piece says so.
 - Status: a leak, plan, proposal, claim or test told as if it were confirmed, launched or decided.
+- Kind of product: the piece must name the type the sources name, or a wider word that covers it. A foldable phone is not a "flip
+  phone" unless the sources call it a flip or clamshell; a tablet is not a laptop, a beta is not a release, a chip is not a phone.
+  This counts in questions and "Send this to a friend who loves ..." lines too. When the sources don't settle it, the wider word
+  ("foldable phone") is the fix.
+- Whose figure it is: a size, price, date or feature the sources take from leaks, rumours, tipsters or shop listings must not carry
+  "company figures" or "official", and must not be told as settled fact: the fix says "leaks suggest", "may" or "expected". Look at
+  every figure in a caption by itself: one official figure does not make the others official. When a piece has both kinds, the fix
+  puts the words right at their own figure: "12.6mm thick when closed (company figure). Leaks suggest a 5-inch outer display."
+  Only leaks need a label. A company's own figure told without "company figures" is true: never report that. Wording that already
+  says leaks, "may" or "expected" is enough.
 - Any claim about India (price, date, availability, impact) the sources don't make.
 Headlines are short: leaving out details is fine unless what is left tells the reader something false.
-Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer, mild
-opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
+Do NOT report: style, spelling, numbers written as words, normal rounding with "about" or "over", questions to the viewer (unless a wrong
+fact or product type is inside), mild opinion ("a big deal"), the page's own name "Techiee India Daily" or @techindiadaily, requests to follow, send or comment, promises of future coverage, hashtags, or a "LEAK / not confirmed" label.
 Report a piece only when you can say which words of the sources it goes against, or that no source says it.
-For each problem give: id; why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
+Report every problem you see now, not only the first; one piece with two mistakes gets one "fixed" that solves both.
+For each problem give: id; product_type (true only when the piece names the wrong kind of product); why (one plain sentence); evidence (the source's words, or "not in the sources"); fixed = the whole
 piece rewritten so that it is true, same style and about the same length, same line breaks, emojis and hashtags. A piece marked
 HOOK must have at most 8 words when fixed. "[= 21,999]" after a number in words is our note with its exact value: trust it, and
 leave such notes out of "fixed". If everything is true, return an empty list."""
 
 SCHEMA = {"type": "object", "properties": {"problems": {"type": "array", "items": {"type": "object", "properties": {
-    "id": {"type": "integer"}, "why": {"type": "string"}, "evidence": {"type": "string"}, "fixed": {"type": "string"}},
-    "required": ["id", "why", "evidence", "fixed"]}}}, "required": ["problems"]}
+    "id": {"type": "integer"}, "product_type": {"type": "boolean"}, "why": {"type": "string"}, "evidence": {"type": "string"}, "fixed": {"type": "string"}},
+    "required": ["id", "product_type", "why", "evidence", "fixed"]}}}, "required": ["problems"]}
 
 
 # "Follow Techiee India Daily for tomorrow's big tech story." was called wrong because no article names our page (backup
@@ -51,6 +63,7 @@ CLOSING = re.compile(r"\W*(follow|send this|share this)\b", re.I)
 
 def unsourced_closing(text, problem):
     return bool(CLOSING.match(text) and "\n" not in text
+                and not problem.get("product_type")  # "a friend who loves flip phones" for a wide foldable (29 Dec 2026)
                 and ((problem.get("evidence") or "not in the sources").strip(" .[]").lower().startswith("not in the source")
                      or re.search(r"techiee|@techindiadaily", problem["why"], re.I)))  # our own name or handle, both are right
 
@@ -137,13 +150,31 @@ def ask_gemini(prompt):
     return free_llm.gemini(prompt, system=SYSTEM, schema=SCHEMA, temperature=0)
 
 
+# The backup model also calls a name wrong that the sources do use: "the sources do not mention 27 in the name", with "Razr
+# Flex 27" in the notes; the reel then lost its phone's name or was dropped (tests, 29 Dec 2026). When the fix only takes words
+# out, and each of them stands in the sources right after the same word as in the piece, it is a false alarm.
+def in_digits(text):
+    text = _SPOKEN.sub(lambda m: spoken_number(m.group(0)) or m.group(0), text)
+    return [w.strip(".,:;!?\"'()*[]").lower() for w in text.split()]
+
+
+def removes_sourced_words(text, problem, src):
+    if not re.search(r"\bnot\b.{0,30}\b(mention|state|use|include|say|call)", problem["why"], re.I):
+        return False
+    old, new = in_digits(text), in_digits(problem.get("fixed") or "")
+    ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
+    all_src = " " + " ".join(in_digits(src)) + " "
+    return bool(new and ops) and all(
+        o[0] == "delete" and o[1] > 0 and f" {' '.join(old[o[1] - 1:o[2]])} " in all_src for o in ops)
+
+
 def problems_in(pieces, src, ask=None):
     """pieces = [(label, text)]. Returns [{"id", "why", "evidence", "fixed"}] with valid ids only."""
     listing = "\n\n".join(f"[{n}] {label}\n{with_digits(text)}" for n, (label, text) in enumerate(pieces))
     try:
         got = json.loads((ask or ask_gemini)(f"SOURCES\n{src}\n\n=====\nPIECES\n{listing}"))["problems"]
         out = [p for p in got if isinstance(p["id"], int) and 0 <= p["id"] < len(pieces) and p["why"]
-               and not unsourced_closing(pieces[p["id"]][1], p)]
+               and not unsourced_closing(pieces[p["id"]][1], p) and not removes_sourced_words(pieces[p["id"]][1], p, src)]
     except Exception as e:
         raise Unavailable(f"the fact check could not run: {str(e)[:200]}")
     for p in out:

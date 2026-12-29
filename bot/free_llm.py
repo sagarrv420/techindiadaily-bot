@@ -285,7 +285,8 @@ def notes_for(story):
     notes = gemini(f"""Write research notes for an Instagram post from these articles. Give the story title, then 6-10 concrete facts with numbers
 (who, what, how much, when). Then an "India angle" section: India price in rupees, India launch date, and what it means for Indian users,
 ONLY if the articles say so; otherwise write "India price/launch: not announced". Only facts stated in the articles; mark company claims as
-company figures. End with one "Source: <url>" line per article.
+company figures, and mark every figure that comes from a leak, rumour, tipster or shop listing as (leak), never as a company figure.
+Name the exact type of product the articles name (for a foldable phone: flip, book-style or wide). End with one "Source: <url>" line per article.
 
 """ + "\n\n".join(texts) + "\n\nSources:\n" + "\n".join(links))
     return notes, links
