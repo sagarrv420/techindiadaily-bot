@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH · INDIA",
+   "big": "674 fake loan apps blocked by India",
+   "mid": "The big digital lending crackdown 🚫",
+   "small": "Swipe to see what changes for Indian borrowers.",
+   "foot": "26 Dec 2026",
+   "prompt": "Indian smartphone user looking seriously at mobile banking notifications in a brightly lit modern living room",
+   "search": "person looking at smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE BLOCK",
+   "big": "674",
+   "mid": "fraudulent lending apps blocked",
+   "small": "The Indian government has blocked 674 illegal digital lending apps to protect citizens from harassment and exorbitant interest rates.",
+   "foot": "Source: YourStory",
+   "prompt": "Cyber cell police officer analyzing fraudulent mobile applications on multi-monitor computer setups",
+   "search": "cyber security analysis screens"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE COMPLAINTS",
+   "big": "24,964",
+   "mid": "harassment complaints in FY26",
+   "small": "Complaints related to unfair recovery practices more than tripled from 8,024 in FY24 to 24,964 in FY26 as aggressive lenders crossed ethical lines.",
+   "foot": "Source: Medianama",
+   "prompt": "Worried Indian man reviewing loan documents and bills at his dining table under warm indoor lighting",
+   "search": "stressed person checking bills"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE RBI ACTION",
+   "big": "8",
+   "mid": "NBFC licences cancelled by RBI",
+   "small": "The central bank cracked down over three years by revoking licences from non-banking financial companies for running illegal lending operations.",
+   "foot": "Source: Medianama",
+   "prompt": "Reserve Bank of India headquarters building facade in Mumbai with clear blue sky and flag flying",
+   "search": "reserve bank of india building"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Have you ever faced a loan app scam?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Indian woman using a secure digital banking app on her phone while smiling safely indoors",
+   "search": "woman using secure mobile banking"
+  }
+ ]
+}
