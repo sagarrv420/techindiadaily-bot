@@ -13,6 +13,8 @@ Env: REEL_VOICE (default en-IN-NeerjaNeural), IMAGE_PROVIDER (pollinations|none)
 import glob, json, os, random, re, subprocess, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(HERE, "..", "bot"))
+import digits  # noqa: E402
 VOICE = os.environ.get("REEL_VOICE", "en-IN-NeerjaNeural")
 RATE = os.environ.get("REEL_RATE", "+18%")  # brisk news-reader pace: fits ~65-75 words in under 30 s
 FPS = 30
@@ -111,6 +113,16 @@ def chunks(line, size=3):
     return out
 
 
+def caption_parts(line):
+    """The caption chunks of one line of voice, [[(word, letters spoken)]]: numbers in digits, timed by how long they take to say."""
+    words = [(w, n) for w, n in ((ass_esc(w).upper(), n) for w, n in digits.timed_words(line)) if w]
+    out = []
+    for p in chunks(" ".join(w for w, _ in words)):
+        out.append(words[:len(p.split())])
+        words = words[len(p.split()):]
+    return out
+
+
 def ass_time(t):
     h, rem = divmod(t, 3600); m, s = divmod(rem, 60)
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
@@ -192,17 +204,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev, t0 = cards(scenes, hook), 0.0
     for i, s in enumerate(scenes):
-        parts = chunks(s["line"])
-        total_chars = sum(len(p) for p in parts) or 1
+        parts = caption_parts(s["line"])
+        total_chars = sum(n for p in parts for _, n in p) or 1
         t = t0 + 0.06
         speak = s.get("voice", s["dur"] - 0.2) - 0.06
         for p in parts:
-            cd = speak * len(p) / total_chars
-            words = ass_esc(p).upper().split()
-            wl = sum(len(w) for w in words) or 1
+            cd = speak * sum(n for _, n in p) / total_chars
+            words = [w for w, _ in p]
             wt = t
-            for k, w in enumerate(words):
-                wd = cd * len(w) / wl
+            for k, (_, n) in enumerate(p):
+                wd = speak * n / total_chars
                 shown = " ".join(("{\\c" + HL + "&}" + x + "{\\c&H00FFFFFF&}") if j == k else x for j, x in enumerate(words))
                 pop = "{\\pos(540,1300)\\fscx88\\fscy88\\t(0,90,\\fscx104\\fscy104)\\t(90,160,\\fscx100\\fscy100)}" if k == 0 \
                     else "{\\pos(540,1300)}"

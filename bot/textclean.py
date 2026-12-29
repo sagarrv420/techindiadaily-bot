@@ -9,6 +9,7 @@ Three passes, as in the original:
   2. typography: em dash -> comma, en dash -> hyphen, curly quotes -> straight, ellipsis -> "...".
   3. stock words and phrases ("delve", "game-changer", "in today's fast-paced world") -> plain words.
      Only for captions and voiceover; on-screen text gets passes 1-2 only.
+Captions and on-screen text also get their numbers in digits (bot/digits.py); the voiceover keeps them in words.
 URLs, #hashtags and @handles are never touched.
 """
 import json, os, re, unicodedata
@@ -152,6 +153,12 @@ def clean(text, kind="caption", changes=None):
         out = _typography(out, lex, changes)
         if kind != "screen":
             out = _words(out, lex, changes)
+        if kind != "speech":  # digits for the eye, words for the voice (2026-12-29)
+            import digits
+            shown = digits.on_screen(out)
+            if shown != out:
+                changes.append("numbers in words -> digits")
+                out = shown
         out = _restore(out, found)
         out = "\n".join(l.rstrip() for l in out.split("\n")).strip()
         return out or text

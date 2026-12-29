@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import common, draft, factcheck, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
+import common, digits, draft, factcheck, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -127,6 +127,45 @@ class Captions(unittest.TestCase):
     def test_long_caption_shrinks(self):
         self.assertEqual(make_story.cap_size("LEAKED GLASS"), 88)
         self.assertLess(make_story.cap_size("BEZEL-FREE QUAD-CURVED DISPLAY"), 88)
+
+
+class Digits(unittest.TestCase):
+    def test_numbers_are_read_as_digits(self):
+        for said, shown in {
+            "Three point six three crore rupees stolen": "₹3.63 crore stolen",
+            "froze sixty eight lakh rupees in mule accounts": "froze ₹68 lakh in mule accounts",
+            "Twenty-three thousand nine hundred ninety-nine rupees, on sale now": "₹23,999, on sale now",
+            "One hundred thousand euros daily fine for Meta?": "€100,000 daily fine for Meta?",
+            "faces 100,000 euro daily fines": "faces €100,000 daily fines",
+            "January seventh India launch teased.": "January 7 India launch teased.",
+            "on the twenty third of December twenty twenty-six": "on the 23 December 2026",
+            "one lakh thirty four thousand nine hundred rupees": "₹1,34,900",
+            "79,900 rupees, up twenty percent": "₹79,900, up 20%",
+            "35 million dollars, about 325 crore rupees": "$35 million, about ₹325 crore",
+        }.items():
+            self.assertEqual(digits.on_screen(said), shown)
+
+    def test_other_words_stay(self):
+        for t in ("One of two phones may first reach India", "Seven Eleven sells crore rupees of snacks", "between twenty and thirty thousand",
+                  "₹3.63 crore stolen", "It weighs two pounds", "the first, second and third", "a 79,900-rupee phone", "OnePlus 15 at ₹72,999"):
+            self.assertEqual(digits.on_screen(t), t)
+
+    def test_voice_keeps_words_and_captions_keep_time(self):
+        line = "Three point six three crore rupees, gone in a day."
+        post = {"caption": line + " #UPI", "reel_hook": line, "scenes": [{"line": line, "fact": line}]}
+        draft_text = __import__("textclean")
+        draft_text.clean_post(post)
+        self.assertEqual(post["scenes"][0]["line"], line)
+        for t in (post["caption"], post["reel_hook"], post["scenes"][0]["fact"]):
+            self.assertTrue(t.startswith("₹3.63 crore, gone"), t)
+        words = digits.timed_words(line)
+        self.assertEqual([w for w, _ in words], ["₹3.63", "crore,", "gone", "in", "a", "day."])
+        self.assertGreater(words[0][1], 3 * words[2][1])
+
+    def test_long_hook_is_not_cut_in_mid_sentence(self):
+        post = {"slides": [{}], "reel_hook": "₹23,999 starts Nothing's cheapest phone in India since the 3a",
+                "hook_options": ["Nothing Phone 4c starts at ₹23,999"]}
+        self.assertEqual(draft.reel_hook(post), "Nothing Phone 4c starts at ₹23,999")
 
 
 class ShortReel(unittest.TestCase):
