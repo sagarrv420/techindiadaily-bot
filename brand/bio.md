@@ -4,15 +4,15 @@ Logo: logo.svg (pixel "Byte T": saffron top bar, white middle, green bottom, sma
 Profile picture: profile.png (1080x1080). Watermark for slides: watermark.png. Facebook cover: fb-cover.png.
 
 ## Instagram
-Name: Techiee India Daily | Tech News
+Name: Techiee India Daily | Phone News (live since 2026-12-29; before: "| Tech News")
 Username: @techindiadaily
 Category: Media/News Company (or Digital Creator)
-Bio (Instagram's API can't change it, Sagar pastes it in the app; suggested 2026-12-27 when he chose all tech news):
-🇮🇳 India's daily tech news in 30 seconds
-📱 Phones • AI • Apps • UPI • Space • EVs
-🔔 Follow so you never miss an update
-Live since 2026-12-27 until changed: 📱 New phones & leaks, explained for India 🇮🇳 / 💰 India price & launch date in 30 seconds /
-🔔 Follow so you never miss a launch
+Bio (Instagram's API can't change it; Sagar approved this wording, live since 2026-12-29):
+📱 Phone prices, launches & leaks in India
+🛡️ Scam alerts that save you money
+⚡ New short reels every day
+🔔 Follow before you buy
+Before it: 🇮🇳 India's daily tech news in 30 seconds / 📱 Phones • AI • Apps • UPI • Space • EVs / 🔔 Follow so you never miss an update
 Pinned reels (2026-12-27): OPPO Reno 17 price, OPPO Reno 17 leak, Starlink.
 
 ## Facebook

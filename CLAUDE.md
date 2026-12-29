@@ -11,7 +11,7 @@ Everything runs in the cloud on **GitHub Actions**, with no laptop. Telegram (bo
 Each batch:
 1. **Collect** last-24h headlines (official newsrooms, tech outlets, Indian tech sites, MediaNama) from RSS (`bot/free_llm.py`).
 2. **Shortlist**: score ~10 stories (big name, India impact, fresh, visual, shareability). Trust rule: official source or 2+ outlets. Keep the top 3. Stories 2-3 need score ≥ `MIN_SCORE` (6/10) or their slot stays empty.
-3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1): the biggest news first, whatever the topic, and different kinds of story across the day (`common.topic`; Sagar, 2026-12-27: "i dont need only phone stories"). **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
+3. **Write**: `draft.choose_reels` picks the reels (morning 2, evening 1): the biggest news first, whatever the topic, and different kinds of story across the day (`common.topic`; Sagar, 2026-12-27: "i dont need only phone stories"). Since 2026-12-29 (audit, Sagar agreed) every story must touch a reader's phone, everyday apps and AI, or money (`everyday` in `free_llm.SCORE_SCHEMA`); others only when nothing else is left. **Image posts are off** (Sagar, 2026-12-27: 76 of them reached 44 accounts in total; `common.IMAGE_POSTS = True` brings them back). The next best stories' notes wait in `state.spares` in case a reel is rejected. Captions name the source, ask a question, carry hashtags. Facts only from the articles.
 4. **Create**: slides (`pipeline/render.js`, Playwright), stock clips/photos (Pixabay, `pipeline/stock.py`), AI images as backup (Pollinations, FSRCNN upscale), reel video (`pipeline/make_story.py`), music (`pipeline/make_music.py`).
 5. **Autopilot check + queue** (`poll.check_draft`, `poll.auto_approve`), Telegram previews.
 6. **Publish** at the slot times (`pipeline/publish.py`), on Instagram only (YouTube copies are off, see YouTube Shorts below).
@@ -29,6 +29,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "�
 | `bot/hashtags.py` | Hashtag rules for Instagram and YouTube (see below) |
 | `bot/proofread.py` | Gemini spelling/grammar check of every post before rendering; a fix is kept only if numbers, ₹, hashtags, emojis and line breaks stay the same; re-splits one-line captions (Sagar, 2026-12-09) |
 | `bot/textclean.py` + `bot/slop.json` | Strips AI tells (em dashes, "game-changer", hidden chars) from all captions, voiceover and on-screen text |
+| `bot/digits.py` | Numbers in digits for everything a viewer reads ("₹3.63 crore", "January 7"); the voice keeps them in words (2026-12-29) |
 | `bot/hookscore.py` | Scores the writer's reel hooks, puts the best on screen |
 | `bot/factcheck.py` | Two fact checks against the notes and the articles (Sagar, 2026-12-28: "double checks always before publishing"): when a post is written (`draft.check_facts`, corrects) and right before publishing (`poll.facts_hold`: corrects once, then the next story; waits if Gemini is down). Test: `test-facts.yml` |
 | `bot/insights.py` | Read-only Instagram numbers dump |
