@@ -1664,7 +1664,7 @@
       }
     },
     "2026-12-29-am-1-motorola-razr-flex-27-launch": {
-      "status": "approved",
+      "status": "published",
       "title": "Motorola Razr Flex 27 Design and Launch Teased",
       "kind": "main",
       "rank": 1,
@@ -1672,7 +1672,11 @@
       "created": "2026-12-29T06:12:43.721723+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 972
+      "msg_id": 972,
+      "facts_checked": "2026-12-29T09:03:10.989281+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhhHxdBvr6R/"
+      }
     },
     "2026-12-29-am-2-anthropic-claude-hidden-tool": {
       "status": "approved",
@@ -1689,17 +1693,12 @@
   },
   "queue": [
     {
-      "draft": "2026-12-29-am-1-motorola-razr-flex-27-launch",
-      "what": "reel",
-      "at": "2026-12-29T09:00:00+05:30"
-    },
-    {
       "draft": "2026-12-29-am-2-anthropic-claude-hidden-tool",
       "what": "reel",
       "at": "2026-12-29T12:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-28T22:49:48.002361+05:30",
+  "last_publish": "2026-12-29T09:03:10.991325+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
