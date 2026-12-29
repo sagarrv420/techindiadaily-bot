@@ -77,6 +77,21 @@ class Repeats(unittest.TestCase):
             self.assertEqual(free_llm.repeats(["a"], ["c"]), set())
 
 
+class Topics(unittest.TestCase):
+    def shortlist(self, *everyday, **kw):
+        items = [{"title": f"Story {i}", "summary": "", "source": "X", "official": True, "age_h": 1} for i in range(len(everyday))]
+        got = {"stories": [dict(index=i, also=[], big_name=3, india=3, visual=2, share=3, rumour=False, why="", everyday=e)
+                           for i, e in enumerate(everyday)]}
+        with mock.patch.object(free_llm, "headlines", return_value=items), \
+                mock.patch.object(free_llm, "gemini", return_value=json.dumps(got)):
+            return [r["title"] for r in free_llm.shortlist("", "today", **kw)]
+
+    def test_only_phones_apps_and_money(self):
+        self.assertEqual(self.shortlist(False, True), ["Story 1"])
+        self.assertEqual(self.shortlist(False, False), ["Story 0", "Story 1"])  # a day with nothing else still gets its reel
+        self.assertEqual(self.shortlist(False, True, only=__import__("re").compile("Story")), ["Story 0", "Story 1"])
+
+
 class Footage(unittest.TestCase):
     scenes = [{"line": "Meta glasses banned.", "search": "smart glasses"}, {"line": "The fine is huge.", "search": "court building"}]
     cands = [{"id": "1", "thumb": "u", "tags": "glass, wood, milk", "kind": "photo"},
