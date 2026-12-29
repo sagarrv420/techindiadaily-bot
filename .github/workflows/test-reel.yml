@@ -4,7 +4,7 @@ name: Test reel (no posting)
 on:
   push:
     branches: ["claude/**"]
-    paths: ["bot/proofread.py", "pipeline/make_story.py", "pipeline/make_short.py", "pipeline/stock.py", "pipeline/footage.py", "bot/draft.py", "bot/free_llm.py", "pipeline/music/**", ".github/workflows/test-reel.yml"]
+    paths: ["bot/proofread.py", "pipeline/make_story.py", "pipeline/cover.py", "pipeline/make_short.py", "pipeline/stock.py", "pipeline/footage.py", "bot/draft.py", "bot/free_llm.py", "pipeline/music/**", ".github/workflows/test-reel.yml"]
   workflow_dispatch:
     inputs:
       draft: { description: "draft folder with notes.md, or recap for the weekly recap reel", required: false, default: "2026-12-04-1-starlink-india-launch-security" }
@@ -88,10 +88,11 @@ jobs:
               if short:
                   post["hook_options"] = []
               draft.mark_short(d, short)
-              if notes.startswith("LEAK:"):  # same flag draft.label_leak sets, so the preview shows the LEAKED label
-                  json.dump({"slides": [{"leak": True}]}, open(os.path.join(d, "spec.json"), "w"))
           print("FACT CHECK:", draft.check_facts(post, notes))
           json.dump(post, open(os.path.join(d, "post.json"), "w"), indent=1, ensure_ascii=False)
+          # spec.json carries the cover's headline, and the flag draft.label_leak sets, so the preview shows the LEAKED label
+          json.dump({"slides": [dict(s, leak=notes.startswith("LEAK:")) for s in post["slides"]]},
+                    open(os.path.join(d, "spec.json"), "w"), ensure_ascii=False)
           scenes = [s for s in post["scenes"] if s.get("line", "").strip()]
           json.dump(scenes, open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
           draft.write_hook(post, d)  # hook.txt + next.txt (end-card teaser)
@@ -112,6 +113,7 @@ jobs:
           # small preview in the log too (artifact downloads can be blocked where the log is read)
           ffmpeg -loglevel error -y -i test-out/reel.mp4 -vf scale=540:960 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k test-out/preview.mp4
           echo "PREVIEW-B64-START"; base64 -w0 test-out/preview.mp4; echo; echo "PREVIEW-B64-END"
+          if [ -f test-out/cover.jpg ]; then echo "COVER-B64-START"; base64 -w0 test-out/cover.jpg; echo; echo "COVER-B64-END"; fi
       - uses: actions/upload-artifact@v4
         if: inputs.draft != 'ai2027'
         with:
@@ -120,6 +122,7 @@ jobs:
           retention-days: 3
           path: |
             test-out/reel.mp4
+            test-out/cover.jpg
             test-out/scenes.json
             test-out/post.json
             test-out/frames/

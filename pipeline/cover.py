@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""The reel's cover: the still picture Instagram shows in the profile grid and on the Reels tab.
+
+Until 29 Dec 2026 no cover was sent, so Instagram showed the reel's first frame, whose headline is the spoken hook
+("THREE POINT SIX THREE CRORE RUPEES STOLEN", or a launch date without the phone's name). Sagar asked for covers designed
+with the Social Canvas skill (29 Dec 2026). The skill can't run on GitHub Actions, so its design is drawn here:
+the story's picture on top, a solid navy panel with the logo's pixel blocks as its edge, and the written headline
+(spec.json, slide 1: names the product, numbers in digits) in the reel's own letters, last line in saffron.
+
+Everything stays inside 1080x1440 in the middle (y 240-1680), which is all the profile grid shows, and the words stay
+out of the top 15% and bottom 20%.
+
+make(DIR, picture) writes DIR/cover.jpg and DIR/cover.txt (the words on it, for the fact check before publishing).
+"""
+import datetime, itertools, json, os, re
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "..", "brand", "fonts")
+ICON = os.path.join(HERE, "..", "brand", "profile.png")
+W, H = 1080, 1920
+NAVY, SAFFRON, WHITE, GREEN, RED = (11, 17, 32), (255, 153, 51), (255, 255, 255), (46, 184, 32), (220, 38, 38)
+CELL, SAFE_BOTTOM = 60, 1536       # CELL: size of one pixel block; below SAFE_BOTTOM Instagram puts its own text
+PANEL = 960                        # the solid panel starts here, the pixel edge stands on it
+PICTURE_H = 1180                   # the picture's middle sits in the part of it that the grid shows
+LEFT, ROOM = 66, W - 2 * 66
+BIGGEST, SMALLEST, MOST, HEAD_H = 230, 90, 4, 450
+SKYLINE = (1, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 2, 1, 2, 3, 2)  # blocks standing on the panel, per column
+COLOURS = {(1, 2): SAFFRON, (4, 1): WHITE, (10, 1): GREEN, (13, 2): WHITE, (16, 3): SAFFRON, (17, 1): GREEN}
+
+
+def font(name, size):
+    return ImageFont.truetype(os.path.join(FONTS, name), size)
+
+
+def caps(f):
+    box = f.getbbox("H")
+    return box[3] - box[1]
+
+
+def wrap(words, f, room):
+    lines = [[]]
+    for w in words:
+        if lines[-1] and f.getlength(" ".join(lines[-1] + [w])) > room:
+            lines.append([])
+        lines[-1].append(w)
+    return lines
+
+
+def splits(words, n):
+    """Every way to put the words on n lines; fit takes the most even one, so no short word stands alone."""
+    return ([words[i:j] for i, j in zip((0, *cuts), (*cuts, len(words)))] for cuts in itertools.combinations(range(1, len(words)), n - 1))
+
+
+def words_of(text):
+    """Upper-case words. A short number stays with the name before it ("RAZR FLEX 27", "IPHONE 20") and with its unit."""
+    text = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]", "", text).rstrip(" .")
+    text = re.sub(r"\b([A-Z][A-Za-z]+|[a-z][A-Z][a-z]+) (\(?\d{1,3}[A-Za-z]{0,2}\)?)(?=\s|$)", "\\1\u00a0\\2", text)
+    text = re.sub(r"(\d) (crore|lakh|million|billion|mAh)\b", "\\1\u00a0\\2", text, flags=re.I)
+    return [w.upper() for w in re.split(r"[ \t\n]+", text) if w] or [""]
+
+
+def fit(text, room_h=HEAD_H):
+    """(lines, size): the biggest letters at which the headline fills the panel without splitting a word."""
+    words = words_of(text)
+    for size in range(BIGGEST, SMALLEST - 1, -4):
+        f = font("Anton-Regular.ttf", size)
+        lines = wrap(words, f, ROOM - 44)  # 44: the box around the last line
+        step = caps(f) + gap(f)
+        if len(lines) <= MOST and len(lines) * step <= room_h and all(f.getlength(" ".join(x)) <= ROOM - 44 for x in lines):
+            break
+    lines = min((x for x in splits(words, len(lines)) if all(f.getlength(" ".join(y)) <= ROOM - 44 for y in x)),
+                key=lambda x: sum((ROOM - f.getlength(" ".join(y))) ** 2 for y in x), default=lines)
+    return [" ".join(x) for x in lines], size
+
+
+def gap(f):
+    return round(caps(f) * 0.30) + 8
+
+
+def headline(d):
+    """The written headline of slide 1, checked by factcheck when the post was made; else the reel's hook."""
+    try:
+        big = json.load(open(os.path.join(d, "spec.json"), encoding="utf-8"))["slides"][0].get("big") or ""
+    except (OSError, ValueError, KeyError, IndexError):
+        big = ""
+    if not big.strip() and os.path.exists(os.path.join(d, "hook.txt")):
+        big = open(os.path.join(d, "hook.txt"), encoding="utf-8").read()
+    return " ".join(big.split())
+
+
+def draw(text, picture=None, source="", leak=False, today=None):
+    im = Image.new("RGB", (W, H), NAVY)
+    dr = ImageDraw.Draw(im)
+    cell = CELL
+
+    def block(col, row, colour):  # row 1 stands on the panel
+        x, y = col * cell, PANEL - row * cell
+        dr.rounded_rectangle((x + 3, y + 3, x + cell - 4, y + cell - 4), 9, fill=colour)
+
+    if picture is not None:
+        im.paste(ImageOps.fit(picture.convert("RGB"), (W, PICTURE_H), Image.LANCZOS), (0, 0))
+        dr.rectangle((0, PANEL, W, H), fill=NAVY)
+        for col, high in enumerate(SKYLINE):
+            if high:
+                dr.rectangle((col * cell, PANEL - high * cell, (col + 1) * cell - 1, PANEL), fill=NAVY)
+        for (col, row), colour in COLOURS.items():
+            block(col, row, colour)
+        icon = Image.open(ICON).convert("RGB").resize((150, 150), Image.LANCZOS)
+        mask = Image.new("L", (600, 600), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 599, 599), 120, fill=255)
+        im.paste(icon, (LEFT, 300), mask.resize((150, 150), Image.LANCZOS))
+    else:  # no picture that fits the story: the logo itself, built big from its blocks
+        icon = Image.open(ICON).convert("RGB")
+        im.paste(icon.resize((900, 900), Image.LANCZOS), ((W - 900) // 2, 170))
+
+    lines, size = fit(text, HEAD_H - 70 if leak else HEAD_H)
+    f = font("Anton-Regular.ttf", size)
+    ch, step = caps(f), caps(f) + gap(f)
+    top = f.getbbox("H")[1]
+    y = PANEL + 62
+    if leak:
+        lf = font("Montserrat-Black.ttf", 36)
+        label = "LEAKED · NOT CONFIRMED"
+        dr.rectangle((LEFT, PANEL + 28, LEFT + lf.getlength(label) + 44, PANEL + 92), fill=RED)
+        dr.text((LEFT + 22, PANEL + 60), label, font=lf, fill=WHITE, anchor="lm")
+        y += 72
+    y += max(0, (SAFE_BOTTOM - 70 - y - len(lines) * step) // 2)
+    for i, line in enumerate(lines):
+        last = i == len(lines) - 1
+        if last:
+            pad = round(gap(f) * 0.55)
+            dr.rectangle((LEFT, y - pad, LEFT + f.getlength(line) + 44, y + ch + pad), fill=SAFFRON)
+        dr.text((LEFT + (22 if last else 0), y - top), line, font=f, fill=NAVY if last else WHITE)
+        y += step
+    today = today or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+    small = " · ".join(x for x in (source, f"{today.day} {today:%b %Y}") if x)
+    dr.text((LEFT, SAFE_BOTTOM), small, font=font("Montserrat-ExtraBold.ttf", 32), fill=(200, 206, 218), anchor="ls")
+    return im
+
+
+def make(d, picture=None, source="", leak=False):
+    """Write the cover of the reel in folder `d`. picture = path of a still, or None."""
+    text = headline(d)
+    if not text:
+        return None
+    out = os.path.join(d, "cover.jpg")
+    draw(text, Image.open(picture) if picture else None, source, leak).save(out, "JPEG", quality=92)
+    open(os.path.join(d, "cover.txt"), "w", encoding="utf-8").write(text + "\n")
+    return out

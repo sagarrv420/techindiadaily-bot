@@ -4,7 +4,7 @@ from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "bot"), os.path.join(ROOT, "pipeline")]
-import common, draft, factcheck, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
+import common, cover, draft, factcheck, footage, free_llm, hookscore, make_story, poll, post_video, publish, stock, youtube  # noqa: E402
 
 EMPTY = {"drafts": {}}
 
@@ -370,6 +370,52 @@ class FetchedVideo(unittest.TestCase):
         with mock.patch.object(publish, "call", side_effect=SystemExit("API error 400: Invalid OAuth")):
             with self.assertRaises(SystemExit):
                 publish.is_ready("1", 1)
+
+
+class Cover(unittest.TestCase):
+    def test_headline_is_the_written_one_and_the_hook_is_the_fallback(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "hook.txt"), "w").write("January seventh India launch teased.\n")
+            self.assertEqual(cover.headline(d), "January seventh India launch teased.")
+            json.dump({"slides": [{"big": "Motorola's new Razr Flex 27 teased"}]}, open(os.path.join(d, "spec.json"), "w"))
+            self.assertEqual(cover.headline(d), "Motorola's new Razr Flex 27 teased")
+
+    def test_every_headline_fits_and_names_stay_whole(self):
+        for text in ("Motorola's new Razr Flex 27 teased", "₹3.63 crore stolen in massive bank breach", "UPI down",
+                     "Hidden PC scanner found in Claude desktop app", "Interoperability recommendations for messaging apps 📱"):
+            for room in (cover.HEAD_H, cover.HEAD_H - 70):
+                lines, size = cover.fit(text, room)
+                f = cover.font("Anton-Regular.ttf", size)
+                self.assertLessEqual(max(f.getlength(x) for x in lines), cover.ROOM - 44)
+                self.assertLessEqual(len(lines) * (cover.caps(f) + cover.gap(f)), room)
+        self.assertIn("FLEX\u00a027", " ".join(cover.fit("Motorola's new Razr Flex 27 teased")[0]))
+
+    def test_cover_is_made_and_its_words_are_fact_checked(self):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({"slides": [{"big": "UPI hits a record"}]}, open(os.path.join(d, "spec.json"), "w"))
+            self.assertNotIn(("ON SCREEN", "UPI hits a record"), factcheck.file_pieces(d))
+            out = cover.make(d, None, "Source: Mint", leak=True)
+            self.assertEqual(cover.Image.open(out).size, (1080, 1920))
+            self.assertIn(("ON SCREEN", "UPI hits a record"), factcheck.file_pieces(d))
+
+    def test_a_refused_cover_never_stops_the_reel(self):
+        sent = []
+
+        def call(method, path, params=None, files=None):
+            sent.append(params)
+            if "cover_url" in params:
+                sys.exit("API error 400: bad cover")
+            return {"id": "1"}
+        with mock.patch.object(publish, "call", call):
+            self.assertEqual(publish.new_container({"id": "9"}, {"caption": "x"}, "https://x/c.jpg"), {"id": "1"})
+        self.assertEqual([("cover_url" in p) for p in sent], [True, False])
+
+    def test_a_failed_cover_upload_keeps_the_instagram_token(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(publish, "TOKEN", "ig"), \
+                mock.patch.object(publish, "call", side_effect=SystemExit("API error 500")):
+            open(os.path.join(d, "cover.jpg"), "w").write("x")
+            self.assertEqual(publish.host_cover({"id": "1", "access_token": "page"}, d), "")
+            self.assertEqual(publish.TOKEN, "ig")
 
 
 class PostVideo(unittest.TestCase):

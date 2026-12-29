@@ -20,6 +20,7 @@ os.environ.setdefault("REEL_RATE", "+10%")  # calmer storytelling pace than the 
 import make_short as ms  # tts (+ silence trim), duration, sh, ai_image, upscale, chunks, ass_time, ass_esc
 from PIL import ImageFont
 
+import cover
 import footage
 import stock
 
@@ -356,6 +357,22 @@ def is_leak(d):
         return False
 
 
+def make_cover(d, work, scenes, source):
+    """cover.jpg for Instagram (pipeline/cover.py): the first line's picture, which footage.choose gives the clearest shot of
+    the subject. Without a cover the reel is still posted, with its first frame as before."""
+    try:
+        for f in ("cover.jpg", "cover.txt"):
+            if os.path.exists(os.path.join(d, f)):
+                os.remove(os.path.join(d, f))
+        still = None
+        if not scenes[0].get("graphic"):
+            still = os.path.join(work, "cover.png")
+            ms.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", os.path.join(work, "s0.mp4"), "-frames:v", "1", still])
+        print("cover:", cover.make(d, still, source, leak=is_leak(d)))
+    except Exception as e:
+        print(f"cover skipped: {str(e)[:200]}")
+
+
 def main():
     d = sys.argv[1]
     scenes = [s for s in json.load(open(os.path.join(d, "scenes.json"))) if s.get("line", "").strip()]
@@ -407,9 +424,10 @@ def main():
             ms.upscale(out)
         else:
             footage.graphic(s, out := os.path.join(work, f"i{i}.jpg"), i, bold=TEMPLATE == "bold")
+            s["graphic"] = True
         s["img"], s["stock"] = out, True
     for i, j in held.items():
-        scenes[i].update({k: scenes[j][k] for k in ("img", "clip", "stock") if k in scenes[j]})
+        scenes[i].update({k: scenes[j][k] for k in ("img", "clip", "stock", "graphic") if k in scenes[j]})
         scenes[i]["skip"] = scenes[j]["dur"] if j < i else 0  # a clip carries on where it stopped
     print(f"pictures: {len(picks)} of {len(scenes)} lines have matched footage, the rest use a graphic")
 
@@ -493,7 +511,8 @@ def main():
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", os.path.join(d, "reel.mp4")]
     ms.sh(cmd)
-    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "voice", "skip")} for s in scenes],
+    make_cover(d, work, scenes, source)
+    json.dump([{k: v for k, v in s.items() if k not in ("img", "clip", "stock", "graphic", "voice", "skip")} for s in scenes],
               open(os.path.join(d, "scenes.json"), "w"), indent=1, ensure_ascii=False)
     print(f"story: {os.path.join(d, 'reel.mp4')} {total:.1f}s, {len(chapters)} chapters, {len(scenes)} lines")
 

@@ -392,7 +392,7 @@ def clean(d):
     import shutil
     shutil.rmtree(os.path.join(d, "short"), ignore_errors=True)
     for f in os.listdir(d):
-        if f.startswith(("slide-", "bg-", "reel")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt", "yt_title.txt"):
+        if f.startswith(("slide-", "bg-", "reel", "cover.")) or f in ("scenes.json", "narration.txt", "hook.txt", "hook_note.txt", "next.txt", "yt_title.txt"):
             os.remove(os.path.join(d, f))
 
 

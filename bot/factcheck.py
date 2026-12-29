@@ -213,6 +213,8 @@ def file_pieces(d, single=False):
         out += [("HOOK", _read(d, "hook.txt")), ("NEXT UP", _read(d, "next.txt"))]
         out += [("VOICE" if k == "line" else "ON SCREEN", s[k])
                 for s in json.loads(_read(d, "scenes.json") or "[]") for k in SCENE_KEYS if s.get(k)]
+        if os.path.exists(os.path.join(d, "cover.jpg")):
+            out.append(("ON SCREEN", _read(d, "cover.txt")))  # the words on the cover (pipeline/cover.py)
     return [(label, text) for label, text in out if text]
 
 

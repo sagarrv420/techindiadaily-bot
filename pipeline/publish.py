@@ -61,10 +61,11 @@ def host_image(page, path):
     ptoken = page["access_token"]
     global TOKEN
     saved, TOKEN = TOKEN, ptoken
-    r = call("POST", f"{page['id']}/photos", {"published": "false", "temporary": "true"}, files={"source": path})
-    url = call("GET", r["id"], {"fields": "images"})["images"][0]["source"]
-    TOKEN = saved
-    return url
+    try:
+        r = call("POST", f"{page['id']}/photos", {"published": "false", "temporary": "true"}, files={"source": path})
+        return call("GET", r["id"], {"fields": "images"})["images"][0]["source"]
+    finally:
+        TOKEN = saved  # also after an error: a reel whose cover can't be hosted is still posted, with the right token
 
 def host_catbox(path):
     """Upload to catbox.moe (free, public) and return the direct file URL."""
@@ -203,10 +204,37 @@ def container_status(cid):
         return {"error": str(e)[:300]}
 
 
-def publish_reel(ig, d, caption, feed=False):
+def host_cover(page, d):
+    """Public address of DIR/cover.jpg (pipeline/cover.py) for Instagram's cover_url, or "" when there is none or the
+    upload fails: a missing cover never stops a reel (Instagram then shows the first frame)."""
+    path = os.path.join(d, "cover.jpg")
+    if not page or not os.path.exists(path):
+        return ""
+    try:
+        return host_image(page, path)
+    except (Exception, SystemExit) as e:
+        print(f"cover not used: {str(e)[:300]}", flush=True)
+        return ""
+
+
+def new_container(ig, params, cover=""):
+    """Create the media container, with the cover if Instagram accepts it. Nothing is live yet at this point, so asking
+    again without the cover can't make a duplicate."""
+    if cover:
+        try:
+            r = call("POST", f"{ig['id']}/media", {**params, "cover_url": cover})
+            print("cover: sent with the reel", flush=True)
+            return r
+        except SystemExit as e:
+            print(f"cover refused, going on without it: {str(e)[:300]}", flush=True)
+    return call("POST", f"{ig['id']}/media", params)
+
+
+def publish_reel(ig, d, caption, feed=False, page=None):
     """Upload DIR/reel.mp4 straight to Instagram as a Reel (resumable upload, no public hosting needed).
     feed=True: also on the grid/feed (the morning reel is its own post). False: Reels tab and Reels feed only."""
-    return publish_video(ig, d, {"media_type": "REELS", "caption": caption, "share_to_feed": "true" if feed else "false"})
+    return publish_video(ig, d, {"media_type": "REELS", "caption": caption, "share_to_feed": "true" if feed else "false"},
+                         cover=host_cover(page, d))
 
 
 def publish_story(ig, d):
@@ -214,7 +242,7 @@ def publish_story(ig, d):
     return publish_video(ig, d, {"media_type": "STORIES"})
 
 
-def publish_video(ig, d, params):
+def publish_video(ig, d, params, cover=""):
     """Resumable upload of DIR/reel.mp4 with the given container params, then publish.
     The upload is retried with a fresh container (Meta's upload server sometimes answers "Request processing failed")."""
     video = os.path.join(d, "reel.mp4")
@@ -227,19 +255,21 @@ def publish_video(ig, d, params):
     if os.path.basename(os.path.normpath(d)) in os.environ.get("REEL_VIDEO_URL", ""):
         tries = ["url", None, "application/octet-stream", None, None]  # a public copy was given for this draft: use it first
     for attempt, ctype in enumerate(tries):
+        if attempt >= 2:
+            cover = ""  # two tries failed: rule the cover out as the reason
         if attempt and ctype != "url":
             time.sleep(30 + 30 * attempt)
         if ctype == "url":
             try:
                 url = host_video(d)
-                r = call("POST", f"{ig['id']}/media", {**params, "video_url": url})
+                r = new_container(ig, {**params, "video_url": url}, cover)
                 print(f"{params['media_type'].lower()} attempt {attempt + 1}: Instagram fetches the video from a public copy", flush=True)
             except (Exception, SystemExit) as e:
                 print(f"  public copy failed: {str(e)[:300]}", flush=True)
                 last = f"public copy failed: {str(e)[:200]}"
                 continue
         else:
-            r = call("POST", f"{ig['id']}/media", {**params, "upload_type": "resumable"})
+            r = new_container(ig, {**params, "upload_type": "resumable"}, cover)
             time.sleep(20)  # uploading right after creating the container gave "OIL Error FILE_NOT_FOUND" (2026-12-04)
             ok, msg = upload_video(r["uri"], data, ctype)
             print(f"{params['media_type'].lower()} upload attempt {attempt + 1} ({ctype or 'default type'}): {'ok' if ok else 'failed'} {msg}", flush=True)
@@ -314,7 +344,7 @@ def main():
         print(f"PUBLISHED: {link}"); return
     if a.reel:
         caption = open(os.path.join(a.dir, "caption.txt")).read().strip()
-        link = publish_reel(ig, a.dir, caption, feed=a.feed)
+        link = publish_reel(ig, a.dir, caption, feed=a.feed, page=page)
         with open(log, "a") as f:
             f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {key} {link}\n")
         print(f"PUBLISHED: {link}"); return
