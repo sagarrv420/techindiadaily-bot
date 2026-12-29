@@ -31,7 +31,8 @@ court in a court story): 3 = the subject is large, sharp and obvious; 2 = clearl
 lines = the lines whose own words the picture illustrates directly. Usually none.
 Always give subject 0 and no lines to a picture that shows food, drinks, clothes, crafts or scenery that isn't the story; a brand
 other than the story's (a visible Samsung in an iPhone story; an unbranded device is fine); a green screen or green background;
-foreign banknotes in a story about Indian money; readable signs or screens in a script not used in India (Russian, Chinese, Arabic); an empty placeholder screen; YouTube like or subscribe buttons; an obviously old device in a story about a new one; or a factory
+foreign banknotes in a story about Indian money; readable signs or screens in a script not used in India (Russian, Chinese, Arabic); an empty placeholder screen; anyone in underwear,
+lingerie, swimwear or other revealing clothes, or a glamour or beauty portrait; YouTube like or subscribe buttons; an obviously old device in a story about a new one; or a factory
 or office where the story's product can't be seen."""
 
 

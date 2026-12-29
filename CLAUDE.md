@@ -36,6 +36,7 @@ Leaks are allowed but must be labelled (red LEAKED tag, NOT CONFIRMED badge, "ðŸ
 | `bot/manual_kit.py` | Sends a reel + IG caption + YouTube title/description/tags to Telegram for posting by hand |
 | `bot/commit.sh` | Commits `drafts/ state.json posted.log phone_launches.json youtube_token.enc` back to the repo after each run; prunes media older than 3 days |
 | `pipeline/make_story.py` | Current reel maker (`REEL_STYLE=story`): ~30 s chapter explainer, `MAX_LEN = 35` |
+| `pipeline/cover.py` | The cover Instagram shows in the grid (`cover.jpg`), sent by `publish.py` as `cover_url`: picture on top, navy panel with a pixel-block edge, slide 1's headline (Sagar, 2026-12-29: designed with the Social Canvas skill, which can't run here). Reels made before that keep their first frame. A `cover.jpg` in a ready-made video's folder is used too |
 | `pipeline/footage.py` | Gemini looks at the stock thumbnails and picks one that shows each line, or none; lines without a match get a branded graphic (2026-12-27) |
 | `pipeline/make_short.py` | Older <30 s reel maker (`REEL_STYLE=short`), also the fallback |
 | `pipeline/publish.py` | Instagram Graph API publishing (images, carousels, reels; resumable upload, broken-container detection, live-account duplicate check, `--story`) |
