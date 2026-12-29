@@ -1679,7 +1679,7 @@
       }
     },
     "2026-12-29-am-2-anthropic-claude-hidden-tool": {
-      "status": "approved",
+      "status": "published",
       "title": "Anthropic removes hidden Umber Finch device-checking tool from Claude Desktop app",
       "kind": "main",
       "rank": 2,
@@ -1688,17 +1688,15 @@
       "leak": false,
       "facts": "ok",
       "short": true,
-      "msg_id": 974
+      "msg_id": 974,
+      "facts_checked": "2026-12-29T12:33:23.836426+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dhhf1J7TO5U/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-29-am-2-anthropic-claude-hidden-tool",
-      "what": "reel",
-      "at": "2026-12-29T12:30:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-29T09:03:10.991325+05:30",
+  "queue": [],
+  "last_publish": "2026-12-29T12:33:23.838173+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
