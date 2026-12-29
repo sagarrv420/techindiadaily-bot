@@ -1,102 +1,4 @@
 {
- "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/": {
-  "title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
-  "source": "Engadget",
-  "official": false,
-  "summary": "Apple's AI photo tools may be leaving an invisible mark on your pictures, even after small edits. Here's what it means and how you can find it.",
-  "when": "2026-12-20T21:57:13.245660+00:00"
- },
- "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/": {
-  "title": "‘Dune’ director says ‘there’s no AI in the film’",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "\"If it replaces human creativity, then there's a problem.\"",
-  "when": "2026-12-20T21:51:13.245660+00:00"
- },
- "https://9to5google.com/2026/12/20/google-antigravity-custom-themes-remote-agents/": {
-  "title": "Google Antigravity now lets you create custom UI themes as free tier gets Remote Agents",
-  "source": "9to5Google",
-  "official": false,
-  "summary": "The latest release of Google Antigravity introduces custom UI themes, while free users now have access to Remote Agents. more…",
-  "when": "2026-12-20T21:27:13.245660+00:00"
- },
- "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch/": {
-  "title": "3 cool AI features you can try on your Apple Watch",
-  "source": "Engadget",
-  "official": false,
-  "summary": "Apple Intelligence has made its way to the Apple Watch. Here are three AI features to try on the latest models and what you need to run them.",
-  "when": "2026-12-20T19:27:13.245660+00:00"
- },
- "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/": {
-  "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
-  "when": "2026-12-20T17:27:13.245660+00:00"
- },
- "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/": {
-  "title": "TechCrunch Mobility: From a beer run to a driverless truck business",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
-  "when": "2026-12-20T17:03:13.245660+00:00"
- },
- "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/": {
-  "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
-  "when": "2026-12-20T16:09:13.245660+00:00"
- },
- "https://www.livemint.com/technology/not-just-a-tick-box-approach-cyber-expert-flags-ai-risks-following-bank-of-maharashtra-cyber-breach-11797775814495.html": {
-  "title": "'Not just a tick-box approach': Cyber expert flags AI risks following Bank of Maharashtra cyber breach",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "The recent cyber breach involving Bank of Maharashtra, in which around ₹92 crore was allegedly siphoned off, highlights the need for the Reserve Bank of India (RBI) to further strengthen cybersecurity",
-  "when": "2026-12-20T14:09:13.245660+00:00"
- },
- "https://www.androidauthority.com/google-search-ai-photo-editing-3748154/": {
-  "title": "Google Search can edit your photos with AI — here’s how to use it",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Nano Banana 3 is better at reimagining your photos than editing them.",
-  "when": "2026-12-20T12:03:13.245660+00:00"
- },
- "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem": {
-  "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-  "source": "The Verge",
-  "official": false,
-  "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a gr",
-  "when": "2026-12-20T11:57:13.245660+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/nvidia-board-consulted-us-national-security-officials-before-jensen-huangs-return/article71833963.ece": {
-  "title": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Lawmakers and industry watchers are still trying to understand ‌the details behind the board’s about-face following Mr. Huang’s November 12 exit",
-  "when": "2026-12-20T10:21:13.245660+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-helium-touting-best-in-class-intelligence-for-high-volume-workflows/article71834193.ece": {
-  "title": "Google launches Gemini Helium, touting “best-in-class intelligence” for high volume workflows",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Google said that when compared to Gemini Hydrogen, Helium delivered stronger performance with lower latency and cost",
-  "when": "2026-12-20T10:21:13.245660+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/anthropic-offers-100-million-in-grants-to-help-prove-hundreds-of-biology-conjectures/article71834299.ece": {
-  "title": "Anthropic offers $100 million in grants to help prove hundreds of biology 'conjectures'",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "\"Each Claude Conjecture puts forth a specific claim, describes the evidence for it, explains why it could be important, and suggests ideas for further research,\" says the company",
-  "when": "2026-12-20T10:21:13.245660+00:00"
- },
- "https://www.livemint.com/technology/ai-disruption-could-turn-indian-it-firms-into-global-ai-deployment-partners-report-11797761755331.html": {
-  "title": "AI disruption could turn Indian IT firms into global AI deployment partners: Report",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Artificial intelligence (AI) could transform India's information technology (IT) services firms from businesses facing the threat of automation into partners helping companies worldwide adopt and inte",
-  "when": "2026-12-20T10:15:13.245660+00:00"
- },
  "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
   "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
   "source": "The Hindu Tech",
@@ -334,13 +236,6 @@
   "official": false,
   "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
   "when": "2026-12-21T01:01:23.213230+00:00"
- },
- "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece": {
-  "title": "U.S. Senate passes chip export restrictions in wake of Nvidia scandal",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "If the House does not pass the three bills by then, the Senate will have to start from scratch when newly elected lawmakers take office in early January, following the November midterm elections",
-  "when": "2026-12-20T17:07:23.213230+00:00"
  },
  "https://www.livemint.com/technology/tech-news/trust-meta-muse-ai-agent-tests-india-consent-payment-rules-11797823838582.html": {
   "title": "Matter of trust: Meta’s Muse AI agent tests India’s consent and payment rules",
@@ -733,13 +628,6 @@
   "official": true,
   "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
   "when": "2026-12-21T05:43:35.647953+00:00"
- },
- "https://openai.com/index/introducing-gpt-6-2-cyber": {
-  "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-  "when": "2026-12-21T00:01:35.647953+00:00"
  },
  "https://news.samsung.com/global/video-ces-2027-samsung-to-unveil-the-next-chapter-of-bespoke-ai-at-the-first-look-2027": {
   "title": "[Video] [CES 2027] Samsung To Unveil the Next Chapter of Bespoke AI at The First Look 2027",
@@ -2896,5 +2784,257 @@
   "official": false,
   "summary": "What a year it was! If I had to describe it, I’d call it the Quiet Crisis. The entire tech world was grappling with electronics shortages, inflation, and relentless price hikes. As it turned out, AI d",
   "when": "2026-12-28T01:04:37.313442+00:00"
+ },
+ "https://www.livemint.com/technology/uk-watchdog-tells-consumers-not-to-share-bank-details-with-ai-agents-11798502539075.html": {
+  "title": "UK watchdog tells consumers not to share bank details with AI agents",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "BRITAIN-REGULATION/AI (PIX):UK watchdog tells consumers not to share bank details with AI agents",
+  "when": "2026-12-29T00:02:12.800872+00:00"
+ },
+ "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/": {
+  "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+  "when": "2026-12-28T22:32:12.800872+00:00"
+ },
+ "https://www.androidauthority.com/chatgpt-spotify-built-in-music-player-3750349/": {
+  "title": "ChatGPT could take its Spotify integration a step further with full music playback",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Premium requirements remain unclear.",
+  "when": "2026-12-28T22:26:12.800872+00:00"
+ },
+ "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/": {
+  "title": "Can a word-guessing game keep AI under control?",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+  "when": "2026-12-28T21:26:12.800872+00:00"
+ },
+ "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/": {
+  "title": "Megaspeed now faces criminal charges in Singapore",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Singapore has charged Megaspeed, the company tied to the Nvidia scandal, over the alleged illegal transfer of about $162 million in servers containing Nvidia chips. The case is separate from the U.S. ",
+  "when": "2026-12-28T21:26:12.800872+00:00"
+ },
+ "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/": {
+  "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+  "when": "2026-12-28T20:32:12.800872+00:00"
+ },
+ "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches/": {
+  "title": "Apple wins document order against OpenAI, but must narrow its searches",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "U.S. District Judge Edward J. Davila has partially granted Apple’s request to compel OpenAI and former Apple executive Tang Tan to turn over documents related to their ongoing trade secret theft lawsu",
+  "when": "2026-12-28T19:26:12.800872+00:00"
+ },
+ "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/": {
+  "title": "How Hinge is courting an AI-wary Gen Z",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Hinge is still growing while the dating app business struggles, and CEO Jackie Jantos says that comes from focusing on what users want, which includes going easy on AI for a wary Gen Z, beefing up saf",
+  "when": "2026-12-28T19:08:12.800872+00:00"
+ },
+ "https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/": {
+  "title": "Claude’s desktop app had a hidden tool capable of collecting extensive details about your PC",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "The tool was reportedly intended to catch account farms and Claude access resellers.",
+  "when": "2026-12-28T19:08:12.800872+00:00"
+ },
+ "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/": {
+  "title": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud. You can now describe an app in ChatGPT on your iPhone, try it out, and ask for changes without touching a Mac. more…",
+  "when": "2026-12-28T18:50:12.800872+00:00"
+ },
+ "https://news.samsung.com/in/editorial-reimagining-television-in-the-age-of-agentic-ai": {
+  "title": "[Editorial] Reimagining Television in the Age of Agentic AI",
+  "source": "Samsung Newsroom India",
+  "official": true,
+  "summary": "For decades, television has been one of the most influential technologies in our lives, bringing families together, connecting people to the world, and transforming how we experience entertainment, in",
+  "when": "2026-12-28T17:44:12.800872+00:00"
+ },
+ "https://9to5google.com/2026/12/28/samsung-galaxy-ai-photos-content-credentials-one-ui-9-5/": {
+  "title": "Samsung takes notes from Google Pixel with AI photo history in One UI 9.5",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "New software leaks suggest that Samsung’s One UI 9.5 update will add a new way to identify the history of a photo, helping users to tell if AI was involved in what they’re seeing. more…",
+  "when": "2026-12-28T17:44:12.800872+00:00"
+ },
+ "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/": {
+  "title": "6 ways to stick to your 2027 resolutions with Search",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+  "when": "2026-12-28T16:02:12.800872+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act": {
+  "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+  "source": "The Verge",
+  "official": false,
+  "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on S",
+  "when": "2026-12-28T15:14:12.800872+00:00"
+ },
+ "https://www.livemint.com/technology/cm-naidu-unveils-ai-living-labs-to-boost-tech-skills-innovation-in-andhra-11798469607731.html": {
+  "title": "CM Naidu unveils AI Living Labs to boost tech skills, innovation in Andhra",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "CM Naidu unveils AI Living Labs to boost tech skills, innovation in Andhra",
+  "when": "2026-12-28T14:56:12.800872+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-meity-ai-paper-obligations-rights-ai-uses/": {
+  "title": "Risk assessments for companies, human review for people: MeitY’s AI paper on obligations and rights",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "MeitY's consultation paper on a regulatory framework for AI, proposes \"accessible grievance channels, meaningful review\" for people, and \"risk assessment, system inventories, procurement due diligence",
+  "when": "2026-12-28T14:08:12.800872+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents": {
+  "title": "I’m ready to hand my inbox over to AI",
+  "source": "The Verge",
+  "official": false,
+  "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managin",
+  "when": "2026-12-28T13:02:12.800872+00:00"
+ },
+ "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026": {
+  "title": "The year AI broke our faith in the written world",
+  "source": "The Verge",
+  "official": false,
+  "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose",
+  "when": "2026-12-28T12:32:12.800872+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-ai-cyberattacks-axis-bank-saraswat-co-operative/": {
+  "title": "AI cyberattacks pummel Indian banks; Axis Bank, Saraswat Co-operative report fresh incidents",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "While Axis Bank initiated precautionary remedial measures and disclosed that there was no impact on its operations or business continuity, Saraswat Co-operative Bank temporarily put its mobile and int",
+  "when": "2026-12-28T12:32:12.800872+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-meity-frontier-ai-safety-security-evaluations/": {
+  "title": "MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "MeitY seeks views on whether frontier AI models should undergo mandatory safety evaluations before release or deployment in India. The post MeitY seeks views on mandatory pre-release safety and securi",
+  "when": "2026-12-28T12:26:12.800872+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win": {
+  "title": "The AI race to where?",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending ex",
+  "when": "2026-12-28T12:02:12.800872+00:00"
+ },
+ "https://inc42.com/features/2027-startup-hiring-reset-from-headcount-to-skill-count/": {
+  "title": "2027 Startup Hiring Reset: From Headcount To Skill Count",
+  "source": "Inc42",
+  "official": false,
+  "summary": "India’s startup ecosystem enters 2027 with a curious paradox. According to Inc42 data, 54% of startup founders deployed AI to…",
+  "when": "2026-12-28T12:02:12.800872+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/the-great-workforce-reset-of-2026": {
+  "title": "2026 in Pink Slips: Big Tech, Indian Startups, and the AI Restructuring Wave",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "In 2026, mass layoffs swept across Big Tech and India's startup ecosystem as companies restructured, cut costs, and embraced AI.",
+  "when": "2026-12-28T11:08:12.800872+00:00"
+ },
+ "https://www.livemint.com/technology/fm-nirmala-sitharaman-warns-of-growing-digital-loan-fraud-says-ai-and-darknet-are-making-it-harder-for-govt-to-contain-11798451843924.html": {
+  "title": "FM Nirmala Sitharaman warns of growing digital loan fraud, says AI and darknet are making it harder for govt to contain",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Finance Minister Nirmala Sitharaman said the RBI has revoked the certificates of registration of eight non-banking financial companies over violations linked to fraudulent activities. She added that a",
+  "when": "2026-12-28T11:02:12.800872+00:00"
+ },
+ "https://www.livemint.com/technology/global-banks-focusing-tech-resources-on-cyber-defenses-as-ai-fuels-hacking-threats-11798455700679.html": {
+  "title": "Global banks focusing tech resources on cyber defenses as AI fuels hacking threats",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "BANKS-CYBERSECURITY/ (FOCUS, PIX):FOCUS-Global banks focusing tech resources on cyber defenses as AI fuels hacking threats",
+  "when": "2026-12-28T11:02:12.800872+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/anthropic-engineer-admits-company-put-claudes-pc-detective-to-work": {
+  "title": "Anthropic Engineer Admits Company Put Claude's PC Detective to Work",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The discovery followed an investigation by developers associated with LiteLoaderCC, an open-source project that reverse-engineers and modifies Claude's desktop",
+  "when": "2026-12-28T10:44:12.800872+00:00"
+ },
+ "https://www.livemint.com/technology/tech-news/no-claude-licence-hits-anthropic-ant-group-s-ai-arm-chinese-tech-firms-block-us-lab-from-models-and-code-11798452785839.html": {
+  "title": "‘No Claude’ licence hits Anthropic: Ant Group’s AI arm, Chinese tech firms block US lab from models and code",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "The backlash erupted after Anthropic announced that its upcoming Claude Opus model would block users from researching pretraining, even though its own internal research models would remain free from t",
+  "when": "2026-12-28T10:38:12.800872+00:00"
+ },
+ "https://www.androidauthority.com/rabbit-r1-free-ai-features-subscription-3750135/": {
+  "title": "Rabbit R1 ends free AI features, and owners now need a $20 monthly plan or their own API key",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Even skipping the software update won't save you.",
+  "when": "2026-12-28T10:32:12.800872+00:00"
+ },
+ "https://startuptalky.com/from-reward-points-to-customer-relationships-deepak-tomar-on-novus-loyaltys-vision/": {
+  "title": "From Reward Points to Customer Relationships: Deepak Tomar on Novus Loyalty's Vision",
+  "source": "StartupTalky",
+  "official": false,
+  "summary": "Deepak Tomar of Novus Loyalty discusses banking loyalty programmes, AI-driven personalisation, reward points, the AutoPe acquisition and the future of customer engagement.",
+  "when": "2026-12-28T10:20:12.800872+00:00"
+ },
+ "https://www.livemint.com/technology/ai-chatbots-give-up-sound-medical-advice-when-patients-push-back-study-finds-11798451407362.html": {
+  "title": "AI chatbots give up sound medical advice when patients push back, study finds",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "AI chatbots give up sound medical advice when patients push back, study finds",
+  "when": "2026-12-28T09:50:12.800872+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/cyient-dlms-guidance-cut-puts-parent-cyients-earnings-in-focus": {
+  "title": "Cyient’s AI Ambitions Face Earnings Test After DLM Unit Cuts Guidance",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Cyient is expanding AI across its engineering and manufacturing businesses as supply-chain disruptions force DLM to lower its FY27 outlook.",
+  "when": "2026-12-28T09:50:12.800872+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/tech-and-gadgets/2026-tech-wrapped-iphone-duo-ai-agents-and-the-rise-of-screenless-wearables/videoshow/137104428.cms": {
+  "title": "2026 Tech Wrapped | iPhone Duo, AI Agents and the Rise of Screenless Wearables",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "",
+  "when": "2026-12-28T09:14:12.800872+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/technology/email-press-briefing-with-sonali-krishna-economic-times/articleshow/137103964.cms": {
+  "title": "Email press briefing with Sonali Krishna, Economic Times",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "Dell’s chief marketing officer says AI agents are taking a growing role in researching, comparing, and buying products for customers. To reach them, businesses need well-organized product details and ",
+  "when": "2026-12-28T09:02:12.800872+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/indian-banks-face-cyber-threat-wave-axis-bank-latest-to-report-security-incident": {
+  "title": "Axis Bank Becomes Latest Target as AI-Driven Cyberattacks Hit Indian Lenders",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "At least eight other banks, including public- and private-sector lenders, have disclosed cyberattacks, attempted breaches, or security-related disruptions.",
+  "when": "2026-12-28T08:50:12.800872+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/samsung-galaxy-store-could-get-ai-app-overview-feature-with-one-ui-9-5-report-12520784": {
+  "title": "Samsung Testing AI-Powered App Summaries for Galaxy Store; Spotted in One UI 9.5 Beta",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Samsung's Galaxy Store could soon offer AI-generated overviews of apps and games, according to a new report. The feature, spotted in a One UI 9.5 beta build, is expected to condense lengthy app descri",
+  "when": "2026-12-28T08:14:12.800872+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/news/redmi-a8-pro-india-launch-date-announced-design-specifications-features-12520664": {
+  "title": "Redmi A8 Pro India Launch Date Announced; Design, Availability Details Teased",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Redmi A8 Pro will be launched in India on January 11, 2027, the company has announced. The Redmi A8 Pro will also be equipped with a single rear camera system, featuring a 50-megapixel AI Camera. The ",
+  "when": "2026-12-28T07:50:12.800872+00:00"
  }
 }

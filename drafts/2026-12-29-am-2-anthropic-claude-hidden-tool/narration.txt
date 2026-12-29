@@ -1,0 +1,1 @@
+Hidden system scanner found inside Claude app. Developers found a secret tool named Umber Finch inside. It checked your computer hardware and mouse movement activity. Anthropic says it targeted massive resellers and account farm owners. Send this to someone who uses AI desktop apps daily.

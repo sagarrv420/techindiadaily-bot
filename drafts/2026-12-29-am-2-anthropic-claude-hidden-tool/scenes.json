@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Hidden system scanner found inside Claude app.",
+  "kicker": "HOOK",
+  "fact": "Hidden system scanner found inside Claude app",
+  "detail": "Umber Finch tool found",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a desktop computer running code in a bright office",
+  "search": "desktop computer running code",
+  "dur": 2.78
+ },
+ {
+  "line": "Developers found a secret tool named Umber Finch inside.",
+  "kicker": "THE TOOL",
+  "fact": "Secret tool named Umber Finch found",
+  "detail": "153 system queries",
+  "card": "Reverse-engineers examining the Windows client found an encrypted inspection mechanism named Umber Finch.",
+  "card_source": "Android Authority",
+  "prompt": "Close shot of software developer looking at terminal output on a monitor",
+  "search": "software developer terminal monitor",
+  "dur": 3.67
+ },
+ {
+  "line": "It checked your computer hardware and mouse movement activity.",
+  "kicker": "THE SCAN",
+  "fact": "Hardware and mouse activity checked",
+  "detail": "136 report fields",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of hands using a computer mouse on a wooden desk",
+  "search": "hands using computer mouse",
+  "dur": 3.58
+ },
+ {
+  "line": "Anthropic says it targeted massive resellers and account farm owners.",
+  "kicker": "THE REASON",
+  "fact": "Targeted resellers and account farms",
+  "detail": "Unauthorized resale prevention",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of a modern software development workspace with bright natural light",
+  "search": "desktop computer running code",
+  "dur": 4.12
+ },
+ {
+  "line": "Send this to someone who uses AI desktop apps daily.",
+  "kicker": "SEND THIS",
+  "fact": "Send to AI desktop app user",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a person working on a laptop near a large window",
+  "search": "software developer terminal monitor",
+  "dur": 3.73
+ }
+]

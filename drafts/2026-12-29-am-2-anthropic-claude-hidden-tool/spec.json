@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI · SECURITY",
+   "big": "Hidden PC scanner found in Claude desktop app",
+   "mid": "Anthropic's Umber Finch tool 🕵️",
+   "small": "Swipe to see what it was doing.",
+   "foot": "27 Dec 2026",
+   "prompt": "Wide shot of a modern software engineer working on a desktop computer in a well-lit office",
+   "search": "software engineer desk computer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE SYSTEM",
+   "big": "153",
+   "mid": "system queries the tool could run",
+   "small": "Reverse-engineers found an encrypted inspection tool named Umber Finch in the Windows app, generating 136 report fields.",
+   "foot": "Source: Android Authority",
+   "prompt": "Medium shot of computer hardware components on a workbench in a bright repair shop",
+   "search": "computer hardware inspection workbench"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE PURPOSE",
+   "big": "Account",
+   "mid": "farms and resellers targeted by tool",
+   "small": "Anthropic stated the test checked mouse and keyboard events to find unauthorized subscription resellers and large distillation farms.",
+   "foot": "Source: Analytics India Magazine",
+   "prompt": "Wide view of a busy tech support office with people working at desks in daylight",
+   "search": "busy tech support office"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE ACTION",
+   "big": "Removed",
+   "mid": "tool disabled by Anthropic now",
+   "small": "After developers and engineers exposed the hidden scanner over the weekend, the company removed it from the desktop app.",
+   "foot": "Source: Addy Osmani",
+   "prompt": "Medium shot of a laptop screen showing clean code in a bright workspace",
+   "search": "laptop screen coding workspace"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you mind an app checking your PC?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Wide shot of a person looking thoughtfully at a computer screen in a bright room",
+   "search": "person looking at computer screen"
+  }
+ ]
+}

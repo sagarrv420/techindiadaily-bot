@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE LAUNCH · MOTOROLA",
+   "big": "Motorola's new Razr Flex 27 teased",
+   "mid": "Foldable phone arriving in January 📱",
+   "small": "Swipe to see the design and specs.",
+   "foot": "6 Jan 2027",
+   "prompt": "Sleek gold-toned foldable smartphone resting on a clean wooden table in bright indoor lighting, minimalist style, sharp focus",
+   "search": "gold foldable smartphone closed"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE DIMENSIONS",
+   "big": "12.59mm",
+   "mid": "thickness when closed",
+   "small": "When closed, the Motorola Razr Flex 27 measures 110.8 by 76.25 by 12.59mm according to company figures.",
+   "foot": "Source: Gadgets 360",
+   "prompt": "Person holding a compact foldable phone in their hands, side profile view showing slim build, daylight",
+   "search": "holding compact foldable phone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE DISPLAY",
+   "big": "5 inches",
+   "mid": "outer display size",
+   "small": "Recent leaks suggest the outer display barely hits 5 inches, compared to 5.4 inches on the iPhone Duo and 5.5 inches on the Samsung Galaxy Z Fold 8.",
+   "foot": "Source: Android Authority",
+   "prompt": "Close-up of a smartphone cover screen displaying notifications, bright outdoor background, shallow depth of field",
+   "search": "smartphone outer screen notifications"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA LAUNCH",
+   "big": "7 Jan 2027",
+   "mid": "teased India debut date",
+   "small": "The global debut is set for January at CES 2027, with an India launch teased for January 7. The India price is not yet announced.",
+   "foot": "Source: Gadgets 360",
+   "prompt": "Indian tech enthusiast unboxing a new smartphone in a brightly lit modern apartment, high angle shot",
+   "search": "tech enthusiast unboxing phone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a 5-inch cover screen?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Close-up of a stylish gold smartphone lying flat on a minimalist white desk, soft natural lighting",
+   "search": "stylish smartphone on desk"
+  }
+ ]
+}
