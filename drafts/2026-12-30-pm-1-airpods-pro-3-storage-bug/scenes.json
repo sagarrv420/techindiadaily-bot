@@ -1,0 +1,90 @@
+[
+ {
+  "line": "AirPods bug eats 3.4GB iPhone storage",
+  "kicker": "HOOK",
+  "fact": "AirPods bug eats 3.4GB iPhone storage",
+  "detail": "Apple update catalog bug affects AirPods Pro 3",
+  "card": "",
+  "card_source": "",
+  "prompt": "A pair of modern white wireless earbuds resting in an open charging case on a wooden table, bright daylight photo",
+  "search": "wireless earbuds case open",
+  "dur": 3.78
+ },
+ {
+  "line": "AirPods Pro 3 are filling iPhones with gigabytes of duplicate files.",
+  "kicker": "HOOK",
+  "fact": "AirPods bug eats 3.4GB iPhone storage",
+  "detail": "Apple update catalog bug affects AirPods Pro 3",
+  "card": "",
+  "card_source": "",
+  "prompt": "A pair of modern white wireless earbuds resting in an open charging case on a wooden table, bright daylight photo",
+  "search": "wireless earbuds case open",
+  "dur": 4.25
+ },
+ {
+  "line": "iPhones repeatedly download broken update files, but a workaround exists.",
+  "kicker": "HOOK",
+  "fact": "Update loop downloads duplicate files",
+  "detail": "Apple update catalog bug affects AirPods Pro 3",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian man using a mobile phone in a well-lit living room, daylight wide shot",
+  "search": "person holding smartphone",
+  "dur": 4.87
+ },
+ {
+  "line": "Each file takes eighteen megabytes, accumulating faster than iOS clears them.",
+  "kicker": "THE BUG",
+  "fact": "18 MB per file accumulated",
+  "detail": "Catalog advertises wrong firmware version numbers",
+  "card": "",
+  "card_source": "",
+  "prompt": "A modern smartphone lying on a wooden office desk next to wireless earphone case, bright indoor daylight",
+  "search": "smartphone on wooden desk",
+  "dur": 5.12
+ },
+ {
+  "line": "One tester lost three point four gigabytes in just eleven minutes.",
+  "kicker": "THE IMPACT",
+  "fact": "3.44 GB lost in 11 minutes",
+  "detail": "iOS cleanup pauses while earbuds remain connected",
+  "card": "Reddit user u/Familiar_Jaguar4489 reported losing 3.44GB of iPhone storage space in 11 minutes during firmware download loop tests.",
+  "card_source": "Android Authority",
+  "prompt": "A young Indian woman looking closely at a mobile phone screen in a lit room",
+  "search": "holding smartphone close screen",
+  "dur": 4.03
+ },
+ {
+  "line": "Turning off Bluetooth stops the loop, letting system data shrink back.",
+  "kicker": "THE FIX",
+  "fact": "Turn off Bluetooth to stop loop",
+  "detail": "System Data drops from 48.6 GB down to 34 GB",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian professional holding a mobile phone outdoors in sunlight, daytime photo",
+  "search": "person using smartphone outdoors",
+  "dur": 4.12
+ },
+ {
+  "line": "The problem is still ongoing, but did your storage drop?",
+  "kicker": "OUR TAKE",
+  "fact": "Did your iPhone storage drop?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wireless earbuds lying on a wooden surface in bright light, realistic photography",
+  "search": "wireless earbuds on table",
+  "dur": 3.06
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Did your iPhone storage drop?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian youth using a smartphone in a brightly lit park, natural daytime lighting",
+  "search": "person looking at smartphone",
+  "dur": 3.31
+ }
+]

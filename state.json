@@ -1779,9 +1779,26 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhkEkYQsfxL/"
       }
+    },
+    "2026-12-30-pm-1-airpods-pro-3-storage-bug": {
+      "status": "approved",
+      "title": "AirPods Pro 3 Firmware Bug Fills iPhone Storage With Duplicate Downloads",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-30-pm",
+      "created": "2026-12-30T14:20:43.977524+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 1017
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-30-pm-1-airpods-pro-3-storage-bug",
+      "what": "reel",
+      "at": "2026-12-30T18:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-30T12:32:50.370755+05:30",
   "weekly": {
     "followers": 6,
@@ -1791,7 +1808,23 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2026-12-30",
   "spares": {
-    "batch": "2026-12-30-am",
-    "stories": []
+    "batch": "2026-12-30-pm",
+    "stories": [
+      {
+        "title": "Vivo T6 Lite 5G India Launch Date, Price and Key Specifications Leaked Online",
+        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n### Story Title\n**Vivo Teases T6 Lite 5G in India with 6,500 mAh Battery and Leaked Pricing**\n\n**Product Type:** Budget 5G smartphone\n\n---\n\n### Key Facts\n\n1. **Teaser & Retailer:** Vivo has officially teased the T6 Lite 5G budget 5G smartphone in India with a dedicated \"Coming Soon\" listing on Flipkart (company figure).\n2. **Battery Capacity:** Vivo officially confirmed that the T6 Lite 5G features a 6,500 mAh battery (company figure).\n3. **Announcement Date:** Vivo is set to share more details about the smartphone on December 31 at 12 PM local time (company figure).\n4. **Leaked Price:** The T6 Lite 5G is reported to feature a starting price of Rs. 17,499 (leak).\n5. **Color Variants:** The device is expected to launch in 2 color options (leak).\n6. **Leaked Specs Match:** The T6 Lite 5G is tipped to retain the exact same MediaTek chipset, battery capacity, charging speed, and display refresh rate as the previous T5 Lite 5G (leak).\n7. **Predecessor Display:** The previous T5 Lite model launched in July featured a 6.74-inch LCD screen with a 720x1600 resolution and a 120Hz display refresh rate.\n8. **Predecessor Hardware:** The T5 Lite was equipped with a MediaTek Dimensity 6300 chipset, a 50MP main camera, a 6,500 mAh battery, and 44W wired charging support.\n\n---\n\n### India Angle\n\n* **India Price:** Rs. 17,499 starting price (leak); official price not announced.\n* **India Launch Date:** Not announced (more details promised on December 31 at 12 PM local time).\n* **What It Means for Indian Users:** Indian consumers will be able to buy the phone online via Flipkart, offering a high-capacity 6,500 mAh battery running OriginOS at a reported lower starting price than its predecessor.\n\n---\n\nSource: https://www.gadgets360.com/mobiles/news/vivo-t6-lite-5g-india-launch-date-expected-price-leak-specifications-12529571\nSource: https://www.gsmarena.com/vivo_t6_lite_5g_teaser_reveals_a_familiar_battery_size-news-76105.php",
+        "leak": true
+      },
+      {
+        "title": "Apple Said to Be Testing New iPhone Home Screen Editing Tools; 10 Unreleased Features Surface",
+        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Apple Reportedly Testing 10 Unreleased iPhone Home Screen Editing Tools in iOS 27 Code\n\n**Concrete Facts:**\n1. A tipster known as X user pdfu discovered 10 unreleased iPhone Home Screen editing features hidden inside iOS 27 code (leak).\n2. Apple tested these 10 Home Screen updates in early iOS 27 betas, but they have not been released to the public (leak).\n3. The code contains 1 new floating toolbar for Edit mode that can collapse to the side edge of the iPhone screen (leak).\n4. The floating toolbar includes 1 Reflow toggle that, when turned off, stops Home Screen items from moving to fill empty spaces (leak).\n5. The unreleased features include 1 new Undo option to help users reverse accidental Home Screen layout changes (leak).\n6. Apple tested new methods that allow users to select and move multiple app icons at the same time (leak).\n7. Apple tested visual indicators that show users exactly where app icons will land when moved across the Home Screen (leak).\n8. The findings were documented and shared via a comparison video posted on X by leaker pdfu (leak).\n\n*Product Type Identified:* iPhone (Smartphone operating system feature / iOS 27)\n\n**India Angle:**\nIndia price/launch: not announced\n\nSource: https://www.gadgets360.com/mobiles/news/ios-27-code-10-unreleased-iphone-home-screen-features-new-editing-tools-leak-12529279\nSource: https://9to5mac.com/2026/12/29/new-home-screen-changes-in-the-works-for-iphone-per-leak/",
+        "leak": true
+      },
+      {
+        "title": "Not just Android 18: Google brings quantum-resistant encryption to Android 12+ phones as well",
+        "notes": "**Story Title:** Google Bringing Quantum-Resistant Encryption to Android 12+ Devices\n\n**Concrete Facts:**\n1. **Who & What:** Google is upgrading the Android operating system network stack to enable quantum-resistant encryption, protecting sensitive app data (credentials, messages, financial details) against future quantum computing decryption threats (company claim).\n2. **Eligible Devices:** The automatic security update will support smartphones running **Android 12 and higher**, extending protection without requiring a major OS upgrade to Android 18 or manual setting changes from users.\n3. **Rollout Timeline:** Google targets **January 2027** to roll out ML-KEM support and P-384 prioritization for Conscrypt-based surfaces (like HttpsURLConnection and third-party HTTP clients like OkHttp) via Google Play system updates (company claim).\n4. **Key Exchange Mechanism:** In **January 2027**, the default key exchange order in Conscrypt is scheduled to change from `X25519, P-256, P-384` to `X25519MLKEM768, P-384, X25519, P-256` (company claim).\n5. **Prior Deployments:** Web browsing components including WebView, HttpEngine, Cronet, and Chrome previously rolled out ML-KEM support across **2024–2025**.\n6. **Certificate Distrust Date:** Following Chrome's transition in **March 2027**, Android plans to distrust public P-256 root and intermediate certificates shortly after (company claim).\n7. **Legacy Compatibility:** Google noted that app developers migrating to P-384 who need compatibility with older devices that lack support—such as smartphones running **Android 7.0**—should also serve an RSA certificate chain.\n8. **Platform Scale:** Google noted that its broader ecosystem and Google Play store deliver services to over **3 billion users** globally (company figure).\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nSource: https://www.androidauthority.com/android-quantum-resistant-encryption-update-3750818/\nSource: https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+        "leak": false
+      }
+    ]
   }
 }

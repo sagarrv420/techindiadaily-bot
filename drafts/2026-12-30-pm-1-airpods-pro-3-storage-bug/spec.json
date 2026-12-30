@@ -1,0 +1,61 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "BUG ALERT",
+   "big": "AirPods Pro 3 bug is eating iPhone storage",
+   "mid": "Duplicate update files filling space 🎧",
+   "small": "Swipe to see how to fix it.",
+   "foot": "Swipe to read ➡️",
+   "icon": "🎧",
+   "prompt": "A pair of sleek white wireless earbuds sitting next to a smartphone on a clean wooden desk in soft morning light, realistic photography",
+   "search": "white wireless earbuds case"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE BUG",
+   "big": "3.44 GB",
+   "mid": "lost in just 11 minutes",
+   "small": "A catalog error causes connected iPhones to constantly re-download 18MB update files that fail to install, filling storage.",
+   "foot": "Source: Android Authority",
+   "prompt": "An Indian professional holding a smartphone in a sunlit modern workplace, medium wide shot, clear sharp photo",
+   "search": "person tapping smartphone screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE TEST",
+   "big": "42",
+   "mid": "duplicate files in 3 hours",
+   "small": "Developer tests showed disk writes crossing 1 GB in 45 minutes because iOS cleanup pauses while earbuds stay connected.",
+   "foot": "Source: 9to5Mac",
+   "prompt": "A young Indian student holding a modern smartphone at a wooden cafe table, daytime light, natural photography",
+   "search": "person holding smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE FIX",
+   "big": "Off BT",
+   "mid": "pauses loop to free up storage",
+   "small": "Disabling Bluetooth stops the download cycle, allowing iOS System Data to drop from 48.6 GB down to 34 GB as files clear.",
+   "foot": "Source: 9to5Mac",
+   "prompt": "A person using a smartphone outdoors on a bright clear day, clean realistic photo, balanced lighting",
+   "search": "person using smartphone outdoors"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Did your iPhone storage suddenly drop?",
+   "mid": "Yes 📱 or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "A sunlit desk with a modern smartphone and wireless earbuds, calm warm atmosphere, realistic lens photo",
+   "search": "wireless earbuds on desk"
+  }
+ ]
+}
