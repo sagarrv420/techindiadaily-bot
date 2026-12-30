@@ -1753,15 +1753,16 @@
       "msg_id": 998
     },
     "2026-12-30-am-1-google-gemini-code-theft-2026": {
-      "status": "approved",
-      "title": "Google reports cyber intrusion, stating attacker copied code from two Gemini AI models",
+      "status": "rejected",
+      "title": "Google Reports Cyber Intrusion, Stating Attacker Copied Code from Two Gemini AI Models",
       "kind": "main",
       "rank": 1,
       "batch": "2026-12-30-am",
       "created": "2026-12-30T06:23:53.687954+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1002
+      "msg_id": 1011,
+      "facts_fixed": true
     },
     "2026-12-30-am-2-cyber-losses-rbi-2026": {
       "status": "approved",
@@ -1777,11 +1778,6 @@
     }
   },
   "queue": [
-    {
-      "draft": "2026-12-30-am-1-google-gemini-code-theft-2026",
-      "what": "reel",
-      "at": "2026-12-30T09:00:00+05:30"
-    },
     {
       "draft": "2026-12-30-am-2-cyber-losses-rbi-2026",
       "what": "reel",

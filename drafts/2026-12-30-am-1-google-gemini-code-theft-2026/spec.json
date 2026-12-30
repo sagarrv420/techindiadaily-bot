@@ -10,7 +10,7 @@
    "small": "Swipe to see what was stolen.",
    "foot": "29 Dec 2026",
    "icon": "🤖",
-   "prompt": "Wide angle shot of a modern server room with rows of glowing green computer racks in a secure data center",
+   "prompt": "Wide angle view of rows of blinking servers in a high-tech data center with cool blue lighting",
    "search": "server room data center"
   },
   {
@@ -19,9 +19,9 @@
    "tag": "THE INTRUSION",
    "big": "Dec 24-25",
    "mid": "when the cyber attack happened",
-   "small": "An unknown attacker broke into a cloud testing environment and copied source code from Gemini 4 Hydrogen and Gemini 4 Carbon models.",
+   "small": "An unknown attacker broke into a cloud testing environment and obtained copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon models.",
    "foot": "Source: The Hindu",
-   "prompt": "Software developer working late at night in a bright modern office with multiple monitors displaying lines of code",
+   "prompt": "Software engineer working late hours at a desk with dual monitors displaying complex source code",
    "search": "software developer coding terminal"
   },
   {
@@ -29,21 +29,21 @@
    "theme": "ai",
    "tag": "THE MODELS",
    "big": "Nov 2026",
-   "mid": "recent rollout for both models",
-   "small": "Gemini Carbon launched to consumers on November 10, while Hydrogen followed on November 12. Google says no customer data was accessed.",
+   "mid": "rollout timeline for both models",
+   "small": "Gemini Carbon was announced on October 28 and rolled out on November 10, while Hydrogen was released on November 12.",
    "foot": "Source: Engadget",
-   "prompt": "Person holding a modern smartphone displaying an artificial intelligence assistant interface in a bright cafe",
-   "search": "artificial intelligence app smartphone"
+   "prompt": "Modern office interior with software engineers collaborating in front of large display screens",
+   "search": "software developers office team"
   },
   {
    "cover": false,
    "theme": "ai",
    "tag": "USER IMPACT",
    "big": "Zero",
-   "mid": "customer data or models tampered",
-   "small": "Google confirmed no insider involvement, no tampering with model weights, and other unreleased next-generation offerings remain safe.",
+   "mid": "customer or training data affected",
+   "small": "Google confirmed no insider involvement, no model tampering, and that operations remain normal while unreleased next-generation offerings were not reached.",
    "foot": "Source: 9to5Google",
-   "prompt": "Cybersecurity expert analyzing server security logs on a large monitor in a brightly lit technology office",
+   "prompt": "Cybersecurity analyst reviewing system network status on a large curved monitor in a secure office",
    "search": "cybersecurity data analysis screen"
   },
   {
