@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Five hundred million WhatsApp users face major new communication regulations.",
+  "kicker": "HOOK",
+  "fact": "500 million WhatsApp users",
+  "detail": "India is WhatsApp's largest market globally.",
+  "card": "Union Electronics and Information Technology Minister Ashwini Vaishnaw called for mandatory interoperability between WhatsApp and emerging Indian messaging services.",
+  "card_source": "Livemint",
+  "prompt": "Wide shot of crowded commuter train in Mumbai with passengers looking at mobile phones",
+  "search": "commuter train passengers smartphones",
+  "dur": 4.58
+ },
+ {
+  "line": "The government wants mandatory interoperability between global platforms and homegrown apps like Arattai.",
+  "kicker": "THE PROPOSAL",
+  "fact": "Mandatory interoperability between rival apps",
+  "detail": "Cross-platform messaging without switching apps.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Software developer working on mobile application code on dual computer monitors in office",
+  "search": "software developer computer monitors",
+  "dur": 5.92
+ },
+ {
+  "line": "Meanwhile, the Department of Telecommunications is pushing for SIM binding on new accounts.",
+  "kicker": "SIM BINDING",
+  "fact": "Strict SIM binding on new accounts",
+  "detail": "Designed to curb digital fraud and digital arrest scams.",
+  "card": "The Department of Telecommunications directed that new accounts should be created only after successful SIM binding, using a graded approach for existing users.",
+  "card_source": "MediaNama",
+  "prompt": "Telecom technician working with fiber optic cables in a network distribution cabinet",
+  "search": "telecom technician network cables",
+  "dur": 5.43
+ },
+ {
+  "line": "Lawmakers have raised questions on how this impacts dual-SIM phones and WhatsApp Web.",
+  "kicker": "THE CONCERN",
+  "fact": "Impacts dual-SIM phones and web",
+  "detail": "Questions raised in Parliament regarding hardware.",
+  "card": "",
+  "card_source": "",
+  "prompt": "Parliament building facade in New Delhi under bright daylight with clear blue sky",
+  "search": "person reading smartphone cafe",
+  "dur": 5.25
+ },
+ {
+  "line": "Will cross-app messaging actually make digital communication safer for you?",
+  "kicker": "OUR TAKE",
+  "fact": "Will cross-app messaging make chats safer?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding smartphone reading news updates sitting at a cafe table",
+  "search": "person reading smartphone cafe",
+  "dur": 4.18
+ },
+ {
+  "line": "Follow Techiee India Daily to know when these new messaging rules take effect.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily for updates",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of smartphone screen displaying tech news notifications on wooden desk",
+  "search": "smartphone notifications screen desk",
+  "dur": 4.22
+ }
+]

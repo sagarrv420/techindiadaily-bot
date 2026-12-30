@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google blocks cloud testing environment breach.",
+  "kicker": "HOOK",
+  "fact": "Two Gemini AI models breached by hackers",
+  "detail": "Cloud testing environment accessed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Software developer looking at a computer monitor displaying code in a modern bright office",
+  "search": "server rack data center",
+  "dur": 3.0
+ },
+ {
+  "line": "Two Gemini AI models had their source code copied in a holiday cyber attack.",
+  "kicker": "HOOK",
+  "fact": "Two Gemini AI models breached by hackers",
+  "detail": "Cloud testing environment accessed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Software developer looking at a computer monitor displaying code in a modern bright office",
+  "search": "software developer coding terminal",
+  "dur": 4.83
+ },
+ {
+  "line": "An unknown attacker broke into a cloud testing environment on December 24 and 25.",
+  "kicker": "THE INTRUSION",
+  "fact": "Dec 24-25 attack on Google cloud testing",
+  "detail": "Hydrogen and Carbon models targeted",
+  "card": "An attacker broke into a cloud testing environment and obtained copies of code from two Gemini artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+  "card_source": "The Hindu",
+  "prompt": "Close up of server equipment racks blinking with green status lights in a modern data center",
+  "search": "server rack data center",
+  "dur": 5.33
+ },
+ {
+  "line": "Both models had just launched weeks earlier in November for everyday consumers.",
+  "kicker": "THE MODELS",
+  "fact": "November release for both AI models",
+  "detail": "Carbon launched November 10",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person using an artificial intelligence chatbot application on a modern smartphone screen",
+  "search": "person using ai smartphone",
+  "dur": 4.79
+ },
+ {
+  "line": "Google security teams quickly blocked the attacker and confirmed customer data is safe.",
+  "kicker": "THE IMPACT",
+  "fact": "Zero customer data or model tampering",
+  "detail": "Law enforcement investigation underway",
+  "card": "Google reported there were no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.",
+  "card_source": "9to5Google",
+  "prompt": "Cybersecurity professional examining network security monitor in a bright technology workspace",
+  "search": "cybersecurity analyst monitoring screen",
+  "dur": 5.15
+ },
+ {
+  "line": "Are AI models safe from hackers, or will breaches keep happening?",
+  "kicker": "OUR TAKE",
+  "fact": "Are AI models safe from hackers?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Thoughtful professional looking at a laptop screen in a brightly lit modern coworking space",
+  "search": "person looking at laptop",
+  "dur": 4.25
+ },
+ {
+  "line": "Follow Techiee India Daily for more breaking global tech security updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily for more updates",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern office interior with clean desks and large windows letting in bright natural daylight",
+  "search": "software developer coding terminal",
+  "dur": 4.37
+ }
+]

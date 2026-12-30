@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "CYBER SECURITY · INDIA",
+   "big": "₹419 crore lost to bank cyber attacks",
+   "mid": "RBI entities hit hard in 2026 🛡️",
+   "small": "Swipe to see how attacks surged.",
+   "foot": "21 Dec 2026",
+   "prompt": "Modern Indian bank branch interior with customers using digital kiosks and staff working at computers, bright lighting, wide shot",
+   "search": "bank customer using mobile banking"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE LOSSES",
+   "big": "5.5x",
+   "mid": "jump in financial fraud losses",
+   "small": "Losses surged from ₹76.08 crore in 2025 to ₹419.23 crore in 2026 across RBI-regulated financial entities.",
+   "foot": "Source: Livemint",
+   "prompt": "Cybersecurity professional analyzing security dashboard on large multi-screen monitors in a brightly lit Indian tech operations center",
+   "search": "cybersecurity operations center dashboard"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE INCIDENTS",
+   "big": "384",
+   "mid": "cybersecurity incidents reported",
+   "small": "Incidents more than doubled in 2026 compared to 181 cases recorded throughout the entire year of 2025.",
+   "foot": "Source: Analytics India Magazine",
+   "prompt": "Concerned Indian man looking at his smartphone screen while sitting on a sofa in a modern apartment, natural daytime lighting",
+   "search": "person looking worried at smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "NEW RULES",
+   "big": "1 Jan",
+   "mid": "2027 liability rules take effect",
+   "small": "The RBI issued revised rules on June 24, 2026, expanding the liability framework to cover all fraudulent electronic banking transactions.",
+   "foot": "Source: Livemint",
+   "prompt": "Indian banking professional reviewing digital policy documents on a laptop computer at a clean wooden desk, daylight",
+   "search": "bank officer reviewing policy document"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Are your digital savings safe?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Confident Indian woman paying with a smartphone via contactless scanner at a bright modern retail store checkout counter",
+   "search": "person paying with smartphone store"
+  }
+ ]
+}

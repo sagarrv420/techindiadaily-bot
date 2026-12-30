@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "AUDIO · TECH",
+   "big": "Samsung earbuds now double as hearing aids",
+   "mid": "FDA-cleared update rolls out 🎧",
+   "small": "Swipe to see how it works.",
+   "foot": "29 Dec 2026",
+   "icon": "🎧",
+   "prompt": "Person wearing wireless earbuds while walking through a bright modern Indian city street, sunny day, wide angle",
+   "search": "person wearing wireless earbuds"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE UPDATE",
+   "big": "5 mins",
+   "mid": "hearing test duration",
+   "small": "Users 18 and older in the US can test their hearing directly through the settings (company figures).",
+   "foot": "Source: Android Authority",
+   "icon": "⏱️",
+   "prompt": "Close up of a smartphone screen showing a clean audio settings menu, bright natural daylight",
+   "search": "smartphone audio settings menu"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "NOISE REDUCTION",
+   "big": "-20 dB",
+   "mid": "drop in perceived loud noise",
+   "small": "The hearing protection feature automatically cuts down sounds when ambient noise goes above 80 decibels.",
+   "foot": "Source: Engadget",
+   "icon": "🛡️",
+   "prompt": "Busy crowded Indian railway station platform with people walking by, bright daylight, documentary style",
+   "search": "busy railway station crowd"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA ANGLE",
+   "big": "Not yet",
+   "mid": "India launch and price not announced",
+   "small": "The update currently requires a Samsung Galaxy phone running Android 17 or later, with no India rollout date given yet.",
+   "foot": "Source: 9to5Google",
+   "icon": "🇮🇳",
+   "prompt": "Modern electronics retail store interior in India with shelves of gadgets, bright lighting, wide shot",
+   "search": "electronics store interior"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy medical-grade earbuds?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Smiling young person listening to music with wireless earbuds outdoors in a leafy park, warm sunlight",
+   "search": "person listening to music outdoors"
+  }
+ ]
+}

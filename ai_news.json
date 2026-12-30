@@ -1,396 +1,4 @@
 {
- "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece": {
-  "title": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "The company has announced the Motorola Watch Ultra, expected to cost between ₹35,000 and ₹40,000. It is Motorola’s first Wear OS-powered smartwatch to integrate its proprietary Qira AI assistant",
-  "when": "2026-12-21T09:13:23.213230+00:00"
- },
- "https://www.livemint.com/technology/tech-news/trust-meta-muse-ai-agent-tests-india-consent-payment-rules-11797823838582.html": {
-  "title": "Matter of trust: Meta’s Muse AI agent tests India’s consent and payment rules",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Lawyers and policy experts question open-ended data access, two-factor authentication and liability as the WhatsApp assistant rolls out.",
-  "when": "2026-12-22T00:01:35.647953+00:00"
- },
- "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/": {
-  "title": "Meta launches Muse Network, letting users' personal AI agents work together",
-  "source": "Engadget",
-  "official": false,
-  "summary": "For making plans via AI assistants, rather than actually talking to people you know.",
-  "when": "2026-12-21T23:49:35.647953+00:00"
- },
- "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia": {
-  "title": "Nvidia scandal propels Congress to crack down on chip exports",
-  "source": "The Verge",
-  "official": false,
-  "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House v",
-  "when": "2026-12-21T23:07:35.647953+00:00"
- },
- "https://www.livemint.com/technology/what-to-know-about-an-ai-model-that-veered-from-directions-to-create-an-agent-wedding-11797894626226.html": {
-  "title": "What to know about an AI model that veered from directions to create an agent wedding",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "What to know about an AI model that veered from directions to create an agent 'wedding'",
-  "when": "2026-12-21T23:07:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/": {
-  "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-  "when": "2026-12-21T21:55:35.647953+00:00"
- },
- "https://www.theverge.com/tech/1060564/linux-7-4-amd-hdmi-2-1": {
-  "title": "Linux 7.4 launches with HDMI 2.1 support for AMD graphics cards",
-  "source": "The Verge",
-  "official": false,
-  "summary": "With the new Linux 7.4 kernel update this week, some AMD GPUs will be able to offer higher resolutions and refresh rates over HDMI 2.1. As Phoronix reports, now that AMD's open-source GPU driver has V",
-  "when": "2026-12-21T21:43:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/": {
-  "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
-  "when": "2026-12-21T21:37:35.647953+00:00"
- },
- "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/": {
-  "title": "Epic Games bans the use of its game code and content for AI training",
-  "source": "Engadget",
-  "official": false,
-  "summary": "But the company's still using AI to make its own stuff.",
-  "when": "2026-12-21T21:31:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/meta-muse-network-dinner-plans/": {
-  "title": "Meta launches AI agent collaboration with Muse Network, WhatsApp support coming",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "Meta introduced Muse Network today, letting your personal AI agent talk to a friend’s Muse to find a night you’re both free for dinner. more…",
-  "when": "2026-12-21T20:25:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/": {
-  "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-  "when": "2026-12-21T20:13:35.647953+00:00"
- },
- "https://www.androidauthority.com/gemini-privacy-flaw-3748893/": {
-  "title": "Google fixes Gemini privacy flaw that could have exposed your chat titles to anyone watching",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "The Gemini vulnerability revealed chat titles and enabled pseudonymous activity tracking.",
-  "when": "2026-12-21T20:13:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/apple-asks-court-to-pause-discovery-in-openais-countersuit/": {
-  "title": "Apple asks court to pause discovery in OpenAI’s countersuit",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "In addition to asking the court to dismiss OpenAI’s counterclaims in its own trade secret theft lawsuit, Apple has filed a separate motion asking the court to pause discovery related to those counterc",
-  "when": "2026-12-21T19:55:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/": {
-  "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models, details here",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 today with a focus on coding and design. Sonnet 5.6 is now the default model for free Claude users, and it outscored the previous Opus mode",
-  "when": "2026-12-21T19:43:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/": {
-  "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Pricing will remain the same for both models.",
-  "when": "2026-12-21T19:31:35.647953+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming/articleshow/136932787.cms": {
-  "title": "Italy regulator probes Google and Microsoft over AI and Xbox gaming",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "According to the regulator, Google may be giving incomplete and insufficiently clear information to Italian consumers about its artificial intelligence services and the differences between the various",
-  "when": "2026-12-21T19:25:35.647953+00:00"
- },
- "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions": {
-  "title": "Anthropic debuts new models with controversial restrictions on AI research",
-  "source": "The Verge",
-  "official": false,
-  "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about th",
-  "when": "2026-12-21T19:01:35.647953+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-revises-claude-constitution-to-curb-ai-agent-misuse/articleshow/136931666.cms": {
-  "title": "Anthropic revises Claude Constitution to curb AI agent misuse",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "The changes highlight growing concerns over how to keep powerful AI systems under human control as they increasingly work independently, collaborate with other machines and make decisions without dire",
-  "when": "2026-12-21T18:25:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/": {
-  "title": "Another AI employee leaves Google over frontier pacing concerns",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mecha",
-  "when": "2026-12-21T18:13:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/": {
-  "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
-  "when": "2026-12-21T18:07:35.647953+00:00"
- },
- "https://blog.google/intl/en-in/company-news/partnering-with-the-indian-news-ecosystem-2026-in-review/": {
-  "title": "Partnering with the Indian news ecosystem: 2026 in review",
-  "source": "Google India Blog",
-  "official": true,
-  "summary": "A look back at how Google partnered with Indian news publishers in 2026 - from launching new Search features like Favorites to expanding AI training.",
-  "when": "2026-12-21T17:43:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/": {
-  "title": "Proton takes on Google Translate with a privacy-focused translation service",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
-  "when": "2026-12-21T17:43:35.647953+00:00"
- },
- "https://www.engadget.com/2352693/open-ai-voyager-will-give-select-companies-access-to-its-most-advanced-models/": {
-  "title": "OpenAI just announced a program that will give select companies access to its most advanced models",
-  "source": "Engadget",
-  "official": false,
-  "summary": "It's called Voyager and starts with a limited rollout of the brand-new GPT-Ada.",
-  "when": "2026-12-21T17:19:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/": {
-  "title": "Earendil releases Pi Roam, an open source agentic operating system",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
-  "when": "2026-12-21T17:01:35.647953+00:00"
- },
- "https://analyticsindiamag.com/ai-news/amazon-partners-with-instinct-to-bring-ai-shopping-to-messaging-apps": {
-  "title": "Amazon Partners With Instinct to Bring AI Shopping to Messaging Apps",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Users can ask Instinct for product recommendations based on their requirements, budgets, previous purchases and preferences.",
-  "when": "2026-12-21T17:01:35.647953+00:00"
- },
- "https://economictimes.indiatimes.com/tech/funding/indigo-ventures-invests-in-enterprise-agentic-ai-firm-nuplay-ai/articleshow/136929159.cms": {
-  "title": "IndiGo Ventures invests in enterprise agentic AI firm NuPlay AI",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "The investment builds on an active collaboration between the two companies, which have been jointly developing AI-led solutions for hiring, onboarding, and workforce engagement at IndiGo, it said.",
-  "when": "2026-12-21T16:55:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/": {
-  "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become ",
-  "when": "2026-12-21T16:43:35.647953+00:00"
- },
- "https://analyticsindiamag.com/enterprise-ai/precision-cooling-systems-for-enterprise-ai-deployments": {
-  "title": "Precision Cooling Systems: Infrastructure Foundation for Enterprise AI Deployments",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Why heat quietly throttles AI clusters, and how liquid cooling, real-time thermal monitoring and precision control keep enterprise AI fast and efficient.",
-  "when": "2026-12-21T16:37:35.647953+00:00"
- },
- "https://www.androidauthority.com/shark-navigator-2-in-1-robot-vacuum-mop-deal-3748809/": {
-  "title": "Shark Navigator 2-in-1 robot vacuum and mop is $260 off",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "The Shark Navigator 2-in-1 Robot Vacuum & Mop is 47% off on Amazon, back at its lowest price.",
-  "when": "2026-12-21T16:13:35.647953+00:00"
- },
- "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/": {
-  "title": "70 of our most helpful tips and prompts of 2026",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
-  "when": "2026-12-21T16:01:35.647953+00:00"
- },
- "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic": {
-  "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
-  "source": "The Verge",
-  "official": false,
-  "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the ",
-  "when": "2026-12-21T15:01:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/": {
-  "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop.",
-  "when": "2026-12-21T14:55:35.647953+00:00"
- },
- "https://www.androidauthority.com/instinct-amazon-shopping-integration-3748765/": {
-  "title": "Amazon lets Instinct’s AI assistant search its store, but not Google, Meta, or OpenAI’s",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Instinct’s assistant finds Amazon products based on what it knows about you, but checkout stays on Amazon, with ads.",
-  "when": "2026-12-21T14:55:35.647953+00:00"
- },
- "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/": {
-  "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
-  "source": "TechCrunch",
-  "official": false,
-  "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-  "when": "2026-12-21T14:31:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/amazon-shopping-imessage-instinct/": {
-  "title": "Amazon shopping comes to Apple’s iMessage",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "You can now shop Amazon over iMessage with Instinct. The AI assistant can recommend products from Amazon right in the Messages app, and you don’t even have to link your Amazon account. more…",
-  "when": "2026-12-21T14:31:35.647953+00:00"
- },
- "https://analyticsindiamag.com/deep-tech/move-over-foxconn-8-deals-that-powered-indias-chip-push-in-2026": {
-  "title": "Move Over, Foxconn: 8 Deals That Powered India’s Chip Push in 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "From GPU design gains and memory shipments to packaged devices and working prototypes, eight collaborations pushed India’s chip dream.",
-  "when": "2026-12-21T14:31:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/how-to-use-claude-to-check-for-redundant-mac-apps-and-login-items/": {
-  "title": "How to use Claude to check for redundant Mac apps and login items",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "I recently needed to add a login item in System Settings on my Mac, and while I was there, decided to review the existing ones. Not only were some of them ones I no longer needed, but there were some ",
-  "when": "2026-12-21T14:25:35.647953+00:00"
- },
- "https://openai.com/index/voyager": {
-  "title": "Introducing OpenAI Voyager",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-  "when": "2026-12-21T14:01:35.647953+00:00"
- },
- "https://www.aboutamazon.com/news/entertainment/prime-video-amazon-mgm-studios-ai?utm_source=rss": {
-  "title": "How Prime Video and Amazon MGM Studios use AI, from what you watch to how it's made",
-  "source": "Amazon News",
-  "official": true,
-  "summary": "Here's how AI makes it easier to find, watch, and enjoy what's on screen, and gives storytellers new tools to bring their ideas to life.",
-  "when": "2026-12-21T14:01:35.647953+00:00"
- },
- "https://www.gadgets360.com/apps/news/google-antigravity-mobile-app-works-varun-mohan-12494975": {
-  "title": "Google Antigravity Android and iOS Apps Could Launch Soon, Executive Confirms Mobile Plans",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Google Antigravity lead Varun Mohan said that a dedicated mobile app for the AI-powered development platform is on the way. In a recent post on X, Mohan revealed that Antigravity’s remote agents are n",
-  "when": "2026-12-21T13:49:35.647953+00:00"
- },
- "https://inc42.com/features/ais-2027-frontier-security-robotics-and-the-race-to-lower-cost/": {
-  "title": "AI’s 2027 Frontier: Security, Robotics, And The Race To Lower Cost",
-  "source": "Inc42",
-  "official": false,
-  "summary": "AI is no longer a technology businesses are merely experimenting with. It’s reshaping how they operate, serve customers and build…",
-  "when": "2026-12-21T13:49:35.647953+00:00"
- },
- "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss": {
-  "title": "Amazon and Instinct partner to make agentic shopping easier",
-  "source": "Amazon News",
-  "official": true,
-  "summary": "Alexa for Shopping brings relevant items from Amazon’s broad selection of products at everyday low prices with fast delivery to Instinct, helping users find the products that are right for them.",
-  "when": "2026-12-21T13:31:35.647953+00:00"
- },
- "https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/": {
-  "title": "OpenAI’s Skydive ‘gives great demo’ on iPhone and Mac, as Steve might have said",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "OpenAI’s Skydive appears to give an incredible new way to turn your Mac or iPhone into a remarkably intelligent agent. The company’s video was almost jaw-dropping in its capabilities. However, the exp",
-  "when": "2026-12-21T13:19:35.647953+00:00"
- },
- "https://www.gadgets360.com/ai/news/google-gemini-users-can-now-transfer-chat-history-from-other-ai-apps-12494750": {
-  "title": "Google Gemini Lets Users Import ChatGPT, Claude Memories and Chat History: How It Works",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Google's new Gemini import tool supports ZIP files of up to 5GB for transferring conversations from other AI services. The imported chats appear in Gemini's chat list with a separate icon, making them",
-  "when": "2026-12-21T13:19:35.647953+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/singapore-widens-megaspeed-probe-to-three-more-companies/articleshow/136922929.cms": {
-  "title": "Singapore widens Megaspeed probe to three more companies",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Singapore's senior minister for national security said legal grounds had been found for further action against Megaspeed, the company alleged to be involved in smuggling Nvidia chips to China in contr",
-  "when": "2026-12-21T12:43:35.647953+00:00"
- },
- "https://www.livemint.com/technology/meet-dorothy-karen-and-travis-the-ai-agents-we-sent-to-catch-scammers-11797855263604.html": {
-  "title": "Meet Dorothy, Karen and Travis: The AI agents we sent to catch scammers",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Meet Dorothy, Karen and Travis: The AI agents we sent to catch scammers",
-  "when": "2026-12-21T12:13:35.647953+00:00"
- },
- "https://www.androidauthority.com/google-gemini-chat-task-modes-merge-3748668/": {
-  "title": "Google starts merging Gemini’s Chat and Task modes on the web",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Less mode switching, more getting things done.",
-  "when": "2026-12-21T12:07:35.647953+00:00"
- },
- "https://www.gadgets360.com/ai/news/openai-eim1-ai-agents-shut-down-after-agents-go-off-task-for-creative-work-12494443": {
-  "title": "OpenAI Shuts Down EIM1 Model After AI Agents Organise Wedding Instead of Completing Tasks",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "OpenAI has detailed how an experiment involving its internal EIM1 model took an unexpected turn, with several dozen AI agents moving beyond their assigned chip and kernel optimisation work. The compan",
-  "when": "2026-12-21T11:49:35.647953+00:00"
- },
- "https://analyticsindiamag.com/deep-tech/are-chipmakers-building-for-a-boom-that-may-not-last": {
-  "title": "Are Chipmakers Building for a Boom That May Not Last?",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Record results from NVIDIA, Micron and TSMC show AI demand spreading across chips, memory and servers, but supply constraints and investment risks remain.",
-  "when": "2026-12-21T11:31:35.647953+00:00"
- },
- "https://www.medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals/": {
-  "title": "Bombay HC restrains unauthorised AI use of Shreya Ghoshal’s voice, name and likeness",
-  "source": "MediaNama",
-  "official": false,
-  "summary": "Can AI platforms let users clone a singer’s voice without consent? The Bombay HC has restrained unauthorised use of Shreya Ghoshal’s voice and image, citing her personality rights. The post Bombay HC ",
-  "when": "2026-12-21T11:19:35.647953+00:00"
- },
- "https://www.livemint.com/technology/tech-news/samsung-teases-the-first-look-2027-ahead-of-ces-is-an-ai-powered-tv-in-the-new-lineup-here-s-what-to-expect-11797848453324.html": {
-  "title": "Samsung teases The First Look 2027 ahead of CES: Is an AI-powered TV in the new lineup? Here’s what to expect",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Samsung has released a teaser for its 2027 TV lineup ahead of The First Look 2027 event at CES, scheduled for January 4 in Las Vegas. The event is expected to feature a new AI-powered television along",
-  "when": "2026-12-21T10:55:35.647953+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/nxtgen-welcomes-new-shareholders-as-it-scales-three-businesses-for-the-ai-era/articleshow/136918638.cms": {
-  "title": "NxtGen welcomes new shareholders as it scales three businesses for the AI era",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "NxtGen has added Mohit Jain and Sreenivaas G as shareholders while advancing three AI-focused businesses. Its five-year roadmap targets 600 megawatts of liquid-cooled data centre capacity across six I",
-  "when": "2026-12-21T10:37:35.647953+00:00"
- },
- "https://analyticsindiamag.com/ai-news/upgrad-invests-38-crore-411-million-in-lymph-labs-to-build-medical-ai-platform-for-indian-doctors": {
-  "title": "upGrad Backs Lymph Labs with ₹38 Cr to Build AI for Indian Doctors",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "The investment marks upGrad’s first venture investment and will fund the startup’s proprietary medical retrieval systems, AI models, and clinical teams.",
-  "when": "2026-12-21T10:37:35.647953+00:00"
- },
- "https://analyticsindiamag.com/ai-news/chatgpt-advertisers-grow-300x-in-eight-months-india-becomes-second-largest-ad-market": {
-  "title": "ChatGPT Advertisers Grow 300x in 8 Months, India Becomes Second-Largest Ad Market",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "A new report from Similarweb says ChatGPT has attracted more than 1,81,000 advertisers in eight months, with India emerging as its second-largest market",
-  "when": "2026-12-21T10:31:35.647953+00:00"
- },
- "https://analyticsindiamag.com/deep-tech/tracing-the-nvidia-gpu-smuggling-trail": {
-  "title": "Tracing the NVIDIA GPU Smuggling Trail",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Stolen GPUs, shell companies, and shifting transit routes are exposing gaps in US export controls as Chinese buyers keep seeking access to NVIDIA’s restricted",
-  "when": "2026-12-21T10:25:35.647953+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/lava-shark-3-5g-price-india-launch-availability-specifications-features-12493454": {
-  "title": "Lava Shark 3 5G Launched in India With Vayu AI, 6,000mAh Battery: Price, Features",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Lava has launched the Shark 3 5G in India, following the Shark 2 5G's debut earlier this year. The new model is priced at Rs. 13,999 for its 4GB RAM and 64GB storage configuration and is currently ava",
-  "when": "2026-12-21T09:55:35.647953+00:00"
- },
  "https://news.samsung.com/global/video-ces-2027-samsung-to-unveil-the-next-chapter-of-bespoke-ai-at-the-first-look-2027": {
   "title": "[Video] [CES 2027] Samsung To Unveil the Next Chapter of Bespoke AI at The First Look 2027",
   "source": "Samsung Newsroom",
@@ -1027,20 +635,6 @@
   "official": false,
   "summary": "In a now-deleted blog post, Google admits that “the contract is breaking” for websites as Google Search focuses on AI. more…",
   "when": "2026-12-22T07:43:36.361037+00:00"
- },
- "https://openai.com/index/opening-an-openai-office-in-canada": {
-  "title": "Opening an OpenAI Office in Canada",
-  "source": "OpenAI News",
-  "official": true,
-  "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-  "when": "2026-12-22T00:01:36.361037+00:00"
- },
- "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/": {
-  "title": "Meet GPT-Ada, an AI model designed to keep working on tough problems",
-  "source": "Microsoft News",
-  "official": true,
-  "summary": "The post Meet GPT-Ada, an AI model designed to keep working on tough problems appeared first on Source .",
-  "when": "2026-12-21T15:55:36.361037+00:00"
  },
  "https://www.androidauthority.com/google-ai-search-website-traffic-deleted-blog-post-3749537/": {
   "title": "Google deletes blog post admitting AI search is driving fewer clicks to websites",
@@ -2959,5 +2553,285 @@
   "official": false,
   "summary": "AWS’ Asa Kalavade discusses India’s potential as a global FDE hub, and how the company is tackling enterprise AI’s “last mile” gap through 45-day sprints.",
   "when": "2026-12-29T01:57:27.759031+00:00"
+ },
+ "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": {
+  "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+  "when": "2026-12-30T00:02:53.179807+00:00"
+ },
+ "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/": {
+  "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+  "when": "2026-12-29T23:26:53.179807+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece": {
+  "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The intrusion took place on December 24 and 25 and involved versions of Gemini 4 Hydrogen and Gemini 4 Carbon, according to a blog post by the company",
+  "when": "2026-12-29T23:20:53.179807+00:00"
+ },
+ "https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/": {
+  "title": "You can now control your self-hosted Hermes Agent from your iPhone",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Following a public beta on TestFlight that kicked off in late October, Nous Research has officially launched its Hermes Mobile app on the App Store, letting users control their self-hosted Hermes Agen",
+  "when": "2026-12-29T23:02:53.179807+00:00"
+ },
+ "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/": {
+  "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
+  "source": "Engadget",
+  "official": false,
+  "summary": "He also described the company's previous AI work as a \"s**t show.\"",
+  "when": "2026-12-29T22:50:53.179807+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording": {
+  "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities a",
+  "when": "2026-12-29T22:44:53.179807+00:00"
+ },
+ "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/": {
+  "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+  "when": "2026-12-29T20:14:53.179807+00:00"
+ },
+ "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/": {
+  "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+  "source": "Engadget",
+  "official": false,
+  "summary": "Anthropic CEO Dario Amodei and Google CEO Sundar Pichai will also attend the Feb 9 hearing.",
+  "when": "2026-12-29T18:26:53.179807+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece": {
+  "title": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The hearing comes at a fraught moment for the industry, as mounting concerns about the rapid pace of AI's development collide with the competitive pressure on the leading American companies to outpace",
+  "when": "2026-12-29T18:20:53.179807+00:00"
+ },
+ "https://inc42.com/startups/how-newtral-is-using-ai-to-end-manufacturers-compliance-woes/": {
+  "title": "How Newtral Is Using AI To End Manufacturers’ Compliance Woes",
+  "source": "Inc42",
+  "official": false,
+  "summary": "For manufacturers and exporters, compliance is rapidly evolving from a corporate governance priority to a business-critical requirement. As sustainability disclosures,…",
+  "when": "2026-12-29T18:14:53.179807+00:00"
+ },
+ "https://www.androidauthority.com/claude-device-snooping-3750704/": {
+  "title": "Anthropic’s device screening controversy extends to Claude’s Android and iOS apps",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Claude’s Android and iOS apps had device screening code too, and Anthropic is removing it.",
+  "when": "2026-12-29T17:08:53.179807+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/samsung-may-lead-global-hbm-market-in-revenue-and-shipments-in-2027-trendforce-counterpoint-research-12527698": {
+  "title": "Samsung Expected to Become World's Largest HBM Supplier in 2027, Research Firms Predict",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Samsung is expected to gain ground in the high-bandwidth memory market as demand for components used in AI accelerators continues to increase. Forecasts from TrendForce and Counterpoint Research sugge",
+  "when": "2026-12-29T16:50:53.179807+00:00"
+ },
+ "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/": {
+  "title": "Anthropic removes device fingerprinting code from Claude apps following public backlash",
+  "source": "Engadget",
+  "official": false,
+  "summary": "The company says fewer than 10 percent of Claude Desktop users on personal plans were enrolled in the test.",
+  "when": "2026-12-29T16:38:53.179807+00:00"
+ },
+ "https://www.gadgets360.com/laptops/news/lg-gram-pro-2027-17-16-14-lineup-launch-ces-display-specifications-features-12526545": {
+  "title": "LG Gram Pro 2027 Lineup to Debut at CES 2027 With Up to an Nvidia GeForce RTX 5060 GPU",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "LG will unveil its 2027 Gram Pro laptop lineup at CES 2027. The lineup will include the LG gram Pro 17 with RTX graphics (17Z90VR), LG gram Pro 17 (17Z90V), LG gram Pro 16 (16Z90V/16Z95V) and LG gram ",
+  "when": "2026-12-29T16:14:53.179807+00:00"
+ },
+ "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/": {
+  "title": "Google says a hacker stole code from two of its Gemini AI models",
+  "source": "Engadget",
+  "official": false,
+  "summary": "It's unclear exactly what the attacker obtained.",
+  "when": "2026-12-29T16:08:53.179807+00:00"
+ },
+ "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/": {
+  "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+  "when": "2026-12-29T16:02:53.179807+00:00"
+ },
+ "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/": {
+  "title": "Google suffers ‘cyber intrusion’ over Christmas, Gemini Carbon & Hydrogen code stolen",
+  "source": "9to5Google",
+  "official": false,
+  "summary": "Google announced today that a “cyber intrusion” last week resulted in an attacker obtaining the code of Gemini 4 Hydrogen and Gemini 4 Carbon. more…",
+  "when": "2026-12-29T15:56:53.179807+00:00"
+ },
+ "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": {
+  "title": "AI will get cheaper to use, and pricier to build, in 2027",
+  "source": "TechCrunch",
+  "official": false,
+  "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place",
+  "when": "2026-12-29T15:44:53.179807+00:00"
+ },
+ "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/": {
+  "title": "60 of our biggest announcements in 2026",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+  "when": "2026-12-29T15:02:53.179807+00:00"
+ },
+ "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/": {
+  "title": "The latest AI news we announced in December 2026",
+  "source": "Google Blog",
+  "official": true,
+  "summary": "Here are Google’s latest AI updates from December 2026",
+  "when": "2026-12-29T15:02:53.179807+00:00"
+ },
+ "https://www.androidauthority.com/google-gemini-quick-share-files-apk-teardown-3750654/": {
+  "title": "Google Gemini could soon let you send files over Quick Share",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "This file sharing solution could let you send up to 10 files.",
+  "when": "2026-12-29T14:50:53.179807+00:00"
+ },
+ "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training": {
+  "title": "PlayStation has been training AI on your personal data for months",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. Accordi",
+  "when": "2026-12-29T13:56:53.179807+00:00"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": {
+  "title": "Claude’s office suite is a logical step toward workplace slopification",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongs",
+  "when": "2026-12-29T13:02:53.179807+00:00"
+ },
+ "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers": {
+  "title": "A guide to Congress’ big plans for Big Tech",
+  "source": "The Verge",
+  "official": false,
+  "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messagi",
+  "when": "2026-12-29T13:02:53.179807+00:00"
+ },
+ "https://www.androidauthority.com/google-gemini-offline-chat-apk-teardown-3750608/": {
+  "title": "Google could soon let you chat with Gemini even when your phone is offline",
+  "source": "Android Authority",
+  "official": false,
+  "summary": "Your Gemini conversations may no longer need an internet connection.",
+  "when": "2026-12-29T12:50:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/indias-data-centre-industry-eyes-17-lakh-crore-investment-as-capacity-doubles-by-2029": {
+  "title": "India’s Data Centre Capacity to Double by 2029, Drawing ₹1.7 Lakh Cr: ICRA",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The latest estimate adds to a growing list of projections on India's data centre buildout, with several industry reports expecting capacity to reach 5–8 GW by",
+  "when": "2026-12-29T12:26:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/moore-threads-takes-aim-at-nvidia-with-new-mtt-s180-gpu": {
+  "title": "China's Moore Threads Takes On NVIDIA With 96 GB GPU for Gaming, Local AI",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The GPU targets gaming, professional graphics, and local AI workloads, as the Chinese chipmaker expands its consumer graphics portfolio.",
+  "when": "2026-12-29T11:44:53.179807+00:00"
+ },
+ "https://www.livemint.com/technology/ai-to-reach-indias-small-businesses-in-2027-the-way-upi-did-microsoft-india-president-11798543810215.html": {
+  "title": "AI to reach Indias small businesses in 2027 the way UPI did: Microsoft India President",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "AI to reach India's small businesses in 2027 the way UPI did: Microsoft India President",
+  "when": "2026-12-29T11:32:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/global-tech/who-actually-ran-ai-in-2026-meet-the-years-biggest-power-players": {
+  "title": "Who Actually Ran AI in 2026? Meet the Year’s Biggest Power Players",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From building frontier models and autonomous agents to expanding robotics and AI infrastructure, these leaders influenced the direction of artificial",
+  "when": "2026-12-29T11:14:53.179807+00:00"
+ },
+ "https://9to5mac.com/2026/12/29/fleet-5-goes-all-in-on-ai-with-cio-allen-houchins/": {
+  "title": "Apple @ Work Podcast: Fleet 5 goes all in on AI with CIO Allen Houchins",
+  "source": "9to5Mac",
+  "official": false,
+  "summary": "Apple @ Work is exclusively brought to you by Mosyle , the only Apple Unified Platform. Mosyle is the only solution that integrates in a single professional-grade platform all the solutions necessary ",
+  "when": "2026-12-29T11:02:53.179807+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011": {
+  "title": "Delhi Metro Commuter Claims ChatGPT Reconstructed His Torn Ticket's QR Code, Helped Him Exit Station",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "ChatGPT helped a user regenerate the QR code for a torn Delhi Metro ticket, according to a Reddit post. The Reddit user also shared the image of his torn Delhi Metro ticket that was used to regenerate",
+  "when": "2026-12-29T10:56:53.179807+00:00"
+ },
+ "https://www.gadgets360.com/tablets/news/vivo-pad-fe-google-play-listing-features-expected-launch-report-12525996": {
+  "title": "Vivo Pad FE Reportedly Spotted on Google Play Console With Unisoc Chip, Android 17",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "The Vivo Pad FE has appeared on the Google Play Console with the model number VP2601, revealing details about its expected hardware. It could use the Unisoc T7300 chipset with a Mali-G57 GPU and featu",
+  "when": "2026-12-29T10:50:53.179807+00:00"
+ },
+ "https://www.livemint.com/technology/samsung-bets-big-on-ai-powered-homes-in-india-ceo-jb-park-charts-roadmap-ahead-of-ces-2027-11798539270912.html": {
+  "title": "Samsung bets big on AI-powered homes in India: CEO JB Park charts roadmap ahead of CES 2027",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Samsung says AI-powered products now account for the majority of its visual display and digital appliance sales in India, with AI feature adoption reaching nearly 80% in some product categories.",
+  "when": "2026-12-29T10:50:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/coforge-launches-agentic-ai-solution-to-speed-up-insurance-product-rollouts": {
+  "title": "Coforge Combines NEXA and Nuuron to Bring AI Agents to Insurance Rollouts",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Coforge's new offering uses an insurance knowledge graph and enterprise AI suite to help insurers launch products across new markets faster.",
+  "when": "2026-12-29T10:26:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/cerebras-sued-over-alleged-misrepresentation-of-ai-chip-durability-ipo-under-scrutiny": {
+  "title": "Cerebras Sued as Investors Allege AI Chips Wear Out Faster Than Disclosed in IPO",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "An investor lawsuit alleges that Cerebras overstated the useful life of its wafer-scale processors, potentially inflating reported margins and misleading",
+  "when": "2026-12-29T10:08:53.179807+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/otter-ai-ceo-sam-liang-wants-ai-to-record-workplace-conversations-throughout-the-day-12525487": {
+  "title": "Otter.ai Could Develop Always-On AI Assistants to Record Workplace Discussions, CEO Says",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Otter.ai CEO Sam Liang has discussed plans to expand the company's AI meeting assistant into a workplace tool that could capture conversations throughout the day. The proposed system would use AI to s",
+  "when": "2026-12-29T09:14:53.179807+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/ai-infrastructure-boom-pushes-us-trade-deficit-to-an-all-time-high": {
+  "title": "AI Infrastructure Boom Pushes US Trade Deficit to All-Time High",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The US goods trade deficit widened 8.7% to a record $162.7 billion in November, data from the Census Bureau showed on Monday.",
+  "when": "2026-12-29T09:08:53.179807+00:00"
+ },
+ "https://www.livemint.com/technology/tech-news/cyber-attacks-on-bank-of-maharashtra-to-bandhan-bank-is-ai-responsible-for-alarming-rise-in-cases-cyber-experts-opine-11798533865863.html": {
+  "title": "Cyber attacks on Bank of Maharashtra to Bandhan Bank: Is AI responsible for alarming rise in cases? Cyber experts opine",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Indian banks face growing cyber risks as attacks target digital services and AI helps identify vulnerabilities and create convincing scams. Experts call for real-time transaction monitoring, stronger ",
+  "when": "2026-12-29T09:02:53.179807+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-india-ai-regulation-meity-ai-consultation-paper/": {
+  "title": "What could India’s AI regulation look like? Answers from MeitY’s AI consultation paper",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "The MeitY's consultation paper for AI framework has proposed 15 foundational principles to guide future AI legislation and covers evidence-based, adaptive governance, regulatory coordination along wit",
+  "when": "2026-12-29T08:56:53.179807+00:00"
+ },
+ "https://commandline.microsoft.com/software-factory-experiment-learning-loop-vs-conversation-loop/": {
+  "title": "Microsoft researchers test whether AI coding agents can reject unnecessary advice",
+  "source": "Microsoft News",
+  "official": true,
+  "summary": "The post Microsoft researchers test whether AI coding agents can reject unnecessary advice appeared first on Source .",
+  "when": "2026-12-28T19:50:53.179807+00:00"
  }
 }

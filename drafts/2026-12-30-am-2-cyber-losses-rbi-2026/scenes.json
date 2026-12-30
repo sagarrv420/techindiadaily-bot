@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Four hundred nineteen crore rupees lost in twenty-twenty-six.",
+  "kicker": "HOOK",
+  "fact": "₹419 crore lost",
+  "detail": "RBI data shows massive surge in cyber losses",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of Indian bank customer reviewing digital transaction history on a smartphone inside a brightly lit branch",
+  "search": "friends looking at smartphone screen",
+  "dur": 3.49
+ },
+ {
+  "line": "Three hundred eighty-four cyber incidents hit regulated financial entities.",
+  "kicker": "THE NUMBERS",
+  "fact": "384 cyber incidents reported",
+  "detail": "Incidents more than doubled compared to 2025",
+  "card": "RBI-regulated entities reported cybersecurity incidents surging to 384 cases in 2026 from 181 cases in 2025.",
+  "card_source": "Livemint",
+  "prompt": "Wide shot of analysts monitoring security alerts on large computer screens inside a modern tech operations center",
+  "search": "financial security data analysis",
+  "dur": 4.09
+ },
+ {
+  "line": "Financial losses surged nearly five point five times this year.",
+  "kicker": "THE LOSSES",
+  "fact": "Losses surged 5.5 times",
+  "detail": "Total losses jumped from ₹76.08 crore",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of financial analyst working on cybersecurity risk management metrics at a clean corporate desk",
+  "search": "financial security data analysis",
+  "dur": 3.77
+ },
+ {
+  "line": "New Reserve Bank rules protect users from electronic banking fraud.",
+  "kicker": "FOR INDIA",
+  "fact": "New Reserve Bank fraud rules",
+  "detail": "Liability framework expanded starting January 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian banking customer using secure mobile banking application on a smartphone while sitting in a bright cafe",
+  "search": "person using secure mobile banking",
+  "dur": 4.06
+ },
+ {
+  "line": "Send this to someone who uses mobile banking daily.",
+  "kicker": "SEND THIS",
+  "fact": "Send to a mobile banking user",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Friendly Indian person showing a secure payment confirmation screen on a smartphone to a friend in a cafe",
+  "search": "friends looking at smartphone screen",
+  "dur": 3.12
+ }
+]

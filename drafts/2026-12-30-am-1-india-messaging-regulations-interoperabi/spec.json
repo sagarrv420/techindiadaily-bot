@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "POLICY · INDIA",
+   "big": "WhatsApp may soon talk to local rival apps",
+   "mid": "New messaging rules proposed 💬",
+   "small": "Swipe to see what changes for India.",
+   "foot": "28 Dec 2026",
+   "icon": "💬",
+   "prompt": "Wide shot of a bustling Indian street with people using smartphones on public transport, bright daylight",
+   "search": "people using smartphones street"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "USER BASE",
+   "big": "500M+",
+   "mid": "WhatsApp users in India",
+   "small": "India is WhatsApp's largest global market, with estimates placing the total user base at over 850 million.",
+   "foot": "Source: Livemint",
+   "icon": "📱",
+   "prompt": "Close-up of a person typing a message on a smartphone screen outdoors in an Indian city, clear focus",
+   "search": "person typing smartphone message"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE PROPOSAL",
+   "big": "Section 22",
+   "mid": "MeitY consultation paper duties",
+   "small": "Union Minister Ashwini Vaishnaw called for mandatory cross-platform messaging interoperability between WhatsApp and emerging Indian apps like Zoho's Arattai.",
+   "foot": "Source: MediaNama",
+   "icon": "📜",
+   "prompt": "Wide view of government office conference room in New Delhi with officials discussing policy documents",
+   "search": "government officials conference meeting"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SECURITY",
+   "big": "SIM binding",
+   "mid": "New rule to curb digital fraud",
+   "small": "The Department of Telecommunications directed that new accounts need successful SIM binding, while MPs raised questions about dual-SIM phones and WhatsApp Web.",
+   "foot": "Source: MediaNama",
+   "icon": "🔒",
+   "prompt": "Indian telecom engineer checking mobile network equipment rack in a modern server room, bright lighting",
+   "search": "telecom network server room"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will cross-app messaging stop scams?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "❓",
+   "prompt": "Person sitting at a wooden table holding a smartphone with notifications on screen, warm indoor lighting",
+   "search": "person holding smartphone indoor"
+  }
+ ]
+}

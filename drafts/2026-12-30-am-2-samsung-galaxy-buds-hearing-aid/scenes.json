@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Hearing aid features added to Samsung wireless earbuds today.",
+  "kicker": "HOOK",
+  "fact": "Hearing aid features added to Samsung earbuds.",
+  "detail": "FDA-cleared update for Galaxy Buds",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person taking wireless earbuds out of their charging case, bright natural indoor lighting",
+  "search": "person taking wireless earbuds out of case",
+  "dur": 3.83
+ },
+ {
+  "line": "A five-minute test checks your hearing on your phone.",
+  "kicker": "THE TEST",
+  "fact": "5 minute hearing test on phone",
+  "detail": "For users 18 and older in the US",
+  "card": "Samsung is rolling out an update that adds Hearing Aid, Hearing Test, and Hearing Protection features to the earbuds for users in the US.",
+  "card_source": "Android Authority",
+  "prompt": "Close up of a person holding a modern smartphone with audio settings open on screen",
+  "search": "person holding smartphone audio settings",
+  "dur": 2.76
+ },
+ {
+  "line": "Loud sounds are reduced by up to twenty decibels automatically.",
+  "kicker": "PROTECTION",
+  "fact": "Reduces loud sound by 20 dB",
+  "detail": "Kicks in above 80 decibels of noise",
+  "card": "",
+  "card_source": "",
+  "prompt": "Busy street traffic in a bustling Indian city during daytime, wide angle view",
+  "search": "busy street traffic daytime",
+  "dur": 3.91
+ },
+ {
+  "line": "An India launch and price are not announced yet.",
+  "kicker": "FOR INDIA",
+  "fact": "India launch and price not announced",
+  "detail": "Requires Android 17 or later Galaxy phone",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern consumer electronics store showroom in India with bright overhead lighting",
+  "search": "modern electronics store showroom",
+  "dur": 2.85
+ },
+ {
+  "line": "Send this to someone who uses wireless earbuds every day.",
+  "kicker": "SEND THIS",
+  "fact": "Send to someone needing hearing support",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young person smiling while wearing wireless earbuds and walking down a sunny street",
+  "search": "person walking smiling wearing earbuds",
+  "dur": 3.5
+ }
+]
