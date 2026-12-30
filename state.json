@@ -1781,7 +1781,7 @@
       }
     },
     "2026-12-30-pm-1-airpods-pro-3-storage-bug": {
-      "status": "approved",
+      "status": "published",
       "title": "AirPods Pro 3 Firmware Bug Fills iPhone Storage With Duplicate Downloads",
       "kind": "main",
       "rank": 1,
@@ -1789,17 +1789,15 @@
       "created": "2026-12-30T14:20:43.977524+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1017
+      "msg_id": 1017,
+      "facts_checked": "2026-12-30T18:04:49.305916+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dhkqj3ZNXM5/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-30-pm-1-airpods-pro-3-storage-bug",
-      "what": "reel",
-      "at": "2026-12-30T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-30T12:32:50.370755+05:30",
+  "queue": [],
+  "last_publish": "2026-12-30T18:04:49.308001+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
