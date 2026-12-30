@@ -97,10 +97,25 @@ def crop(im):
     return ImageOps.fit(im.convert("RGB"), (W, PICTURE_H), Image.LANCZOS)
 
 
+# The footage rules judge a picture against each spoken line and gave 0-1 to every clear phone in a phone story, so four
+# test covers in a row showed only the logo (29 Dec 2026). A cover needs a clear picture of the right kind of thing.
+RULES = """You choose the cover picture of a short tech-news video. It is seen small, next to a headline that tells the story.
+Rate EVERY picture. First say what is really in it, then subject (0-3):
+3 = a sharp, well lit picture whose main thing is what the story is about: for a phone story any modern phone without another
+brand's name, for a payments story someone paying or money, for a court story a gavel, for an AI or software story a computer or screen.
+2 = the same thing is clearly recognisable, but shares the picture with a person or a scene.
+1 = it is small, cut off, at the edge or only loosely related, or a person's face or body is the main thing.
+0 = unrelated, blurred, very dark or not recognisable at a small size; another brand's name or logo than the story's (also another
+bank's); a green screen; a cracked, broken or obviously old device unless the story is about that; foreign banknotes in a story about
+Indian money; signs in a script not used in India; anyone in underwear, lingerie, swimwear or other revealing clothes, or a
+glamour or beauty portrait.
+It doesn't have to show the exact new product: stock pictures never do. lines = always empty."""
+
+
 def best(stills, story, ask=None):
     """The still that shows the story's subject best, or None (then the logo is shown). A clip that works in motion can be
     a blur as a still (iPhone test reel, 29 Dec 2026: a finger over a soft screen), so Gemini rates the stills as the cover
-    would show them, with the same rules as the footage. An unsuitable or unchecked picture never becomes a cover: a
+    would show them (RULES). An unsuitable or unchecked picture never becomes a cover: a
     second test gave a portrait in lingerie for a phone story."""
     if not stills:
         return None
@@ -112,9 +127,7 @@ def best(stills, story, ask=None):
             buf = io.BytesIO()
             im.save(buf, "JPEG", quality=80)
             images.append(base64.b64encode(buf.getvalue()).decode())
-        prompt = (f"{footage.RULES}\nThis time the pictures are stills for the video's cover, so also give subject 0 to a still that "
-                  "is blurred, very dark or can't be recognised at a small size, and at most 1 to a still where a person's face or "
-                  "body is the main thing and the story's subject is small, cut off or at the edge.\n\n"
+        prompt = (f"{RULES}\n\n"
                   f"Story: {story}\n\nLines:\n0. {story}\n\n{len(images)} pictures follow, numbered 0 to {len(images) - 1} in order.")
         rated = [r for r in json.loads((ask or footage._gemini)(prompt, images))["pictures"] if 0 <= r["picture"] < len(stills)]
         for r in rated:
