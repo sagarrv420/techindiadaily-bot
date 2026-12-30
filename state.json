@@ -1765,7 +1765,7 @@
       "facts_fixed": true
     },
     "2026-12-30-am-2-cyber-losses-rbi-2026": {
-      "status": "approved",
+      "status": "published",
       "title": "Cyber Losses at Indian Banks and NBFCs Surge 5.5x to ₹419 Cr in 2026",
       "kind": "main",
       "rank": 2,
@@ -1774,17 +1774,15 @@
       "leak": false,
       "facts": "ok",
       "short": true,
-      "msg_id": 1006
+      "msg_id": 1006,
+      "facts_checked": "2026-12-30T12:32:50.369062+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhkEkYQsfxL/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-30-am-2-cyber-losses-rbi-2026",
-      "what": "reel",
-      "at": "2026-12-30T12:30:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-29T18:15:30.916962+05:30",
+  "queue": [],
+  "last_publish": "2026-12-30T12:32:50.370755+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
