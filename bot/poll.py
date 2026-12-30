@@ -378,11 +378,14 @@ def publish_fb(chat, draft_id, what):
 
 
 FACTS_GIVE_UP_H = 6  # a post whose facts can't be checked for this long after its slot is old news and is dropped
+# Corrections before a post is given up. It was one; on 30 Dec 2026 the 9 AM slot stayed empty because the check found one more
+# wording problem after the first correction and no story was left (Claude, 2026-12-30). Every version is still checked in full.
+FACTS_TRIES = 3
 
 
 def facts_hold(state, chat, item):
     """Second fact check, right before publishing (bot/factcheck.py; Sagar, 2026-12-28: "double checks always before
-    publishing"). True = don't publish now: a wrong post is corrected once and checked again, then replaced by the next
+    publishing"). True = don't publish now: a wrong post is corrected and checked again (FACTS_TRIES), then replaced by the next
     story; when the check can't run, the post waits for the next poll. Nothing goes out unchecked."""
     draft_id, info = item["draft"], state["drafts"].get(item["draft"], {})
     if item["what"] == "story" or info.get("facts_checked"):
@@ -407,10 +410,11 @@ def facts_hold(state, chat, item):
         save_state(state)
         return False
     why = "; ".join(wrong[:3])
-    if info.get("facts_fixed"):
+    tries = int(info.get("facts_fixed") or 0)  # an older draft has True here, which counts as 1
+    if tries >= FACTS_TRIES:
         not_posting(state, chat, draft_id, "the fact check still found something wrong: " + why)
         return True
-    info["facts_fixed"] = True  # one correction only, so a post can never go round in circles
+    info["facts_fixed"] = tries + 1  # a fixed number of corrections, so a post can never go round in circles
     drop(state, draft_id, "pending")
     say(chat, f"🔎 The fact check stopped {draft_id}: {why}\nI'm correcting it and will check it again before posting.")
     make_draft(["--fix-facts", draft_id, "; ".join(wrong)])

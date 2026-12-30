@@ -338,6 +338,13 @@ class FactCheck(unittest.TestCase):
             self.assertRaises(factcheck.Unavailable, factcheck.fix, {"reel_hook": "x"}, "s", ask)
         self.assertRaises(factcheck.Unavailable, factcheck.sources, "")
 
+    def test_complaint_that_quotes_our_own_rule_is_dropped(self):
+        def ask(why):
+            return lambda prompt: json.dumps({"problems": [{"id": 0, "product_type": False, "why": why, "evidence": "x", "fixed": "y"}]})
+        pieces = [("VOICE", "The new rules take effect soon.")]
+        self.assertEqual(factcheck.problems_in(pieces, "src", ask("Promises of future coverage should not be reported.")), [])
+        self.assertEqual(len(factcheck.problems_in(pieces, "src", ask("The sources do not report a date."))), 1)
+
     def hold(self, result, **info):
         """facts_hold on one approved reel. Returns (held, state, the draft.py calls)."""
         at = datetime.datetime.now(draft.IST).isoformat()
@@ -358,11 +365,14 @@ class FactCheck(unittest.TestCase):
         self.hold([])  # never checked when it was written: checked twice now
         self.assertEqual(self.times, 2)
 
-    def test_wrong_post_is_corrected_once_then_dropped(self):
+    def test_wrong_post_is_corrected_a_few_times_then_dropped(self):
         held, state, calls = self.hold(["wrong"], facts="ok")
         self.assertTrue(held)
         self.assertEqual((state["queue"], calls), ([], [["--fix-facts", "a", "wrong"]]))
-        held, state, calls = self.hold(["wrong"], facts="ok", facts_fixed=True)
+        self.assertEqual(state["drafts"]["a"]["facts_fixed"], 1)
+        held, state, calls = self.hold(["wrong"], facts="ok", facts_fixed=True)  # written by the older version
+        self.assertEqual((state["drafts"]["a"]["facts_fixed"], len(calls)), (2, 1))
+        held, state, calls = self.hold(["wrong"], facts="ok", facts_fixed=poll.FACTS_TRIES)
         self.assertTrue(held)
         self.assertEqual((state["drafts"]["a"]["status"], state["queue"], calls), ("rejected", [], []))
 

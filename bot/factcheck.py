@@ -168,13 +168,19 @@ def removes_sourced_words(text, problem, src):
         o[0] == "delete" and o[1] > 0 and f" {' '.join(old[o[1] - 1:o[2]])} " in all_src for o in ops)
 
 
+# The backup model also reports a piece and gives our own "Do NOT report" rule as the reason: "Promises of future coverage should
+# not be reported" (30 Dec 2026). By its own words that is no mistake.
+OWN_RULE = re.compile(r"\b(should not|must not|shouldn't) be reported\b", re.I)
+
+
 def problems_in(pieces, src, ask=None):
     """pieces = [(label, text)]. Returns [{"id", "why", "evidence", "fixed"}] with valid ids only."""
     listing = "\n\n".join(f"[{n}] {label}\n{with_digits(text)}" for n, (label, text) in enumerate(pieces))
     try:
         got = json.loads((ask or ask_gemini)(f"SOURCES\n{src}\n\n=====\nPIECES\n{listing}"))["problems"]
         out = [p for p in got if isinstance(p["id"], int) and 0 <= p["id"] < len(pieces) and p["why"]
-               and not unsourced_closing(pieces[p["id"]][1], p) and not removes_sourced_words(pieces[p["id"]][1], p, src)]
+               and not unsourced_closing(pieces[p["id"]][1], p) and not removes_sourced_words(pieces[p["id"]][1], p, src)
+               and not OWN_RULE.search(p["why"])]
     except Exception as e:
         raise Unavailable(f"the fact check could not run: {str(e)[:200]}")
     for p in out:
