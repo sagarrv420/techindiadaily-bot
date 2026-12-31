@@ -1,0 +1,10 @@
+Zoho customer data exposed after hackers breach employee accounts 🚨
+
+Attackers compromised 2 employee accounts via social engineering to copy customer records across 11 categories (Inc42). Zoho confirms zero passwords or card numbers were accessed, and all application data remains secure.
+Source: Inc42, The Hindu, Analytics India Magazine
+
+Does your business use Zoho tools? Comment below 👇
+Send this to a founder or colleague who uses Zoho 📲
+Follow @techindiadaily so you never miss the India price and launch date 🔔
+
+#Zoho #CyberSecurity #DataBreach #TechNews #TechNewsIndia

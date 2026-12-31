@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google code stolen on Christmas Eve, and Anthropic just blocked a cyberattack.",
+  "kicker": "HOOK",
+  "fact": "Google AI code stolen in major breach",
+  "detail": "First major AI code theft reported",
+  "card": "",
+  "card_source": "",
+  "prompt": "Cybersecurity operations center with large display screens showing network security metrics and world maps, bright room",
+  "search": "data center server aisle",
+  "dur": 4.96
+ },
+ {
+  "line": "Attackers stole software code from two newly released Gemini four models.",
+  "kicker": "THE BREACH",
+  "fact": "Two Gemini models targeted",
+  "detail": "Gemini 4 Hydrogen and Carbon",
+  "card": "Alphabet disclosed that an attacker stole software code on December 24 and 25 from two of its newly released AI models.",
+  "card_source": "The Hindu",
+  "prompt": "Software engineer examining complex source code lines on a wide computer monitor in a modern office",
+  "search": "software developer code screen",
+  "dur": 4.25
+ },
+ {
+  "line": "Then on December thirty first, Anthropic CEO Dario Amodei confirmed a blocked hack.",
+  "kicker": "THE DEFENSE",
+  "fact": "Dec 31 Anthropic attack blocked",
+  "detail": "Zero impact on Anthropic systems",
+  "card": "Anthropic CEO Dario Amodei confirmed the firm blocked an attempted cyberattack occurring around the same time as the Google breach.",
+  "card_source": "The Economic Times",
+  "prompt": "Tech executive speaking at a modern corporate conference room stage, wide documentary shot",
+  "search": "tech executive presentation stage",
+  "dur": 5.26
+ },
+ {
+  "line": "Anthropic found zero indication that models or customer data were stolen.",
+  "kicker": "THE DEFENSE",
+  "fact": "Zero data or models stolen",
+  "detail": "No impact to weights or code",
+  "card": "",
+  "card_source": "",
+  "prompt": "Data center technician walking past rows of high performance server racks with flashing indicator lights",
+  "search": "data center server aisle",
+  "dur": 4.43
+ },
+ {
+  "line": "Now the company is stepping up security investments starting this January.",
+  "kicker": "WHAT'S NEXT",
+  "fact": "January 2027 security push",
+  "detail": "Top technical staff reallocated",
+  "card": "",
+  "card_source": "",
+  "prompt": "Team of cybersecurity analysts collaborating around a computer screen in a bright modern office",
+  "search": "cybersecurity team collaborating",
+  "dur": 4.32
+ },
+ {
+  "line": "Are AI labs safe from hackers, or will leaks continue? Comment below.",
+  "kicker": "OUR TAKE",
+  "fact": "Are AI labs safe from hackers?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Busy modern tech startup office with software engineers working at desks in natural daylight, wide shot",
+  "search": "cybersecurity operations center",
+  "dur": 5.25
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss major global tech security updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for global tech security updates",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean minimalist desk setup with modern laptop displaying abstract geometric patterns, bright daylight",
+  "search": "software developer code screen",
+  "dur": 4.56
+ }
+]

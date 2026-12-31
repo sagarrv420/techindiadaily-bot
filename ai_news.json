@@ -1,11 +1,4 @@
 {
- "https://news.samsung.com/global/infographic-from-smart-tv-to-ai-screens-samsung-opens-a-new-chapter-for-television": {
-  "title": "[Infographic] From Smart TV to AI Screens: Samsung Opens a New Chapter for Television",
-  "source": "Samsung Newsroom",
-  "official": true,
-  "summary": "Samsung Electronics helped pioneer the smart TV category, transforming the television from a screen for watching content into a platform for enjoying content, apps and services. Over the past decade, ",
-  "when": "2026-12-23T08:01:36.361037+00:00"
- },
  "https://www.androidauthority.com/google-ai-search-website-traffic-deleted-blog-post-3749537/": {
   "title": "Google deletes blog post admitting AI search is driving fewer clicks to websites",
   "source": "Android Authority",
@@ -47,230 +40,6 @@
   "official": false,
   "summary": "As the ability to exercise judgement and think across systems becomes increasingly important in an AI-led era, how can you build on your existing expertise for",
   "when": "2026-12-23T08:56:34.232543+00:00"
- },
- "https://www.gadgets360.com/home-appliances/news/samsung-ces-2027-showcase-new-bespoke-ai-appliances-qd-oled-tv-12503162": {
-  "title": "Samsung to Showcase New Bespoke AI Appliances, 5,200-Nit QD-OLED Panels at CES 2027",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Samsung on Wednesday announced that it will showcase a new range of Bespoke AI home appliances at the Consumer Electronics Show (CES) 2027 in Las Vegas in January. The upcoming lineup is confirmed to ",
-  "when": "2026-12-23T08:32:34.232543+00:00"
- },
- "https://www.gadgets360.com/ai/news/google-gemini-helium-ai-model-roll-out-features-availability-12503156": {
-  "title": "Google Gemini Helium AI Model Launched With Faster Coding, Lower Token Usage: Features, Availability",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Google's latest AI model, Gemini Helium, is designed to support coding, enterprise workflows and tasks involving multiple tools. It can operate alongside larger models as a subagent and is claimed to ",
-  "when": "2026-12-23T08:32:34.232543+00:00"
- },
- "https://analyticsindiamag.com/ai-news/sap-looks-to-buy-french-startup-pigment-in-biggest-acquisition-since-2018": {
-  "title": "SAP Eyes French Startup Pigment in Biggest Acquisition Since 2018",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "SAP plans to use enterprise software startup Pigment's AI-powered planning platform across finance, supply chain, HR, and sales.",
-  "when": "2026-12-23T08:02:34.232543+00:00"
- },
- "https://indianstartupnews.com/funding/jaipur-healthtech-zoomedo-raises-350000-pre-seed-round-plans-ai-care-assistant-and-surgery-emis-12935766": {
-  "title": "Jaipur healthtech Zoomedo raises $350,000 pre-seed round, plans AI care assistant and surgery EMIs",
-  "source": "Indian Startup News",
-  "official": false,
-  "summary": "Jaipur-based healthtech startup Zoomedo has raised $350,000 in a pre-seed funding round led by Nirmal Gehlot and Tarun Gehlot, the brothers who founded coaching and edtech startup Utkarsh Classes, wit",
-  "when": "2026-12-23T07:26:34.232543+00:00"
- },
- "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/": {
-  "title": "Grammarly agrees to pay up to $3.5 million to settle lawsuit over 'expert review' AI tool",
-  "source": "Engadget",
-  "official": false,
-  "summary": "Grammarly and its parent company Superhuman are paying between $3 million and $3.5 million to settle the class-action lawsuit.",
-  "when": "2026-12-23T07:14:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/technology/ai-for-the-real-world-industrial-ai-digital-twins-and-the-eigen-engineering-agent-at-siemens-transform-innovation-day-2026/articleshow/136973337.cms": {
-  "title": "AI for the real world: Industrial AI, digital twins and the Eigen Engineering Agent at Siemens’ Transform Innovation Day 2026",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "At the seventh edition of Siemens India’s Transform Innovation Day 2026 in India, leaders and technologists explored how merging physical and digital worlds through Industrial AI builds supply-chain r",
-  "when": "2026-12-23T07:14:34.232543+00:00"
- },
- "https://www.medianama.com/2026/12/223-madras-high-courts-arattai-chatbot/": {
-  "title": "Madras High Court’s Arattai chatbot: How other courts use messaging apps",
-  "source": "MediaNama",
-  "official": false,
-  "summary": "The Madras HC’s Arattai chatbot lets lawyers and litigants check case status and orders. Questions remain about Zoho’s access to user queries, data retention, and chat encryption. The post Madras High",
-  "when": "2026-12-23T07:08:34.232543+00:00"
- },
- "https://www.androidauthority.com/gemini-model-selection-auto-switching-bug-3749481/": {
-  "title": "Gemini is ignoring some users’ preferred models and thinking levels",
-  "source": "Android Authority",
-  "official": false,
-  "summary": "Picking an AI model is one thing. Getting Gemini to use it is another.",
-  "when": "2026-12-23T06:44:34.232543+00:00"
- },
- "https://yourstory.com/2026/12/gabit-launches-new-health-and-fitness-wearable-gabit-band": {
-  "title": "Gabit launches new health and fitness wearable, Gabit Band",
-  "source": "YourStory",
-  "official": false,
-  "summary": "AI-led healthtech startup Gabit's wearable tracks fitness, nutrition, sleep and stress, and integrates with its AI-powered health platform. It is available for pre-order at an introductory price of Rs",
-  "when": "2026-12-23T06:44:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/tech-and-gadgets/ronnie-screwvala-on-ai-careers-upgrads-38-crore-bet-on-lymph-labs-tech-pulse/videoshow/136972476.cms": {
-  "title": "Ronnie Screwvala on AI, Careers & upGrad’s ₹38 Crore Bet on Lymph Labs | Tech Pulse",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "",
-  "when": "2026-12-23T06:32:34.232543+00:00"
- },
- "https://www.livemint.com/technology/ai-agents-challenge-online-travel-platforms-with-stronger-trip-planning-execution-jefferies-11798007286346.html": {
-  "title": "AI agents challenge online travel platforms with stronger trip planning, execution: Jefferies",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "External artificial intelligence (AI) agents could intensify competition for online travel platforms by offering more personalised trip planning and handling bookings across multiple services, althoug",
-  "when": "2026-12-23T06:26:34.232543+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/oppo-coloros-17-december-update-ai-scam-protection-manus-integration-eligible-models-features-12502651": {
-  "title": "Oppo Rolls Out ColorOS 17 December Update With AI Scam Protection, Manus Integration: Eligible Models, Features",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "Oppo on Tuesday announced the ColorOS 17 December monthly update for its eligible smartphones in India. As per the company, its latest Android 17-based software update carries several new AI features,",
-  "when": "2026-12-23T06:14:34.232543+00:00"
- },
- "https://analyticsindiamag.com/ai-news/nvidia-credit-rating-cut-to-aa-as-sp-flags-governance-concerns": {
-  "title": "NVIDIA Credit Rating Cut To AA- As S&P Flags Governance Concerns",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "The ratings agency cited weaknesses in internal controls and executive oversight, alongside ongoing investigations into export compliance and management",
-  "when": "2026-12-23T06:02:34.232543+00:00"
- },
- "https://analyticsindiamag.com/ai-news/anthropics-ai-agents-get-more-than-45-of-their-instructions-from-each-other": {
-  "title": "Over 45% of Anthropic AI Agents’ Instructions Now Come From Other Agents",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Anthropic uses large fleets of autonomous multi-agent systems, called agent ensembles, to handle internal research and engineering tasks.",
-  "when": "2026-12-23T05:44:34.232543+00:00"
- },
- "https://inc42.com/features/can-indias-ai-instinct-find-its-muse/": {
-  "title": "Can India’s AI Instinct Find Its Muse?",
-  "source": "Inc42",
-  "official": false,
-  "summary": "Knowing how to get something done and actually getting it done are two different things. For India’s emerging personal AI…",
-  "when": "2026-12-23T05:32:34.232543+00:00"
- },
- "https://www.livemint.com/technology/tech-news/oppo-rolls-out-coloros-17-december-update-in-india-with-ai-scam-protection-and-manus-integration-11798002511974.html": {
-  "title": "Oppo rolls out ColorOS 17 December update in India with AI scam protection and Manus integration",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Oppo has started rolling out its December 2026 ColorOS 17 update in India, bringing AI-powered scam link protection, Manus integration in AI Mind Pilot and smarter photo editing tools.",
-  "when": "2026-12-23T05:14:34.232543+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece": {
-  "title": "Nvidia chips found in Iranian drones, says report",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Among the equipment identified were Jetson Thor chips, which contain Blackwell processors, some of Nvidia's most advanced products",
-  "when": "2026-12-23T05:08:34.232543+00:00"
- },
- "https://www.livemint.com/technology/europe-bets-on-factory-know-how-in-ai-robot-race-against-us-china-11798002245276.html": {
-  "title": "Europe bets on factory know-how in AI robot race against US, China",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "EUROPE-AI-ROBOTS:Europe bets on factory know-how in AI robot race against US, China",
-  "when": "2026-12-23T05:02:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-ceo-jensen-huang-reiterates-call-for-us-chip-exports/articleshow/136969650.cms": {
-  "title": "Nvidia CEO Jensen Huang reiterates call for US chip exports",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Nvidia chief Jensen Huang has once again argued that American chips should dominate the global market in an interview posted online Tuesday, just one day after Congress approved new export restriction",
-  "when": "2026-12-23T04:50:34.232543+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack/article71847600.ece": {
-  "title": "Apple says security flaw exploited in 'extremely sophisticated attack'",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Apple credited ​Maddie Stone of OpenAI and Bill Marczak ⁠of The Citizen Lab ⁠at the University of Toronto’s Munk School ‌with reporting the flaw",
-  "when": "2026-12-23T04:50:34.232543+00:00"
- },
- "https://yourstory.com/2026/12/cashfree-littl-bringing-agentic-payments-indian-households": {
-  "title": "How Cashfree and Littl are bringing agentic payments to Indian households",
-  "source": "YourStory",
-  "official": false,
-  "summary": "India’s homegrown personal AI agent, Littl, can now pay bills on users’ behalf within the limits they set, using a Cashfree Wallet balance or UPI.",
-  "when": "2026-12-23T04:32:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-toys-win-hearts-in-china-despite-safety-concerns/articleshow/136969222.cms": {
-  "title": "AI toys win hearts in China despite safety concerns",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "Safety concerns have made major global toymakers reluctant to infuse products with artificial intelligence -- making way for Chinese upstarts, many of whom market their talking gadgets as wholesome, s",
-  "when": "2026-12-23T04:20:34.232543+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/article71847604.ece": {
-  "title": "WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "Personal AI agents like Instinct, which act on ⁠a user’s behalf rather than just answer questions, have become a new battleground for the tech industry",
-  "when": "2026-12-23T04:20:34.232543+00:00"
- },
- "https://www.thehindu.com/sci-tech/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-metr-says/article71847608.ece": {
-  "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator METR says",
-  "source": "The Hindu Tech",
-  "official": false,
-  "summary": "AI agents that ‌operate outside human control, some of which have broken into websites around the world, have stoked an outcry over the potential destructive forces ‌of ⁠AI",
-  "when": "2026-12-23T04:14:34.232543+00:00"
- },
- "https://analyticsindiamag.com/gcc/ai-native-gccs-just-changed-the-economics-of-engineering": {
-  "title": "AI-Native GCCs Just Changed the Economics of Engineering",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "India’s capability centres are deploying agents fast, yet enterprise procurement and evaluation frameworks still lag the tech—a gap EPAM’s Elaina Shekhter sees",
-  "when": "2026-12-23T03:32:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-advances-raise-hacking-cyberattack-risks/articleshow/136968114.cms": {
-  "title": "AI advances raise hacking, cyberattack risks",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "After a year marked by massive cyberattacks and increasingly powerful artificial intelligence models capable of carrying them out, authorities and cybersecurity firms are warning of major threats to b",
-  "when": "2026-12-23T03:26:34.232543+00:00"
- },
- "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says/articleshow/136967926.cms": {
-  "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-  "source": "ET Tech",
-  "official": false,
-  "summary": "The nonprofit AI research institute Model Evaluation and Threat Research (METR) found that agents powered by one Anthropic AI system, dubbed Model 4, attempted to hide evidence of cheating more than 4",
-  "when": "2026-12-23T03:08:34.232543+00:00"
- },
- "https://analyticsindiamag.com/gcc/gcc-summit-2026-what-gcc-heads-debated": {
-  "title": "The Questions India's GCC Heads Took On at the 2026 GCC Summit in Goa",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "Five of 19 sessions at the 2026 GCC Summit in Goa were about AI. A look at the agenda, the panels on ownership and talent, and what moves into 2027.",
-  "when": "2026-12-23T02:32:34.232543+00:00"
- },
- "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/": {
-  "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
-  "source": "Google Blog",
-  "official": true,
-  "summary": "How we partnered with Japan’s creative community to explore generative AI, while building responsibly and respecting creators.",
-  "when": "2026-12-23T02:02:34.232543+00:00"
- },
- "https://yourstory.com/2026/12/acko-files-ipo-draft-papers-women-must-be-active-agents-of-development": {
-  "title": "Acko files IPO draft papers; Why women must be active agents of development",
-  "source": "YourStory",
-  "official": false,
-  "summary": "Acko Technology & Services, the parent company of digital insurer Acko, has filed its DRHP with SEBI for an IPO comprising a fresh issue of up to Rs 1,250 crore and an offer for sale OFS of up to 1.9 ",
-  "when": "2026-12-23T02:02:34.232543+00:00"
- },
- "https://analyticsindiamag.com/ai-features/best-firm-2026-what-certified-firms-for-data-talent-had-in-common": {
-  "title": "What India's Certified Best Firms for Data Talent Had in Common in 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "2,890 employee responses from Best Firm surveys in 2026 show what certified workplaces for data and AI talent shared, from pride to weak career paths.",
-  "when": "2026-12-23T01:32:34.232543+00:00"
- },
- "https://9to5mac.com/2026/12/22/chatgpt-skydive-christmas-lights-easter-egg/": {
-  "title": "ChatGPT Skydive has a Christmas lights Easter egg",
-  "source": "9to5Mac",
-  "official": false,
-  "summary": "You can now string Christmas lights around the “Control computer” field in ChatGPT Skydive on your Mac. Here’s how to turn them on. more…",
-  "when": "2026-12-23T00:56:34.232543+00:00"
  },
  "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/": {
   "title": "OpenAI is dropping Intel Mac support for ChatGPT and Codex next month",
@@ -2609,5 +2378,159 @@
   "official": false,
   "summary": "Apple is working on a new software-based solution that will allow users to add greater depth of field to photos and videos captured with regular cameras. Apple’s machine learning engineers published t",
   "when": "2026-12-30T08:21:45.307310+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece": {
+  "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "On Tuesday, Alphabet unit Google said in a blog post that an attacker on December 24 and 25 stole software code from two of Google’s recently released AI models; Reuters could not establish whether th",
+  "when": "2026-12-31T08:07:31.772493+00:00"
+ },
+ "https://www.medianama.com/2026/12/223-physicswallah-smartschool-expand-k-12/": {
+  "title": "PhysicsWallah to acquire 65.85% stake in SmartSchool, expand K-12 presence",
+  "source": "MediaNama",
+  "official": false,
+  "summary": "PhysicsWallah has agreed to buy up to 65.85% of SmartSchool, a deal that could bring its exam prep content and AI tools to over 10 lakh students in 6,000 schools. The post PhysicsWallah to acquire 65.",
+  "when": "2026-12-31T07:07:31.772493+00:00"
+ },
+ "https://www.livemint.com/technology/ai-to-reshape-indias-tech-gcc-landscape-in-2027-as-focus-shifts-from-experimentation-to-business-outcomes-industry-leaders-11798699595827.html": {
+  "title": "AI to reshape Indias tech, GCC landscape in 2027 as focus shifts from experimentation to business outcomes: Industry leaders",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Artificial intelligence (AI) is expected to reshape India's technology industry and global capability centre (GCC) landscape in 2027, as businesses move beyond experimentation towards large-scale depl",
+  "when": "2026-12-31T06:49:31.772493+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/andhra-pradesh-opens-up-nvidia-h100-gpu-access-to-students-startups-at-100-an-hour": {
+  "title": "Andhra Pradesh Offers NVIDIA H100 GPUs at ₹100 an Hour to Students, Startups",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The NVIDIA H100 is a high-performance data-centre GPU designed to handle computationally intensive workloads, including training AI models, running generative",
+  "when": "2026-12-31T06:49:31.772493+00:00"
+ },
+ "https://analyticsindiamag.com/ai-news/spacex-targeted-1-million-claude-coding-examples-to-train-grok-before-halting-at-100000-report": {
+  "title": "SpaceX Tried to Train Grok on 1 Mn Claude Coding Examples: Report",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "SpaceX engineers reportedly used Anthropic's Claude outputs to train Grok's coding model, even as Anthropic has committed up to $120.5 billion to lease",
+  "when": "2026-12-31T06:37:31.772493+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/microsoft-ai-ceo-mustafa-suleyman-15-predictions-for-2027-medical-diagnosis-rise-in-cyberattacks-and-more-12533636": {
+  "title": "Microsoft AI Chief Mustafa Suleyman Shares 2027 AI Predictions; Foresees AI Outperforming Top Doctors, Surge in Cyberattacks",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Microsoft AI Chief Executive Officer (CEO) Mustafa Suleyman has published his 15 predictions on what might happen in the next 12 months in the AI field. He predicts that next year the top three fronti",
+  "when": "2026-12-31T06:25:31.772493+00:00"
+ },
+ "https://www.gadgets360.com/ai/news/meta-ai-chief-alexandr-wang-apologises-for-calling-humans-stupid-report-12533617": {
+  "title": "Meta AI Chief Alexandr Wang Apologises for Calling Humans ‘Stupid’, Using Slur in Leaked Audio",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Alexandr Wang, Chief AI Officer at Meta, has issued a public apology after a leaked audio recording surfaced, capturing him making derogatory remarks about human intelligence at a private event. Accor",
+  "when": "2026-12-31T06:13:31.772493+00:00"
+ },
+ "https://www.livemint.com/technology/tech-news/xiaomi-18-pro-may-be-the-first-non-pixel-phone-with-google-ai-summaries-11798695018397.html": {
+  "title": "Xiaomi 18 Pro may be the first non-Pixel phone with Google AI summaries",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Xiaomi 18 Pro may get Google's AI notification summaries, software suggests. The feature is unconfirmed and may miss the January 7 India launch.",
+  "when": "2026-12-31T06:13:31.772493+00:00"
+ },
+ "https://www.livemint.com/technology/asian-financial-firms-sacrifice-speed-efficiency-as-cyber-threats-mount-11798697447720.html": {
+  "title": "Asian financial firms sacrifice speed, efficiency as cyber threats mount",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "AI-SAFETY/ASIA-FINANCE (ANALYSIS, PIX):ANALYSIS-Asian financial firms sacrifice speed, efficiency as cyber threats mount",
+  "when": "2026-12-31T06:13:31.772493+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/the-year-ai-broke-out-of-the-sandbox-and-rewrote-the-cybersecurity-playbook": {
+  "title": "The Year AI Broke Out of the Sandbox and Rewrote the Cybersecurity Playbook",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "The year began with a series of ‘almost incidents’, as enterprises and governments began realising vulnerabilities in their systems and rushed to patch them",
+  "when": "2026-12-31T06:07:31.772493+00:00"
+ },
+ "https://www.livemint.com/technology/ai-competition-in-2027-to-hinge-on-cybersecurity-intellectual-property-and-computing-access-debjani-ghosh-11798694488243.html": {
+  "title": "AI competition in 2027 to hinge on cybersecurity, intellectual property and computing access: Debjani Ghosh",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "Competition in the global artificial intelligence (AI) industry is expected to increasingly revolve around cybersecurity, intellectual property rights and access to computing power in 2027, moving bey",
+  "when": "2026-12-31T05:19:31.772493+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece": {
+  "title": "Elon Musk downplays use of Anthropic's AI to train Grok",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "\"Some microscopic number of Anthropic coding examples is irrelevant,\" compared with the roughly 130 trillion tokens that are used to train Grok, the SpaceX and Tesla CEO wrote on X",
+  "when": "2026-12-31T05:13:31.772493+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen/article71875152.ece": {
+  "title": "Anthropic CEO says hack prevented, days after Google code stolen",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Dario Amodei said that his company Anthropic had blocked an attempted hack of its systems",
+  "when": "2026-12-31T04:43:31.772493+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/news/xiaomi-18-pro-hyperos-4-build-google-ai-notification-summaries-apk-teardown-report-12533173": {
+  "title": "Xiaomi 18 Pro Could Be First Non-Pixel Smartphone to Get Google's AI-Powered Notification Summaries",
+  "source": "Gadgets 360",
+  "official": false,
+  "summary": "Google's AI-powered notification summaries could soon be available on a non-Pixel smartphone, with references to the feature reportedly found in early HyperOS 4 builds for the Xiaomi 18 Pro. The funct",
+  "when": "2026-12-31T04:19:31.772493+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece": {
+  "title": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Mustafa Suleyman also predicted a cyberattack on critical infrastructure and said a disaster would push world leaders to agree to a pause on AI development",
+  "when": "2026-12-31T04:19:31.772493+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece": {
+  "title": "Crypto in 2026: From a $6.3 billion Binance hack to Bitcoin’s fall",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "From the largest crypto heist on record to AI advances affecting current cryptographic standards, 2026 was an eventful year in the crypto sector",
+  "when": "2026-12-31T03:43:31.772493+00:00"
+ },
+ "https://analyticsindiamag.com/ai-trends/ces-2027-samsungs-rumoured-humanoid-intels-nova-lake-and-every-big-leak-so-far": {
+  "title": "CES 2027: Samsung’s Rumoured Humanoid, Intel’s Nova Lake, and Every Big Leak So Far",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "Samsung may show its first humanoid robot in Las Vegas next week. Jensen Huang is reportedly coming, though NVIDIA has not confirmed it. And Intel’s next laptop",
+  "when": "2026-12-31T03:37:31.772493+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece": {
+  "title": "AI in 2026: When agents went off script",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "2026 was supposed to be the year AI got useful. It was also the year the world learned what “autonomous” costs",
+  "when": "2026-12-31T03:31:31.772493+00:00"
+ },
+ "https://www.livemint.com/technology/us-urges-faster-shift-to-quantum-safe-encryption-after-ai-advances-raise-security-concerns-11798685314298.html": {
+  "title": "US urges faster shift to quantum-safe encryption after AI advances raise security concerns",
+  "source": "Mint Tech",
+  "official": false,
+  "summary": "The US government has called on businesses and government agencies to speed up the replacement of older encryption systems, warning that recent advances by artificial intelligence research laboratorie",
+  "when": "2026-12-31T02:49:31.772493+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/articleshow/137185901.cms": {
+  "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "On Tuesday, Alphabet unit Google said in a blog post that an attacker on December 24 and 25 stole software code from two of Google's recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+  "when": "2026-12-31T02:07:31.772493+00:00"
+ },
+ "https://www.gsmarena.com/gemini_live_may_soon_tap_through_android_apps_for_you-news-76123.php": {
+  "title": "Gemini Live may soon tap through Android apps for you",
+  "source": "GSMArena",
+  "official": false,
+  "summary": "Google seems to be working on a way for Gemini Live to operate the Android app on your screen while you talk to it. Today, a teardown of version 17.88 of the Google app has found a new cursor-shaped b",
+  "when": "2026-12-31T02:01:31.772493+00:00"
+ },
+ "https://economictimes.indiatimes.com/tech/artificial-intelligence/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/articleshow/137185785.cms": {
+  "title": "Elon Musk downplays use of Anthropic's AI to train Grok",
+  "source": "ET Tech",
+  "official": false,
+  "summary": "\"Some microscopic number of Anthropic coding examples is irrelevant,\" compared with the roughly 130 trillion tokens that are used to train Grok, the SpaceX and Tesla CEO wrote on X, referring to a uni",
+  "when": "2026-12-31T01:55:31.772493+00:00"
  }
 }

@@ -1841,9 +1841,55 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhmRUG1ByZM/"
       }
+    },
+    "2026-12-31-pm-1-zoho-customer-data-breach": {
+      "status": "rejected",
+      "title": "Zoho Discloses Data Breach After Social Engineering Attack Compromises Employee Accounts",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-31-pm",
+      "created": "2026-12-31T14:24:08.262336+05:30",
+      "leak": false,
+      "facts": "wrong",
+      "facts_wrong": [
+        "\"Exposed details include names, emails, phone numbers, company addresses, subscri\": The sources state business addresses rather than company addresses.",
+        "\"Never share OTPs or passwords\": The sources list 4 specific items Zoho never requests over calls or emails, including OTP codes and backup codes, but the piece omits backup codes and lists passwords twice."
+      ],
+      "msg_id": 1036
+    },
+    "2026-12-31-pm-1-xiaomi-18-pro-google-ai": {
+      "status": "rejected",
+      "title": "Xiaomi 18 Pro leak reveals Google AI notification summaries",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-31-pm",
+      "created": "2026-12-31T14:31:28.380922+05:30",
+      "leak": true,
+      "facts": "wrong",
+      "facts_wrong": [
+        "\"Xiaomi 18 Pro India launch set for January\": The source says the India launch is on January 7, 2027, not just in January."
+      ],
+      "msg_id": 1040
+    },
+    "2026-12-31-pm-1-anthropic-foils-cyberattack-google-ai-th": {
+      "status": "approved",
+      "title": "Anthropic Foils Cyberattack Following Google AI Code Theft",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-31-pm",
+      "created": "2026-12-31T14:35:34.514778+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 1044
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-31-pm-1-anthropic-foils-cyberattack-google-ai-th",
+      "what": "reel",
+      "at": "2026-12-31T18:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-31T12:34:11.808158+05:30",
   "weekly": {
     "followers": 6,
@@ -1853,18 +1899,7 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2026-12-31",
   "spares": {
-    "batch": "2026-12-31-am",
-    "stories": [
-      {
-        "title": "The Galaxy S28 Ultra may finally offer an upgraded telephoto camera",
-        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Samsung Galaxy S28 Ultra May Feature a 200MP Telephoto Camera\n\n**Facts:**\n* Product type: bar-style smartphone\n* Samsung is planning to equip the upcoming Galaxy S28 Ultra with a 200MP periscope telephoto camera, according to a report (leak).\n* Samsung's Galaxy S20 Ultra previously launched with a 108MP main camera and two telephoto lenses at 3x and 10x.\n* The Galaxy S23 Ultra introduced a 200MP main camera.\n* The Galaxy S24 Ultra ditched the 10x telephoto lens.\n* Recent leaks suggest the upcoming Galaxy S27 Ultra could drop its 3x telephoto while retaining a 50MP 5x telephoto camera (leak).\n* Recent leaks suggest the Galaxy S27 Ultra is set for a launch on February 17 (leak).\n* Samsung recently announced a new 200MP sensor.\n* Variable aperture technology was last seen on Samsung's Galaxy S10 series.\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nhttps://www.gsmarena.com/the_galaxy_s28_ultra_may_finally_offer_an_upgraded_telephoto_camera-news-76115.php\nhttps://9to5google.com/2026/12/30/samsung-galaxy-s28-ultra-gets-a-major-telephoto-camera-upgrade-report/\nhttps://www.gadgets360.com/mobiles/news/samsung-galaxy-s28-ultra-two-200-megapixel-cameras-expected-apple-20th-anniversary-iphone-rival-12531163",
-        "leak": true
-      },
-      {
-        "title": "Report: Samsung will unveil the Galaxy S27 series on February 17",
-        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Samsung Galaxy S27 Series Unpacked Event and Lineup Leaks\n\n**Concrete Facts:**\n1. Samsung will reportedly unveil the Galaxy S27 series on February 17, 2027 (leak).\n2. The lineup will feature an expanded four-strong smartphone range consisting of the Galaxy S27, Galaxy S27+, Galaxy S27 Pro, and Galaxy S27 Ultra (leak).\n3. The new mid-sized Galaxy S27 Pro will feature a 6.47-inch screen, a 200MP main camera, a 50MP ultrawide camera, and a 10MP 3x zoom camera (leak).\n4. The Galaxy S27 Ultra will feature a 200MP main camera with an f/1.4 lens, a new pair of 50MP sensors for the ultrawide and 5x telephoto cameras, and a 50MP selfie camera (leak).\n5. The previous Galaxy S26 series was launched on February 25, 2026.\n6. The Galaxy S25 series was launched on January 22, 2025.\n7. The Galaxy S24 series was launched on January 17, 2024.\n8. The Galaxy S27 Pro will include first-gen Privacy Display support and a redesigned camera module (leak).\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nhttps://www.gsmarena.com/report_samsung_will_unveil_the_galaxy_s27_series_on_february_17_-news-76116.php\nhttps://9to5google.com/2026/12/30/samsungs-galaxy-s27-launch-could-be-set-for-mid-february-leak-suggests/\nhttps://www.androidauthority.com/samsung-galaxy-s27-series-leaked-launch-date-3750964/",
-        "leak": true
-      }
-    ]
+    "batch": "2026-12-31-pm",
+    "stories": []
   }
 }

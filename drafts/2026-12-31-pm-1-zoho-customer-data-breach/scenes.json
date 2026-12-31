@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Zero passwords leaked in Zoho data breach",
+  "kicker": "HOOK",
+  "fact": "11 data categories copied",
+  "detail": "Internal Zoho customer records exposed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide exterior photo of modern glass corporate buildings in Chennai during bright morning sunlight",
+  "search": "tech park architecture",
+  "dur": 2.86
+ },
+ {
+  "line": "Eleven categories of Zoho customer data were copied in a security breach.",
+  "kicker": "HOOK",
+  "fact": "11 data categories copied",
+  "detail": "Internal Zoho customer records exposed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide exterior photo of modern glass corporate buildings in Chennai during bright morning sunlight",
+  "search": "city skyline daytime",
+  "dur": 4.51
+ },
+ {
+  "line": "Hackers compromised two employee accounts, but there is one major relief.",
+  "kicker": "HOOK",
+  "fact": "2 employee accounts breached",
+  "detail": "Targeted social engineering attack used",
+  "card": "Attackers compromised 2 Zoho employee work accounts via targeted social engineering to access internal systems.",
+  "card_source": "Inc42",
+  "prompt": "An office worker looking at a desktop computer monitor in a bright modern workspace",
+  "search": "tech park architecture",
+  "dur": 4.16
+ },
+ {
+  "line": "The attacker copied internal records containing names, emails, phones, and sales invoices.",
+  "kicker": "THE BREACH",
+  "fact": "Emails and invoices exposed",
+  "detail": "Sales and support history copied",
+  "card": "",
+  "card_source": "",
+  "prompt": "Professional in business attire using a laptop at a contemporary desk setup",
+  "search": "city skyline daytime",
+  "dur": 5.82
+ },
+ {
+  "line": "However, Zoho confirmed zero passwords, payment cards, or app data were exposed.",
+  "kicker": "THE BREACH",
+  "fact": "0 passwords compromised",
+  "detail": "App data remained 100% secure",
+  "card": "Zoho confirmed zero customer passwords, payment card numbers, or bank account details were accessed or exposed.",
+  "card_source": "The Hindu",
+  "prompt": "Clean modern interior of a high tech corporate office lobby with glass walls and bright ambient light",
+  "search": "tech park architecture",
+  "dur": 5.43
+ },
+ {
+  "line": "Zoho warned customers to be cautious of fake calls or emails.",
+  "kicker": "THE ADVISORY",
+  "fact": "Zoho warns against scams",
+  "detail": "Never share OTPs or passwords",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern tech park exterior with manicured green lawns and contemporary glass buildings",
+  "search": "tech park architecture",
+  "dur": 3.76
+ },
+ {
+  "line": "Are you checking your business account security after this?",
+  "kicker": "OUR TAKE",
+  "fact": "Are your accounts secure?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Modern glass conference room in a tech office illuminated by daylight",
+  "search": "tech park architecture",
+  "dur": 3.19
+ },
+ {
+  "line": "Follow Techiee India Daily for tomorrow's big tech story.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for India tech news",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide cityscape view of a modern Indian technology hub under a bright blue sky",
+  "search": "city skyline daytime",
+  "dur": 3.28
+ }
+]

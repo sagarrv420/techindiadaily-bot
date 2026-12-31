@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI SECURITY · GLOBAL",
+   "big": "Google AI code stolen in major breach",
+   "mid": "Anthropic blocks cyberattack too 🛡️",
+   "small": "Swipe to see what happened.",
+   "foot": "4 Jan 2027",
+   "prompt": "Modern server room with glowing blue indicator lights and fiber optic cables, wide establishing shot, cinematic",
+   "search": "server rack data center"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE GOOGLE BREACH",
+   "big": "2 models",
+   "mid": "Gemini 4 Hydrogen and Carbon",
+   "small": "Alphabet disclosed that an attacker stole software code on December 24 and 25 from two of its newly released AI models, in the first major Silicon Valley AI theft.",
+   "foot": "Source: The Hindu",
+   "prompt": "Software developer looking at code on multiple computer monitors in a brightly lit tech office, documentary photo",
+   "search": "software developer computer screen"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE ANTHROPIC TARGET",
+   "big": "Dec 31",
+   "mid": "Anthropic blocked hacking attempt",
+   "small": "CEO Dario Amodei confirmed the firm blocked an attempted cyberattack on December 31, with zero data or model weights stolen from its systems.",
+   "foot": "Source: The Economic Times",
+   "prompt": "Cybersecurity expert analyzing network traffic security logs on a large monitor in a brightly lit office",
+   "search": "cybersecurity dashboard monitor"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "SECURITY UPGRADE",
+   "big": "Jan 2027",
+   "mid": "more funds for AI safety",
+   "small": "Anthropic reallocated top technical staff to security over past months and plans to further step up security investments starting this January.",
+   "foot": "Source: The Hindu",
+   "prompt": "Group of tech engineers collaborating around a large conference table in a modern corporate office, daytime",
+   "search": "tech engineers meeting office"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Are AI labs safe from hackers?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Clean minimalist desk setup with modern laptop displaying abstract geometric patterns, bright daylight, wide shot",
+   "search": "modern laptop desk workspace"
+  }
+ ]
+}

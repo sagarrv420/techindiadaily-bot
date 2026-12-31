@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "CYBERSECURITY · INDIA",
+   "big": "Zoho reports internal customer data breach",
+   "mid": "Hackers target employee accounts 🚨",
+   "small": "Swipe to see what customer data was exposed.",
+   "foot": "30 Dec 2026",
+   "icon": "🚨",
+   "prompt": "Modern glass corporate office building in Chennai during daytime, wide shot, clean editorial photography",
+   "search": "corporate office building modern"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE ATTACK",
+   "big": "2",
+   "mid": "employee work accounts compromised",
+   "small": "Hackers used a social engineering attack on 2 Zoho staff accounts, using 1 to access internal customer records.",
+   "foot": "Source: Inc42",
+   "icon": "🔓",
+   "prompt": "An office desktop computer monitor displaying software interfaces in a bright modern daylight workplace",
+   "search": "office computer screen"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "DATA EXPOSED",
+   "big": "11",
+   "mid": "categories of customer data copied",
+   "small": "Exposed details include names, emails, phone numbers, company addresses, subscription plans, invoices, and support logs.",
+   "foot": "Source: The Hindu",
+   "icon": "📁",
+   "prompt": "Professional Indian office worker sitting at a clean desk using a modern laptop in a well-lit office space",
+   "search": "office worker laptop"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "WHAT IS SAFE",
+   "big": "0",
+   "mid": "passwords or card numbers leaked",
+   "small": "Zoho states zero passwords, auth tokens, or bank card details were exposed, and 100% of app data remains safe.",
+   "foot": "Source: Analytics India Magazine (company claims)",
+   "icon": "🛡️",
+   "prompt": "Clean modern interior of a tech company entrance lobby with glass walls and bright natural illumination",
+   "search": "modern building entrance lobby"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Does your company use Zoho software?",
+   "mid": "Yes 💼 or no ❌ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "Exterior view of an Indian tech park with green landscaping and contemporary architectural glass buildings",
+   "search": "tech park architecture"
+  }
+ ]
+}

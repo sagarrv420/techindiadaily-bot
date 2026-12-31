@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAK REPORT",
+   "big": "Google AI notifications on Xiaomi 18 Pro",
+   "mid": "First non-Pixel phone to get it 🤖",
+   "small": "Swipe to see what else leaked about the phone.",
+   "foot": "4 Dec 2026",
+   "icon": "📱",
+   "prompt": "Sleek modern smartphone on a clean wooden table reflecting soft daylight, high detail",
+   "search": "modern smartphone on table",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE AI FEATURE",
+   "big": "Gemini Nano",
+   "mid": "running locally for notifications",
+   "small": "Early HyperOS 4 code leaks point to Google's Android System Intelligence app bringing on-device notification summaries to Xiaomi.",
+   "foot": "Source: Gadgets 360",
+   "icon": "💬",
+   "prompt": "Person holding a premium smartphone outdoors under bright natural daylight, crisp focus",
+   "search": "person holding smartphone outdoors",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "THE BATTERY",
+   "big": "6,000 mAh",
+   "mid": "battery with 90W fast charging (leak)",
+   "small": "Leaked builds suggest the Xiaomi 18 Pro packs a large 6,000 milliamp-hour battery supporting ninety watt wired (leak) and fifty watt wireless charging (leak).",
+   "foot": "Source: Livemint",
+   "icon": "🔋",
+   "prompt": "Modern smartphone charging wirelessly on a sleek charging pad on a desk, daytime",
+   "search": "wireless phone charging pad",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "INDIA LAUNCH",
+   "big": "7 Jan 2027",
+   "mid": "expected India launch date",
+   "small": "Indian buyers will get the Leica triple camera setup, secondary rear screen, and potential Google AI summaries, though the India price is not out yet.",
+   "foot": "Source: Livemint",
+   "icon": "🇮🇳",
+   "prompt": "Busy Indian market street with people walking past storefronts displaying electronics, bright daytime",
+   "search": "crowded indian market street",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Would you buy a Xiaomi with Pixel AI?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "Close up of a person using a smartphone in a bright modern cafe, natural lighting",
+   "search": "person using smartphone cafe",
+   "leak": true
+  }
+ ]
+}
