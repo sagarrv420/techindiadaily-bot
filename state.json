@@ -1812,7 +1812,7 @@
       "msg_id": 1023
     },
     "2026-12-31-am-2-snapchat-350m-teen-settlement": {
-      "status": "approved",
+      "status": "published",
       "title": "Snapchat agrees to $350 million settlement to add teen time limits and parental controls",
       "kind": "main",
       "rank": 2,
@@ -1821,7 +1821,11 @@
       "leak": false,
       "facts": "ok",
       "short": true,
-      "msg_id": 1025
+      "msg_id": 1025,
+      "facts_checked": "2026-12-31T12:34:11.806109+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dhmpg5ASrm2/"
+      }
     },
     "2026-12-31-am-1-samsung-galaxy-watch-hrv-bug": {
       "status": "published",
@@ -1839,14 +1843,8 @@
       }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-31-am-2-snapchat-350m-teen-settlement",
-      "what": "reel",
-      "at": "2026-12-31T12:30:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-31T09:02:42.410673+05:30",
+  "queue": [],
+  "last_publish": "2026-12-31T12:34:11.808158+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
