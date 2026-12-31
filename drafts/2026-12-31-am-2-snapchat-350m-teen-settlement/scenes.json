@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Snapchat pays three hundred fifty million dollars for teen safety.",
+  "kicker": "HOOK",
+  "fact": "Snapchat pays 350 million for teens",
+  "detail": "Settlement over teen addiction",
+  "card": "",
+  "card_source": "",
+  "prompt": "Teenagers sitting on a bench in a Mumbai park looking at a phone together, sunny daylight",
+  "search": "teenagers looking at smartphone",
+  "dur": 4.04
+ },
+ {
+  "line": "Teens aged thirteen to seventeen get strict daily screen limits.",
+  "kicker": "THE RULES",
+  "fact": "Strict daily screen limits",
+  "detail": "Default limits and school hours",
+  "card": "Snapchat will enforce default daily time limits, restrict nighttime access, and lower notification volume during school hours for teens.",
+  "card_source": "The Hindu",
+  "prompt": "Indian teenager walking outdoors while checking a mobile phone, bright sunny day",
+  "search": "teenager walking with phone",
+  "dur": 3.75
+ },
+ {
+  "line": "Chats now stay for seven days instead of vanishing instantly.",
+  "kicker": "CHAT SHIFT",
+  "fact": "Chats stay for seven days",
+  "detail": "Shift from disappearing messages",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close-up of young hands holding a smartphone displaying chat messages, natural lighting",
+  "search": "person reading phone chat",
+  "dur": 3.56
+ },
+ {
+  "line": "US updates rollout for teens.",
+  "kicker": "FOR INDIA",
+  "fact": "New teen protections coming",
+  "detail": "No India launch announced yet",
+  "card": "",
+  "card_source": "",
+  "prompt": "Busy street scene in Bangalore with people using mobile phones in daylight, wide shot",
+  "search": "people using smartphones street",
+  "dur": 2.17
+ },
+ {
+  "line": "Send this to someone who worries about teen screen time.",
+  "kicker": "SEND THIS",
+  "fact": "Send to a parent",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Mother and daughter sitting together on a sofa at home looking at a phone screen, warm light",
+  "search": "parent and teen talking",
+  "dur": 3.29
+ }
+]

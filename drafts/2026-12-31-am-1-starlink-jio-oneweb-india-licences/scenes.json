@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Zero timeline given for satellite internet launch.",
+  "kicker": "HOOK",
+  "fact": "Three satellite internet operators licensed in India.",
+  "detail": "Licences granted by Department of Telecom",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of multiple satellite communication dishes installed on a large modern building roof",
+  "search": "satellite dishes rooftop",
+  "dur": 2.91
+ },
+ {
+  "line": "Three major satellite internet operators just secured licences in India.",
+  "kicker": "HOOK",
+  "fact": "Three satellite internet operators licensed in India.",
+  "detail": "Licences granted by Department of Telecom",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide shot of multiple satellite communication dishes installed on a large modern building roof",
+  "search": "satellite dishes rooftop",
+  "dur": 4.06
+ },
+ {
+  "line": "Elon Musk's Starlink, Reliance-backed Jio, and Bharti-backed OneWeb received the approval.",
+  "kicker": "THE OPERATORS",
+  "fact": "Starlink, Jio, and OneWeb approved.",
+  "detail": "GMPCS licences granted to three entities",
+  "card": "The Department of Telecommunications granted Unified Licences with GMPCS authorization to Starlink, Jio, and OneWeb.",
+  "card_source": "Gadgets360",
+  "prompt": "Corporate office interior with modern telecommunication equipment and glowing status lights",
+  "search": "server rack data center",
+  "dur": 5.11
+ },
+ {
+  "line": "Spectrum will be assigned administratively under the Telecommunications Act of twenty twenty-three.",
+  "kicker": "THE RULES",
+  "fact": "Administrative spectrum allocation planned.",
+  "detail": "Based on Telecommunications Act 2023",
+  "card": "",
+  "card_source": "",
+  "prompt": "Lawmakers sitting inside a grand legislative hall during a daytime session",
+  "search": "rural villagers digital device",
+  "dur": 4.95
+ },
+ {
+  "line": "However, final spectrum allocation and security compliance are still pending.",
+  "kicker": "THE CATCH",
+  "fact": "Final spectrum allocation still pending.",
+  "detail": "Zero timeline provided by government",
+  "card": "",
+  "card_source": "",
+  "prompt": "Engineer checking server racks in a secure data center with bright white lighting",
+  "search": "server rack data center",
+  "dur": 4.41
+ },
+ {
+  "line": "These services aim to bridge connectivity gaps across remote and underserved regions.",
+  "kicker": "OUR TAKE",
+  "fact": "Satellite internet to connect remote areas.",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Villagers looking at a digital device together outdoors in a rural Indian setting",
+  "search": "rural villagers digital device",
+  "dur": 4.58
+ },
+ {
+  "line": "Will satellite internet reach your town soon? Comment below.",
+  "kicker": "OUR TAKE",
+  "fact": "Will satellite internet reach your town soon?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of a satellite dish pointing towards a bright blue sky with wispy clouds",
+  "search": "satellite dish sky",
+  "dur": 3.82
+ },
+ {
+  "line": "Follow Techiee India Daily for spectrum allocation updates.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily for updates.",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Confident Indian man smiling while holding a modern smartphone outdoors in daylight",
+  "search": "man holding smartphone outdoors",
+  "dur": 3.25
+ }
+]

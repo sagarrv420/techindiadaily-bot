@@ -1,0 +1,68 @@
+[
+ {
+  "line": "Fifty percent drop in overnight HRV stats hits Galaxy Watch users right now.",
+  "kicker": "HOOK",
+  "fact": "50% drop in HRV stats",
+  "detail": "One UI 9 Watch update bug",
+  "card": "Galaxy Watch users report false, incorrect Heart Rate Variability readings after updating to One UI 9 Watch software.",
+  "card_source": "9to5Google",
+  "prompt": "Person waking up in the morning and checking a smartwatch on their wrist, bright bedroom",
+  "search": "waking up checking smartwatch",
+  "dur": 5.04
+ },
+ {
+  "line": "Users noticed sharp overnight drops in Heart Rate Variability without any lifestyle changes.",
+  "kicker": "THE BUG",
+  "fact": "Sharp overnight drops reported",
+  "detail": "No change in resting heart rate",
+  "card": "Affected users report sharp overnight drops of around 50% without changes to sleeping heart rate, diet, or sleep habits.",
+  "card_source": "Android Authority",
+  "prompt": "Close up of fitness tracking app showing sleep and heart rate metrics on a phone screen",
+  "search": "fitness app health tracking",
+  "dur": 6.08
+ },
+ {
+  "line": "The problem stems from the One UI 9 Watch software update rolled out recently.",
+  "kicker": "THE CAUSE",
+  "fact": "One UI 9 Watch software",
+  "detail": "Spotted on Reddit and forums",
+  "card": "Reports of the bug picked up over the last two weeks on Reddit and official Samsung forums after being noticed in beta.",
+  "card_source": "Samsung Community Forums",
+  "prompt": "Person scrolling through a support forum on a smartphone, bright daylight, indoor setting",
+  "search": "reading forum on smartphone",
+  "dur": 4.71
+ },
+ {
+  "line": "Samsung confirmed the bug exists and promised a software fix in future updates.",
+  "kicker": "THE FIX",
+  "fact": "Samsung confirms fix coming",
+  "detail": "No official timeframe provided",
+  "card": "A Samsung Health Manager acknowledged the bug in a forum comment, confirming a fix will be included in a future update.",
+  "card_source": "Company statement",
+  "prompt": "Person tapping on a smartwatch settings menu, clear display, modern indoor background",
+  "search": "smartwatch settings menu",
+  "dur": 5.12
+ },
+ {
+  "line": "Did your Galaxy Watch health stats drop suddenly this week?",
+  "kicker": "OUR TAKE",
+  "fact": "Did your Galaxy Watch stats drop?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a modern smartwatch in their hand, looking at the display, bright lighting",
+  "search": "holding smartwatch in hand",
+  "dur": 3.25
+ },
+ {
+  "line": "Follow Techiee India Daily to know when the patch reaches Indian users.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for patch release details",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smartwatch resting on a clean wooden table next to a smartphone, minimalist setup",
+  "search": "smartwatch on wooden table",
+  "dur": 4.08
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SAFETY · SOCIAL MEDIA",
+   "big": "$350M settlement for teen safety limits",
+   "mid": "Snapchat changes rules 📱",
+   "small": "Swipe to see what is coming.",
+   "foot": "4 Dec 2026",
+   "prompt": "Teenagers looking at smartphones together in a modern park in India, sunny day, wide shot",
+   "search": "teenagers using smartphones"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE SETTLEMENT",
+   "big": "$350M",
+   "mid": "paid over eight years",
+   "small": "Snap agreed to pay $350 million to settle lawsuits with 39 U.S. state attorneys general over teen mental health and addictive design.",
+   "foot": "Source: The Hindu",
+   "prompt": "Group of lawyers reviewing legal papers in a bright corporate office in Mumbai, wide shot",
+   "search": "legal documents review"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "TIME LIMITS",
+   "big": "13-17",
+   "mid": "teen accounts get strict limits",
+   "small": "Snapchat will enforce default daily time limits, restrict nighttime access, issue break reminders, and lower notification volume during school hours.",
+   "foot": "Source: GSMarena",
+   "prompt": "A student using a smartphone outside a school in Delhi during daytime, clear focus",
+   "search": "teenager using mobile phone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "PARENT CONTROLS",
+   "big": "7 days",
+   "mid": "chat retention drops from instant",
+   "small": "Chat messages for teens will now stay for 7 days instead of disappearing instantly. Parents also get tools to turn off Snapstreaks and view friendship lists.",
+   "foot": "Source: Engadget",
+   "prompt": "A concerned parent looking at a teenager's smartphone screen in a living room, daylight",
+   "search": "parent looking at phone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Should chat apps limit teen screen time?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Peaceful family scene in an Indian home with children playing outside, warm lighting",
+   "search": "family home living room"
+  }
+ ]
+}

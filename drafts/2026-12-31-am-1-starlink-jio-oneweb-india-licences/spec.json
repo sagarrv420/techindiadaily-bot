@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SATELLITE INTERNET · INDIA",
+   "big": "Starlink, Jio, and OneWeb get India satellite licences",
+   "mid": "The race for space internet begins 🛰️",
+   "small": "Swipe to see what's pending.",
+   "foot": "24 Dec 2026",
+   "prompt": "Wide view of satellite dish antennas installed on a rooftop in an Indian city with clear blue sky",
+   "search": "satellite dish rooftop"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE LICENCES",
+   "big": "3",
+   "mid": "operators granted licences",
+   "small": "Elon Musk's Starlink, Reliance-backed Jio, and Bharti-backed Eutelsat OneWeb received GMPCS licences from the DoT.",
+   "foot": "Source: Gadgets360",
+   "prompt": "Modern telecommunications control room with screens showing network data in a bright office",
+   "search": "telecom control room"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "SPECTRUM RULES",
+   "big": "2023",
+   "mid": "Telecommunications Act rule applies",
+   "small": "Spectrum will be assigned via administrative allocation rather than through auctions, as per the Telecommunications Act, 2023.",
+   "foot": "Source: YourStory",
+   "prompt": "Government parliament building exterior in New Delhi under bright daylight with trees",
+   "search": "parliament building new delhi"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA IMPACT",
+   "big": "0",
+   "mid": "timeline given for launch",
+   "small": "Commercial operations remain subject to final spectrum allocation, technical compliance, and security checks by the government.",
+   "foot": "Source: Gadgets360",
+   "prompt": "Person working on a laptop in a remote rural Indian village with green fields around",
+   "search": "remote village laptop india"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will satellite internet change remote India?",
+   "mid": "Yes 🛰️ or no 🤔 ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Open night sky full of stars over a peaceful Indian rural landscape with soft ambient light",
+   "search": "night sky stars rural"
+  }
+ ]
+}

@@ -1,22 +1,4 @@
 {
- "https://www.smartprix.com/bytes/redmi-note-18-series-launched-with-up-to-10080mah-battery-price-specs-and-india-launch/": {
-  "title": "REDMI Note 18 Series Launched With Up to 10,080mAh Battery: Price, Specs and India Launch",
-  "source": "Smartprix",
-  "summary": "The REDMI Note 18 series is now official in China. It includes the first Pro Max in China’s REDMI Note lineup. The new series includes the Note 18, the Note 18 Pro, and the Note 18 Pro Max. Here’s eve",
-  "when": "2026-12-22T17:25:34.106527+00:00"
- },
- "https://www.gsmarena.com/redmi_note_17_aura_edition_launch_confirmed_design_revealed-news-76018.php": {
-  "title": "Redmi Note 17 Aura Edition launch confirmed, design revealed",
-  "source": "GSMArena",
-  "summary": "Earlier this month, a leak suggested that Xiaomi was planning to introduce a new model in its Redmi Note 17 lineup in India, dubbed the Note 17 Aura. The brand has now confirmed its launch date and al",
-  "when": "2026-12-22T11:13:34.106527+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/redmi-note-17-aura-edition-india-launch-date-design-amazon-12498340": {
-  "title": "Redmi Note 17 Aura Edition India Launch Date Announced; Design Revealed",
-  "source": "Gadgets 360",
-  "summary": "Redmi Note 17 Aura Edition is all set to launch in India soon, the company announced on Tuesday. The Xiaomi subsidiary recently began teasing the arrival of the upcoming smartphone in the country and ",
-  "when": "2026-12-22T08:37:34.106527+00:00"
- },
  "https://www.gadgets360.com/mobiles/news/oppo-reno-17-5g-series-price-launch-specifications-features-12503227": {
   "title": "Oppo Reno 17 5G and Reno 17 F 5G Launched Globally With 50-Megapixel Rear Cameras: Price, Specifications",
   "source": "Gadgets 360",
@@ -334,5 +316,23 @@
   "source": "Gadgets 360",
   "summary": "The Oppo Reno 17 series is all set to launch in India soon, comprising the Reno 17 and Reno 17c. Ahead of their anticipated debut, a tipster has leaked the price and key specifications of the latter. ",
   "when": "2026-12-30T03:25:48.560821+00:00"
+ },
+ "https://www.livemint.com/technology/iphone-18-pro-foldable-iphone-duo-get-massive-price-cuts-at-vijay-sales-apple-days-sale-check-bank-offers-and-savings-11798633254486.html": {
+  "title": "iPhone 18 Pro, foldable iPhone Duo get massive price cuts at Vijay Sales Apple Days sale: Check bank offers and savings",
+  "source": "Mint Tech",
+  "summary": "Apart from the iPhone 18 Pro and iPhone Duo, Vijay Sales is offering discounts on several other Apple products during its Apple Days Sale.",
+  "when": "2026-12-30T13:15:43.153727+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/news/iqoo-16r-pre-reservations-begin-in-china-ahead-of-january-launch-12530581": {
+  "title": "iQOO 16R Pre-Reservations Begin in China Ahead of January Launch",
+  "source": "Gadgets 360",
+  "summary": "The iQOO 16R is expected to join the company's upcoming smartphone lineup with a high-refresh-rate display, a large battery and a periscope telephoto camera. Leaks suggest that the handset could suppo",
+  "when": "2026-12-30T11:33:43.153727+00:00"
+ },
+ "https://www.livemint.com/technology/oppo-reno17-series-india-launch-on-january-7-50mp-telephoto-camera-4k-hdr-video-and-ai-features-revealed-11798629116929.html": {
+  "title": "OPPO Reno17 Series India launch on January 7: 50MP telephoto camera, 4K HDR video and AI features revealed",
+  "source": "Mint Tech",
+  "summary": "OPPO Reno17 and Reno17c will launch in India on January 7, 2027, featuring 50MP telephoto cameras, advanced portrait photography and AI-powered editing tools. The Reno17 will also offer a 50MP quad-ca",
+  "when": "2026-12-30T11:15:43.153727+00:00"
  }
 }

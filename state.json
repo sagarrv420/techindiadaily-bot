@@ -1794,9 +1794,59 @@
       "links": {
         "reel": "https://www.instagram.com/reel/Dhkqj3ZNXM5/"
       }
+    },
+    "2026-12-31-am-1-starlink-jio-oneweb-india-licences": {
+      "status": "rejected",
+      "title": "Starlink, Jio, and OneWeb Granted Satellite Broadband Licences in India",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-31-am",
+      "created": "2026-12-31T06:20:35.920435+05:30",
+      "leak": false,
+      "facts": "wrong",
+      "facts_wrong": [
+        "\"Elon Musk's Starlink, Reliance-backed Jio, and Bharti-backed Eutelsat OneWeb rec\": The sources state the third company is Bharti-backed Eutelsat OneWeb, not Bharti-backed OneWeb.",
+        "\"Elon Musk's Starlink, Reliance-backed Jio, and Bharti-backed OneWeb received the\": The sources refer to the third entity as Bharti-backed Eutelsat OneWeb, not Bharti-backed OneWeb.",
+        "\"Starlink, Jio, and OneWeb approved.\": The sources refer to OneWeb as Bharti-backed Eutelsat OneWeb."
+      ],
+      "msg_id": 1023
+    },
+    "2026-12-31-am-2-snapchat-350m-teen-settlement": {
+      "status": "approved",
+      "title": "Snapchat agrees to $350 million settlement to add teen time limits and parental controls",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2026-12-31-am",
+      "created": "2026-12-31T06:25:50.945834+05:30",
+      "leak": false,
+      "facts": "ok",
+      "short": true,
+      "msg_id": 1025
+    },
+    "2026-12-31-am-1-samsung-galaxy-watch-hrv-bug": {
+      "status": "approved",
+      "title": "Samsung confirms Galaxy Watch bug causing overnight HRV drops",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2026-12-31-am",
+      "created": "2026-12-31T06:30:34.380080+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 1029
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2026-12-31-am-1-samsung-galaxy-watch-hrv-bug",
+      "what": "reel",
+      "at": "2026-12-31T09:00:00+05:30"
+    },
+    {
+      "draft": "2026-12-31-am-2-snapchat-350m-teen-settlement",
+      "what": "reel",
+      "at": "2026-12-31T12:30:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-30T18:04:49.308001+05:30",
   "weekly": {
     "followers": 6,
@@ -1806,22 +1856,17 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2026-12-31",
   "spares": {
-    "batch": "2026-12-30-pm",
+    "batch": "2026-12-31-am",
     "stories": [
       {
-        "title": "Vivo T6 Lite 5G India Launch Date, Price and Key Specifications Leaked Online",
-        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n### Story Title\n**Vivo Teases T6 Lite 5G in India with 6,500 mAh Battery and Leaked Pricing**\n\n**Product Type:** Budget 5G smartphone\n\n---\n\n### Key Facts\n\n1. **Teaser & Retailer:** Vivo has officially teased the T6 Lite 5G budget 5G smartphone in India with a dedicated \"Coming Soon\" listing on Flipkart (company figure).\n2. **Battery Capacity:** Vivo officially confirmed that the T6 Lite 5G features a 6,500 mAh battery (company figure).\n3. **Announcement Date:** Vivo is set to share more details about the smartphone on December 31 at 12 PM local time (company figure).\n4. **Leaked Price:** The T6 Lite 5G is reported to feature a starting price of Rs. 17,499 (leak).\n5. **Color Variants:** The device is expected to launch in 2 color options (leak).\n6. **Leaked Specs Match:** The T6 Lite 5G is tipped to retain the exact same MediaTek chipset, battery capacity, charging speed, and display refresh rate as the previous T5 Lite 5G (leak).\n7. **Predecessor Display:** The previous T5 Lite model launched in July featured a 6.74-inch LCD screen with a 720x1600 resolution and a 120Hz display refresh rate.\n8. **Predecessor Hardware:** The T5 Lite was equipped with a MediaTek Dimensity 6300 chipset, a 50MP main camera, a 6,500 mAh battery, and 44W wired charging support.\n\n---\n\n### India Angle\n\n* **India Price:** Rs. 17,499 starting price (leak); official price not announced.\n* **India Launch Date:** Not announced (more details promised on December 31 at 12 PM local time).\n* **What It Means for Indian Users:** Indian consumers will be able to buy the phone online via Flipkart, offering a high-capacity 6,500 mAh battery running OriginOS at a reported lower starting price than its predecessor.\n\n---\n\nSource: https://www.gadgets360.com/mobiles/news/vivo-t6-lite-5g-india-launch-date-expected-price-leak-specifications-12529571\nSource: https://www.gsmarena.com/vivo_t6_lite_5g_teaser_reveals_a_familiar_battery_size-news-76105.php",
+        "title": "The Galaxy S28 Ultra may finally offer an upgraded telephoto camera",
+        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Samsung Galaxy S28 Ultra May Feature a 200MP Telephoto Camera\n\n**Facts:**\n* Product type: bar-style smartphone\n* Samsung is planning to equip the upcoming Galaxy S28 Ultra with a 200MP periscope telephoto camera, according to a report (leak).\n* Samsung's Galaxy S20 Ultra previously launched with a 108MP main camera and two telephoto lenses at 3x and 10x.\n* The Galaxy S23 Ultra introduced a 200MP main camera.\n* The Galaxy S24 Ultra ditched the 10x telephoto lens.\n* Recent leaks suggest the upcoming Galaxy S27 Ultra could drop its 3x telephoto while retaining a 50MP 5x telephoto camera (leak).\n* Recent leaks suggest the Galaxy S27 Ultra is set for a launch on February 17 (leak).\n* Samsung recently announced a new 200MP sensor.\n* Variable aperture technology was last seen on Samsung's Galaxy S10 series.\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nhttps://www.gsmarena.com/the_galaxy_s28_ultra_may_finally_offer_an_upgraded_telephoto_camera-news-76115.php\nhttps://9to5google.com/2026/12/30/samsung-galaxy-s28-ultra-gets-a-major-telephoto-camera-upgrade-report/\nhttps://www.gadgets360.com/mobiles/news/samsung-galaxy-s28-ultra-two-200-megapixel-cameras-expected-apple-20th-anniversary-iphone-rival-12531163",
         "leak": true
       },
       {
-        "title": "Apple Said to Be Testing New iPhone Home Screen Editing Tools; 10 Unreleased Features Surface",
-        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Apple Reportedly Testing 10 Unreleased iPhone Home Screen Editing Tools in iOS 27 Code\n\n**Concrete Facts:**\n1. A tipster known as X user pdfu discovered 10 unreleased iPhone Home Screen editing features hidden inside iOS 27 code (leak).\n2. Apple tested these 10 Home Screen updates in early iOS 27 betas, but they have not been released to the public (leak).\n3. The code contains 1 new floating toolbar for Edit mode that can collapse to the side edge of the iPhone screen (leak).\n4. The floating toolbar includes 1 Reflow toggle that, when turned off, stops Home Screen items from moving to fill empty spaces (leak).\n5. The unreleased features include 1 new Undo option to help users reverse accidental Home Screen layout changes (leak).\n6. Apple tested new methods that allow users to select and move multiple app icons at the same time (leak).\n7. Apple tested visual indicators that show users exactly where app icons will land when moved across the Home Screen (leak).\n8. The findings were documented and shared via a comparison video posted on X by leaker pdfu (leak).\n\n*Product Type Identified:* iPhone (Smartphone operating system feature / iOS 27)\n\n**India Angle:**\nIndia price/launch: not announced\n\nSource: https://www.gadgets360.com/mobiles/news/ios-27-code-10-unreleased-iphone-home-screen-features-new-editing-tools-leak-12529279\nSource: https://9to5mac.com/2026/12/29/new-home-screen-changes-in-the-works-for-iphone-per-leak/",
+        "title": "Report: Samsung will unveil the Galaxy S27 series on February 17",
+        "notes": "LEAK: this story is a leak or unconfirmed report. Say clearly in the headline or first line that it is a leak, and never present the leaked details as confirmed.\n**Story Title:** Samsung Galaxy S27 Series Unpacked Event and Lineup Leaks\n\n**Concrete Facts:**\n1. Samsung will reportedly unveil the Galaxy S27 series on February 17, 2027 (leak).\n2. The lineup will feature an expanded four-strong smartphone range consisting of the Galaxy S27, Galaxy S27+, Galaxy S27 Pro, and Galaxy S27 Ultra (leak).\n3. The new mid-sized Galaxy S27 Pro will feature a 6.47-inch screen, a 200MP main camera, a 50MP ultrawide camera, and a 10MP 3x zoom camera (leak).\n4. The Galaxy S27 Ultra will feature a 200MP main camera with an f/1.4 lens, a new pair of 50MP sensors for the ultrawide and 5x telephoto cameras, and a 50MP selfie camera (leak).\n5. The previous Galaxy S26 series was launched on February 25, 2026.\n6. The Galaxy S25 series was launched on January 22, 2025.\n7. The Galaxy S24 series was launched on January 17, 2024.\n8. The Galaxy S27 Pro will include first-gen Privacy Display support and a redesigned camera module (leak).\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nhttps://www.gsmarena.com/report_samsung_will_unveil_the_galaxy_s27_series_on_february_17_-news-76116.php\nhttps://9to5google.com/2026/12/30/samsungs-galaxy-s27-launch-could-be-set-for-mid-february-leak-suggests/\nhttps://www.androidauthority.com/samsung-galaxy-s27-series-leaked-launch-date-3750964/",
         "leak": true
-      },
-      {
-        "title": "Not just Android 18: Google brings quantum-resistant encryption to Android 12+ phones as well",
-        "notes": "**Story Title:** Google Bringing Quantum-Resistant Encryption to Android 12+ Devices\n\n**Concrete Facts:**\n1. **Who & What:** Google is upgrading the Android operating system network stack to enable quantum-resistant encryption, protecting sensitive app data (credentials, messages, financial details) against future quantum computing decryption threats (company claim).\n2. **Eligible Devices:** The automatic security update will support smartphones running **Android 12 and higher**, extending protection without requiring a major OS upgrade to Android 18 or manual setting changes from users.\n3. **Rollout Timeline:** Google targets **January 2027** to roll out ML-KEM support and P-384 prioritization for Conscrypt-based surfaces (like HttpsURLConnection and third-party HTTP clients like OkHttp) via Google Play system updates (company claim).\n4. **Key Exchange Mechanism:** In **January 2027**, the default key exchange order in Conscrypt is scheduled to change from `X25519, P-256, P-384` to `X25519MLKEM768, P-384, X25519, P-256` (company claim).\n5. **Prior Deployments:** Web browsing components including WebView, HttpEngine, Cronet, and Chrome previously rolled out ML-KEM support across **2024–2025**.\n6. **Certificate Distrust Date:** Following Chrome's transition in **March 2027**, Android plans to distrust public P-256 root and intermediate certificates shortly after (company claim).\n7. **Legacy Compatibility:** Google noted that app developers migrating to P-384 who need compatibility with older devices that lack support—such as smartphones running **Android 7.0**—should also serve an RSA certificate chain.\n8. **Platform Scale:** Google noted that its broader ecosystem and Google Play store deliver services to over **3 billion users** globally (company figure).\n\n**India Angle:**\nIndia price/launch: not announced\n\n**Sources:**\nSource: https://www.androidauthority.com/android-quantum-resistant-encryption-update-3750818/\nSource: https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
-        "leak": false
       }
     ]
   }

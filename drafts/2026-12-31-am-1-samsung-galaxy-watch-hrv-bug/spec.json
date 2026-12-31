@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "WEARABLES · BUG",
+   "big": "50% drop in overnight HRV stats on Galaxy Watch",
+   "mid": "Samsung confirms software bug ⌚",
+   "small": "Swipe to see what went wrong.",
+   "foot": "30 Dec 2026",
+   "prompt": "Person wearing a modern smartwatch on their wrist while sleeping in a quiet bedroom, morning light",
+   "search": "smartwatch on wrist"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE ISSUE",
+   "big": "-50%",
+   "mid": "drop in overnight HRV readings",
+   "small": "Galaxy Watch users report sharp overnight drops in Heart Rate Variability after updating to One UI 9 Watch, despite no changes in sleep or health.",
+   "foot": "Source: 9to5Google",
+   "prompt": "Close up of a fitness tracking app on a smartphone screen showing heart rate charts, clean UI",
+   "search": "fitness app health stats"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE CAUSE",
+   "big": "One UI 9",
+   "mid": "Watch software update bug",
+   "small": "The issue affects the Samsung Health app's overnight Vitals dashboard, with problems first noticed during the beta and continuing after the rollout.",
+   "foot": "Source: Android Authority",
+   "prompt": "Person tapping on a smartwatch screen outdoors during the day, clear focus on the watch face",
+   "search": "smartwatch screen tapping"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE FIX",
+   "big": "Pending",
+   "mid": "Samsung confirms fix is coming",
+   "small": "A Samsung Health Manager acknowledged the bug in forum comments, confirming a fix in a future update with no official launch schedule given.",
+   "foot": "Source: Samsung Community Forums",
+   "prompt": "Person sitting at a wooden table holding a smartwatch, looking concerned, bright natural light",
+   "search": "person checking smartwatch"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Did your Galaxy Watch stats drop?",
+   "mid": "Yes ⌚ or no 🤔? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Minimalist smartwatch resting on a clean wooden bedside table with morning sunlight, peaceful mood",
+   "search": "smartwatch on bedside table"
+  }
+ ]
+}
