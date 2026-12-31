@@ -1824,7 +1824,7 @@
       "msg_id": 1025
     },
     "2026-12-31-am-1-samsung-galaxy-watch-hrv-bug": {
-      "status": "approved",
+      "status": "published",
       "title": "Samsung confirms Galaxy Watch bug causing overnight HRV drops",
       "kind": "main",
       "rank": 1,
@@ -1832,22 +1832,21 @@
       "created": "2026-12-31T06:30:34.380080+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1029
+      "msg_id": 1029,
+      "facts_checked": "2026-12-31T09:02:42.409174+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhmRUG1ByZM/"
+      }
     }
   },
   "queue": [
-    {
-      "draft": "2026-12-31-am-1-samsung-galaxy-watch-hrv-bug",
-      "what": "reel",
-      "at": "2026-12-31T09:00:00+05:30"
-    },
     {
       "draft": "2026-12-31-am-2-snapchat-350m-teen-settlement",
       "what": "reel",
       "at": "2026-12-31T12:30:00+05:30"
     }
   ],
-  "last_publish": "2026-12-30T18:04:49.308001+05:30",
+  "last_publish": "2026-12-31T09:02:42.410673+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
