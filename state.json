@@ -1872,7 +1872,7 @@
       "msg_id": 1040
     },
     "2026-12-31-pm-1-anthropic-foils-cyberattack-google-ai-th": {
-      "status": "approved",
+      "status": "published",
       "title": "Anthropic Foils Cyberattack Following Google AI Code Theft",
       "kind": "main",
       "rank": 1,
@@ -1880,17 +1880,16 @@
       "created": "2026-12-31T14:35:34.514778+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1044
+      "msg_id": 1052,
+      "facts_fixed": 2,
+      "facts_checked": "2026-12-31T18:48:41.329014+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhnUqCSop0Z/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2026-12-31-pm-1-anthropic-foils-cyberattack-google-ai-th",
-      "what": "reel",
-      "at": "2026-12-31T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-31T12:34:11.808158+05:30",
+  "queue": [],
+  "last_publish": "2026-12-31T18:48:41.331177+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
