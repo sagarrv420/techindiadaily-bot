@@ -1,79 +1,79 @@
 [
  {
-  "line": "January 5 brings the new vivo T6 Lite 5G to Indian buyers.",
+  "line": "January 5 brings the vivo T6 Lite 5G to Indian buyers as a new 5G successor.",
   "kicker": "HOOK",
-  "fact": "January 5 launch for vivo T6 Lite",
-  "detail": "Successor to the T5 Lite model",
-  "card": "The vivo T6 Lite 5G is scheduled to launch on January 5 as the successor to the T5 Lite.",
+  "fact": "January 5 brings the vivo T6 Lite 5G",
+  "detail": "January 5 India launch date",
+  "card": "The vivo T6 Lite 5G will launch on January 5 as the successor to the T5 Lite for Indian users.",
   "card_source": "GSMArena",
-  "prompt": "Indian consumer checking out a new smartphone in a bright retail store, wide view",
-  "search": "person buying smartphone",
-  "dur": 4.52
+  "prompt": "Indian tech reviewer unboxing a brand new smartphone in a well lit studio",
+  "search": "person unboxing smartphone",
+  "dur": 5.27
  },
  {
-  "line": "This budget 5G device packs a smooth 120Hz display with high brightness.",
+  "line": "Under the hood runs a Dimensity 6300 chip paired with up to six gigabytes of RAM.",
   "kicker": "THE SPECS",
-  "fact": "120Hz display with 1,200 nits",
-  "detail": "6.74-inch HD+ LCD screen expected",
+  "fact": "Dimensity 6300 chip with six gigabytes RAM",
+  "detail": "Leaks reveal Dimensity 6300 chipset",
   "card": "",
   "card_source": "",
-  "prompt": "Smartphone showing a bright colorful app interface in daylight, wide shot",
-  "search": "smartphone display screen",
-  "dur": 5.58
- },
- {
-  "line": "Under the hood sits a Dimensity 6300 chip with up to 6GB RAM.",
-  "kicker": "THE SPECS",
-  "fact": "Dimensity 6300 with up to 6GB RAM",
-  "detail": "Leaked hardware specifications",
-  "card": "A leak claims the device will feature a 5MP selfie camera and run on the Dimensity 6300 chipset.",
-  "card_source": "GSMArena",
-  "prompt": "Electronic circuit board inside a modern mobile device, clean lighting",
+  "prompt": "Close up shot of smartphone processor chip circuit board glowing softly",
   "search": "smartphone processor chip",
-  "dur": 4.85
+  "dur": 4.75
  },
  {
-  "line": "Company figures reveal a 50MP main camera and 44W fast charging.",
-  "kicker": "THE FEATURES",
-  "fact": "50MP camera and 44W charging",
-  "detail": "Includes an IP65 dust and water rating",
+  "line": "The front sports a 120Hz display reaching 1,200 nits of peak brightness for outdoor use.",
+  "kicker": "THE DISPLAY",
+  "fact": "120Hz display with 1,200 nits peak brightness",
+  "detail": "6.74-inch LCD with HD+ resolution",
+  "card": "A leak claims the vivo T6 Lite 5G will sport a 6.74-inch LCD with HD+ resolution.",
+  "card_source": "GSMArena",
+  "prompt": "Person scrolling through bright colourful photos on a modern mobile screen outdoors",
+  "search": "scrolling smartphone outdoors",
+  "dur": 5.99
+ },
+ {
+  "line": "On the back sits a 50MP main camera backed by an IP65 dust and water rating.",
+  "kicker": "THE CAMERA",
+  "fact": "50MP main camera with IP65 rating",
+  "detail": "Company figures confirm 50MP sensor",
   "card": "",
   "card_source": "",
-  "prompt": "Person charging a smartphone with a cable on a clean wooden table, daytime",
-  "search": "charging smartphone cable",
-  "dur": 5.11
+  "prompt": "Modern smartphone capturing a detailed close up photo of flowers in sunlight",
+  "search": "smartphone taking picture",
+  "dur": 5.12
  },
  {
-  "line": "The exact India price remains unannounced until launch day arrives.",
-  "kicker": "THE PRICE",
-  "fact": "India price: not announced",
-  "detail": "Colors include Twilight Shadow and Wave Blue",
+  "line": "Keeping it running is 44W wired charging support to top up the battery quickly.",
+  "kicker": "THE BATTERY",
+  "fact": "44W wired charging support included",
+  "detail": "Company figure confirms 44W charging",
   "card": "",
   "card_source": "",
-  "prompt": "Price tag resting next to a new smartphone in a brightly lit shop",
-  "search": "smartphone store display",
-  "dur": 4.17
+  "prompt": "Smartphone connected to a fast charger cable on a clean wooden surface",
+  "search": "smartphone charging cable",
+  "dur": 4.29
  },
  {
-  "line": "Will you buy this budget 5G phone? Tell us in the comments below.",
+  "line": "Will this upgrade tempt you to switch your phone, or are you waiting for the price tag?",
   "kicker": "OUR TAKE",
-  "fact": "Will you buy this phone?",
+  "fact": "Will you buy the vivo T6 Lite 5G?",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Indian user typing a message on a smartphone while sitting outdoors, natural daylight",
-  "search": "person typing smartphone",
-  "dur": 4.39
+  "prompt": "Thoughtful person holding a smartphone while looking out a bright window",
+  "search": "person thinking smartphone",
+  "dur": 3.86
  },
  {
-  "line": "Follow Techiee India Daily for the official India price on launch day.",
+  "line": "Follow Techiee India Daily so you never miss the India price and launch date.",
   "kicker": "OUR TAKE",
-  "fact": "Follow Techiee India Daily",
+  "fact": "Follow Techiee India Daily so you never miss the India price and launch date.",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Person tapping follow button on a smartphone screen outdoors, bright daylight",
-  "search": "person touching smartphone",
-  "dur": 4.05
+  "prompt": "Close up of smartphone screen displaying social media follow button clearly",
+  "search": "social media follow button",
+  "dur": 3.78
  }
 ]

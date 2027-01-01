@@ -1888,15 +1888,20 @@
       }
     },
     "2027-01-01-am-1-vivo-t6-lite-5g-launch": {
-      "status": "approved",
-      "title": "vivo T6 Lite 5G Launch Date and Key Specifications Revealed",
+      "status": "rejected",
+      "title": "vivo T6 Lite 5G launch date and specifications revealed for India",
       "kind": "main",
       "rank": 1,
       "batch": "2027-01-01-am",
       "created": "2027-01-01T06:14:26.821090+05:30",
       "leak": false,
-      "facts": "ok",
-      "msg_id": 1058
+      "facts": "wrong",
+      "msg_id": 1069,
+      "facts_fixed": 2,
+      "facts_wrong": [
+        "\"vivo T6 Lite 5G is launching in India on January 5 with a 120Hz display and 44W \": The IP65 rating is an official company figure, not needing a leak or company figure label in this context, but the source notes both the 50MP camera and IP65 rating are official company figures without distinction. However, the sources show both are official. Wait, piece 0 labels them with '(company figure)' which is true for both. Let's check piece 15.",
+        "\"A leak claims it sports a 6.74-inch HD+ LCD display, and it is powered by the Di\": The piece states the leak claims the display, but attributes the chip and memory without labeling them as leaks, whereas the sources state all of these are from a leak."
+      ]
     },
     "2027-01-01-am-2-samsung-galaxy-s27-leak": {
       "status": "rejected",
@@ -1911,13 +1916,7 @@
       "msg_id": 1060
     }
   },
-  "queue": [
-    {
-      "draft": "2027-01-01-am-1-vivo-t6-lite-5g-launch",
-      "what": "reel",
-      "at": "2027-01-01T09:00:00+05:30"
-    }
-  ],
+  "queue": [],
   "last_publish": "2026-12-31T18:48:41.331177+05:30",
   "weekly": {
     "followers": 6,
