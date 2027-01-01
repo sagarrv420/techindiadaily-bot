@@ -1,40 +1,4 @@
 {
- "https://www.livemint.com/technology/samsung-hw-q1000j-unveiled-new-13-2-4-channel-soundbar-adds-audio-from-below-11798096768453.html": {
-  "title": "Samsung HW-Q1000J unveiled: New 13.2.4-channel soundbar adds audio from below",
-  "source": "Mint Tech",
-  "summary": "Samsung has unveiled its 2027 soundbar lineup, led by the 13.2.4-channel HW-Q1000J with bottom channels and dual subwoofers. The company is also expanding its modular audio system to work with compati",
-  "when": "2026-12-24T07:55:36.603047+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/oppo-a7-ultra-price-launch-sale-date-specifications-features-12507547": {
-  "title": "Oppo A7 Ultra Launched With 12,000mAh Battery: Price, Specs",
-  "source": "Gadgets 360",
-  "summary": "Oppo A7 Ultra has been launched in China with a massive 12,000mAh battery, the largest the company has packed inside a phone. The battery-focused smartphone will go on sale in China on December 26 via",
-  "when": "2026-12-24T07:37:36.603047+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/vivo-phone-with-15000mah-battery-tipped-to-launch-development-specifications-features-12507289": {
-  "title": "Vivo 15,000mAh Battery Phone Enters Testing, May Launch in 2027",
-  "source": "Gadgets 360",
-  "summary": "Vivo is reportedly working on a smartphone with a 15,000mAh battery. The tech firm has reportedly “managed to figure out” a way to place a 15,000mAh battery inside a conventional candybar-style handse",
-  "when": "2026-12-24T06:55:36.603047+00:00"
- },
- "https://www.livemint.com/technology/nothing-phone-4c-leaked-image-reveals-major-design-change-ahead-of-possible-india-launch-11798093001485.html": {
-  "title": "Nothing Phone (4c) leaked image reveals major design change ahead of possible India launch",
-  "source": "Mint Tech",
-  "summary": "Nothing Phone (4c) has surfaced in a leaked image, suggesting a major design shift with a conventional plastic back and no signature Glyph lighting. The smartphone is tipped to feature a Dimensity 630",
-  "when": "2026-12-24T06:31:36.603047+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/iphone-duo-2-20-pro-design-changes-battery-camera-tipped-specifications-features-12506807": {
-  "title": "iPhone Duo 2 and iPhone 20 Pro Tipped to Launch This Year With a Wider Camera Plateau, Battery Improvements",
-  "source": "Gadgets 360",
-  "summary": "iPhone Duo 2 and iPhone 20 Pro will be launched next year with multiple changes, according to a tipster. He claims that the engineering prototype of Apple’s next-generation foldable will feature a sim",
-  "when": "2026-12-24T04:13:36.603047+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-india-launch-leaked-design-chipset-display-specifications-features-12506636": {
-  "title": "Nothing Phone (4c) Design Renders and Key Specifications Surface Online Ahead of Anticipated India Launch",
-  "source": "Gadgets 360",
-  "summary": "Nothing Phone (4c) has been spotted in leaked design renders, along with its key specifications and features. The rumoured Nothing Phone (4c) will be the first from the Carl Pei-led tech firm to not f",
-  "when": "2026-12-24T03:13:36.603047+00:00"
- },
  "https://www.gadgets360.com/mobiles/news/amazon-payday-sale-christmas-edition-discount-redmi-realme-nothing-offers-12508424": {
   "title": "Amazon Payday Sale Christmas Edition: Realme, Motorola, and Nothing Mobile Deals",
   "source": "Gadgets 360",
@@ -46,18 +10,6 @@
   "source": "GSMArena",
   "summary": "Earlier this week, a leak suggested that Nothing was preparing to launch a new phone before the end of the year. Another leak soon followed, offering a first look at the alleged Phone (4c). Now, the b",
   "when": "2026-12-24T10:31:44.355649+00:00"
- },
- "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-india-launch-date-announced-design-revealed-specifications-features-12507677": {
-  "title": "Nothing Phone (4c) India Launch on December 28: Here’s First Look at New Design",
-  "source": "Gadgets 360",
-  "summary": "Nothing Phone (4c) will be launched in India on December 28, the smartphone maker has announced. The company has teased the handset's design. The new Nothing Phone (4c) will sport a flat rear panel, f",
-  "when": "2026-12-24T08:37:44.355649+00:00"
- },
- "https://www.gadgets360.com/wearables/news/samsung-galaxy-fit-4-price-design-specifications-features-retail-listing-12507629": {
-  "title": "Samsung Galaxy Fit 4 Price, Specs Revealed; May Cost More Than Fit 3",
-  "source": "Gadgets 360",
-  "summary": "Baku Electronics has published a listing for the Samsung Galaxy Fit 4 on its website, featuring product images, pricing details and key specifications. It is listed with a 1.7-inch AMOLED display with",
-  "when": "2026-12-24T08:25:44.355649+00:00"
  },
  "https://www.livemint.com/technology/iphone-18-18e-and-air-2-launch-timeline-leaked-designs-and-expected-camera-upgrades-revealed-11798192977582.html": {
   "title": "iPhone 18, 18e and Air 2 launch timeline, leaked designs and expected camera upgrades revealed",
@@ -340,5 +292,11 @@
   "source": "Gadgets 360",
   "summary": "A new leak revealed Samsung Galaxy Fit 4's expected price, specifications and possible launch timeline. It is said to feature a 1.7-inch AMOLED display and a 237mAh battery. It could launch next month",
   "when": "2026-12-31T08:22:14.235378+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/features/iqoo-16s-launch-date-expected-price-in-india-specifications-features-and-more-12504454": {
+  "title": "iQOO 16s Roundup: Launch Date, Expected Price in India, Specifications, Features and More",
+  "source": "Gadgets 360",
+  "summary": "The iQOO 16s is scheduled to be launched in India on January 7, 2027, alongside the flagship iQOO 16. The upcoming smartphone will be priced between Rs. 60,000 and Rs. 70,000 in the country. It is con",
+  "when": "2027-01-01T06:30:05.493555+00:00"
  }
 }

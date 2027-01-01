@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "SIM BINDING · INDIA",
+   "big": "8 apps forced to link to your SIM card",
+   "mid": "New DoT rules from 1 Jan 2027 📱",
+   "small": "Swipe to see what changes for WhatsApp & Telegram.",
+   "foot": "Effective 1 Jan 2027",
+   "icon": "📱",
+   "prompt": "An Indian professional holding a smartphone showing messaging app screen in bright daylight indoors",
+   "search": "person holding smartphone messaging"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE APP LIST",
+   "big": "8 APPS",
+   "mid": "WhatsApp, Telegram and 6 others",
+   "small": "DoT rules cover WhatsApp, Telegram, Snapchat, Signal, JioChat, ShareChat, Josh, and Arattai from Jan 1, 2027.",
+   "foot": "Source: Livemint",
+   "prompt": "Popular messaging app icons on an Indian smartphone display, bright environment",
+   "search": "smartphone app icons display"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE RULE",
+   "big": "NO SIM",
+   "mid": "No messaging without active SIM",
+   "small": "Removing or deactivating your registered SIM will stop messaging apps on your phone, even over a Wi-Fi connection.",
+   "foot": "Source: The Hindu",
+   "prompt": "A SIM card being inserted into a smartphone tray on a clean surface, sharp focus",
+   "search": "sim card insertion smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "GOVT REJECTS",
+   "big": "3% TO 4%",
+   "mid": "Meta wanted high-risk users only",
+   "small": "Meta proposed SIM-binding for only 3-4% high-risk users. Home Ministry panel rejected it, citing national security threats and cybercrime risks.",
+   "foot": "Source: Livemint (company figures)",
+   "prompt": "Indian administrative office environment with official files and government seal concept",
+   "search": "official policy documents table"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will SIM-binding stop cyber scams?",
+   "mid": "Yes 🔒 or no ❓ Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🔒",
+   "prompt": "An Indian young adult thoughtfully looking at their smartphone outdoors in daytime",
+   "search": "person looking at phone outdoors"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "line": "No SIM means no WhatsApp in 2027",
+  "kicker": "HOOK",
+  "fact": "SIM-binding mandatory for 8 messaging apps",
+  "detail": "Rules apply from 1 Jan 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian user trying to use a messaging app on a smartphone without a SIM card tray inserted",
+  "search": "person holding smartphone screen",
+  "dur": 3.27
+ },
+ {
+  "line": "Removing your SIM card will soon lock you out of WhatsApp.",
+  "kicker": "HOOK",
+  "fact": "SIM-binding mandatory for 8 messaging apps",
+  "detail": "Rules apply from 1 Jan 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian user trying to use a messaging app on a smartphone without a SIM card tray inserted",
+  "search": "person holding smartphone screen",
+  "dur": 3.2
+ },
+ {
+  "line": "India mandated strict SIM-binding for eight major messaging platforms.",
+  "kicker": "HOOK",
+  "fact": "8 apps covered",
+  "detail": "Rules apply from 1 Jan 2027",
+  "card": "",
+  "card_source": "",
+  "prompt": "Messaging app icons on an Indian smartphone display held in hand in daytime",
+  "search": "smartphone app icons display",
+  "dur": 3.92
+ },
+ {
+  "line": "The government rejected Meta's request to cover only three to four percent of users.",
+  "kicker": "THE EXEMPTION",
+  "fact": "Meta proposal rejected",
+  "detail": "Meta requested 3-4% user coverage",
+  "card": "Meta proposed applying SIM-binding only to high-risk accounts, but an MHA panel rejected the proposal, citing national security threats and cybercrime risks.",
+  "card_source": "Livemint",
+  "prompt": "Indian government official reading telecommunication policy documents at an office table",
+  "search": "official policy documents table",
+  "dur": 4.78
+ },
+ {
+  "line": "Apps will stop working on phones without their active registered SIM.",
+  "kicker": "THE RULE",
+  "fact": "No active SIM, no chat",
+  "detail": "Deadline set for 31 Dec 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "Hands swapping a SIM card tray into a dual SIM smartphone, close view",
+  "search": "sim card swap smartphone",
+  "dur": 4.09
+ },
+ {
+  "line": "Desktop versions will still work if your primary phone stays linked.",
+  "kicker": "THE RULE",
+  "fact": "Desktop web apps unaffected",
+  "detail": "Deadline set for 31 Dec 2026",
+  "card": "",
+  "card_source": "",
+  "prompt": "A laptop screen displaying messaging app web browser linked to a smartphone nearby",
+  "search": "laptop smartphone syncing desk",
+  "dur": 3.88
+ },
+ {
+  "line": "Will SIM-binding rules finally put an end to digital arrest scams?",
+  "kicker": "OUR TAKE",
+  "fact": "Will SIM-binding stop scams?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian young man looking closely at a smartphone notification in a daytime urban location",
+  "search": "person checking smartphone street",
+  "dur": 3.68
+ },
+ {
+  "line": "Follow Techiee India Daily so you never miss new telecom rules.",
+  "kicker": "OUR TAKE",
+  "fact": "Will SIM-binding stop scams?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close up of an Indian smartphone screen showing app security settings toggle active",
+  "search": "smartphone lock screen safety",
+  "dur": 3.7
+ }
+]
