@@ -1,0 +1,79 @@
+[
+ {
+  "line": "January 5 brings the new vivo T6 Lite 5G to Indian buyers.",
+  "kicker": "HOOK",
+  "fact": "January 5 launch for vivo T6 Lite",
+  "detail": "Successor to the T5 Lite model",
+  "card": "The vivo T6 Lite 5G is scheduled to launch on January 5 as the successor to the T5 Lite.",
+  "card_source": "GSMArena",
+  "prompt": "Indian consumer checking out a new smartphone in a bright retail store, wide view",
+  "search": "person buying smartphone",
+  "dur": 4.52
+ },
+ {
+  "line": "This budget 5G device packs a smooth 120Hz display with high brightness.",
+  "kicker": "THE SPECS",
+  "fact": "120Hz display with 1,200 nits",
+  "detail": "6.74-inch HD+ LCD screen expected",
+  "card": "",
+  "card_source": "",
+  "prompt": "Smartphone showing a bright colorful app interface in daylight, wide shot",
+  "search": "smartphone display screen",
+  "dur": 5.58
+ },
+ {
+  "line": "Under the hood sits a Dimensity 6300 chip with up to 6GB RAM.",
+  "kicker": "THE SPECS",
+  "fact": "Dimensity 6300 with up to 6GB RAM",
+  "detail": "Leaked hardware specifications",
+  "card": "A leak claims the device will feature a 5MP selfie camera and run on the Dimensity 6300 chipset.",
+  "card_source": "GSMArena",
+  "prompt": "Electronic circuit board inside a modern mobile device, clean lighting",
+  "search": "smartphone processor chip",
+  "dur": 4.85
+ },
+ {
+  "line": "Company figures reveal a 50MP main camera and 44W fast charging.",
+  "kicker": "THE FEATURES",
+  "fact": "50MP camera and 44W charging",
+  "detail": "Includes an IP65 dust and water rating",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person charging a smartphone with a cable on a clean wooden table, daytime",
+  "search": "charging smartphone cable",
+  "dur": 5.11
+ },
+ {
+  "line": "The exact India price remains unannounced until launch day arrives.",
+  "kicker": "THE PRICE",
+  "fact": "India price: not announced",
+  "detail": "Colors include Twilight Shadow and Wave Blue",
+  "card": "",
+  "card_source": "",
+  "prompt": "Price tag resting next to a new smartphone in a brightly lit shop",
+  "search": "smartphone store display",
+  "dur": 4.17
+ },
+ {
+  "line": "Will you buy this budget 5G phone? Tell us in the comments below.",
+  "kicker": "OUR TAKE",
+  "fact": "Will you buy this phone?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian user typing a message on a smartphone while sitting outdoors, natural daylight",
+  "search": "person typing smartphone",
+  "dur": 4.39
+ },
+ {
+  "line": "Follow Techiee India Daily for the official India price on launch day.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow Techiee India Daily",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person tapping follow button on a smartphone screen outdoors, bright daylight",
+  "search": "person touching smartphone",
+  "dur": 4.05
+ }
+]

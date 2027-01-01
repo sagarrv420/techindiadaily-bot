@@ -1,0 +1,70 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "THE LEAK · SAMSUNG",
+   "big": "Samsung Galaxy S27 leak points to Feb 17",
+   "mid": "Four new models expected 📱",
+   "small": "Swipe to see the leaked specs.",
+   "foot": "7 Dec 2026",
+   "icon": "🔥",
+   "prompt": "Sleek modern smartphone lying on a clean wooden table in a brightly lit room",
+   "search": "modern smartphone display close",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "LEAKED DATE",
+   "big": "Feb 17",
+   "mid": "expected launch date in 2027",
+   "small": "The rumored timeline is about eight days earlier than the Galaxy S26 series announcement.",
+   "foot": "Source: Livemint",
+   "icon": "📅",
+   "prompt": "Modern calendar app open on a smartphone screen held by a person in a bright office",
+   "search": "digital calendar on smartphone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "FOUR MODELS",
+   "big": "4 versions",
+   "mid": "rumored for the new series",
+   "small": "Samsung is reportedly working on the standard Galaxy S27, S27+, S27 Pro, and S27 Ultra.",
+   "foot": "Source: Gadgets360",
+   "icon": "📱",
+   "prompt": "Several modern smartphones displayed in a row on a clean white retail table",
+   "search": "four smartphones lined up",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "ULTRA SPECS",
+   "big": "5,700 mAh",
+   "mid": "battery on the S27 Ultra",
+   "small": "The top model might also feature a 16-megapixel front camera and launch with One UI 9.5 features like Now Brief.",
+   "foot": "Source: Gadgets360",
+   "icon": "🔋",
+   "prompt": "Person holding a premium large smartphone with a bright display outdoors in daylight",
+   "search": "person using flagship smartphone",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Which Galaxy S27 model would you pick?",
+   "mid": "Ultra or standard? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💭",
+   "prompt": "Person looking at a smartphone screen with a thoughtful expression in a bright room",
+   "search": "person thinking with smartphone",
+   "leak": true
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Samsung Galaxy S27 leak points to February seventeen.",
+  "kicker": "HOOK",
+  "fact": "Samsung Galaxy S27 leak points to Feb 17",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person holding a sleek modern smartphone outdoors in bright daylight",
+  "search": "person holding smartphone",
+  "dur": 4.17
+ },
+ {
+  "line": "Four new models are reportedly coming in this flagship lineup.",
+  "kicker": "THE LEAK",
+  "fact": "Four new models expected in series",
+  "detail": "Standard, Plus, Pro, Ultra",
+  "card": "Samsung is reportedly working on four versions: standard Galaxy S27, S27+, S27 Pro, and S27 Ultra.",
+  "card_source": "Livemint",
+  "prompt": "Close up of multiple premium smartphones on a modern glass table",
+  "search": "four smartphones on table",
+  "dur": 3.5
+ },
+ {
+  "line": "The Ultra might pack a large five thousand seven hundred mAh battery.",
+  "kicker": "THE SPECS",
+  "fact": "5,700 mAh battery on Ultra",
+  "detail": "16 MP front camera expected",
+  "card": "",
+  "card_source": "",
+  "prompt": "Person checking battery percentage on a large modern smartphone screen",
+  "search": "checking phone battery screen",
+  "dur": 4.0
+ },
+ {
+  "line": "India pricing and official release dates are not announced yet.",
+  "kicker": "FOR INDIA",
+  "fact": "India launch details not announced yet",
+  "detail": "Prices and dates unconfirmed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Busy Indian street scene with people using smartphones in daytime",
+  "search": "people using smartphones outdoors",
+  "dur": 3.64
+ },
+ {
+  "line": "Send this to someone waiting for the new Samsung flagship.",
+  "kicker": "SEND THIS",
+  "fact": "Send to a Samsung fan",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Two friends talking and looking at a smartphone together in a bright cafe",
+  "search": "friends looking at smartphone",
+  "dur": 3.1
+ }
+]

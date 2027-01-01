@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "THE LAUNCH",
+   "big": "January 5 launch for vivo T6 Lite 5G",
+   "mid": "New budget 5G phone incoming 📱",
+   "small": "Swipe to see specs.",
+   "foot": "5 Dec 2026",
+   "prompt": "Sleek modern smartphone resting on a wooden table in bright daylight, clean background, wide shot",
+   "search": "budget smartphone on table"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA LAUNCH",
+   "big": "5 Jan",
+   "mid": "official India launch date",
+   "small": "The vivo T6 Lite 5G arrives on January 5 as the successor to the T5 Lite for Indian users.",
+   "foot": "Source: GSMArena",
+   "prompt": "Indian tech reviewer holding a modern smartphone in a bright sunny room, wide angle view",
+   "search": "person holding smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "DISPLAY & SPECS",
+   "big": "120Hz",
+   "mid": "refresh rate with 1,200 nits peak",
+   "small": "A leak claims it sports a 6.74-inch HD+ LCD display, powered by the Dimensity 6300 chip with up to 6GB of RAM and 128GB of storage.",
+   "foot": "Source: GSMArena (leak)",
+   "prompt": "Close up of a bright smartphone screen showing colorful graphics in a well lit room",
+   "search": "smartphone display close"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "CAMERA & BATTERY",
+   "big": "50MP",
+   "mid": "main camera with 44W charging",
+   "small": "Company figures show a 50MP main rear camera, an IP65 rating, and support for 44W wired charging.",
+   "foot": "Source: GSMArena (company figures)",
+   "prompt": "Modern smartphone photographing a flower outdoors in bright sunlight, wide shot",
+   "search": "smartphone camera outdoor"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will you buy the vivo T6 Lite 5G?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Person using a smartphone outdoors in an Indian city street during daytime, natural lighting",
+   "search": "person using smartphone"
+  }
+ ]
+}

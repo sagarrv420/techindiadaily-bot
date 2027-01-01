@@ -1886,9 +1886,38 @@
       "links": {
         "reel": "https://www.instagram.com/reel/DhnUqCSop0Z/"
       }
+    },
+    "2027-01-01-am-1-vivo-t6-lite-5g-launch": {
+      "status": "approved",
+      "title": "vivo T6 Lite 5G Launch Date and Key Specifications Revealed",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2027-01-01-am",
+      "created": "2027-01-01T06:14:26.821090+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 1058
+    },
+    "2027-01-01-am-2-samsung-galaxy-s27-leak": {
+      "status": "rejected",
+      "title": "Samsung Galaxy S27 Series Launch Date and Specifications Leaked",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2027-01-01-am",
+      "created": "2027-01-01T06:19:40.575304+05:30",
+      "leak": true,
+      "facts": "ok",
+      "short": true,
+      "msg_id": 1060
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2027-01-01-am-1-vivo-t6-lite-5g-launch",
+      "what": "reel",
+      "at": "2027-01-01T09:00:00+05:30"
+    }
+  ],
   "last_publish": "2026-12-31T18:48:41.331177+05:30",
   "weekly": {
     "followers": 6,
@@ -1898,7 +1927,7 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2027-01-01",
   "spares": {
-    "batch": "2026-12-31-pm",
+    "batch": "2027-01-01-am",
     "stories": []
   }
 }
