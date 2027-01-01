@@ -1916,7 +1916,7 @@
       "msg_id": 1060
     },
     "2027-01-01-pm-1-dot-sim-binding-rules-2027": {
-      "status": "approved",
+      "status": "published",
       "title": "DoT Enforces Mandatory SIM-Binding for 8 Messaging Apps from 2027",
       "kind": "main",
       "rank": 1,
@@ -1924,17 +1924,15 @@
       "created": "2027-01-01T14:41:16.489442+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1073
+      "msg_id": 1073,
+      "facts_checked": "2027-01-01T18:02:47.458980+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dhpz6pqvSpt/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2027-01-01-pm-1-dot-sim-binding-rules-2027",
-      "what": "reel",
-      "at": "2027-01-01T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2026-12-31T18:48:41.331177+05:30",
+  "queue": [],
+  "last_publish": "2027-01-01T18:02:47.460489+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
