@@ -1,10 +1,10 @@
 🤖 AI India 2027: this week in AI (28 Dec - 02 Jan)
 
 • Andhra Pradesh launches state-run AI compute renting NVIDIA H100 chips for ₹100/hour.
-• MeitY permits domestic AI models from AIKosh on secure govt networks while banning unapproved platforms.
+• MeitY bars government departments from uploading sensitive data to unapproved platforms, permitting approved Indian models on secure networks.
 • Adani Group commits $100B for green AI data centres and 10 GW nuclear power.
 • Articulus Surgical unveils India-made Pulsar surgical robot.
-• PhysicsWallah acquires up to 65.85% in SmartSchool to take AI tools to 6,000 schools.
+• PhysicsWallah agrees to acquire up to 65.85% in SmartSchool to take AI tools to 6,000 schools.
 
 Source: Indian Startup News, Livemint, MediaNama
 

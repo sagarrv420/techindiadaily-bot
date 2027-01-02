@@ -1962,8 +1962,8 @@
       "msg_id": 1081
     },
     "2027-01-02-am-4-ai-india-2027-jan-02": {
-      "status": "approved",
-      "title": "AI India 2027: Weekly AI news update for India",
+      "status": "published",
+      "title": "AI India 2027: Weekly AI news round-up",
       "kind": "main",
       "rank": 4,
       "batch": "2027-01-02-am",
@@ -1971,7 +1971,12 @@
       "leak": false,
       "facts": "ok",
       "series": "ai2027",
-      "msg_id": 1083
+      "msg_id": 1106,
+      "facts_fixed": 1,
+      "facts_checked": "2027-01-02T17:15:27.402012+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhsTTT2i0pP/"
+      }
     },
     "2027-01-02-pm-1-google-pixel-11-price-hike": {
       "status": "rejected",
@@ -1998,17 +2003,12 @@
   },
   "queue": [
     {
-      "draft": "2027-01-02-am-4-ai-india-2027-jan-02",
-      "what": "reel",
-      "at": "2027-01-02T17:00:00+05:30"
-    },
-    {
       "draft": "2027-01-02-pm-1-india-smartphone-launch-week-leaks-jan-2",
       "what": "reel",
       "at": "2027-01-02T18:00:00+05:30"
     }
   ],
-  "last_publish": "2027-01-02T09:19:02.606341+05:30",
+  "last_publish": "2027-01-02T17:15:27.404310+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",

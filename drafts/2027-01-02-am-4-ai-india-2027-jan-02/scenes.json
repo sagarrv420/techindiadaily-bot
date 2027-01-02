@@ -1,90 +1,90 @@
 [
  {
-  "line": "Andhra Pradesh launches 100 rupeesAI compute",
+  "line": "NVIDIA H100 GPUs at 100 rupeesan hour",
   "kicker": "HOOK",
-  "fact": "NVIDIA H100 for ₹100/hour",
-  "detail": "AP launches state-run AI Living Labs platform",
+  "fact": "NVIDIA H100 GPUs at ₹100 an hour",
+  "detail": "AP AI Living Labs launched in Amaravati",
   "card": "",
   "card_source": "",
-  "prompt": "High tech server room with glowing green lights in an Indian research facility, daytime wide shot",
-  "search": "supercomputer server room",
-  "dur": 2.87
+  "prompt": "High tech semiconductor graphics chip on a illuminated circuit board close up daylight",
+  "search": "computer microchip",
+  "dur": 3.43
  },
  {
-  "line": "Andhra Pradesh now rents NVIDIA H100 AI chips for 100 rupees an hour.",
+  "line": "Startups in Andhra Pradesh can now rent NVIDIA H100 chips for 100 rupees hourly.",
   "kicker": "HOOK",
-  "fact": "NVIDIA H100 for ₹100/hour",
-  "detail": "AP launches state-run AI Living Labs platform",
+  "fact": "NVIDIA H100 GPUs at ₹100 an hour",
+  "detail": "AP AI Living Labs launched in Amaravati",
   "card": "",
   "card_source": "",
-  "prompt": "High tech server room with glowing green lights in an Indian research facility, daytime wide shot",
-  "search": "supercomputer server room",
-  "dur": 4.79
+  "prompt": "High tech semiconductor graphics chip on a illuminated circuit board close up daylight",
+  "search": "computer microchip",
+  "dur": 5.17
  },
  {
-  "line": "It gives local startups cheap compute, opening a week of massive AI announcements.",
-  "kicker": "HOOK",
-  "fact": "Weekly AI India roundup",
-  "detail": "5 major AI announcements across India this week",
+  "line": "Andhra Pradesh launched state-run AI Living Labs to host the cheap GPUs.",
+  "kicker": "THE COMPUTE",
+  "fact": "AP launches AI compute hub",
+  "detail": "AMD MI210 chips also available at ₹45/hr",
   "card": "",
   "card_source": "",
-  "prompt": "Young Indian developer coding on a modern computer in a brightly lit office",
-  "search": "solar panel farm",
-  "dur": 4.71
+  "prompt": "Modern computing server facility in India with technician checking blue glowing servers",
+  "search": "data center server rack",
+  "dur": 4.11
  },
  {
-  "line": "Meanwhile, MeitY banned external platforms, allowing only approved Indian models for official work.",
-  "kicker": "GOVT AI",
-  "fact": "Strict rules for govt AI",
-  "detail": "MeitY approves domestic models on AIKosh",
-  "card": "Government departments can now deploy open-weight indigenous models from AIKosh on secure networks, barring unapproved external platforms.",
+  "line": "Meanwhile, MeitY barred government departments from uploading sensitive data to external AI.",
+  "kicker": "GOVT RULES",
+  "fact": "Sensitive data barred on external AI",
+  "detail": "Open-weight models permitted on secure networks",
+  "card": "MeitY barred government departments from uploading sensitive data to unapproved external platforms, while permitting indigenous open-weight models on secure official networks.",
   "card_source": "Livemint",
-  "prompt": "Exterior of modern government administrative building in New Delhi under daylight",
-  "search": "surgical robot hospital",
-  "dur": 5.42
+  "prompt": "Government office worker typing securely on desktop computer in modern bright Indian office",
+  "search": "cyber security server screen",
+  "dur": 5.28
  },
  {
-  "line": "Then Adani committed 100 billion dollars to green-powered AI data centres.",
-  "kicker": "GREEN COMPUTE",
-  "fact": "$100B green AI infra",
-  "detail": "Targeting 5 GW AI data centers by 2035",
+  "line": "Instead, approved domestic models like Sarvam can deploy on secure networks.",
+  "kicker": "GOVT RULES",
+  "fact": "Domestic models approved via AIKosh",
+  "detail": "Supports Sarvam, Soket and BharatGen models",
   "card": "",
   "card_source": "",
-  "prompt": "Vast solar power installation under bright blue skies in rural India",
-  "search": "solar panel farm",
-  "dur": 4.29
+  "prompt": "Data engineer monitoring secure network software on modern workstation",
+  "search": "cyber security server screen",
+  "dur": 4.41
  },
  {
-  "line": "And Bengaluru startup Articulus unveiled Pulsar, an Indian-made surgical robot.",
-  "kicker": "MEDTECH AI",
-  "fact": "India-made surgical robot",
-  "detail": "Articulus Surgical unveils Pulsar at ASICON",
-  "card": "Articulus Surgical unveiled Pulsar, a modular indigenously designed surgical robotic system with Indian-owned IP.",
-  "card_source": "Livemint",
-  "prompt": "Advanced robotic medical arm inside a modern bright hospital operating room",
-  "search": "surgical robot hospital",
-  "dur": 4.4
+  "line": "And Adani pledged 100 billion dollars for green AI hubs.",
+  "kicker": "INFRASTRUCTURE",
+  "fact": "$100B for green AI data centers",
+  "detail": "Targets 5 GW capacity and 10 GW nuclear",
+  "card": "",
+  "card_source": "",
+  "prompt": "Wide aerial view of expansive solar power farm and modern clean energy facility under clear sky",
+  "search": "solar power plant",
+  "dur": 3.58
  },
  {
-  "line": "So which of these AI updates will impact India the most?",
+  "line": "Which of this week's major AI moves matters most?",
   "kicker": "OUR TAKE",
   "fact": "Which AI move matters most?",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Futuristic digital network map over an Indian metropolis, bright daylight",
-  "search": "futuristic tech pattern",
-  "dur": 3.09
+  "prompt": "Young Indian professional holding modern phone standing outdoors in city daylight",
+  "search": "person using mobile phone outdoors",
+  "dur": 2.75
  },
  {
   "line": "Follow Techiee India Daily for next week's AI India 2027 update.",
   "kicker": "OUR TAKE",
-  "fact": "Follow for AI updates",
+  "fact": "Follow for AI India 2027",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Clean office setting with a person interacting with a mobile device showing tech updates",
-  "search": "smartphone notifications screen",
-  "dur": 4.24
+  "prompt": "Modern Indian urban skyline at sunrise with clean modern architecture",
+  "search": "modern India city skyline daylight",
+  "dur": 4.33
  }
 ]

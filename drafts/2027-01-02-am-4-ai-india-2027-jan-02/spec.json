@@ -11,7 +11,7 @@
    "foot": "02 Jan 2027",
    "icon": "🤖",
    "prompt": "Modern glowing artificial intelligence server racks in a high tech facility in India, wide angle cinematic lighting",
-   "search": "ai server supercomputer"
+   "search": "supercomputer server racks"
   },
   {
    "cover": false,
@@ -22,7 +22,7 @@
    "small": "AP launched state-run AI Living Labs in Amaravati, renting NVIDIA H100 chips for ₹100/hour to students and startups.",
    "foot": "Source: Indian Startup News",
    "prompt": "Indian tech researcher analyzing data on a computer next to server racks, bright laboratory setting",
-   "search": "supercomputer rack servers"
+   "search": "data center server rack"
   },
   {
    "cover": false,
@@ -30,7 +30,7 @@
    "tag": "GOVT AI RULES",
    "big": "AIKosh",
    "mid": "Govt permits domestic AI models",
-   "small": "MeitY allowed departments to host open-weight Indian models like Sarvam and Soket AI on secure networks, banning unapproved external tools.",
+   "small": "MeitY barred government departments from uploading sensitive data to unapproved platforms, allowing open-weight Indian models on secure networks.",
    "foot": "Source: Livemint",
    "prompt": "Modern government technology centre in India with engineers working on secure servers",
    "search": "government technology center"
