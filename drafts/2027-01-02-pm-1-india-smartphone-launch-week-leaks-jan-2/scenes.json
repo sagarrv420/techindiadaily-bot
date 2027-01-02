@@ -1,90 +1,68 @@
 [
  {
-  "line": "Leaked: 5 massive phone launches this week",
+  "line": "January fifth brings leaked prices starting at thirty five thousand rupees for upcoming phones.",
   "kicker": "HOOK",
-  "fact": "5 leaks reveal launch week",
-  "detail": "Launches run from 5 Jan to 7 Jan",
+  "fact": "₹35,000 leaked starting price",
+  "detail": "January launch week brings 5 new phones",
   "card": "",
   "card_source": "",
-  "prompt": "Wide shot of multiple new smartphone models displayed together on a brightly lit glass counter",
-  "search": "foldable smartphone display table",
-  "dur": 2.7
+  "prompt": "Several luxury smartphones displayed on a wooden table in a brightly lit modern apartment",
+  "search": "smartphones on table",
+  "dur": 5.54
  },
  {
-  "line": "Five new smartphones leak ahead of next week's massive India launches.",
-  "kicker": "HOOK",
-  "fact": "5 leaks reveal launch week",
-  "detail": "Launches run from 5 Jan to 7 Jan",
-  "card": "",
-  "card_source": "",
-  "prompt": "Wide shot of multiple new smartphone models displayed together on a brightly lit glass counter",
-  "search": "foldable smartphone display table",
-  "dur": 3.86
- },
- {
-  "line": "Starting January fifth, Xiaomi, iQOO, and Motorola release brand-new devices.",
-  "kicker": "HOOK",
-  "fact": "Launches start 5 Jan",
-  "detail": "Multiple brands hitting India",
-  "card": "",
-  "card_source": "",
-  "prompt": "Indian consumer interacting with a modern touch screen device in a well lit electronic store",
-  "search": "curved screen mobile phone",
-  "dur": 5.26
- },
- {
-  "line": "Leaks reveal the Redmi Note 17 Aura starts around 35,000 rupees.",
-  "kicker": "THE PRICES",
-  "fact": "₹35,000 starting leaked price",
-  "detail": "Redmi Note 17 Aura Edition",
-  "card": "Leaked pricing suggests the Redmi Note 17 Aura will start near ₹35,000 for the base variant, reaching ₹40,000 for top-end storage.",
+  "line": "Redmi opens the week on January fifth with a vegan leather finish and curved display.",
+  "kicker": "THE DEBUT",
+  "fact": "January 5 Redmi launch",
+  "detail": "Redmi Note 17 Aura edition",
+  "card": "Redmi Note 17 Aura Edition arrives on January 5 with a confirmed curved display and vegan leather finish, while leaks tip a 108MP camera.",
   "card_source": "Livemint",
-  "prompt": "Macro photo of a stylish phone back panel with green vegan leather texture, bright daylight photo",
-  "search": "leather phone back case",
-  "dur": 4.48
+  "prompt": "Close up of a stylish leather smartphone back resting on a light surface",
+  "search": "luxury phone back",
+  "dur": 5.01
  },
  {
-  "line": "Meanwhile, the iQOO 16 is tipped to pack a massive 8,100mAh battery.",
+  "line": "Then on January seventh, iQOO packs an eight thousand one hundred milliamp battery into the sixteen.",
   "kicker": "THE SPECS",
-  "fact": "8,100mAh battery leak",
-  "detail": "iQOO 16 launching Jan 7",
-  "card": "",
-  "card_source": "",
-  "prompt": "Close-up of a flagship smartphone on a clean workstation with battery indicator screen glowing",
-  "search": "mobile phone charging battery",
-  "dur": 5.61
+  "fact": "8,100mAh iQOO 16 battery",
+  "detail": "Snapdragon 8 Elite Extreme Gen 6 chip",
+  "card": "The iQOO 16 is tipped to pack an 8,100mAh battery, Snapdragon 8 Elite Extreme Gen 6 processor, and a 2K 165Hz AMOLED screen.",
+  "card_source": "Livemint",
+  "prompt": "A tall modern smartphone glowing on a dark marble counter with soft ambient light",
+  "search": "smartphone charging desk",
+  "dur": 5.84
  },
  {
-  "line": "Motorola is also bringing its wide foldable to India on January seventh.",
-  "kicker": "THE SPECS",
-  "fact": "Foldable debut on 7 Jan",
-  "detail": "Motorola Razr Flex 27 wide format",
-  "card": "",
-  "card_source": "",
-  "prompt": "Wide layout of a novel wide-format foldable smartphone resting open on a wooden office desk, daylight focus",
-  "search": "foldable phone unfolding action",
-  "dur": 3.99
+  "line": "Motorola also unveils its wide foldable on January seventh with a European price near one lakh eighty thousand rupees.",
+  "kicker": "THE FOLD",
+  "fact": "₹1.8 lakh foldable price",
+  "detail": "Motorola Razr Flex 27",
+  "card": "Motorola Razr Flex 27 wide-style foldable arrives globally on Jan 6 and reaches India on Jan 7, listed in Europe at EUR 1,799.",
+  "card_source": "Livemint",
+  "prompt": "An innovative wide foldable smartphone half folded on a clean minimalist desk",
+  "search": "foldable phone screen",
+  "dur": 7.06
  },
  {
-  "line": "Are you planning to upgrade your smartphone this launch week?",
+  "line": "Which upcoming smartphone are you most excited to buy during this massive launch week?",
   "kicker": "OUR TAKE",
-  "fact": "Which phone would you pick?",
+  "fact": "Which phone are you waiting for?",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Wide perspective of a modern smartphone showroom floor with bright lighting",
-  "search": "modern tech shop display",
-  "dur": 2.85
+  "prompt": "A cheerful tech reviewer holding a brand new flagship smartphone in a brightly lit studio",
+  "search": "person holding new smartphone",
+  "dur": 4.74
  },
  {
-  "line": "Follow Techiee India Daily, we'll post the official prices on launch day.",
+  "line": "Follow Techiee India Daily to know the exact India prices on launch day.",
   "kicker": "OUR TAKE",
-  "fact": "Follow for official prices",
+  "fact": "Follow for India prices",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Close-up of triple rear camera lenses on a high end mobile device",
-  "search": "smartphone camera video lens",
-  "dur": 4.3
+  "prompt": "Close up of a smartphone displaying a modern tech news website feed",
+  "search": "reading news on smartphone",
+  "dur": 4.4
  }
 ]

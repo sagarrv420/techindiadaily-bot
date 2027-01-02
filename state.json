@@ -1990,25 +1990,24 @@
       "msg_id": 1098
     },
     "2027-01-02-pm-1-india-smartphone-launch-week-leaks-jan-2": {
-      "status": "approved",
-      "title": "Upcoming Smartphone Launch Week Leaks: Redmi, iQOO, OPPO, Xiaomi & Motorola",
+      "status": "published",
+      "title": "Upcoming Smartphone Launch Week & Xiaomi 2026 Lineup Overview",
       "kind": "main",
       "rank": 1,
       "batch": "2027-01-02-pm",
       "created": "2027-01-02T15:28:48.891017+05:30",
       "leak": true,
       "facts": "ok",
-      "msg_id": 1102
+      "msg_id": 1115,
+      "facts_fixed": 2,
+      "facts_checked": "2027-01-02T18:16:58.637569+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/DhsbMwts5OA/"
+      }
     }
   },
-  "queue": [
-    {
-      "draft": "2027-01-02-pm-1-india-smartphone-launch-week-leaks-jan-2",
-      "what": "reel",
-      "at": "2027-01-02T18:00:00+05:30"
-    }
-  ],
-  "last_publish": "2027-01-02T17:15:27.404310+05:30",
+  "queue": [],
+  "last_publish": "2027-01-02T18:16:58.639567+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",
