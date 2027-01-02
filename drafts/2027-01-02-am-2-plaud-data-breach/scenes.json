@@ -1,0 +1,57 @@
+[
+ {
+  "line": "Plaud data breach leaks user audio and AI summaries.",
+  "kicker": "HOOK",
+  "fact": "Plaud data breach leaks user audio",
+  "detail": "AWS cloud storage accessed",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close shot of a small digital voice recorder on a clean wooden table in daylight",
+  "search": "person sharing phone message",
+  "dur": 3.21
+ },
+ {
+  "line": "The hack hit audio files from credit card recorders and earbuds.",
+  "kicker": "THE FILES",
+  "fact": "Card recorders and earbuds hit",
+  "detail": "AI hardware lineup affected",
+  "card": "Plaud confirmed that an unauthorized actor successfully accessed user audio recordings, transcripts, and AI summaries.",
+  "card_source": "The Verge",
+  "prompt": "Medium shot of audio gear and earphones on a desk with bright natural window light",
+  "search": "audio recording device gadget",
+  "dur": 3.46
+ },
+ {
+  "line": "Over three million users worldwide use the service, while a subset faces compromised private data.",
+  "kicker": "THE USERS",
+  "fact": "Subset of users affected",
+  "detail": "90 days free service offered",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a person looking concerned while reading a laptop screen in a bright room",
+  "search": "person reading laptop screen",
+  "dur": 5.37
+ },
+ {
+  "line": "Affected users will receive direct email notifications.",
+  "kicker": "FOR INDIA",
+  "fact": "Email alerts coming soon",
+  "detail": "India launch not announced",
+  "card": "",
+  "card_source": "",
+  "prompt": "Close shot of an inbox notification popup on a bright computer screen in daylight",
+  "search": "email notification screen",
+  "dur": 3.29
+ },
+ {
+  "line": "Send this to someone who records meetings with AI gadgets.",
+  "kicker": "SEND THIS",
+  "fact": "Send to a gadget user",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Medium shot of a person holding a smartphone and sharing a message in a bright modern room",
+  "search": "person sharing phone message",
+  "dur": 3.23
+ }
+]

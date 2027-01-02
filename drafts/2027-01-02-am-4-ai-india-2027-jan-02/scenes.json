@@ -1,0 +1,90 @@
+[
+ {
+  "line": "Andhra Pradesh launches 100 rupeesAI compute",
+  "kicker": "HOOK",
+  "fact": "NVIDIA H100 for ₹100/hour",
+  "detail": "AP launches state-run AI Living Labs platform",
+  "card": "",
+  "card_source": "",
+  "prompt": "High tech server room with glowing green lights in an Indian research facility, daytime wide shot",
+  "search": "supercomputer server room",
+  "dur": 2.87
+ },
+ {
+  "line": "Andhra Pradesh now rents NVIDIA H100 AI chips for 100 rupees an hour.",
+  "kicker": "HOOK",
+  "fact": "NVIDIA H100 for ₹100/hour",
+  "detail": "AP launches state-run AI Living Labs platform",
+  "card": "",
+  "card_source": "",
+  "prompt": "High tech server room with glowing green lights in an Indian research facility, daytime wide shot",
+  "search": "supercomputer server room",
+  "dur": 4.79
+ },
+ {
+  "line": "It gives local startups cheap compute, opening a week of massive AI announcements.",
+  "kicker": "HOOK",
+  "fact": "Weekly AI India roundup",
+  "detail": "5 major AI announcements across India this week",
+  "card": "",
+  "card_source": "",
+  "prompt": "Young Indian developer coding on a modern computer in a brightly lit office",
+  "search": "solar panel farm",
+  "dur": 4.71
+ },
+ {
+  "line": "Meanwhile, MeitY banned external platforms, allowing only approved Indian models for official work.",
+  "kicker": "GOVT AI",
+  "fact": "Strict rules for govt AI",
+  "detail": "MeitY approves domestic models on AIKosh",
+  "card": "Government departments can now deploy open-weight indigenous models from AIKosh on secure networks, barring unapproved external platforms.",
+  "card_source": "Livemint",
+  "prompt": "Exterior of modern government administrative building in New Delhi under daylight",
+  "search": "surgical robot hospital",
+  "dur": 5.42
+ },
+ {
+  "line": "Then Adani committed 100 billion dollars to green-powered AI data centres.",
+  "kicker": "GREEN COMPUTE",
+  "fact": "$100B green AI infra",
+  "detail": "Targeting 5 GW AI data centers by 2035",
+  "card": "",
+  "card_source": "",
+  "prompt": "Vast solar power installation under bright blue skies in rural India",
+  "search": "solar panel farm",
+  "dur": 4.29
+ },
+ {
+  "line": "And Bengaluru startup Articulus unveiled Pulsar, an Indian-made surgical robot.",
+  "kicker": "MEDTECH AI",
+  "fact": "India-made surgical robot",
+  "detail": "Articulus Surgical unveils Pulsar at ASICON",
+  "card": "Articulus Surgical unveiled Pulsar, a modular indigenously designed surgical robotic system with Indian-owned IP.",
+  "card_source": "Livemint",
+  "prompt": "Advanced robotic medical arm inside a modern bright hospital operating room",
+  "search": "surgical robot hospital",
+  "dur": 4.4
+ },
+ {
+  "line": "So which of these AI updates will impact India the most?",
+  "kicker": "OUR TAKE",
+  "fact": "Which AI move matters most?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Futuristic digital network map over an Indian metropolis, bright daylight",
+  "search": "futuristic tech pattern",
+  "dur": 3.09
+ },
+ {
+  "line": "Follow Techiee India Daily for next week's AI India 2027 update.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for AI updates",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Clean office setting with a person interacting with a mobile device showing tech updates",
+  "search": "smartphone notifications screen",
+  "dur": 4.24
+ }
+]

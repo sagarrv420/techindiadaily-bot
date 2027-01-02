@@ -1929,9 +1929,58 @@
       "links": {
         "reel": "https://www.instagram.com/reel/Dhpz6pqvSpt/"
       }
+    },
+    "2027-01-02-am-1-npci-upi-deadline-extension": {
+      "status": "approved",
+      "title": "NPCI Extends UPI Market Share Cap Deadline to December 31, 2027",
+      "kind": "main",
+      "rank": 1,
+      "batch": "2027-01-02-am",
+      "created": "2027-01-02T06:15:18.380956+05:30",
+      "leak": false,
+      "facts": "ok",
+      "msg_id": 1079
+    },
+    "2027-01-02-am-2-plaud-data-breach": {
+      "status": "rejected",
+      "title": "Plaud data breach exposes user audio recordings and AI summaries",
+      "kind": "main",
+      "rank": 2,
+      "batch": "2027-01-02-am",
+      "created": "2027-01-02T06:20:41.767702+05:30",
+      "leak": false,
+      "facts": "wrong",
+      "facts_wrong": [
+        "\"Affected users will receive direct email notifications.\": The sources state that affected users have already been notified by email, rather than that they will receive them in the future."
+      ],
+      "short": true,
+      "msg_id": 1081
+    },
+    "2027-01-02-am-4-ai-india-2027-jan-02": {
+      "status": "approved",
+      "title": "AI India 2027: Weekly AI news update for India",
+      "kind": "main",
+      "rank": 4,
+      "batch": "2027-01-02-am",
+      "created": "2027-01-02T06:25:21.888110+05:30",
+      "leak": false,
+      "facts": "ok",
+      "series": "ai2027",
+      "msg_id": 1083
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "draft": "2027-01-02-am-1-npci-upi-deadline-extension",
+      "what": "reel",
+      "at": "2027-01-02T09:00:00+05:30"
+    },
+    {
+      "draft": "2027-01-02-am-4-ai-india-2027-jan-02",
+      "what": "reel",
+      "at": "2027-01-02T17:00:00+05:30"
+    }
+  ],
   "last_publish": "2027-01-01T18:02:47.460489+05:30",
   "weekly": {
     "followers": 6,
@@ -1941,18 +1990,7 @@
   "recap_tried": "2026-12-27",
   "webhook_warned": "2027-01-02",
   "spares": {
-    "batch": "2027-01-01-pm",
-    "stories": [
-      {
-        "title": "UPI transactions hit record high of Rs 32.4 lakh crore in December 2026",
-        "notes": "**Story Title:** UPI Transactions Hit Record High of Rs 32.4 Lakh Crore in December 2026\n\n**Concrete Facts:**\n1. **Record Monthly Volume & Value:** According to data released by the National Payments Corporation of India (NPCI), Unified Payments Interface (UPI) transactions reached a record high of 25.85 billion in volume and Rs 32.4 lakh crore (Rs 32.37 lakh crore) in value in December 2026.\n2. **Month-on-Month Growth:** UPI transaction volume grew 4.5% month-on-month in December 2026 from 24.72 billion in November 2026 (worth Rs 31.13 lakh crore), surpassing the previous record of 25.47 billion transactions (worth Rs 31.52 lakh crore) set in October 2026.\n3. **Year-on-Year Growth:** On a year-on-year basis for December 2026, UPI transaction volume grew by 20%, while transaction value increased by 16%.\n4. **Daily Averages:** In December 2026, the average daily transaction count reached 834 million (up from 824 million in November), and average daily transaction value stood at Rs 1,04,433 crore (up from Rs 1,03,764 crore in November).\n5. **Full Year 2026 Totals:** Across the full year of 2026, UPI processed 281.27 billion transactions worth Rs 356.66 lakh crore, representing a 23.4% growth in volume and an 18.9% growth in value compared to 2025.\n6. **Market Share Breakdown (November 2026 Data):** PhonePe held the highest UPI transaction volume share at 44.93%, followed by Google Pay at 31.41%, Paytm at 7.85%, Navi at 5.49%, and Super.money at 1.63%.\n7. **Market Share Cap Extension:** NPCI extended the compliance deadline for its 30% volume market share cap on existing Third-Party Application Providers (TPAPs) by one year, until December 31, 2027.\n8. **Ecosystem Broadening:** NPCI reported that 25 new TPAPs have been onboarded over the past 2.5 years, helping lower the combined market share of Google Pay and PhonePe to about 77% from over 86% at the time the market cap was announced.\n\n**India Angle:**\nIndia price/launch: not announced\n\nSource: https://yourstory.com/2027/01/upi-transactions-hit-record-high-of-rs-324-lakh-cr-in-december-2026\nSource: https://entrackr.com/news/upi-hits-record-2585-bn-transactions-in-december-monthly-volume-rises-45-12974698",
-        "leak": false
-      },
-      {
-        "title": "CoinSwitch Named in India's $5 Billion Crypto Foreign Exchange Investigation",
-        "notes": "**Story Title: Parliamentary Panel Flags Rs 47,000 Crore CoinSwitch FEMA Investigation and Crypto Security Gaps**\n\n**Concrete Facts:**\n1. India's Enforcement Directorate (ED) named Bitcipher Labs LLP, the parent entity of crypto exchange CoinSwitch, in a Foreign Exchange Management Act (FEMA) investigation involving cross-border transactions worth Rs 47,000 crore (roughly $5 billion / Rs 46,850 crore).\n2. CoinSwitch stated that the Rs 47,000 crore figure represents cumulative transaction volumes over five years rather than unauthorized transfers (company figure).\n3. The Parliamentary Standing Committee on Finance tabled its 46th report titled \"A Study on Virtual Digital Assets (VDAs) and Way Forward\" in the Lok Sabha on December 29.\n4. As of October 2026, India had 4.42 crore KYC-verified crypto users across 55 registered platforms, holding assets worth Rs 24,661 crore.\n5. In July 2024, a cyberattack on Indian crypto exchange WazirX resulted in the loss of roughly $234.9 million (around Rs 2,000 crore) in investor funds, leading to a freeze on withdrawals.\n6. In July 2025, a wallet breach at CoinDCX drained $44 million (around Rs 380 crore) from an operational hot wallet, which the platform absorbed using its treasury reserves (company figure).\n7. Currently, 55 VDA service providers are registered with Financial Intelligence Unit-India (FIU-IND), but registration is strictly limited to anti-money laundering supervision under PMLA.\n8. Policy deliberations on crypto regulation were handed over to an Inter-Ministerial Group (IMG) in March 2024 following an Inter-Ministerial Committee's 2019 recommendation to ban private cryptocurrencies.\n\n**India Angle:**\n* **India price/launch:** not announced\n* **What it means for Indian users:** The parliamentary report highlights that Indian retail crypto investors lack statutory safeguards such as asset segregation, proof of reserves, or an ombudsman redressal system. To protect retail users from hacks and exchange failures without legitimizing crypto as legal tender, the panel recommended mandatory segregation of client assets, periodic reserve audits, annual CERT-In cybersecurity audits, and platform-funded insurance funds.\n\nSource: https://www.gadgets360.com/cryptocurrency/news/coinswitch-named-in-indian-usd-5-billion-crypto-foreign-exchange-investigation-crypto-regulations-12534353\nSource: https://www.medianama.com/2026/12/223-parliamentary-panel-coinswitch-fema-probe-cross-border-crypto/",
-        "leak": false
-      }
-    ]
+    "batch": "2027-01-02-am",
+    "stories": []
   }
 }

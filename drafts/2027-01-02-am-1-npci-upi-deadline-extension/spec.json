@@ -1,0 +1,65 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "FINTECH · INDIA",
+   "big": "₹32.4 lakh crore UPI record in December",
+   "mid": "Deadline extended to Dec 2027 📱",
+   "small": "Swipe to see what this means for your UPI apps.",
+   "foot": "6 Jan 2027",
+   "icon": "💳",
+   "prompt": "Indian street vendor accepting a digital QR code payment from a customer using a smartphone, bright daylight, documentary style",
+   "search": "person scanning qr code"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "THE DEADLINE",
+   "big": "Dec 31, 2027",
+   "mid": "new UPI market share cap deadline",
+   "small": "The National Payments Corporation of India extended the compliance date by one year so third-party apps can adjust smoothly.",
+   "foot": "Source: Inc42",
+   "icon": "📅",
+   "prompt": "Close-up of a smartphone screen displaying a successful payment notification, outdoor market background, natural light",
+   "search": "smartphone payment success screen"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "RECORD VOLUME",
+   "big": "2,585 crore",
+   "mid": "transactions processed in December",
+   "small": "Total transaction value reached a record ₹32.4 lakh crore, growing 16% compared to the previous year.",
+   "foot": "Source: YourStory",
+   "icon": "📈",
+   "prompt": "Busy Indian retail market scene with shopkeeper and customers using digital wallets on mobile phones, sunny day",
+   "search": "crowded market digital payment"
+  },
+  {
+   "cover": false,
+   "theme": "fintech",
+   "tag": "WHY IT MATTERS",
+   "big": "77%",
+   "mid": "combined share of PhonePe and Google Pay",
+   "small": "Extending the cap ensures Indian users can continue using their primary UPI apps without sudden transaction limits or service interruptions.",
+   "foot": "Source: Entrackr",
+   "icon": "👥",
+   "prompt": "Young Indian commuter holding a mobile phone at a busy metro station entrance, bright daylight",
+   "search": "commuter using phone outdoors"
+  },
+  {
+   "cover": true,
+   "theme": "fintech",
+   "tag": "YOUR TAKE",
+   "big": "Do you mainly use PhonePe or Google Pay?",
+   "mid": "PhonePe 👍 or GPay ❤️ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "💬",
+   "prompt": "Close-up of hands typing a secure UPI pin on a modern smartphone screen in an Indian cafe, warm indoor lighting",
+   "search": "typing UPI pin smartphone"
+  }
+ ]
+}

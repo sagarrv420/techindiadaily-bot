@@ -1,16 +1,4 @@
 {
- "https://www.gadgets360.com/mobiles/news/amazon-payday-sale-christmas-edition-discount-redmi-realme-nothing-offers-12508424": {
-  "title": "Amazon Payday Sale Christmas Edition: Realme, Motorola, and Nothing Mobile Deals",
-  "source": "Gadgets 360",
-  "summary": "Amazon's new Payday Sale: Christmas Edition is live from December 24 to December 30. The sale brings discounts on smartphones and accessories. Some of the listed deals include the Redmi 15C 5G, Motoro",
-  "when": "2026-12-24T11:25:44.355649+00:00"
- },
- "https://www.gsmarena.com/nothing_phone_4c_to_launch_next_week_design_teased-news-76049.php": {
-  "title": "Nothing Phone (4c) to launch next week, design teased",
-  "source": "GSMArena",
-  "summary": "Earlier this week, a leak suggested that Nothing was preparing to launch a new phone before the end of the year. Another leak soon followed, offering a first look at the alleged Phone (4c). Now, the b",
-  "when": "2026-12-24T10:31:44.355649+00:00"
- },
  "https://www.livemint.com/technology/iphone-18-18e-and-air-2-launch-timeline-leaked-designs-and-expected-camera-upgrades-revealed-11798192977582.html": {
   "title": "iPhone 18, 18e and Air 2 launch timeline, leaked designs and expected camera upgrades revealed",
   "source": "Mint Tech",
@@ -298,5 +286,23 @@
   "source": "Gadgets 360",
   "summary": "The iQOO 16s is scheduled to be launched in India on January 7, 2027, alongside the flagship iQOO 16. The upcoming smartphone will be priced between Rs. 60,000 and Rs. 70,000 in the country. It is con",
   "when": "2027-01-01T06:30:05.493555+00:00"
+ },
+ "https://www.smartprix.com/bytes/mivi-teases-new-ai-device-for-january-launch-says-its-neither-a-phone-nor-a-tablet/": {
+  "title": "Mivi Teases New AI Device for January Launch, Says It’s Neither a Phone Nor a Tablet",
+  "source": "Smartprix",
+  "summary": "Mivi is preparing to launch a new AI device in India this January. The company’s Chief Business Officer, Himanshu Tandon, shared a teaser on X on January 1, announcing that “2027 will be big” and aski",
+  "when": "2027-01-01T18:21:54.987606+00:00"
+ },
+ "https://www.gsmarena.com/redmi_a8_pro_5g_gets_its_chipset_and_battery_confirmed_ahead_of_launch-news-76138.php": {
+  "title": "Redmi A8 Pro 5G gets its chipset and battery confirmed ahead of launch",
+  "source": "GSMArena",
+  "summary": "Xiaomi is launching the Redmi A8 Pro 5G in India on January 11, and today the company has confirmed two of its headline specifications: the Snapdragon 4 Gen 5 chipset and a 7,900 mAh battery. Those jo",
+  "when": "2027-01-01T13:27:54.987606+00:00"
+ },
+ "https://www.gadgets360.com/mobiles/features/xiaomi-18-pro-roundup-expected-price-launch-date-specifications-features-12522969": {
+  "title": "Xiaomi 18 Pro Roundup: Expected Price, Launch Date, Specifications, and Features",
+  "source": "Gadgets 360",
+  "summary": "The Xiaomi 18 Pro will bring a 6.4-inch Xiaomi Privacy Display, a secondary AMOLED screen on the rear and a Leica-tuned triple camera system to the Indian market. Its camera setup will include two 200",
+  "when": "2027-01-01T12:27:54.987606+00:00"
  }
 }

@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI SECURITY · BREACH",
+   "big": "Plaud audio breach leaks AI transcripts",
+   "mid": "Millions of user recordings exposed 🎧",
+   "small": "Swipe to see what happened.",
+   "foot": "2 Jan 2027",
+   "prompt": "Wide shot of a modern software engineer working on glowing computer screens in a bright office in Bangalore",
+   "search": "ai voice recorder device"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE BREACH",
+   "big": "December 31",
+   "mid": "Plaud confirms cloud storage hack",
+   "small": "An unauthorized actor gained access to AWS cloud storage, compromising audio files, text transcripts, and AI summaries.",
+   "foot": "Source: The Verge",
+   "prompt": "Medium shot of computer server racks in a brightly lit data center with blue indicator lights",
+   "search": "server room data center"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "THE FILES",
+   "big": "AI Pins",
+   "mid": "and earbuds devices affected",
+   "small": "The breach impacts files recorded by Plaud's hardware lineup, including credit-card recorders, AI pins, and recording earbuds.",
+   "foot": "Source: Engadget",
+   "prompt": "Close shot of a person holding a small pocket AI recording device on a wooden table in daylight",
+   "search": "smart voice recorder gadget"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "USER IMPACT",
+   "big": "3 Million",
+   "mid": "worldwide users face leaks",
+   "small": "Plaud is offering affected personal and team workspace users 90 days of free service as a gesture of goodwill.",
+   "foot": "Source: 9to5Google",
+   "prompt": "Medium shot of a person sitting at a desk with a laptop reviewing audio files in daytime office light",
+   "search": "person looking at laptop"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Would you use an AI voice recorder?",
+   "mid": "Yes or no? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Wide shot of a peaceful modern workspace with a laptop and coffee cup near a bright window",
+   "search": "clean desk workspace laptop"
+  }
+ ]
+}

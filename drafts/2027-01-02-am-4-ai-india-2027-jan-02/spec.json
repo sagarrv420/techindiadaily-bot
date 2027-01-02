@@ -1,0 +1,62 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "AI INDIA 2027 · WEEKLY",
+   "big": "NVIDIA H100 AI chips at ₹100 an hour",
+   "mid": "This week's top AI moves in India 🤖",
+   "small": "Swipe to see what changed.",
+   "foot": "02 Jan 2027",
+   "icon": "🤖",
+   "prompt": "Modern glowing artificial intelligence server racks in a high tech facility in India, wide angle cinematic lighting",
+   "search": "ai server supercomputer"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "CHEAP COMPUTE",
+   "big": "₹100/hr",
+   "mid": "NVIDIA H100 GPUs in Andhra Pradesh",
+   "small": "AP launched state-run AI Living Labs in Amaravati, renting NVIDIA H100 chips for ₹100/hour to students and startups.",
+   "foot": "Source: Indian Startup News",
+   "prompt": "Indian tech researcher analyzing data on a computer next to server racks, bright laboratory setting",
+   "search": "supercomputer rack servers"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "GOVT AI RULES",
+   "big": "AIKosh",
+   "mid": "Govt permits domestic AI models",
+   "small": "MeitY allowed departments to host open-weight Indian models like Sarvam and Soket AI on secure networks, banning unapproved external tools.",
+   "foot": "Source: Livemint",
+   "prompt": "Modern government technology centre in India with engineers working on secure servers",
+   "search": "government technology center"
+  },
+  {
+   "cover": false,
+   "theme": "ai",
+   "tag": "INFRASTRUCTURE",
+   "big": "$100B",
+   "mid": "Adani's green AI data centre push",
+   "small": "Adani Group committed $100 billion to green-powered AI data centres targeting 5 GW by 2035, plus 10 GW of nuclear power.",
+   "foot": "Source: Company statement",
+   "prompt": "Large solar farm next to a modern data centre facility under clear daylight",
+   "search": "data center green energy"
+  },
+  {
+   "cover": true,
+   "theme": "ai",
+   "tag": "YOUR TAKE",
+   "big": "Which AI move matters most to you?",
+   "mid": "Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "icon": "🤖",
+   "prompt": "Abstract futuristic blue network lines over an Indian city skyline at daytime",
+   "search": "futuristic technology india"
+  }
+ ]
+}
