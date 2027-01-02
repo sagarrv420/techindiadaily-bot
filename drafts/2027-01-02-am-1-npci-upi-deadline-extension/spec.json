@@ -5,61 +5,61 @@
    "cover": true,
    "theme": "fintech",
    "tag": "FINTECH · INDIA",
-   "big": "₹32.4 lakh crore UPI record in December",
-   "mid": "Deadline extended to Dec 2027 📱",
+   "big": "UPI market caps delayed to Dec 31, 2027",
+   "mid": "Record ₹32.4 lakh crore in Dec 📱",
    "small": "Swipe to see what this means for your UPI apps.",
    "foot": "6 Jan 2027",
    "icon": "💳",
    "prompt": "Indian street vendor accepting a digital QR code payment from a customer using a smartphone, bright daylight, documentary style",
-   "search": "person scanning qr code"
+   "search": "street vendor qr payment"
   },
   {
    "cover": false,
    "theme": "fintech",
    "tag": "THE DEADLINE",
-   "big": "Dec 31, 2027",
+   "big": "31 Dec 2027",
    "mid": "new UPI market share cap deadline",
-   "small": "The National Payments Corporation of India extended the compliance date by one year so third-party apps can adjust smoothly.",
+   "small": "NPCI extended the 30% market share cap compliance date to December 31, 2027, protecting user convenience on major apps.",
    "foot": "Source: Inc42",
    "icon": "📅",
-   "prompt": "Close-up of a smartphone screen displaying a successful payment notification, outdoor market background, natural light",
-   "search": "smartphone payment success screen"
+   "prompt": "Close-up of hands holding a smartphone displaying a green transaction success tick in an Indian grocery store",
+   "search": "mobile phone payment success"
   },
   {
    "cover": false,
    "theme": "fintech",
    "tag": "RECORD VOLUME",
-   "big": "2,585 crore",
+   "big": "25.85B",
    "mid": "transactions processed in December",
-   "small": "Total transaction value reached a record ₹32.4 lakh crore, growing 16% compared to the previous year.",
+   "small": "Total monthly transaction value reached a record ₹32.4 lakh crore, growing 16% year-on-year across the network.",
    "foot": "Source: YourStory",
    "icon": "📈",
-   "prompt": "Busy Indian retail market scene with shopkeeper and customers using digital wallets on mobile phones, sunny day",
-   "search": "crowded market digital payment"
+   "prompt": "Busy Indian market scene with shopkeeper showing phone payment confirmation to customer, bright daylight",
+   "search": "crowded Indian marketplace transaction"
   },
   {
    "cover": false,
    "theme": "fintech",
    "tag": "WHY IT MATTERS",
    "big": "77%",
-   "mid": "combined share of PhonePe and Google Pay",
-   "small": "Extending the cap ensures Indian users can continue using their primary UPI apps without sudden transaction limits or service interruptions.",
+   "mid": "combined share of PhonePe and GPay",
+   "small": "Their combined market share dropped from 86.5% as new entrants expanded network participation over two and a half years.",
    "foot": "Source: Entrackr",
    "icon": "👥",
-   "prompt": "Young Indian commuter holding a mobile phone at a busy metro station entrance, bright daylight",
-   "search": "commuter using phone outdoors"
+   "prompt": "Young Indian professional making a quick mobile payment at a tea stall outdoors, daylight",
+   "search": "tea stall digital payment"
   },
   {
    "cover": true,
    "theme": "fintech",
    "tag": "YOUR TAKE",
-   "big": "Do you mainly use PhonePe or Google Pay?",
+   "big": "Which UPI app do you use most?",
    "mid": "PhonePe 👍 or GPay ❤️ ? Comment below 👇",
    "small": "Follow @techindiadaily for India's tech news, simplified.",
    "foot": "Save this post 🔖",
    "icon": "💬",
-   "prompt": "Close-up of hands typing a secure UPI pin on a modern smartphone screen in an Indian cafe, warm indoor lighting",
-   "search": "typing UPI pin smartphone"
+   "prompt": "Close up of hands using a mobile phone to scan a merchant UPI board at an Indian cafe counter, natural lighting",
+   "search": "scanning qr code cafe"
   }
  ]
 }

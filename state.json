@@ -1931,7 +1931,7 @@
       }
     },
     "2027-01-02-am-1-npci-upi-deadline-extension": {
-      "status": "approved",
+      "status": "published",
       "title": "NPCI Extends UPI Market Share Cap Deadline to December 31, 2027",
       "kind": "main",
       "rank": 1,
@@ -1939,7 +1939,12 @@
       "created": "2027-01-02T06:15:18.380956+05:30",
       "leak": false,
       "facts": "ok",
-      "msg_id": 1079
+      "msg_id": 1093,
+      "facts_fixed": 2,
+      "facts_checked": "2027-01-02T09:19:02.604281+05:30",
+      "links": {
+        "reel": "https://www.instagram.com/reel/Dhrcxahh9f1/"
+      }
     },
     "2027-01-02-am-2-plaud-data-breach": {
       "status": "rejected",
@@ -1971,17 +1976,12 @@
   },
   "queue": [
     {
-      "draft": "2027-01-02-am-1-npci-upi-deadline-extension",
-      "what": "reel",
-      "at": "2027-01-02T09:00:00+05:30"
-    },
-    {
       "draft": "2027-01-02-am-4-ai-india-2027-jan-02",
       "what": "reel",
       "at": "2027-01-02T17:00:00+05:30"
     }
   ],
-  "last_publish": "2027-01-01T18:02:47.460489+05:30",
+  "last_publish": "2027-01-02T09:19:02.606341+05:30",
   "weekly": {
     "followers": 6,
     "sent": "2026-12-27T19:12:17.860449+05:30",

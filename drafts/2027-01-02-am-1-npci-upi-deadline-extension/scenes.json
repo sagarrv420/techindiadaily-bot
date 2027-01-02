@@ -1,69 +1,69 @@
 [
  {
-  "line": "December's UPI transactions hit a record high of thirty two lakh crore rupees.",
+  "line": "UPI market share caps are officially delayed until December thirty first, twenty twenty seven.",
   "kicker": "HOOK",
-  "fact": "₹32.4 lakh crore UPI record in December",
-  "detail": "Over 2,500 crore transactions in December alone",
+  "fact": "UPI caps delayed to December 2027",
+  "detail": "NPCI extended compliance deadline",
+  "card": "The National Payments Corporation of India extended the deadline for third-party UPI apps to comply with its 30% market share cap by one year, moving it to December 31, 2027.",
+  "card_source": "Inc42",
+  "prompt": "Indian street vendor accepting a digital QR code payment from a customer using a smartphone",
+  "search": "street vendor qr payment",
+  "dur": 5.72
+ },
+ {
+  "line": "That comes as December UPI volume hit twenty five point eight five billion transactions.",
+  "kicker": "THE RECORD",
+  "fact": "25.85B December transactions recorded",
+  "detail": "New high for monthly volume",
   "card": "NPCI data shows UPI processed a record high of 2,585 crore transactions worth ₹32.4 lakh crore in December 2026.",
   "card_source": "YourStory",
-  "prompt": "Wide shot of busy shoppers in an Indian market paying with mobile QR codes, sunny afternoon",
-  "search": "shopping market UPI payment",
-  "dur": 4.64
+  "prompt": "Busy Indian market scene with shopkeeper showing phone payment confirmation to customer",
+  "search": "crowded Indian marketplace transaction",
+  "dur": 5.36
  },
  {
-  "line": "That is two thousand five hundred eighty five crore payments in a single month.",
-  "kicker": "THE NUMBERS",
-  "fact": "2,585 crore monthly transactions",
-  "detail": "Volume grew by 4.5% over November",
-  "card": "",
-  "card_source": "",
-  "prompt": "Close-up of a mobile screen showing digital payment confirmation in a retail shop",
-  "search": "mobile payment confirmation screen",
-  "dur": 4.14
- },
- {
-  "line": "Now the National Payments Corporation of India has extended the market share cap deadline.",
-  "kicker": "THE DEADLINE",
-  "fact": "Deadline extended to December 31, 2027",
-  "detail": "One year extension for third-party apps",
-  "card": "NPCI extended the deadline for third-party UPI apps to comply with its 30% market share cap to December 31, 2027.",
-  "card_source": "Inc42",
-  "prompt": "Indian office workspace with digital payment analytics displayed on computer monitors",
-  "search": "person walking using smartphone",
-  "dur": 5.03
- },
- {
-  "line": "Third party apps now have until December thirty first twenty twenty seven to comply.",
-  "kicker": "THE COMPLIANCE",
-  "fact": "Compliance moved to December 2027",
-  "detail": "Ensures uninterrupted service for users",
-  "card": "",
-  "card_source": "",
-  "prompt": "Person holding a smartphone displaying banking apps while walking on a city street",
-  "search": "person walking using smartphone",
-  "dur": 4.72
- },
- {
-  "line": "PhonePe and Google Pay hold about seventy seven percent of total transaction volume.",
-  "kicker": "MARKET SHARE",
-  "fact": "77% combined market share",
-  "detail": "PhonePe at 44.9% and Google Pay at 31.4%",
-  "card": "According to November 2026 data, PhonePe held a 44.93% share followed by Google Pay at 31.41%.",
+  "line": "The total monthly transaction value reached thirty two point four lakh crore rupees.",
+  "kicker": "THE VALUE",
+  "fact": "₹32.4 lakh crore monthly value",
+  "detail": "Up 16% year-on-year",
+  "card": "Throughout calendar year 2026, UPI processed over 28,127 crore transactions worth ₹356.66 lakh crore, growing 23% in volume over 2025.",
   "card_source": "Entrackr",
-  "prompt": "Multiple smartphones showing different digital wallet applications arranged on a table",
-  "search": "multiple payment apps on phones",
-  "dur": 4.68
+  "prompt": "Young Indian professional making a quick mobile payment at a tea stall outdoors",
+  "search": "tea stall digital payment",
+  "dur": 4.69
  },
  {
-  "line": "This gives Indian users smooth operational continuity without sudden transaction limits.",
+  "line": "PhonePe and Google Pay now hold seventy seven percent combined share as new apps join.",
+  "kicker": "MARKET SHARE",
+  "fact": "77% combined share for top apps",
+  "detail": "Combined share down from 86.5%",
+  "card": "PhonePe held a 44.93% share of UPI volume in November 2026, followed by Google Pay at 31.41%, with 25 new TPAPs joining recently.",
+  "card_source": "Entrackr",
+  "prompt": "Close up of hands using a mobile phone to scan a merchant UPI board at a retail counter",
+  "search": "scanning qr code cafe",
+  "dur": 4.96
+ },
+ {
+  "line": "This gives millions of users uninterrupted access to their favorite payment apps.",
   "kicker": "OUR TAKE",
-  "fact": "Which UPI app is your absolute favorite?",
+  "fact": "Uninterrupted access for Indian users",
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Friendly Indian merchant smiling while showing a digital payment QR stand to a customer",
-  "search": "merchant showing QR code stand",
-  "dur": 4.92
+  "prompt": "Close-up of hands holding a smartphone displaying a green transaction success tick",
+  "search": "mobile phone payment success",
+  "dur": 4.69
+ },
+ {
+  "line": "Which payment app do you use every single day?",
+  "kicker": "OUR TAKE",
+  "fact": "Which payment app do you use every single day?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "Indian customer using a smartphone for digital shopping in a retail store",
+  "search": "customer shopping smartphone checkout",
+  "dur": 2.61
  },
  {
   "line": "Follow Techiee India Daily so you never miss major updates on Indian digital payments.",
@@ -72,8 +72,8 @@
   "detail": "",
   "card": "",
   "card_source": "",
-  "prompt": "Close-up of a person tapping a smartphone screen to complete a digital payment outdoors",
-  "search": "tapping smartphone screen payment",
-  "dur": 4.89
+  "prompt": "Indian smartphone user browsing digital payment app interface outdoors",
+  "search": "person using banking app smartphone",
+  "dur": 4.97
  }
 ]
