@@ -1,74 +1,4 @@
 {
- "https://www.livemint.com/technology/ai-to-change-it-services-business-models-create-bigger-opportunities-for-india-anand-mahindra-11798185856091.html": {
-  "title": "AI to change IT services business models, create bigger opportunities for India: Anand Mahindra",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "Artificial Intelligence (AI) will transform the IT services industry by changing its traditional business models rather than making the sector disappear, while creating larger opportunities for India,",
-  "when": "2026-12-25T08:02:26.074427+00:00"
- },
- "https://www.livemint.com/technology/tech-news/south-koreas-customs-agency-reports-ai-linked-data-breach-860-000-travellers-potentially-affected-11798184971655.html": {
-  "title": "South Korea's customs agency reports AI-linked data breach, 860,000 travellers potentially affected",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "South Korea is investigating a suspected AI-powered cyberattack on its customs declaration system that may have exposed the personal data of around 860,000 travellers. The compromised information coul",
-  "when": "2026-12-25T07:50:26.074427+00:00"
- },
- "https://inc42.com/buzz/big-techs-81-bn-india-bet-capacity-first-cheaper-compute-later/": {
-  "title": "Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?",
-  "source": "Inc42",
-  "official": false,
-  "summary": "Amazon, Microsoft, and Google parent Alphabet have announced about $81 Bn in investment plans for India over periods spanning 2026-2030.…",
-  "when": "2026-12-25T06:26:26.074427+00:00"
- },
- "https://www.gadgets360.com/ai/features/best-ai-tools-2026-chatgpt-gemini-claude-perplexity-12483447": {
-  "title": "Best AI Tools of 2026: ChatGPT, Gemini, Claude, Perplexity and More",
-  "source": "Gadgets 360",
-  "official": false,
-  "summary": "ChatGPT, Gemini, Claude, Perplexity and Microsoft Copilot are the top AI assistants in 2026. They are used for a wide range of tasks like creating presentations, building simple apps and even creating",
-  "when": "2026-12-25T05:32:26.074427+00:00"
- },
- "https://analyticsindiamag.com/global-tech/out-back-gone-the-ai-leadership-shocks-of-2026": {
-  "title": "Out, Back, Gone: The AI Leadership Shocks of 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "From Jensen Huang’s resignation and second coming to the xAI founding team being hollowed out, 2026 proved to be a year of incredible Big Tech shakeups.",
-  "when": "2026-12-25T05:32:26.074427+00:00"
- },
- "https://yourstory.com/2026/12/indias-retail-sector-eyes-10-pc-growth-in-2027-as-smaller-cities-ai-and-quick-commerce-drive-expansion": {
-  "title": "India's retail sector eyes 10% growth in 2027 as smaller cities, AI and quick commerce drive expansion",
-  "source": "YourStory",
-  "official": false,
-  "summary": "India's retail sector is expected to accelerate to around 10% growth in 2027, supported by rising demand from smaller cities, the expansion of digital and quick commerce channels, and increased invest",
-  "when": "2026-12-25T05:26:26.074427+00:00"
- },
- "https://www.livemint.com/technology/govt-says-ai-creating-new-job-opportunities-no-data-maintained-on-ai-related-job-losses-11798173261090.html": {
-  "title": "Govt says AI creating new job opportunities; no data maintained on AI-related job losses",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "The government has not maintained data on job losses or potential job displacement due to artificial intelligence (AI) in India, but said the technology is also creating new employment opportunities, ",
-  "when": "2026-12-25T04:32:26.074427+00:00"
- },
- "https://analyticsindiamag.com/ai-highlights/data-quality-was-the-ai-bottleneck-des-2026": {
-  "title": "Data Quality Turned Out to Be the Real Bottleneck for Enterprise AI in 2026",
-  "source": "Analytics India Mag",
-  "official": false,
-  "summary": "At DES 2026, 31 of 49 sessions raised data quality, lineage, governance or trust. What Indian data leaders and AIM reporting said about AI and bad data.",
-  "when": "2026-12-25T01:32:26.074427+00:00"
- },
- "https://inc42.com/buzz/cloudsek-ceo-alleges-ai-driven-attack-campaign-after-exposing-ransomware-group/": {
-  "title": "CloudSEK CEO Alleges AI-Driven Attack Campaign After Exposing Ransomware Group",
-  "source": "Inc42",
-  "official": false,
-  "summary": "Cybersecurity platform CloudSEK has claimed that ransomware group WhiteArmor has launched an AI-driven cyberattack campaign against the startup. In a…",
-  "when": "2026-12-25T01:20:26.074427+00:00"
- },
- "https://www.livemint.com/technology/indias-digital-governance-offers-lessons-for-global-south-ai-next-frontier-gates-foundation-11798190988732.html": {
-  "title": "Indias digital governance offers lessons for Global South, AI next frontier: Gates Foundation",
-  "source": "Mint Tech",
-  "official": false,
-  "summary": "India's experience in building one of the world's most extensive digital governance systems offers important lessons for developing countries, with artificial intelligence emerging as the next frontie",
-  "when": "2026-12-25T09:31:35.064532+00:00"
- },
  "https://indianstartupnews.com/isn-rewind/10-indian-startups-that-built-what-once-seemed-impossible-in-2026-12947593": {
   "title": "10 Indian startups that built what once seemed impossible in 2026",
   "source": "Indian Startup News",
@@ -2133,5 +2063,33 @@
   "official": false,
   "summary": "Electronics and Information Technology Minister Vaishnaw said increasingly powerful AI models were creating a new category of cyber threats that could expose weaknesses in existing security mechanisms",
   "when": "2027-01-01T08:51:56.811456+00:00"
+ },
+ "https://analyticsindiamag.com/ai-features/bengaluru-residents-want-potholes-fixed-their-ai-agents-are-calling-bbmp": {
+  "title": "Bengaluru Residents Want Potholes Fixed. Their AI Agents are Calling BBMP",
+  "source": "Analytics India Mag",
+  "official": false,
+  "summary": "From garbage collection to potholes and broken streetlights, some Bengaluru residents are turning to AI assistants to file complaints and contact officials.",
+  "when": "2027-01-02T08:46:28.692356+00:00"
+ },
+ "https://yourstory.com/2027/01/amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-information-security": {
+  "title": "Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security",
+  "source": "YourStory",
+  "official": false,
+  "summary": "Amid rising cyber threats, the Reserve Bank on Friday announced that it is hiring chiefs for artificial intelligence and information security. The central bank is also hiring a chief technology office",
+  "when": "2027-01-02T06:58:28.692356+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/plaud-informs-users-about-hack-confirms-some-files-were-affected/article71882810.ece": {
+  "title": "Plaud informs users about hack, confirms some files were affected",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "Plaud is a subscription-based AI voice recorder and AI note taker device, designed to help users document and summarise calls, meetings, and other spoken interactions",
+  "when": "2027-01-02T06:46:28.692356+00:00"
+ },
+ "https://www.thehindu.com/sci-tech/technology/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/article71882555.ece": {
+  "title": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+  "source": "The Hindu Tech",
+  "official": false,
+  "summary": "The requirements took effect as the ⁠state’s Responsible AI Safety and Education Act went into force",
+  "when": "2027-01-02T03:52:28.692356+00:00"
  }
 }

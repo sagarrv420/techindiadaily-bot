@@ -1,0 +1,66 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "LEAKED · LAUNCH WEEK · I",
+   "big": "5 new smartphones leak before launch",
+   "mid": "Mega launch week starts Jan 5 📱",
+   "small": "Swipe to see leaked prices & specs.",
+   "foot": "Source: Livemint",
+   "icon": "📱",
+   "prompt": "Collection of futuristic modern smartphones arranged neatly on a sleek reflective metallic table, studio lighting, high resolution photo",
+   "search": "modern smartphone display case",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "REDMI LAUNCH",
+   "big": "₹35,000",
+   "mid": "leaked Redmi Note 17 Aura base price",
+   "small": "Confirmed curved display and vegan leather back. Tipped 108MP camera and 5,800mAh battery. Launching Jan 5 in India.",
+   "foot": "Source: Livemint (leaked figures)",
+   "prompt": "Close-up side profile of a premium smartphone with curved glass screen and dark vegan leather back panel, bright lighting",
+   "search": "leather back smartphone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "BATTERY KING",
+   "big": "8,100mAh",
+   "mid": "tipped battery on iQOO 16",
+   "small": "iQOO 16 launches Jan 7 tipped with Snapdragon 8 Elite Extreme and 2K 165Hz AMOLED. Leaked price above ₹1 lakh.",
+   "foot": "Source: Livemint (leaked figures)",
+   "prompt": "Sleek flaghip smartphone standing upright on a metallic charging desk with blue accent lights, sharp focus daylight photo",
+   "search": "flagship mobile phone",
+   "leak": true
+  },
+  {
+   "cover": false,
+   "theme": "leak",
+   "tag": "FOLDABLE DEBUT",
+   "big": "7 Jan",
+   "mid": "Motorola Razr Flex 27 India reveal",
+   "small": "Motorola unveils its wide-style foldable smartphone in India right after CES 2027. European leaks suggest price around ₹1.8 lakh.",
+   "foot": "Source: Livemint (leaked figures)",
+   "prompt": "Modern wide foldable smartphone half opened on a clean white granite surface, well lit product photography",
+   "search": "foldable phone unfolding screen",
+   "leak": true
+  },
+  {
+   "cover": true,
+   "theme": "leak",
+   "tag": "YOUR TAKE",
+   "big": "Which phone launch are you waiting for?",
+   "mid": "Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "Bright modern technology retail store with rows of colorful smartphone display stands in the background",
+   "search": "electronic retail store display",
+   "leak": true
+  }
+ ]
+}

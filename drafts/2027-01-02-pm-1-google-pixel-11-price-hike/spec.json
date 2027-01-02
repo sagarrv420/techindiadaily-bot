@@ -1,0 +1,60 @@
+{
+ "handle": "@techindiadaily",
+ "slides": [
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "PRICE HIKE · GOOGLE",
+   "big": "Google Pixel 11 hiked by up to ₹15,000",
+   "mid": "Pixel 11 series gets pricier 📱",
+   "small": "Swipe to see the India impact and how to avoid it.",
+   "foot": "Google Store",
+   "prompt": "A stylish modern premium smartphone resting on a smooth light gray desk, soft natural daytime sunlight, clean minimal aesthetic, clear detail",
+   "search": "premium smartphone desktop"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "GLOBAL HIKE",
+   "big": "+$350",
+   "mid": "increase on 1TB Pixel 11 Pro",
+   "small": "Google raised US prices by $80 to $350 across Pixel 11 models less than five months after their August launch.",
+   "foot": "Source: Android Authority",
+   "prompt": "A person holding a glass-back premium smartphone outdoors in sunny weather, crisp focus on the sleek phone body",
+   "search": "holding sleek smartphone"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "INDIA PRICE",
+   "big": "₹15,000",
+   "mid": "max list price hike in India",
+   "small": "Indian buyers face list price increases between ₹10,000 and ₹15,000 on affected Pixel 11 models.",
+   "foot": "Source: GSMArena",
+   "prompt": "Close view of multiple colorful smartphone cases on display in a modern retail tech store, well-lit indoor venue",
+   "search": "smartphone retail display"
+  },
+  {
+   "cover": false,
+   "theme": "default",
+   "tag": "THE LOOPHOLE",
+   "big": "31 JAN",
+   "mid": "Google Store discount deadline",
+   "small": "A ₹10,000 Google Store offer running until January 31 lets Indian buyers temporarily get 256GB models at original prices.",
+   "foot": "Source: Google Store",
+   "prompt": "An Indian buyer making a quick contact-free payment using a smartphone at a retail checkout counter, bright daylight",
+   "search": "person paying smartphone"
+  },
+  {
+   "cover": true,
+   "theme": "default",
+   "tag": "YOUR TAKE",
+   "big": "Will you still buy a Pixel phone?",
+   "mid": "Yes 📱 or no ❌ ? Comment below 👇",
+   "small": "Follow @techindiadaily for India's tech news, simplified.",
+   "foot": "Save this post 🔖",
+   "prompt": "A high-end smartphone with a glowing screen lying on a wooden table next to a cup of coffee, morning daylight",
+   "search": "smartphone coffee table"
+  }
+ ]
+}

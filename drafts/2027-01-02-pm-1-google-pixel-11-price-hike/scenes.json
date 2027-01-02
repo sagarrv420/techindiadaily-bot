@@ -1,0 +1,79 @@
+[
+ {
+  "line": "Google just raised Pixel 11 prices by up to 15,000 rupees in India.",
+  "kicker": "HOOK",
+  "fact": "Pixel 11 prices hiked ₹15,000",
+  "detail": "Prices increased less than 5 months after launch",
+  "card": "",
+  "card_source": "",
+  "prompt": "A high-end modern smartphone held in a person hand outdoors under daylight, focus on phone shape",
+  "search": "unboxing flagship smartphone",
+  "dur": 4.77
+ },
+ {
+  "line": "The hike hits mid-cycle, but Indian buyers get a short grace period.",
+  "kicker": "HOOK",
+  "fact": "Surprise mid-cycle price hike",
+  "detail": "Prices increased less than 5 months after launch",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian customer looking at smartphone models inside a modern brightly lit tech retail store",
+  "search": "person in tech shop",
+  "dur": 4.17
+ },
+ {
+  "line": "Global prices jumped up to 350 dollars, driving up list prices in India.",
+  "kicker": "THE HIKE",
+  "fact": "Global prices up $350",
+  "detail": "Pixel 11 Pro 1TB rose from $1,449 to $1,799",
+  "card": "",
+  "card_source": "",
+  "prompt": "Multiple modern smartphones lined up on a light wooden table, clear soft lighting",
+  "search": "smartphones on table",
+  "dur": 5.28
+ },
+ {
+  "line": "In India, affected Pixel models are now 10,000 to 15,000 rupees pricier.",
+  "kicker": "THE HIKE",
+  "fact": "India prices up ₹15,000",
+  "detail": "Pixel 11 Pro 1TB rose from $1,449 to $1,799",
+  "card": "List prices rose by ₹10,000 to ₹15,000 on Pixel 11 models in India, less than five months after launch.",
+  "card_source": "Android Authority",
+  "prompt": "A sleek premium glass phone lying flat on a minimalist desk, bright daytime photo",
+  "search": "flagship smartphone desk",
+  "dur": 4.91
+ },
+ {
+  "line": "But a 10,000 rupee store discount protects 256GB models until January 31.",
+  "kicker": "THE DEAL",
+  "fact": "Save ₹10,000 until Jan 31",
+  "detail": "Google Store discount active until Jan 31",
+  "card": "",
+  "card_source": "",
+  "prompt": "An Indian user tapping their smartphone screen while relaxing at an outdoor cafe, sunny day",
+  "search": "person using smartphone outdoors",
+  "dur": 6.51
+ },
+ {
+  "line": "Will this sudden price hike turn Indian buyers away from Google?",
+  "kicker": "OUR TAKE",
+  "fact": "Will you still buy Pixel?",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A person thoughtfully holding a smartphone in hand while sitting near a window, natural sun rays",
+  "search": "person holding smartphone",
+  "dur": 3.46
+ },
+ {
+  "line": "Follow Techiee India Daily before the January 31 offer ends.",
+  "kicker": "OUR TAKE",
+  "fact": "Follow for discount deadline",
+  "detail": "",
+  "card": "",
+  "card_source": "",
+  "prompt": "A crisp wide shot of a modern Indian city skyline under blue skies, sunny afternoon",
+  "search": "indian city skyline daytime",
+  "dur": 3.94
+ }
+]
